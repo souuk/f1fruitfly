@@ -1,0 +1,60 @@
+{
+  "reference_car": "Aston Martin AMR24 (2024)",
+  "interpretation": "2D estimated dynamics calibrated to generic public F1 envelopes; not measured AMR24 telemetry or evidence of a trained driver.",
+  "physics_hz": 120,
+  "zero_to_kmh_seconds": {
+    "100": 2.5833333333333335,
+    "200": 4.55,
+    "300": 8.758333333333333
+  },
+  "terminal_speed_after_60_seconds_kmh": 350.82907904861514,
+  "braking_300_to_100": {
+    "seconds": 1.6166666666666667,
+    "distance_m": 81.2878191797315
+  },
+  "braking_300_to_0": {
+    "seconds": 3.3166666666666664,
+    "distance_m": 103.46783505716287
+  },
+  "peak_braking_g": 5.500000000000018,
+  "available_lateral_g_at_260_kmh": 5.156872364828275,
+  "tests": {
+    "tests": 107,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "physical_shanghai_lap": {
+    "shanghai_physical_lap_time_seconds": 270.3272292842129,
+    "shanghai_physical_lap_checkpoints": 32.0,
+    "shanghai_physical_lap_action_steps": 8148.0
+  },
+  "visual_review": {
+    "disposition": "ship",
+    "scope": "In-place user-sketch extension at existing GUI scale; no material visual fixes",
+    "capture_sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        1024,
+        720
+      ],
+      [
+        1000,
+        700
+      ]
+    ],
+    "additional_states": [
+      "off-track recovery",
+      "real untrained-controller activity diagnostic"
+    ],
+    "manual_neural_values": "All zero, explicitly inactive"
+  },
+  "package_smoke": {
+    "separate_wheel_install": true,
+    "headless_play": true,
+    "controller_check": true
+  }
+}
