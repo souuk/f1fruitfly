@@ -1,0 +1,53 @@
+import numpy as np
+import pytest
+from shapely.geometry import Point
+
+from flydriver.track import CHECKPOINT_COUNT, RAY_RANGE, Track
+from flydriver.vehicle import Car
+
+
+@pytest.fixture
+def square_track():
+    return Track(np.array([[0, 0], [200, 0], [200, 200], [0, 200]]), width=20)
+
+
+def test_shanghai_is_closed_smooth_and_nominal_length():
+    track = Track.shanghai()
+    assert track.length == pytest.approx(5451)
+    assert track.road.is_valid
+    assert len(track.center) > 1000
+    np.testing.assert_allclose(track.sample(0)[0], track.sample(track.length)[0], atol=1e-8)
+    assert track.gate_positions.shape == (CHECKPOINT_COUNT, 2)
+    p, heading = track.sample(-8)
+    assert track.contains_car(Car(*p, heading).corners())
+
+
+def test_projection_and_wrap(square_track):
+    distance, offset, error = square_track.project(np.array([[50, 2], [150, -3]]))
+    np.testing.assert_allclose(distance, [50, 150])
+    np.testing.assert_allclose(offset, [2, -3])
+    np.testing.assert_allclose(error, [2, 3])
+    np.testing.assert_allclose(square_track.sample(-8)[0], square_track.sample(792)[0])
+
+
+def test_rays_hit_road_edges_in_meters(square_track):
+    rays = square_track.raycast(np.array([50, 0]), 0)
+    assert rays[0] == pytest.approx(10)
+    assert rays[-1] == pytest.approx(10)
+    assert rays[4] == pytest.approx(160)
+    assert rays[2] == pytest.approx(10 * np.sqrt(2))
+    assert ((rays >= 0) & (rays <= RAY_RANGE)).all()
+
+
+def test_whole_car_can_be_off_track_while_center_is_on_road(square_track):
+    car = Car(50, 9.8, 0)
+    assert square_track.road.covers(Point(car.position))
+    assert not square_track.contains_car(car.corners())
+
+
+@pytest.mark.parametrize(
+    "points,width", [([[0, 0]] * 4, 20), ([[0, 0], [1, 0], [1, 1], [0, 1]], 0)]
+)
+def test_invalid_track_geometry_is_rejected(points, width):
+    with pytest.raises(ValueError):
+        Track(np.array(points), width)
