@@ -73,6 +73,8 @@ class FlyController(nn.Module):
     @classmethod
     def load(cls, path: Path, graph: FlyGraph) -> FlyController:
         checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+        if not isinstance(checkpoint, dict):
+            raise ValueError("Controller checkpoint must contain a metadata and state dictionary")
         expected = {
             "checkpoint_version": CHECKPOINT_VERSION,
             "graph_id": graph.graph_id,
@@ -86,11 +88,28 @@ class FlyController(nn.Module):
                 "Controller checkpoint has incompatible graph or architecture metadata"
             )
         controller = cls(graph)
-        state = checkpoint["state_dict"]
+        state = checkpoint.get("state_dict")
+        if not isinstance(state, dict):
+            raise ValueError("Controller checkpoint requires a state dictionary")
         stored_adjacency = state.get("adjacency")
         if not isinstance(stored_adjacency, torch.Tensor) or not torch.equal(
             stored_adjacency, controller.adjacency
         ):
             raise ValueError("Checkpoint's connectivity differs from the identified graph")
+        expected_state = controller.state_dict()
+        if state.keys() != expected_state.keys():
+            raise ValueError("Controller checkpoint state has unexpected or missing tensors")
+        for name, tensor in state.items():
+            expected_tensor = expected_state[name]
+            if (
+                not isinstance(tensor, torch.Tensor)
+                or tensor.shape != expected_tensor.shape
+                or tensor.dtype != expected_tensor.dtype
+                or not torch.isfinite(tensor).all()
+            ):
+                raise ValueError(
+                    f"Controller checkpoint state '{name}' must be a finite tensor "
+                    "with the expected shape and dtype"
+                )
         controller.load_state_dict(state, strict=True)
         return controller

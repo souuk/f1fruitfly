@@ -104,6 +104,57 @@ def test_checkpoint_cannot_lie_about_its_wiring(small_graph, tmp_path):
         FlyController.load(path, small_graph)
 
 
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+def test_checkpoint_with_nonfinite_weights_is_rejected(small_graph, tmp_path, value):
+    path = tmp_path / "controller.pt"
+    FlyController(small_graph).save(path)
+    checkpoint = torch.load(path, weights_only=True)
+    checkpoint["state_dict"]["encoder.weight"][0, 0] = value
+    torch.save(checkpoint, path)
+    with pytest.raises(ValueError, match="finite"):
+        FlyController.load(path, small_graph)
+
+
+@pytest.mark.parametrize("payload", [[], None, {"checkpoint_version": 2}])
+def test_malformed_checkpoint_has_actionable_error(small_graph, tmp_path, payload):
+    path = tmp_path / "controller.pt"
+    torch.save(payload, path)
+    with pytest.raises(ValueError, match="checkpoint|Checkpoint"):
+        FlyController.load(path, small_graph)
+
+
+@pytest.mark.parametrize("value", [None, [], {"adjacency": None}])
+def test_malformed_checkpoint_state_has_actionable_error(small_graph, tmp_path, value):
+    path = tmp_path / "controller.pt"
+    FlyController(small_graph).save(path)
+    checkpoint = torch.load(path, weights_only=True)
+    checkpoint["state_dict"] = value
+    torch.save(checkpoint, path)
+    with pytest.raises(ValueError, match="state|connectivity"):
+        FlyController.load(path, small_graph)
+
+
+@pytest.mark.parametrize("change", ["missing", "extra", "shape", "dtype", "not_tensor"])
+def test_incompatible_checkpoint_tensors_are_rejected(small_graph, tmp_path, change):
+    path = tmp_path / "controller.pt"
+    FlyController(small_graph).save(path)
+    checkpoint = torch.load(path, weights_only=True)
+    state = checkpoint["state_dict"]
+    if change == "missing":
+        del state["encoder.bias"]
+    elif change == "extra":
+        state["unexpected"] = torch.zeros(1)
+    elif change == "shape":
+        state["encoder.bias"] = torch.zeros(1)
+    elif change == "dtype":
+        state["encoder.bias"] = state["encoder.bias"].to(torch.int64)
+    else:
+        state["encoder.bias"] = None
+    torch.save(checkpoint, path)
+    with pytest.raises(ValueError, match="state"):
+        FlyController.load(path, small_graph)
+
+
 def test_real_graph_passes_checkpoint_acceptance_and_learns_synthetic_task():
     result = check_controller(load_graph())
     assert result["passed"], result
