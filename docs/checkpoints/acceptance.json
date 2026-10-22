@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "all_gradients_finite": true,
+    "bounded_actions": true,
+    "connectivity_changes_actions": true,
+    "correct_action_shape": true,
+    "encoder_receives_gradients": true,
+    "finite_actions": true,
+    "graph_remains_fixed_during_learning": true,
+    "readout_receives_gradients": true,
+    "stateless_repeatable_actions": true,
+    "synthetic_task_loss_decreases": true
+  },
+  "connectivity_ablation_max_action_difference": 0.08308768272399902,
+  "gradient_norms": {
+    "encoder.bias": 0.011902783066034317,
+    "encoder.weight": 0.021156085655093193,
+    "readout.bias": 0.12840203940868378,
+    "readout.weight": 0.09674934297800064
+  },
+  "graph": {
+    "directed_edges": 7305,
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "negative_edges": 3526,
+    "neurons": 256,
+    "positive_edges": 3779,
+    "synapses": 251332,
+    "zero_weight_edges": 0
+  },
+  "passed": true,
+  "seed": 7,
+  "synthetic_fit": {
+    "final_mse": 8.633702236693352e-05,
+    "initial_mse": 0.08552663028240204,
+    "interpretation": "Engineering gradient check; not evidence of driving ability.",
+    "optimizer_steps": 100,
+    "samples": 128
+  }
+}

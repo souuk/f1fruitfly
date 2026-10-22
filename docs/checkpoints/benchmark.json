@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "device": "cpu",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "python": "3.11.9",
+    "pytorch": "2.14.1+cpu",
+    "torch_threads": 1
+  },
+  "graph": {
+    "directed_edges": 7305,
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "negative_edges": 3526,
+    "neurons": 256,
+    "positive_edges": 3779,
+    "synapses": 251332,
+    "zero_weight_edges": 0
+  },
+  "inference": {
+    "batch_1": {
+      "median_latency_ms": 0.03780000042752363,
+      "median_observations_per_second": 26455.02615581617,
+      "observations_per_second_overall": 25512.48205173522
+    },
+    "batch_64": {
+      "median_latency_ms": 0.32780000037746504,
+      "median_observations_per_second": 195241.00038530614,
+      "observations_per_second_overall": 194302.97605332255
+    }
+  },
+  "iterations": 200,
+  "limitations": "Controller-only CPU microbenchmark. Excludes physics, sensing, rendering, PPO rollout collection and PPO updates. Does not predict total training time.",
+  "model": {
+    "action_size": 2,
+    "fixed_adjacency_elements": 65536,
+    "observation_size": 12,
+    "propagation_steps": 3,
+    "trainable_parameters": 3842
+  },
+  "synthetic_optimizer_updates_per_second": 939.0262110405366
+}

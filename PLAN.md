@@ -17,6 +17,9 @@ Routine technical decisions do not require another approval round. Changes to th
 
 ## Checkpoints
 
+Progress: **checkpoint 1 complete**. See [implementation decisions, verification, and CPU
+measurements](docs/checkpoints/checkpoint-1.md). Checkpoint 2 has not started.
+
 ### 1. Establish the project and real-connectivity pipeline
 
 **Deliver:** an installable Python package, reproducible data preparation, and a working neural controller on synthetic sensor inputs.
@@ -128,5 +131,5 @@ If learning stalls, return to checkpoint 3 or 4. Presentation work must not subs
 - Approximately one week of a few hours per day, with longer weekend sessions. Checkpoint completion takes precedence over a promised date.
 - Improvement is measured across evaluated checkpoints; individual training sessions may regress.
 - Lap times are comparable within this simulation, not against real F1 records.
-- The supplied workspace directory currently does not exist. Implementation starts by creating that intended standalone project directory; no existing application is assumed.
+- The standalone project lives in `f1fruitfly/`, with an installable Python package and its own private GitHub repository.
 - Browser deployment, whole-brain simulation, camera vision, opponents, and full Grand Prix distance remain outside this release.
