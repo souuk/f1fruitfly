@@ -1,0 +1,42 @@
+{
+  "artifact_version": 1,
+  "directed_edges": 7305,
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "negative_edges": 3526,
+  "neurons": 256,
+  "positive_edges": 3779,
+  "provenance": {
+    "extraction": {
+      "algorithm": "strongest-frontier-edge-v1",
+      "neuron_count": 256,
+      "normalization": "sum of absolute incoming weights; applied at runtime",
+      "retained_edges": "all original directed edges within the selected population",
+      "root": "maximum total absolute incoming plus outgoing weight",
+      "root_neuron_id": "720575940626979621",
+      "selection_direction": "incident edges in either direction",
+      "signed_weight_column": "Excitatory x Connectivity",
+      "ties": "smallest exact FlyWire neuron ID"
+    },
+    "release": "FlyWire 783",
+    "repository": "https://github.com/philshiu/Drosophila_brain_model",
+    "revision": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "sources": [
+      {
+        "git_blob_sha1": "b5a26b82b69a3c2e7fd99cd6810c36fc8f0e492b",
+        "name": "Completeness_783.csv",
+        "sha256": "bbb847a4cc2caaa7a16349722d220c087317b946d148d4d592d94d250617a311",
+        "size": 3327347,
+        "url": "https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/Completeness_783.csv"
+      },
+      {
+        "git_blob_sha1": "d386555d1a5f40ebfa1380bcb05b1fab044855fd",
+        "name": "Connectivity_783.parquet",
+        "sha256": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+        "size": 100804642,
+        "url": "https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960/Connectivity_783.parquet"
+      }
+    ]
+  },
+  "synapses": 251332,
+  "zero_weight_edges": 0
+}

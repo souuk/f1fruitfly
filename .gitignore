@@ -9,6 +9,7 @@ __pycache__/
 build/
 dist/
 data/raw/
+data/processed/
 artifacts/
 .env
 .env.*
