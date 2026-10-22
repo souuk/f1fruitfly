@@ -39,6 +39,11 @@ Use published real F1 specifications where available. The current car uses the A
 2.0 m width, and published 3.6 m wheelbase maximum. Distinguish estimated dynamics from measured
 team data; docs/vehicle-reference.md records primary sources and calibration assumptions.
 
+Manual driving should feel approachable on a keyboard: progressive steering and brake pressure,
+automatic reduction of brake input as steering builds, and tapered brake release. Keep this input
+assistance outside the physical car and learned-controller interface; retain raw manual inputs
+as an option. Do not change published car dimensions or calibrated force limits to add assistance.
+
 ## Evidence
 
 Checkpoint 1 provides a verified 256-neuron graph and synthetic controller diagnostics. No

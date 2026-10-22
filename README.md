@@ -40,6 +40,18 @@ From the project directory, the existing Windows environment can also launch dir
 | P | Pause/resume |
 | Esc | Quit |
 
+Keyboard driving uses progressive steering and brake pressure. Holding brake while turning
+automatically eases the brake to leave tire grip for the corner; straight-line braking can still
+reach full strength. Releasing the brake trails pressure to zero before throttle returns. Tap
+steering or brake for smaller inputs. Acceleration, braking, power, drag, and grip limits still
+come from the calibrated physical car; this assistance shapes only manual keyboard commands.
+
+For immediate keyboard inputs without assistance, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m flydriver play --raw-inputs
+```
+
 The follow camera and full-circuit overview sit on the left; live information sits on the right,
 following the supplied reference. Start behind the checkered line. Crossing it forward starts the
 lap timer. Complete all 32 ordered gates and cross the line again to finish. Going off road,
@@ -75,6 +87,7 @@ See [checkpoint 2 results](docs/checkpoints/checkpoint-2.md) for validation and 
 The [handling and theme update](docs/checkpoints/handling-update.md) records the earlier arcade tuning.
 The [F1 calibration and dashboard update](docs/checkpoints/f1-dashboard.md) supersedes that earlier
 handling profile and records the current validation.
+See [manual input assistance](docs/checkpoints/manual-inputs.md) for its behavior and checks.
 
 ## Try checkpoint 1
 

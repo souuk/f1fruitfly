@@ -155,7 +155,8 @@
       ],
       "result": "All five reviewed captures have no clipping. Controller diagnostic is actual UNTRAINED activity, not learned driving or training-success evidence.",
       "manualMainScreenshot": "docs/checkpoints/f1-dashboard.png"
-    }
+    },
+    "manualInput": "Progressive keyboard steering/braking at 30 Hz; automatic trail-braking to 55% at full steer; release before throttle; --raw-inputs bypasses manual filters. Physical car/policy interface unchanged; command meter shows applied input."
   },
   "components": [
     {
@@ -192,7 +193,7 @@
       "name": "Road clearance",
       "kind": "custom",
       "description": "Nine measured ray distances, ordered from right 90 degrees through front to left 90 degrees.",
-      "html": "<div class=\"ds-clearance\">Road clearance<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example nine-ray clearance bars\"><path d=\"M3 85h33v5H3zM43 83h33v7H43zM83 81h33v9H83zM123 77h33v13H123zM163 25h33v65H163zM203 77h33v13H203zM243 81h33v9H243zM283 83h33v7H283zM323 85h33v5H323z\" fill=\"#006fa6\"/><text x=\"0\" y=\"108\">R 90°</text><text x=\"155\" y=\"108\">FRONT</text><text x=\"321\" y=\"108\">L 90°</text></svg></div>",
+      "html": "<div class=\"ds-clearance\">Road clearance<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example nine-ray clearance bars\"><path d=\"M3 85h33v5H3zM43 83h33v7H43zM83 81h33v9H83zM123 77h33v13H123zM163 25h33v65H163zM203 77h33v13H203zM243 81h33v9H243zM283 83h33v7H283zM323 85h33v5H323z\" fill=\"#006fa6\"/><text x=\"0\" y=\"108\">R 90\u00c2\u00b0</text><text x=\"155\" y=\"108\">FRONT</text><text x=\"321\" y=\"108\">L 90\u00c2\u00b0</text></svg></div>",
       "css": ".ds-clearance{background:#ffffff;color:#202020;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-clearance svg{display:block;width:100%;margin-top:10px}.ds-clearance text{fill:#686868;font:12px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}"
     },
     {

@@ -20,6 +20,11 @@ measurements are recorded in `DESIGN.md`; no new visual world or composition wor
   P pauses/resumes; Esc quits. Focus loss pauses and clears held controls. Off-track and finish
   states wait for reset. Current and best timing are session values. Heatmap hover displays
   the real neuron ID and signed activity value.
+- **Manual input behavior:** sample progressive steering/braking at the fixed 30 Hz action rate.
+  A held brake key eases toward 55% pressure at full steering and can reach full pressure when
+  straight. Brake release tapers to zero before held throttle returns. `--raw-inputs` disables
+  these filters; car physics and direct policy/environment actions retain their calibration.
+  Reset, pause, and focus loss clear pending filter state. The command meter shows applied input.
 - **Resizing:** default 1440 × 900, minimum 1000 × 700, persistent side-by-side panes; sidebar
   `max(360, round(width / 3))`. Preserve the 69% stage split and height-scaled native type with
   a 12 px minimum. Keybinds and map metrics occupy their own left-pane footers.

@@ -66,5 +66,13 @@ damped slip term is retained. This is a bicycle model without a suspension, ther
 wear, a differential, fuel burn, an ERS energy budget, or a detailed powertrain. No real-world lap
 time comparison is valid on the schematic constant-width Shanghai track.
 
+Manual keyboard driving applies progressive steering/braking and automatic trail-braking before
+commands reach this physical model. At full steering, a held brake key targets 55% brake input;
+straight-line input can reach 100%. This trades braking force for cornering grip rather than
+increasing tire friction. Release tapers to zero before throttle resumes. `play --raw-inputs`
+disables the manual assistance. Direct environment actions, policy actions, and the standalone
+calibration measurements use the same unfiltered physical interface. See
+[manual input assistance](checkpoints/manual-inputs.md).
+
 Sources checked 2026-10-21. Calibration measurements and verification are recorded with the
 dashboard update in `docs/checkpoints/f1-dashboard.md`.

@@ -180,6 +180,9 @@ uses a small circular position marker. There is no rounded-card or button system
   activity is untrained evidence, not a learned-driver or successful-training claim.
 - **Keyboard guidance:** WASD/arrows drive; Space brakes; R resets; V toggles scene sensors;
   P pauses; Esc quits. Focus loss clears held keys and pauses. Ended attempts wait for reset.
+  Manual inputs now use progressive steering and braking with automatic trail-braking;
+  `--raw-inputs` restores immediate keyboard commands. The existing meter shows the actual
+  applied throttle/brake command after assistance. Reset, pause, and focus loss clear input filters.
   These are keyboard actions, not clickable widgets with hover or focus styles.
 
 ## Do's and Don'ts
