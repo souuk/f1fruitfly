@@ -1,30 +1,48 @@
 # Manual-driving surface
 
-Scope: functional checkpoint 2, native Python/Pygame desktop. Source: `src/flydriver/viewer.py`.
-The user supplied `docs/references/display-layout.png`; its larger simulation at left and
-information sidebar at right are the confirmed composition. The user's later direction replaces
-the reference's dark palette with white backgrounds, gray track, blue or blossom-pink accents,
-and typography matching the portfolio. The renderer uses blue telemetry and sensor marks,
-a blossom-pink car, and explicit Segoe UI regular/semibold faces on Windows, with portable
-fallbacks. Exact tokens and implementation measurements are recorded in `DESIGN.md`.
+Scope: user-sketch extension of the native Python/Pygame dashboard. Sources:
+`src/flydriver/viewer.py` and `src/flydriver/telemetry.py`. Mode: Operate.
 
-- **Task:** drive the schematic Shanghai circuit, read the car's state, and reset or pause an attempt.
-- **First view:** circuit heading and manual-driving subtitle; follow camera above overview at
-  left; status, speed, lap times, progress, inputs, history, clearance, and controls at right.
+`docs/references/dashboard-sketch.png` is the current composition authority at the existing
+GUI scale. `docs/references/display-layout.png` remains historical context. Preserve the
+approved white surfaces, gray track, blue telemetry, blossom-pink vehicle, and explicit
+Segoe UI regular/semibold faces on Windows, with portable fallbacks. Exact tokens and native
+measurements are recorded in `DESIGN.md`; no new visual world or composition workshop applies.
+
+- **Task:** drive the schematic Shanghai circuit, read actual car state, and reset or pause an attempt.
+- **First view:** upper-left Racetrack scene and follow camera, with keybinds beneath; lower-left
+  Circuit map, with total/remaining distance, completion percentage, passed/32 checkpoints,
+  and road width in the footer. Upper-right F1 Fruitfly Shanghai title, status, speed, current/best
+  lap, steering angle, measured acceleration in G, throttle/brake command meter, 0–370 km/h
+  speed graph, and nine-ray clearance. Lower-right Fly neural activity includes all 256 heatmap
+  cells, per-neuron history traces, mean/peak activity, updates, reward, and loss.
 - **Controls:** WASD/arrows drive; Space brakes; R resets; V toggles the scene sensor fan;
   P pauses/resumes; Esc quits. Focus loss pauses and clears held controls. Off-track and finish
-  states wait for reset. Current and best timing are session values.
-- **Resizing:** default 1440 × 900, minimum 1000 × 700, persistent side-by-side panes.
-- **Truth boundary:** show actual manual state and measured telemetry. No trained policy,
-  network activity, replay controls, or training history is implemented on this surface. The
-  current foundation does not fulfill checkpoint 6's final presentation/replay scope.
-- **Review evidence:** `.impeccable/review/desktop.png`, `compact.png`, and `terminal.png`
-  show the updated light theme at desktop and compact sizes and an ended attempt. The independent
-  review found the visible palette, type, car distinction, controls, and terminal subtitle
-  acceptable at checkpoint-2 scope. Its remaining finding was stale palette/font documentation,
-  reconciled in this update; final reviewer confirmation is separate. This records visual review
-  evidence, not a claim that all checkpoint tests passed.
+  states wait for reset. Current and best timing are session values. Heatmap hover displays
+  the real neuron ID and signed activity value.
+- **Resizing:** default 1440 × 900, minimum 1000 × 700, persistent side-by-side panes; sidebar
+  `max(360, round(width / 3))`. Preserve the 69% stage split and height-scaled native type with
+  a 12 px minimum. Keybinds and map metrics occupy their own left-pane footers.
+- **Vehicle:** top-down geometry shares collision world units. AMR24 reference proportions use
+  a 3.6 m wheelbase maximum, 2.0 m overall width, and estimated 5.6 m collision envelope length.
+- **Manual truth boundary:** omitting `NeuralTelemetry` means all 256 activities, mean, peak,
+  updates, reward, and loss are zero. The panel explicitly reads `MANUAL / 256 neurons / inactive`.
+  Zero heatmap cells use `#eeeeee`; all history traces coincide at zero. The manual runner does
+  no controller inference or training.
+- **External snapshot boundary:** a future runner supplies validated `NeuralTelemetry` with
+  `graph_id`, activity in that graph's neuron order, mode `policy` or `training`, and
+  updates/reward/loss. The activity is finite and normalized to [−1, +1]; the viewer checks
+  graph identity and vector shape. Positive activity blends toward blue, negative toward
+  blossom-pink. The renderer displays the snapshot without inference or training.
+- **Review evidence:** independent reviewer disposition is **SHIP** at the supplied user-sketch
+  extension scope. `.impeccable/review/desktop.png` (1440 × 900), `compact.png` (1024 × 720),
+  `minimum.png` (1000 × 700), `terminal.png` (1440 × 900), and `controller-diagnostic.png`
+  (1440 × 900) were confirmed without clipping. The diagnostic shows actual **UNTRAINED**
+  controller activity; it makes no learned-driver or training-success claim. The shipped main
+  screenshot, `docs/checkpoints/f1-dashboard.png`, shows manual zeros. Separately, 107 local
+  tests passed; visual-review scope and test coverage are distinct evidence.
 
-Maintain car heading readability against road and rays, status explanations without subtitle
-overlap, and legible sidebar controls at compact desktop sizes. Preserve the confirmed light
-palette and portfolio-related type while keeping later policy/replay presentation out of this scope.
+Maintain car heading readability against road and rays, legible terminal explanations, and
+the complete lower-right neural panel at compact and minimum desktop sizes. Preserve the
+approved light palette and portfolio-related type. This extension does not establish a trained
+policy, replay controls, or completion of checkpoint 6's full presentation/replay scope.
