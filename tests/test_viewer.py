@@ -11,7 +11,7 @@ def key(kind, code):
 
 
 def test_keyboard_actions_and_braking_priority():
-    controls = Controls()
+    controls = Controls(raw_inputs=True)
     controls.handle(key(pygame.KEYDOWN, pygame.K_w))
     controls.handle(key(pygame.KEYDOWN, pygame.K_a))
     np.testing.assert_array_equal(controls.action(), [1, 1])

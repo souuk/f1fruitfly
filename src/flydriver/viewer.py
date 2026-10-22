@@ -13,6 +13,7 @@ from shapely import clip_by_rect
 
 from flydriver.environment import DrivingEnv
 from flydriver.graph import load_graph
+from flydriver.manual_inputs import KeyboardAssist
 from flydriver.telemetry import NeuralTelemetry
 from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES
 from flydriver.vehicle import (
@@ -60,7 +61,9 @@ def format_time(seconds: float | None) -> str:
 
 
 class Controls:
-    def __init__(self):
+    def __init__(self, *, raw_inputs=False):
+        self.raw_inputs = raw_inputs
+        self.assist = KeyboardAssist()
         self.held: set[int] = set()
         self.paused = False
         self.sensors = True
@@ -72,6 +75,7 @@ class Controls:
             self.quit = True
         elif event.type == pygame.WINDOWFOCUSLOST:
             self.held.clear()
+            self.assist.clear()
             self.paused = True
         elif event.type == pygame.KEYUP:
             self.held.discard(event.key)
@@ -83,18 +87,23 @@ class Controls:
                 self.quit = True
             elif event.key == pygame.K_p:
                 self.paused = not self.paused
+                self.assist.clear()
             elif event.key == pygame.K_v:
                 self.sensors = not self.sensors
             elif event.key == pygame.K_r:
                 self.reset = True
                 self.held.clear()
+                self.assist.clear()
 
     def action(self) -> np.ndarray:
         left = bool(self.held & {pygame.K_a, pygame.K_LEFT})
         right = bool(self.held & {pygame.K_d, pygame.K_RIGHT})
         brake = bool(self.held & {pygame.K_s, pygame.K_DOWN, pygame.K_SPACE})
         throttle = bool(self.held & {pygame.K_w, pygame.K_UP})
-        return np.array([int(left) - int(right), -1 if brake else int(throttle)], dtype=np.float32)
+        steering = int(left) - int(right)
+        if self.raw_inputs:
+            return np.array([steering, -1 if brake else int(throttle)], dtype=np.float32)
+        return np.array(self.assist.sample(steering, throttle, brake), dtype=np.float32)
 
 
 class RaceView:
@@ -489,7 +498,13 @@ class RaceView:
 
 
 def run_manual(
-    *, width=1440, height=900, headless=False, frames=None, screenshot: Path | None = None
+    *,
+    width=1440,
+    height=900,
+    headless=False,
+    frames=None,
+    screenshot: Path | None = None,
+    raw_inputs=False,
 ):
     if frames is not None and frames < 1:
         raise ValueError("Frame limit must be positive")
@@ -498,7 +513,7 @@ def run_manual(
     env = DrivingEnv()
     env.reset()
     view = RaceView(width, height, headless=headless)
-    controls = Controls()
+    controls = Controls(raw_inputs=raw_inputs)
     clock = pygame.time.Clock()
     accumulator, rendered, best = 0.0, 0, None
     try:

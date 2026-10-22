@@ -32,3 +32,16 @@ def test_unimplemented_driving_commands_are_not_advertised():
     with pytest.raises(SystemExit) as exit_info:
         main(["train"])
     assert exit_info.value.code == 2
+
+
+@pytest.mark.parametrize("raw", [False, True])
+def test_manual_input_mode_reaches_the_play_runner(monkeypatch, raw):
+    from flydriver import viewer
+
+    calls = []
+    monkeypatch.setattr(viewer, "run_manual", lambda **kwargs: calls.append(kwargs))
+    args = ["play", "--headless", "--frames", "3"]
+    if raw:
+        args.append("--raw-inputs")
+    assert main(args) == 0
+    assert calls[0]["raw_inputs"] is raw

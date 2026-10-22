@@ -26,6 +26,11 @@ def main(argv: list[str] | None = None) -> int:
     play.add_argument("--frames", type=int, help="Exit after a bounded number of rendered frames")
     play.add_argument("--headless", action="store_true", help="Render offscreen; requires --frames")
     play.add_argument("--screenshot", type=Path, help="Save the final rendered frame as a PNG")
+    play.add_argument(
+        "--raw-inputs",
+        action="store_true",
+        help="Disable keyboard smoothing and automatic trail-braking assistance",
+    )
     for name, help_text in (
         ("check-controller", "Run checkpoint-1 acceptance checks on synthetic sensor inputs"),
         ("benchmark", "Measure controller-only CPU inference and update throughput"),
@@ -49,6 +54,7 @@ def main(argv: list[str] | None = None) -> int:
                 headless=args.headless,
                 frames=args.frames,
                 screenshot=args.screenshot,
+                raw_inputs=args.raw_inputs,
             )
             return 0
         if args.command == "prepare-data":
