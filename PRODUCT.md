@@ -21,9 +21,12 @@ numerical sensors, keyboard driving, and later assisted RL. See PLAN.md for chec
 
 ## Display commitment
 
-The user supplied docs/references/display-layout.png: larger simulation on the left, information
-and live graphs on a dark right sidebar. Preserve this composition. Current work adds the
-manual-driving surface; neural activity belongs to later actual policy driving.
+Preserve the supplied reference's larger simulation on the left, information and live graphs
+on the right. The user's later direction replaces its dark palette: white backgrounds, gray
+track, blue or blossom-pink accents, and typography matching the portfolio website.
+The portfolio's light styles use Segoe UI Variable with Segoe UI fallback, dark #202020 text,
+muted #686868 text, #d7d7d7 rules, and #006fa6 links. Use native Segoe UI regular/semibold on
+Windows, blue telemetry, and a blossom-pink car. Neural activity belongs to later policy driving.
 
 ## Evidence
 

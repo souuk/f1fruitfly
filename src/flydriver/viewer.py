@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 from collections import deque
 from pathlib import Path
 
@@ -12,18 +13,31 @@ from shapely import clip_by_rect
 
 from flydriver.environment import DrivingEnv
 from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES
-from flydriver.vehicle import ACTION_HZ, MAX_STEERING
+from flydriver.vehicle import ACTION_HZ, steering_limit
 
-GROUND = (24, 39, 34)
-PANEL = (15, 25, 23)
-ROAD = (53, 61, 62)
-INK = (226, 234, 228)
-MUTED = (164, 186, 175)
-RULE = (52, 76, 64)
-MINT = (103, 224, 183)
-AMBER = (239, 195, 118)
-RED = (249, 134, 122)
+GROUND = (255, 255, 255)
+PANEL = (255, 255, 255)
+ROAD = (202, 205, 208)
+ROAD_EDGE = (119, 125, 130)
+INK = (32, 32, 32)
+MUTED = (104, 104, 104)
+RULE = (215, 215, 215)
+BLUE = (0, 111, 166)
+BLOSSOM = (218, 103, 150)
+SENSOR_LINE = (90, 143, 173)
+WARNING = (145, 95, 16)
+RED = (184, 55, 69)
 MIN_SIZE = (1000, 700)
+
+
+def load_font(size: int, *, bold: bool = False) -> pygame.font.Font:
+    # The portfolio uses Segoe UI Variable with Segoe UI as its Windows fallback.
+    # Choose explicit regular/semibold faces: SysFont("Segoe UI") can pick Light.
+    font_dir = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    face = font_dir / ("seguisb.ttf" if bold else "segoeui.ttf")
+    if face.is_file():
+        return pygame.font.Font(str(face), size)
+    return pygame.font.SysFont("DejaVu Sans,Liberation Sans,Arial", size, bold=bold)
 
 
 def format_time(seconds: float | None) -> str:
@@ -100,7 +114,7 @@ class RaceView:
     def text(self, message, x, y, size=18, color=INK, *, bold=False):
         key = max(12, round(size * self.scale)), bold
         if key not in self.fonts:
-            self.fonts[key] = pygame.font.SysFont("Segoe UI,DejaVu Sans", key[0], bold=bold)
+            self.fonts[key] = load_font(key[0], bold=bold)
         self.surface.blit(self.fonts[key].render(str(message), True, color), (round(x), round(y)))
 
     def _scene(self, env, rect, *, overview=False, sensors=True):
@@ -134,7 +148,9 @@ class RaceView:
                     self.surface, ROAD if index == 0 else GROUND, screen(np.asarray(ring.coords))
                 )
         for ring in track.rings:
-            pygame.draw.lines(self.surface, MUTED, True, screen(ring), max(1, round(0.6 * zoom)))
+            pygame.draw.lines(
+                self.surface, ROAD_EDGE, True, screen(ring), max(1, round(0.6 * zoom))
+            )
         # Distance-spaced center markings and course arrows convey the driving direction.
         if not overview:
             distances = np.arange(0, track.length, 18.0)
@@ -143,7 +159,7 @@ class RaceView:
                 projected = screen(p)
                 if rect.collidepoint(projected):
                     endpoint = p + np.array([math.cos(h), math.sin(h)]) * 5
-                    pygame.draw.line(self.surface, (122, 137, 129), projected, screen(endpoint), 1)
+                    pygame.draw.line(self.surface, PANEL, projected, screen(endpoint), 1)
         start, heading = track.sample(0.0)
         forward = np.array([math.cos(heading), math.sin(heading)])
         left = np.array([-forward[1], forward[0]])
@@ -162,8 +178,8 @@ class RaceView:
                 pygame.draw.circle(self.surface, RULE, point, max(7, round(9 * self.scale)))
                 self.text(f"S{index}", point[0] + 12, point[1] - 9, 13, MUTED)
             point = screen(car.position)
-            pygame.draw.circle(self.surface, PANEL, point, 7)
-            pygame.draw.circle(self.surface, MINT, point, 4)
+            pygame.draw.circle(self.surface, INK, point, 7)
+            pygame.draw.circle(self.surface, BLOSSOM, point, 5)
             point = screen(start)
             self.text("START / FINISH", point[0] + 10, point[1] + 6, 12, MUTED)
         else:
@@ -175,9 +191,9 @@ class RaceView:
                         * distance
                     )
                     pygame.draw.line(
-                        self.surface, (71, 144, 121), screen(car.position), screen(end), 1
+                        self.surface, SENSOR_LINE, screen(car.position), screen(end), 1
                     )
-                    pygame.draw.circle(self.surface, MINT, screen(end), 3)
+                    pygame.draw.circle(self.surface, BLUE, screen(end), 3)
             # Authored top-down car geometry, scaled in the same meters as collision checks.
             forward = np.array([math.cos(car.heading), math.sin(car.heading)])
             left = np.array([-forward[1], forward[0]])
@@ -199,22 +215,24 @@ class RaceView:
                             (axle + 0.55, side + 0.22),
                             (axle - 0.55, side + 0.22),
                         ],
-                        PANEL,
+                        INK,
                     )
             body(
                 [(-2.2, -0.55), (0.8, -0.5), (2.3, -0.2), (2.3, 0.2), (0.8, 0.5), (-2.2, 0.55)],
-                AMBER,
+                BLOSSOM,
             )
             body([(1.7, -1), (1.95, -1), (1.95, 1), (1.7, 1)], INK)
-            body([(-1.9, -0.9), (-1.65, -0.9), (-1.65, 0.9), (-1.9, 0.9)], MINT)
-            pygame.draw.circle(self.surface, PANEL, screen(car.position), max(2, round(zoom * 0.3)))
+            body([(-1.9, -0.9), (-1.65, -0.9), (-1.65, 0.9), (-1.9, 0.9)], PANEL)
+            pygame.draw.circle(self.surface, INK, screen(car.position), max(2, round(zoom * 0.3)))
         self.surface.set_clip(old_clip)
 
     def draw(self, env: DrivingEnv, *, paused=False, sensors=True, best_time=None):
         if env.ticks < self.last_tick:
             self.history.clear()
         if env.ticks != self.last_tick:
-            self.history.append((env.car.speed * 3.6, env.car.steering / MAX_STEERING))
+            self.history.append(
+                (env.car.speed * 3.6, env.car.steering / steering_limit(env.car.speed))
+            )
             self.last_tick = env.ticks
         self.surface.fill(PANEL)
         scale = self.scale
@@ -228,7 +246,7 @@ class RaceView:
                 if env.tracker.complete
                 else f"{env.tracker.reason.replace('_', ' ').capitalize()} — R to reset"
             )
-            subtitle_color = MINT if env.tracker.complete else RED
+            subtitle_color = BLUE if env.tracker.complete else RED
         self.text(subtitle, 30, 65 * scale, 15, subtitle_color)
         split = round(self.height * 0.69)
         self._scene(
@@ -254,17 +272,17 @@ class RaceView:
         width = right - x
         self.text("Driver telemetry", x, 26 * scale, 25, bold=True)
         if paused:
-            status, color = "PAUSED  /  P to resume", AMBER
+            status, color = "PAUSED  /  P to resume", WARNING
         elif env.done:
             status = (
                 "LAP COMPLETE  /  R to restart"
                 if env.tracker.complete
                 else "ATTEMPT ENDED  /  R to reset"
             )
-            color = MINT if env.tracker.complete else RED
+            color = BLUE if env.tracker.complete else RED
         else:
             status = "LAP RUNNING" if env.tracker.started else "READY  /  cross the start line"
-            color = MINT
+            color = BLUE
         self.text(status, x, 72 * scale, 15, color)
         self.text(f"{env.car.speed * 3.6:03.0f}", x - 3, 102 * scale, 74, bold=True)
         self.text("km/h", x + 155 * scale, 154 * scale, 18, MUTED)
@@ -274,7 +292,7 @@ class RaceView:
         self.text(format_time(best_time), x + width * 0.56, 229 * scale, 27)
         pygame.draw.line(self.surface, RULE, (x, 283 * scale), (right, 283 * scale))
         self.text("Lap progress", x, 305 * scale, 19)
-        self.text(f"{env.tracker.progress * 100:5.1f}%", right - 76 * scale, 305 * scale, 19, MINT)
+        self.text(f"{env.tracker.progress * 100:5.1f}%", right - 76 * scale, 305 * scale, 19, BLUE)
         for gate in range(CHECKPOINT_COUNT):
             rect = pygame.Rect(
                 x + gate * width / CHECKPOINT_COUNT,
@@ -282,13 +300,13 @@ class RaceView:
                 max(2, width / CHECKPOINT_COUNT - 3),
                 17 * scale,
             )
-            pygame.draw.rect(self.surface, MINT if gate < env.tracker.passed else RULE, rect)
+            pygame.draw.rect(self.surface, BLUE if gate < env.tracker.passed else RULE, rect)
         self.text(f"{env.tracker.passed} / 32 checkpoints", x, 372 * scale, 14, MUTED)
         self.text("Steering", x, 414 * scale, 16)
         self.text("Throttle / brake", x, 462 * scale, 16)
         for y, value, color in (
-            (444, env.car.steering / MAX_STEERING, MINT),
-            (492, env.action[1], MINT if env.action[1] >= 0 else RED),
+            (444, np.clip(env.car.steering / steering_limit(env.car.speed), -1, 1), BLUE),
+            (492, env.action[1], BLUE if env.action[1] >= 0 else RED),
         ):
             center = x + width / 2
             pygame.draw.line(self.surface, RULE, (x, y * scale), (right, y * scale), 5)
@@ -309,7 +327,7 @@ class RaceView:
                     chart.bottom - np.clip(speeds / 310, 0, 1) * chart.height,
                 )
             )
-            pygame.draw.lines(self.surface, MINT, False, points, 2)
+            pygame.draw.lines(self.surface, BLUE, False, points, 2)
         self.text("0", chart.left, chart.bottom + 4, 12, MUTED)
         self.text("310 km/h", chart.right - 69 * scale, chart.top - 18 * scale, 12, MUTED)
         self.text("Road clearance", x, 682 * scale, 18)
@@ -318,7 +336,7 @@ class RaceView:
             height = max(2, min(distance / 180, 1) * 65 * scale)
             pygame.draw.rect(
                 self.surface,
-                MINT if distance > 10 else AMBER,
+                BLUE if distance > 10 else WARNING,
                 (x + index * bar_width + 3, 785 * scale - height, bar_width - 7, height),
             )
         for label, at in (("R 90°", x), ("FRONT", x + width * 0.43), ("L 90°", right - 42 * scale)):
