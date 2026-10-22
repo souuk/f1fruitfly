@@ -1,0 +1,34 @@
+import json
+
+import pytest
+
+from flydriver.cli import main
+
+
+def test_graph_info_is_available_offline(capsys):
+    assert main(["graph-info"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["neurons"] == 256
+
+
+def test_missing_graph_has_actionable_error(tmp_path, capsys):
+    assert main(["graph-info", "--graph", str(tmp_path / "absent.npz")]) == 1
+    assert "flydriver:" in capsys.readouterr().err
+
+
+def test_controller_checks_write_machine_readable_report(tmp_path, capsys):
+    path = tmp_path / "acceptance.json"
+    assert main(["check-controller", "--report", str(path)]) == 0
+    assert json.loads(path.read_text())["passed"]
+    assert json.loads(capsys.readouterr().out)["passed"]
+
+
+def test_benchmark_rejects_invalid_arguments(capsys):
+    assert main(["benchmark", "--iterations", "0"]) == 1
+    assert "must be positive" in capsys.readouterr().err
+
+
+def test_unimplemented_driving_commands_are_not_advertised():
+    with pytest.raises(SystemExit) as exit_info:
+        main(["play"])
+    assert exit_info.value.code == 2

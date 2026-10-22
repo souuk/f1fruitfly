@@ -56,7 +56,9 @@ def check_controller(graph: FlyGraph, *, seed: int = 7, threads: int = 1) -> dic
                 for parameter in model.parameters()
             ),
             "connectivity_changes_actions": ablation_difference > 1e-7,
-            "graph_remains_fixed_during_learning": bool(torch.equal(original_graph, model.adjacency)),
+            "graph_remains_fixed_during_learning": bool(
+                torch.equal(original_graph, model.adjacency)
+            ),
             "synthetic_task_loss_decreases": final_loss < initial_loss * 0.8,
         }
         return {
@@ -64,8 +66,10 @@ def check_controller(graph: FlyGraph, *, seed: int = 7, threads: int = 1) -> dic
             "checks": checks,
             "seed": seed,
             "synthetic_fit": {
-                "samples": 128, "optimizer_steps": 100,
-                "initial_mse": initial_loss, "final_mse": final_loss,
+                "samples": 128,
+                "optimizer_steps": 100,
+                "initial_mse": initial_loss,
+                "final_mse": final_loss,
                 "interpretation": "Engineering gradient check; not evidence of driving ability.",
             },
             "gradient_norms": gradients,
@@ -115,12 +119,16 @@ def benchmark_controller(
         return {
             "graph": graph.summary(),
             "environment": {
-                "python": platform.python_version(), "pytorch": torch.__version__,
-                "platform": platform.platform(), "processor": platform.processor(),
-                "device": "cpu", "torch_threads": torch.get_num_threads(),
+                "python": platform.python_version(),
+                "pytorch": torch.__version__,
+                "platform": platform.platform(),
+                "processor": platform.processor(),
+                "device": "cpu",
+                "torch_threads": torch.get_num_threads(),
             },
             "model": {
-                "observation_size": OBSERVATION_SIZE, "action_size": ACTION_SIZE,
+                "observation_size": OBSERVATION_SIZE,
+                "action_size": ACTION_SIZE,
                 "propagation_steps": PROPAGATION_STEPS,
                 "trainable_parameters": sum(p.numel() for p in model.parameters()),
                 "fixed_adjacency_elements": model.adjacency.numel(),

@@ -48,7 +48,9 @@ class FlyController(nn.Module):
         # action[0] = steering, action[1] = signed throttle/brake, both in [-1, 1].
         return torch.tanh(self.readout(activity))
 
-    def forward_with_activity(self, observations: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    def forward_with_activity(
+        self, observations: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         activity, history = self._propagate(observations, capture=True)
         return torch.tanh(self.readout(activity)), torch.stack(history, dim=-2)
 
@@ -77,10 +79,15 @@ class FlyController(nn.Module):
             "propagation_steps": PROPAGATION_STEPS,
         }
         if any(checkpoint.get(key) != value for key, value in expected.items()):
-            raise ValueError("Controller checkpoint has incompatible graph or architecture metadata")
+            raise ValueError(
+                "Controller checkpoint has incompatible graph or architecture metadata"
+            )
         controller = cls(graph)
         state = checkpoint["state_dict"]
-        if not torch.equal(state.get("adjacency"), controller.adjacency):
+        stored_adjacency = state.get("adjacency")
+        if not isinstance(stored_adjacency, torch.Tensor) or not torch.equal(
+            stored_adjacency, controller.adjacency
+        ):
             raise ValueError("Checkpoint's connectivity differs from the identified graph")
         controller.load_state_dict(state, strict=True)
         return controller

@@ -16,7 +16,9 @@ def main(argv: list[str] | None = None) -> int:
     prepare.add_argument("--output", type=Path)
     prepare.add_argument("--cache-dir", type=Path, default=Path("data/raw"))
     prepare.add_argument("--offline", action="store_true", help="Require already cached sources")
-    info = subparsers.add_parser("graph-info", help="Inspect the bundled graph without network access")
+    info = subparsers.add_parser(
+        "graph-info", help="Inspect the bundled graph without network access"
+    )
     info.add_argument("--graph", type=Path)
     for name, help_text in (
         ("check-controller", "Run checkpoint-1 acceptance checks on synthetic sensor inputs"),

@@ -45,7 +45,9 @@ def select_neurons(
         chosen[node] = True
         selected.append(node)
         for direction, neighbor_array in enumerate((post, pre)):
-            edge_indices = orders[direction][offsets[direction][node]:offsets[direction][node + 1]]
+            edge_indices = orders[direction][
+                offsets[direction][node] : offsets[direction][node + 1]
+            ]
             for edge in edge_indices:
                 neighbor = int(neighbor_array[edge])
                 strength = int(magnitude[edge])
@@ -74,13 +76,19 @@ def prepare_data(
     try:
         import pandas as pd
     except ImportError as error:
-        raise RuntimeError("Data preparation requires the 'data' extra: pip install '.[data]'") from error
+        raise RuntimeError(
+            "Data preparation requires the 'data' extra: pip install '.[data]'"
+        ) from error
 
     paths, source_records = fetch_sources(cache_dir, offline=offline)
     complete = pd.read_csv(paths["Completeness_783.csv"], index_col=0)
     neuron_ids = complete.index.to_numpy(dtype=np.int64)
-    columns = ["Presynaptic_Index", "Postsynaptic_Index", "Connectivity",
-               "Excitatory x Connectivity"]
+    columns = [
+        "Presynaptic_Index",
+        "Postsynaptic_Index",
+        "Connectivity",
+        "Excitatory x Connectivity",
+    ]
     edges = pd.read_parquet(paths["Connectivity_783.parquet"], columns=columns)
     pre = edges["Presynaptic_Index"].to_numpy()
     post = edges["Postsynaptic_Index"].to_numpy()
@@ -96,9 +104,12 @@ def prepare_data(
     counts = edges["Connectivity"].to_numpy()[keep]
     order = np.lexsort((counts, selected_weights, selected_post, selected_pre))
     graph = FlyGraph(
-        neuron_ids=neuron_ids[selected], source_indices=selected,
-        pre=selected_pre[order], post=selected_post[order],
-        weights=selected_weights[order], synapse_counts=counts[order],
+        neuron_ids=neuron_ids[selected],
+        source_indices=selected,
+        pre=selected_pre[order],
+        post=selected_post[order],
+        weights=selected_weights[order],
+        synapse_counts=counts[order],
         provenance={
             "repository": SOURCE_REPOSITORY,
             "revision": SOURCE_REVISION,

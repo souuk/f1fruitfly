@@ -93,6 +93,8 @@ class FlyGraph:
 
 
 def save_graph(graph: FlyGraph, path: Path) -> None:
+    if path.suffix != ".npz":
+        raise ValueError("Graph output must use the .npz extension")
     path.parent.mkdir(parents=True, exist_ok=True)
     arrays = {name: getattr(graph, name) for name in ARRAY_NAMES}
     np.savez_compressed(path, **arrays)
@@ -113,8 +115,9 @@ def load_graph(path: Path = DEFAULT_GRAPH_PATH) -> FlyGraph:
     with np.load(path, allow_pickle=False) as archive:
         if set(archive.files) != set(ARRAY_NAMES):
             raise ValueError("Graph artifact has unexpected or missing arrays")
-        graph = FlyGraph(**{name: archive[name] for name in ARRAY_NAMES},
-                         provenance=manifest["provenance"])
+        graph = FlyGraph(
+            **{name: archive[name] for name in ARRAY_NAMES}, provenance=manifest["provenance"]
+        )
     if any(manifest.get(key) != value for key, value in graph.summary().items()):
         raise ValueError("Graph artifact identity or summary does not match its manifest")
     return graph

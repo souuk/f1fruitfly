@@ -29,6 +29,7 @@ packages = ["src/flydriver"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["integration: uses the locally cached full public connectome sources"]
 
 [tool.ruff]
 target-version = "py311"
