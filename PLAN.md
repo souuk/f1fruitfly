@@ -1,0 +1,132 @@
+# Fly Driver: checkpoint-based implementation plan
+
+## Working approach
+
+**Define the whole project now, refine each checkpoint immediately before implementing it, and review its results before advancing.**
+
+We should settle interfaces, scope, and success criteria early. Training details should respond to measured results. Leaving refinement until the end risks discovering that the controller cannot learn after spending most of the week on presentation.
+
+For each checkpoint:
+
+1. Refine its implementation details using evidence from completed checkpoints.
+2. Build and verify its deliverables.
+3. Record results, limitations, and any changes needed downstream.
+4. Advance when its acceptance criteria pass. Revisit earlier work only when evidence exposes a problem.
+
+Routine technical decisions do not require another approval round. Changes to the project’s defining requirements—real fly connectivity, local training, Shanghai, or the downloadable Python format—return to the user.
+
+## Checkpoints
+
+### 1. Establish the project and real-connectivity pipeline
+
+**Deliver:** an installable Python package, reproducible data preparation, and a working neural controller on synthetic sensor inputs.
+
+- Use Python 3.11, PyTorch, Gymnasium, Stable-Baselines3, NumPy, and Pygame.
+- Start with a deterministic 256-neuron subset of real connectivity from [Shiu’s public repository](https://github.com/philshiu/Drosophila_brain_model), using its version 783 files.
+- Select neurons through strongest-edge expansion from the highest weighted-degree neuron; retain the directed connections between selected neurons.
+- Preserve neuron IDs, source revision, original connection weights, and extraction settings.
+- Normalize incoming connection magnitudes for numerical stability.
+- Use a trainable sensor encoder, three bounded propagation rounds through the fixed fly graph, and a trainable action readout. Reset neural activity for each observation, avoiding persistent recurrent state in the initial PPO implementation.
+- Describe the model as a simplified controller based on fly connectivity.
+
+**Pass when:** extraction is reproducible; sensor inputs produce finite actions; learning gradients reach the trainable mappings; changing the connectivity changes the output. Record CPU throughput before choosing a training budget.
+
+### 2. Make Shanghai manually drivable
+
+**Deliver:** the recognizable circuit, vehicle physics, numerical sensors, and keyboard controls.
+
+- Trace the Shanghai reference supplied in the earlier chat into a smooth, closed centerline with constant simplified road width.
+- Implement acceleration, braking, drag, steering, and a lateral-grip limit.
+- Run physics at a fixed 120 Hz and controller decisions at 30 Hz; render independently.
+- Use nine road-edge rays spanning the forward semicircle, plus speed, lateral velocity, and yaw rate.
+- Provide keyboard steering, throttle, braking, reset, and sensor visibility.
+- Implement ordered checkpoints, direction-aware progress, boundary detection, and valid-lap timing.
+
+**Pass when:** a human can complete a valid lap; repeated simulation inputs reproduce the same trajectory; reversing, skipping checkpoints, or crossing the finish line incorrectly cannot create a valid lap.
+
+### 3. Establish the teacher and learning baseline
+
+**Deliver:** a scripted driver, demonstration data, and the first trained fly controller.
+
+- Use a centerline-following teacher with curvature-based target speed.
+- Collect demonstrations from complete laps and perturbed starts around the circuit.
+- Train the fly controller to imitate the teacher’s steering and longitudinal commands.
+- Keep teacher access to track geometry separate from the learned controller’s sensor observations.
+- Evaluate the learned controller independently and save its initial performance.
+
+**Pass when:** the teacher reliably completes laps, the learned controller follows representative sections without intervention, and evaluation reports completion rate, distance reached, and valid lap times.
+
+If imitation stalls, first inspect observations, saturation, and data coverage. If necessary, allow existing fly connections to learn positive magnitude multipliers while preserving their direction, sign, and connection pattern.
+
+### 4. Add assisted reinforcement learning
+
+**Deliver:** resumable PPO training that improves independent driving.
+
+- Initialize PPO’s actor from imitation training.
+- Keep the same two action outputs throughout: steering and a signed longitudinal command, mapping positive values to throttle and negative values to braking.
+- Begin with short sections and conservative speed limits. Progress to longer sections and complete laps as evaluation succeeds.
+- Apply assistance through demonstrations, easier starting conditions, and temporary speed limits. Evaluation uses the learned controller alone.
+- Reward forward checkpoint progress and completion; penalize elapsed time and leaving the road. Prevent repeated progress rewards from reversing or oscillating.
+- Use CPU training, starting with four environments and one PyTorch thread per worker.
+- Save model, optimizer, curriculum position, random state, configuration, and training progress every five minutes and on graceful interruption.
+
+**Pass when:** training can stop and resume, evaluations improve over the initial checkpoint, and the controller completes an unassisted full lap.
+
+Benchmark the complete training loop here. Reduce environment count or graph size to 128 neurons if measured throughput makes sessions impractical; retain the same biological-data requirements.
+
+### 5. Validate reliability and lap-time improvement
+
+**Deliver:** the release checkpoint and an honest account of its performance.
+
+- Evaluate checkpoints using a fixed set of ten starts with small position and heading variations.
+- Select checkpoints by completion rate first, then median valid lap time.
+- Keep the fastest valid lap separately for replay.
+- Compare the imitation checkpoint with subsequent RL checkpoints under identical conditions.
+- Check for shortcuts, premature termination, reward exploitation, and dependence on training assistance.
+
+**Pass when:** the release controller completes at least nine of ten evaluation runs, and a later checkpoint improves completion rate or median valid lap time without reducing reliability.
+
+If learning stalls, return to checkpoint 3 or 4. Presentation work must not substitute for demonstrating that the fly controller actually drives.
+
+### 6. Build the presentation and replay experience
+
+**Deliver:** a polished viewer suitable for recording and local use.
+
+- Use a restrained motorsport presentation with a clearly readable circuit and car.
+- Display speed, lap progress, current and best lap times, sensor rays, and actual network activations.
+- Include manual driving, live policy driving, and recorded replay.
+- Add pause, reset, playback-speed controls, and visibility toggles.
+- Show training history separately from the driving view.
+- Record successful trajectories so a portfolio demonstration does not depend on a fresh live run.
+
+**Pass when:** a viewer can understand the premise quickly, controls work consistently, and replay reproduces the recorded lap and timing.
+
+### 7. Package and demonstrate the release
+
+**Deliver:** the downloadable Python project, pretrained checkpoint, documentation, and portfolio video.
+
+- Provide installation instructions and commands for manual driving, watching, training/resuming, evaluation, and recording.
+- Include the compact extracted graph and its provenance so normal playback works offline.
+- Document hardware, training budget, assistance, biological simplifications, and evaluation results.
+- Produce a short video showing early failures, improvement, and a successful final lap.
+- Test installation and pretrained playback in a clean virtual environment.
+
+**Pass when:** another person can install the project, watch the pretrained controller without retraining, drive manually, and start or resume a training run.
+
+## Shared implementation contracts
+
+- Use Gymnasium’s standard `reset` and `step` interface. Observations contain 12 normalized numerical values; actions contain two continuous values.
+- Keep physics and rendering separate so training requires no display.
+- Expose commands through `python -m flydriver`: `prepare-data`, `play`, `watch`, `train`, `evaluate`, and `record`.
+- Store configuration and graph identity with each checkpoint. Reject incompatible graph, observation, or action configurations when loading.
+- Keep evaluation free of teacher intervention and temporary training assistance.
+- Treat full laps as the final evaluation task even when training begins from intermediate track sections.
+
+## Assumptions and boundaries
+
+- Local Windows execution on the i5-12600KF with 32 GB RAM; GPU acceleration and overnight training are optional future improvements.
+- Approximately one week of a few hours per day, with longer weekend sessions. Checkpoint completion takes precedence over a promised date.
+- Improvement is measured across evaluated checkpoints; individual training sessions may regress.
+- Lap times are comparable within this simulation, not against real F1 records.
+- The supplied workspace directory currently does not exist. Implementation starts by creating that intended standalone project directory; no existing application is assumed.
+- Browser deployment, whole-brain simulation, camera vision, opponents, and full Grand Prix distance remain outside this release.

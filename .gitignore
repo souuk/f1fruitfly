@@ -1,0 +1,15 @@
+.venv/
+.tools/
+.python/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+data/raw/
+artifacts/
+.env
+.env.*
+!.env.example
