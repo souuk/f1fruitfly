@@ -162,3 +162,16 @@ unsuccessful unrestricted-line run, whose full report is retained as
 Training this curriculum uses 200 epochs, learning rate 0.0007, steering weight 64, mirror
 augmentation and unassisted development-lap selection every 25 epochs. Full regression suite:
 **211 passed, 1 integration test deselected**, in 63.56 s. Fly validation remains in progress.
+
+An additional 48 teacher-labeled fly attempts plus two valid teacher laps (seed 41) produced
+20,690 correction samples. `visible-recovery.npz` aggregates these with the 75,356-sample
+curriculum, preserving separate episode IDs and recording both source hashes and collection
+metadata. Its frozen labeler and initializer accompany it. Early development selection
+improves to approximately 750 m, still without a complete lap. Further iterations collect
+corrections at each improved policy's own failure states rather than treating lower loss as
+driving success.
+
+The installed package has been rebuilt and synchronized for `uv run --no-sync`. The preserved
+default fly completes five of five fresh installed-package laps on its recorded schematic
+road. Wheel/source archives contain the attributed geometry, teacher plans, licenses and
+frozen training inputs; development artifacts and caches are excluded.
