@@ -27,7 +27,7 @@ The trained controller also ships in the package. `watch` uses its sensor observ
 R resets the attempt, P pauses, V toggles rays, and Esc quits. Its neural panel shows actual
 policy activity and action outputs; training metrics remain zero during playback.
 
-Evaluate or train locally:
+Evaluate or continue experimental training locally:
 
 ```powershell
 uv run --no-sync python -m flydriver evaluate --report artifacts/evaluation.json
@@ -38,6 +38,8 @@ uv run --no-sync python -m flydriver watch --checkpoint artifacts/imitation.pt
 ```
 
 The repository includes demonstrations, an accepted racing teacher, and a frozen initializer.
+The corrected-track training command is experimental: its candidates have not completed a
+validated full lap. The bundled default fly remains the validated schematic-track model.
 Training uses batch size 512, seed 7, and one CPU thread. With `--driving-selection`, it saves
 the best unassisted development-lap completion rate, then lap time, while reporting held-out
 episode loss. `--transfer-track` explicitly permits initializer

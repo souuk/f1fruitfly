@@ -175,3 +175,30 @@ The installed package has been rebuilt and synchronized for `uv run --no-sync`. 
 default fly completes five of five fresh installed-package laps on its recorded schematic
 road. Wheel/source archives contain the attributed geometry, teacher plans, licenses and
 frozen training inputs; development artifacts and caches are excluded.
+
+## Final status of this increment
+
+The teacher and corrected geometry are complete. **A corrected-track fly release is not
+complete.** The default checkpoint is deliberately preserved; running `watch` still drives
+the validated earlier fly on its recorded schematic road. Manual `play` uses the corrected
+Shanghai road. No teacher is substituted for the fly in playback.
+
+The visible-line run was stopped after 120 logged epochs during its epoch-125 evaluation;
+its best saved development checkpoint is epoch 100 (mean distance 722.68 m, no valid laps).
+The first recovery-data run was stopped after 40 logged epochs, preserving its best epoch 20
+(750.47 m, no valid laps). Eight subsequent collection/training rounds, each adding 16
+independent policy starts and one valid teacher lap, did not beat that incumbent. Their
+completion/progress history is recorded in `visible-racing-iterations.json`.
+
+Within-decision neuron activity retention did not improve driving and was not integrated.
+A separate diagnostic MLP that bypassed the fly graph also failed to complete a lap after
+100 epochs (best mean distance 668.83 m). This diagnostic is not a fly controller, and its
+checkpoint is neither bundled nor accepted by the production loader. Its compact results
+are retained in `sensor-oracle-diagnostic.json`; they do not establish which remaining
+limitation is dominant. A centerline curriculum teacher was measured at 115.35 s over three
+valid starts, and its collection finished, but no fly trained on that curriculum is claimed.
+
+Development training has stopped. The failed candidates, special experimental formats and
+unfinished evaluation files remain under ignored `artifacts/`, separate from the shipped
+default. No fly architecture changes from these experiments enter this release. The final
+source remains covered by the 211 passing regression tests and lint/format checks above.

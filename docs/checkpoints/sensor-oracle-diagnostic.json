@@ -1,0 +1,45 @@
+{
+  "diagnostic_only": "No fly graph propagation; not a release candidate",
+  "epochs": 100,
+  "selected_epoch": 50,
+  "best_epoch": 85,
+  "best_validation_weighted_mse": 0.38383132219314575,
+  "wall_seconds": 250.24782389999928,
+  "development_selection": [
+    {
+      "epoch": 1,
+      "score": [
+        0.0,
+        558.4000681381204
+      ]
+    },
+    {
+      "epoch": 25,
+      "score": [
+        0.0,
+        544.5110294791313
+      ]
+    },
+    {
+      "epoch": 50,
+      "score": [
+        0.0,
+        668.8275556336349
+      ]
+    },
+    {
+      "epoch": 75,
+      "score": [
+        0.0,
+        460.6429228982874
+      ]
+    },
+    {
+      "epoch": 100,
+      "score": [
+        0.0,
+        466.69240871879225
+      ]
+    }
+  ]
+}

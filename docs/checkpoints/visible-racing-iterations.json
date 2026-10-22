@@ -1,0 +1,180 @@
+{
+  "best_evaluation": {
+    "checkpoint_sha256": "7195a45931e282bb8ca4406d0112261557ce7a3f1504c19f6f864cee669b3452",
+    "completion_rate": 0.0,
+    "cruise_time_fraction": 0.040069350799460626,
+    "driver": "learned_sensor_only",
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "max_seconds": 200,
+    "mean_route_distance_reached_m": 750.4696786682686,
+    "mean_speed_kmh": 190.01411820396572,
+    "median_valid_lap_time_seconds": null,
+    "observation_schema": "forward-road-rays-17-v2",
+    "peak_speed_kmh": 309.5974471116606,
+    "runs": [
+      {
+        "action_steps": 418,
+        "lap_complete": false,
+        "lap_time_seconds": null,
+        "mean_speed_kmh": 194.19871848107263,
+        "peak_speed_kmh": 309.5955156318315,
+        "progress": 0.13570275915567945,
+        "route_distance_reached_m": 739.7157401576092,
+        "seconds_above_255_kmh": 3.8,
+        "seconds_within_245_to_255_kmh": 0.6000000000000014,
+        "section_passed": false,
+        "section_survived": false,
+        "simulation_seconds": 13.916666666666666,
+        "start": {},
+        "termination_reason": "off_track",
+        "travel_distance_m": 750.929856158701
+      },
+      {
+        "action_steps": 442,
+        "lap_complete": false,
+        "lap_time_seconds": null,
+        "mean_speed_kmh": 187.4633719054261,
+        "peak_speed_kmh": 309.5974471116606,
+        "progress": 0.1388234028243854,
+        "route_distance_reached_m": 756.7263687957253,
+        "seconds_above_255_kmh": 3.8,
+        "seconds_within_245_to_255_kmh": 0.5666666666666664,
+        "section_passed": false,
+        "section_survived": false,
+        "simulation_seconds": 14.725,
+        "start": {
+          "heading_offset": -0.049781650388011994,
+          "lateral_offset": -1.0718798652734505
+        },
+        "termination_reason": "off_track",
+        "travel_distance_m": 766.9382005193049
+      },
+      {
+        "action_steps": 439,
+        "lap_complete": false,
+        "lap_time_seconds": null,
+        "mean_speed_kmh": 188.38026422539846,
+        "peak_speed_kmh": 309.5968322015325,
+        "progress": 0.13850062870142563,
+        "route_distance_reached_m": 754.9669270514715,
+        "seconds_above_255_kmh": 3.8,
+        "seconds_within_245_to_255_kmh": 0.5666666666666664,
+        "section_passed": false,
+        "section_survived": false,
+        "simulation_seconds": 14.616666666666667,
+        "start": {
+          "heading_offset": -0.024004874336334515,
+          "lateral_offset": -1.007109422684075
+        },
+        "termination_reason": "off_track",
+        "travel_distance_m": 765.0235056499992
+      }
+    ],
+    "section_pass_rate": null,
+    "section_survival_rate": 0.0,
+    "task": "full_laps",
+    "teacher_config": null,
+    "teacher_plan_sha256": null,
+    "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+    "valid_lap_times_seconds": [],
+    "wall_seconds": 9.686609500000486
+  },
+  "history": [
+    {
+      "accepted": false,
+      "best_score": [
+        0.0,
+        750.4696786682686
+      ],
+      "round": 1,
+      "score": [
+        0.0,
+        736.9824414051045
+      ]
+    },
+    {
+      "accepted": false,
+      "best_score": [
+        0.0,
+        750.4696786682686
+      ],
+      "round": 2,
+      "score": [
+        0.0,
+        731.5664852462323
+      ]
+    },
+    {
+      "accepted": false,
+      "best_score": [
+        0.0,
+        750.4696786682686
+      ],
+      "round": 3,
+      "score": [
+        0.0,
+        655.1984093324925
+      ]
+    },
+    {
+      "accepted": false,
+      "best_score": [
+        0.0,
+        750.4696786682686
+      ],
+      "round": 4,
+      "score": [
+        0.0,
+        627.1765906296896
+      ]
+    },
+    {
+      "accepted": false,
+      "best_score": [
+        0.0,
+        750.4696786682686
+      ],
+      "round": 5,
+      "score": [
+        0.0,
+        574.6129893918071
+      ]
+    },
+    {
+      "accepted": false,
+      "best_score": [
+        0.0,
+        750.4696786682686
+      ],
+      "round": 6,
+      "score": [
+        0.0,
+        623.7508302813603
+      ]
+    },
+    {
+      "accepted": false,
+      "best_score": [
+        0.0,
+        750.4696786682686
+      ],
+      "round": 7,
+      "score": [
+        0.0,
+        583.9875676699111
+      ]
+    },
+    {
+      "accepted": false,
+      "best_score": [
+        0.0,
+        750.4696786682686
+      ],
+      "round": 8,
+      "score": [
+        0.0,
+        631.7218682221137
+      ]
+    }
+  ]
+}
