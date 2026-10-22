@@ -1,0 +1,32 @@
+name: Checkpoint checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checkpoint:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa # v10.3.1
+        with:
+          version: "0.13.5"
+          python-version: "3.11"
+      - name: Install locked CPU dependencies
+        run: uv sync --locked --extra data --extra dev
+      - name: Check style
+        run: |
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+      - name: Test bundled graph and controller
+        run: uv run --no-sync pytest -m "not integration"
+      - name: Build and verify installed wheel
+        run: |
+          uv build
+          uv pip install --no-deps --reinstall dist/f1fruitfly-0.1.0-py3-none-any.whl
+          uv run --no-sync python -I -m flydriver check-controller
