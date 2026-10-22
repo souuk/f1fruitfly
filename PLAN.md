@@ -96,6 +96,10 @@ If learning stalls, return to checkpoint 3 or 4. Presentation work must not subs
 **Deliver:** a polished viewer suitable for recording and local use.
 
 - Use a restrained motorsport presentation with a clearly readable circuit and car.
+- Follow the user's [display layout reference](docs/references/display-layout.png): place the
+  live racing simulation in the larger left pane and information in a dedicated right sidebar.
+  Use the right side for readable telemetry, status, neural activity, and live graphs, with a
+  dark background similar to the reference. Keep the planned 2D overhead racing view.
 - Display speed, lap progress, current and best lap times, sensor rays, and actual network activations.
 - Include manual driving, live policy driving, and recorded replay.
 - Add pause, reset, playback-speed controls, and visibility toggles.
