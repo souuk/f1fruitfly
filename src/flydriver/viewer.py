@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pygame
+from shapely import clip_by_rect
 
 from flydriver.environment import DrivingEnv
 from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES
@@ -119,10 +120,21 @@ class RaceView:
         def screen(points):
             return (np.asarray(points) - origin) * [zoom, -zoom] + np.array(rect.center)
 
-        for index, ring in enumerate(track.rings):
-            polygon = screen(ring)
-            pygame.draw.polygon(self.surface, ROAD if index == 0 else GROUND, polygon)
-            pygame.draw.lines(self.surface, MUTED, True, polygon, max(1, round(0.6 * zoom)))
+        # Pygame scan-converts the full polygon even when most of it is outside its clip.
+        # Clip fill geometry in world space first; retain original edges for road markings.
+        half_extent = np.array([rect.width, rect.height]) / (2 * zoom)
+        lower, upper = origin - half_extent, origin + half_extent
+        visible = track.road if overview else clip_by_rect(track.road, *lower, *upper)
+        polygons = [visible] if visible.geom_type == "Polygon" else getattr(visible, "geoms", [])
+        for polygon in polygons:
+            if polygon.geom_type != "Polygon":
+                continue
+            for index, ring in enumerate((polygon.exterior, *polygon.interiors)):
+                pygame.draw.polygon(
+                    self.surface, ROAD if index == 0 else GROUND, screen(np.asarray(ring.coords))
+                )
+        for ring in track.rings:
+            pygame.draw.lines(self.surface, MUTED, True, screen(ring), max(1, round(0.6 * zoom)))
         # Distance-spaced center markings and course arrows convey the driving direction.
         if not overview:
             distances = np.arange(0, track.length, 18.0)
