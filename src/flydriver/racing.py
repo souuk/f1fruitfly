@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from flydriver.sensing import RAY_RANGE
 from flydriver.track import Track, cross
 from flydriver.vehicle import (
     GRAVITY,
@@ -38,6 +39,7 @@ class RacingConfig:
     brake_fraction: float = 0.8
     lookahead_seconds: float = 0.4
     line_blend: float = 1.0
+    visibility_distance: float = 0.0
 
     def __post_init__(self):
         if not np.isfinite(list(asdict(self).values())).all() or not (
@@ -45,8 +47,36 @@ class RacingConfig:
             and 0.2 <= self.brake_fraction <= 0.95
             and 0.25 <= self.lookahead_seconds <= 1.0
             and 0 <= self.line_blend <= 1
+            and 0 <= self.visibility_distance <= 120
+            and (
+                not self.visibility_distance
+                or self.visibility_distance + 30 + self.lookahead_seconds * terminal_speed()
+                <= RAY_RANGE
+            )
         ):
             raise ValueError("Invalid racing teacher configuration")
+
+
+def visible_line_offsets(track: Track, offsets: np.ndarray, horizon: float) -> np.ndarray:
+    """Avoid position changes for corners beyond the student's forward sensor horizon."""
+    before = track.sample(track.distance[:-1] - 6)[1]
+    after = track.sample(track.distance[:-1] + 6)[1]
+    curvature = abs((after - before + np.pi) % (2 * np.pi) - np.pi) / 12
+    future = np.maximum.reduce(
+        [
+            np.interp(
+                track.distance[:-1] + distance, track.distance[:-1], curvature, period=track.length
+            )
+            for distance in np.arange(0, horizon + 1, 10)
+        ]
+    )
+    mask = np.clip((future - 0.001) / 0.002, 0, 1)
+    for _ in range(2):
+        mask = sum(
+            np.roll(mask, shift) * weight
+            for shift, weight in ((-2, 1 / 16), (-1, 4 / 16), (0, 6 / 16), (1, 4 / 16), (2, 1 / 16))
+        )
+    return offsets * mask
 
 
 def upstream_line_offsets(track: Track) -> np.ndarray:
@@ -194,7 +224,17 @@ class RacingTeacher:
         )
         # Curvature averaged over 12 m, as in the earlier teacher.
         self.curvature = sum(np.roll(raw, shift) for shift in range(-2, 3)) / 5
-        self.speed_profile = self._speed_profile()
+        if self.config.visibility_distance:
+            driven = visible_line_offsets(track, self.offsets, self.config.visibility_distance)
+            # Reuse the exact same geometry/profile implementation after fixing
+            # the observable line. Store original offsets and config for replay.
+            visible = RacingTeacher(
+                track, driven, replace(self.config, visibility_distance=0), self.speed_gains
+            )
+            self.points, self.ds, self.curvature = visible.points, visible.ds, visible.curvature
+            self.speed_profile = visible.speed_profile
+        else:
+            self.speed_profile = self._speed_profile()
 
     def _speed_profile(self):
         speeds = np.linspace(3, terminal_speed(), 1024)
@@ -278,7 +318,7 @@ class RacingTeacher:
             raise ValueError("Racing teacher output must be an .npz plan")
         path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
-            "version": 1,
+            "version": 2 if self.config.visibility_distance else 1,
             "track_id": geometry_id(self.track),
             "config": asdict(self.config),
             "speed_cap_kmh": None,
@@ -299,7 +339,7 @@ class RacingTeacher:
         try:
             with np.load(path, allow_pickle=False) as data:
                 metadata = json.loads(str(data["metadata"].item()))
-                if metadata["version"] != 1 or metadata["track_id"] != geometry_id(track):
+                if metadata["version"] not in (1, 2) or metadata["track_id"] != geometry_id(track):
                     raise ValueError("Racing teacher requires matching track metadata")
                 return cls(
                     track, data["offsets"], RacingConfig(**metadata["config"]), data["speed_gains"]
@@ -315,6 +355,7 @@ def optimize_teacher(
     seed: int = 7,
     resume: Path | None = None,
     line_iterations: int = 500,
+    visibility_distance: float | None = None,
 ) -> dict:
     """Repeated measured experiments. Accept only faster valid full laps.
 
@@ -339,6 +380,22 @@ def optimize_teacher(
             "resumed_from": str(resume),
             "sha256": hashlib.sha256(resume.read_bytes()).hexdigest(),
         }
+    if visibility_distance is not None:
+        maximum_lookahead = (
+            1.0
+            if not visibility_distance
+            else min(1.0, (RAY_RANGE - 30 - visibility_distance) / terminal_speed())
+        )
+        best = RacingTeacher(
+            track,
+            best.offsets,
+            replace(
+                best.config,
+                visibility_distance=visibility_distance,
+                lookahead_seconds=min(best.config.lookahead_seconds, maximum_lookahead),
+            ),
+            best.speed_gains,
+        )
     history, best_time = [], float("inf")
     report = {
         "objective": "minimum_valid_lap_time",
@@ -400,10 +457,21 @@ def optimize_teacher(
                         ),
                     )
                 elif parameter == 2:
+                    maximum_lookahead = (
+                        0.9
+                        if not config.visibility_distance
+                        else min(
+                            0.9, (RAY_RANGE - 30 - config.visibility_distance) / terminal_speed()
+                        )
+                    )
                     config = replace(
                         config,
                         lookahead_seconds=float(
-                            np.clip(config.lookahead_seconds + rng.choice([-1, 1]) * 0.04, 0.3, 0.9)
+                            np.clip(
+                                config.lookahead_seconds + rng.choice([-1, 1]) * 0.04,
+                                0.3,
+                                maximum_lookahead,
+                            )
                         ),
                     )
                 elif parameter == 3:

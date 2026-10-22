@@ -130,3 +130,23 @@ Teacher/geometry increment validation: 207 non-integration tests passed (one raw
 integration test excluded), then the added canonical-road-resolution test passed separately.
 Ruff lint/format, whitespace checks, and default neural `watch` headless playback pass. The
 prior default checkpoint remains functional on its recorded schematic road during retraining.
+
+## Sensor-visible teaching line
+
+The unrestricted teacher uses whole-track position to prepare for corners beyond the fly's
+180 m ray range. Its first corrected-track imitation run completed 450 epochs without a
+valid development lap. A local neuron-response experiment also failed to improve completion
+and was not added to the controller.
+
+The separate `imitation-teacher.npz` delays lateral positioning until road curvature appears
+within 100 m. A smooth mask blends toward the road center on long straights. The configuration
+bounds this horizon plus mask smoothing and pursuit lookahead by the ray range. This reduces
+hidden intent in labels; it does not prove every braking/steering decision is fully observable.
+The unrestricted accepted racing teacher is preserved.
+
+Four measured probes (seed 71) produced a teaching plan that completes **10/10** fixed starts:
+median **103.091540 s**, mean **186.111459 km/h**, peak **343.067251 km/h**. It has no speed cap.
+Its search and evaluation are saved alongside this report. The sensor-visible teacher and
+left/right training augmentation pass 45 focused tests; Ruff lint and format checks pass.
+Reflected samples enter training only, after whole-episode validation splitting. Neural
+connectivity, sensor inputs, runtime propagation and direct action outputs are unchanged.

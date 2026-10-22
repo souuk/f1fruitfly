@@ -13,6 +13,7 @@ from flydriver.learning import (
     full_lap_starts,
     load_demonstrations,
     load_policy_and_track,
+    mirror_driving_samples,
     rollout,
     track_id,
     train_imitation,
@@ -186,6 +187,32 @@ def test_driving_selection_keeps_completion_ahead_of_prediction_loss(
     assert result["selection_method"] == "development_laps"
     assert FlyController.load(output, small_graph).training_metadata["selected_epoch"] == 1
     assert len(result["driving_selection_history"]) == 2
+
+
+def test_reflection_preserves_physical_sensor_and_action_parity():
+    observations = np.arange(40, dtype=np.float32).reshape(2, 20) / 40
+    actions = np.array([[0.2, 0.7], [-0.4, -0.8]], dtype=np.float32)
+    reflected_obs, reflected_actions = mirror_driving_samples(observations, actions)
+    np.testing.assert_array_equal(reflected_obs[:, :17], observations[:, :17][:, ::-1])
+    np.testing.assert_array_equal(reflected_obs[:, 17], observations[:, 17])
+    np.testing.assert_array_equal(reflected_obs[:, 18:], -observations[:, 18:])
+    np.testing.assert_array_equal(reflected_actions[:, 0], -actions[:, 0])
+    np.testing.assert_array_equal(reflected_actions[:, 1], actions[:, 1])
+    restored_obs, restored_actions = mirror_driving_samples(reflected_obs, reflected_actions)
+    np.testing.assert_array_equal(restored_obs, observations)
+    np.testing.assert_array_equal(restored_actions, actions)
+
+
+def test_reflection_augments_training_without_copying_held_out_episodes(
+    demonstrations, small_graph, tmp_path
+):
+    result = train_imitation(
+        demonstrations, tmp_path / "mirror.pt", small_graph, epochs=1, mirror_augmentation=True
+    )
+    assert result["original_train_samples"] == 96
+    assert result["train_samples"] == 192
+    assert result["validation_samples"] == 32
+    assert result["mirror_augmentation"]
 
 
 @pytest.mark.parametrize("widths", [(0, 0), (64, 128)])

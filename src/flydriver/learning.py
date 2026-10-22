@@ -16,7 +16,7 @@ import torch
 from flydriver.controller import FlyController
 from flydriver.environment import DrivingEnv
 from flydriver.graph import FlyGraph
-from flydriver.sensing import OBSERVATION_SCHEMA, OBSERVATION_SIZE
+from flydriver.sensing import OBSERVATION_SCHEMA, OBSERVATION_SIZE, RAY_ANGLES
 from flydriver.teacher import TeacherConfig, TeacherDriver
 from flydriver.track import Track
 from flydriver.vehicle import ACTION_HZ
@@ -399,6 +399,16 @@ def load_demonstrations(path: Path, graph: FlyGraph, track: Track | None = None)
     return observations.astype(np.float32), actions.astype(np.float32), episodes, metadata
 
 
+def mirror_driving_samples(observations: np.ndarray, actions: np.ndarray):
+    """Physical left/right reflection, using only the existing sensor/action contract."""
+    mirrored_observations, mirrored_actions = observations.copy(), actions.copy()
+    count = len(RAY_ANGLES)
+    mirrored_observations[:, :count] = observations[:, :count][:, ::-1]
+    mirrored_observations[:, count + 1 :] *= -1
+    mirrored_actions[:, 0] *= -1
+    return mirrored_observations, mirrored_actions
+
+
 def train_imitation(
     data: Path,
     output: Path,
@@ -416,6 +426,7 @@ def train_imitation(
     allow_track_transfer: bool = False,
     driving_selection: bool = False,
     evaluation_interval: int = 50,
+    mirror_augmentation: bool = False,
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
@@ -433,6 +444,14 @@ def train_imitation(
     ids = rng.permutation(np.unique(episode_ids))
     validation_ids = ids[: max(1, len(ids) // 5)]
     validation = np.isin(episode_ids, validation_ids)
+    original_train_samples = int((~validation).sum())
+    if mirror_augmentation:
+        reflected_obs, reflected_targets = mirror_driving_samples(
+            obs[~validation], targets[~validation]
+        )
+        obs = np.concatenate((obs, reflected_obs))
+        targets = np.concatenate((targets, reflected_targets))
+        validation = np.concatenate((validation, np.zeros(original_train_samples, dtype=bool)))
     train_indices = np.flatnonzero(~validation)
     mean = obs[~validation].mean(axis=0)
     scale = np.maximum(obs[~validation].std(axis=0), 0.02)
@@ -500,6 +519,7 @@ def train_imitation(
         "initial_track_id": initial_track_id,
         "track_transfer_allowed": allow_track_transfer,
         "selection_method": "development_laps" if driving_selection else "held_out_episode_loss",
+        "mirror_augmentation": mirror_augmentation,
     }
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -618,6 +638,8 @@ def train_imitation(
         "input_normalization": "training_episode_statistics_folded_into_encoder",
         "scheduler": "cosine_to_one_tenth_learning_rate",
         "train_samples": len(train_indices),
+        "original_train_samples": original_train_samples,
+        "mirror_augmentation": mirror_augmentation,
         "validation_samples": int(validation.sum()),
         "validation_episode_ids": validation_ids.tolist(),
         "initial_validation_mse": initial_loss,

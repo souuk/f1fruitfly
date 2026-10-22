@@ -3,7 +3,13 @@ import pytest
 
 from flydriver.environment import DrivingEnv
 from flydriver.learning import evaluate
-from flydriver.racing import RacingConfig, RacingTeacher, optimize_line, optimize_teacher
+from flydriver.racing import (
+    RacingConfig,
+    RacingTeacher,
+    optimize_line,
+    optimize_teacher,
+    visible_line_offsets,
+)
 from flydriver.track import Track
 from flydriver.vehicle import MAX_SPEED, Car, drive_force, road_load, terminal_speed
 
@@ -50,6 +56,22 @@ def test_plan_round_trip_and_track_identity(line, tmp_path):
     other = Track(track.center * 1.01)
     with pytest.raises(ValueError, match="track"):
         RacingTeacher.load(path, other)
+
+
+def test_visible_line_centers_on_long_straights_and_round_trips(line, tmp_path):
+    from dataclasses import replace
+
+    track, offsets, _ = line
+    config = replace(RacingConfig(), visibility_distance=100)
+    driver = RacingTeacher(track, offsets, config)
+    driven = visible_line_offsets(track, offsets, 100)
+    assert abs(driven).sum() < abs(offsets).sum()
+    path = tmp_path / "visible.npz"
+    driver.save(path)
+    restored = RacingTeacher.load(path, track)
+    np.testing.assert_array_equal(driver.points, restored.points)
+    np.testing.assert_array_equal(driver.speed_profile, restored.speed_profile)
+    assert restored.config.visibility_distance == 100
 
 
 @pytest.mark.parametrize(

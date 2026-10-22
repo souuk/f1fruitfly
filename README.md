@@ -42,11 +42,14 @@ Training uses batch size 512, seed 7, and one CPU thread. With `--driving-select
 the best unassisted development-lap completion rate, then lap time, while reporting held-out
 episode loss. `--transfer-track` explicitly permits initializer
 weights from an earlier track; evaluation still requires the exact training geometry.
+`--mirror-augmentation` adds physically reflected training observations/actions while keeping
+held-out episodes separate. It changes training data only.
 
 Continue teacher experiments or collect fresh demonstrations:
 
 ```powershell
 uv run --no-sync python -m flydriver optimize-teacher --resume src/flydriver/assets/racing-teacher.npz --output artifacts/racing-teacher.npz --trials 32
+uv run --no-sync python -m flydriver optimize-teacher --resume src/flydriver/assets/racing-teacher.npz --output artifacts/visible-teacher.npz --visibility-distance 100 --trials 32
 uv run --no-sync python -m flydriver collect-demos --teacher-plan artifacts/racing-teacher.npz --sections 64 --standing-starts --output artifacts/demonstrations.npz
 ```
 

@@ -92,6 +92,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     train.add_argument("--evaluation-interval", type=int, default=50)
     train.add_argument(
+        "--mirror-augmentation",
+        action="store_true",
+        help="Reflect training sensors/actions; keep held-out episodes separate",
+    )
+    train.add_argument(
         "--readout-hidden", type=int, default=0, help="Optional nonlinear action readout width"
     )
     train.add_argument(
@@ -135,6 +140,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     search.add_argument("--line-iterations", type=int, default=500)
     search.add_argument("--seed", type=int, default=7)
+    search.add_argument(
+        "--visibility-distance",
+        type=float,
+        help="Constrain early line positioning to visible corners, up to 120 m",
+    )
     for command in (play, watch, evaluation, collect, train):
         command.add_argument(
             "--legacy-track", action="store_true", help="Use the original schematic circuit"
@@ -186,6 +196,7 @@ def main(argv: list[str] | None = None) -> int:
                 seed=args.seed,
                 resume=args.resume,
                 line_iterations=args.line_iterations,
+                visibility_distance=args.visibility_distance,
             )
         else:
             from flydriver.graph import DEFAULT_GRAPH_PATH, load_graph
@@ -255,6 +266,7 @@ def main(argv: list[str] | None = None) -> int:
                         allow_track_transfer=args.transfer_track,
                         driving_selection=args.driving_selection,
                         evaluation_interval=args.evaluation_interval,
+                        mirror_augmentation=args.mirror_augmentation,
                     )
                 else:
                     from flydriver.teacher import TeacherConfig
