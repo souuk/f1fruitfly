@@ -55,6 +55,18 @@ def test_releasing_brake_tapers_before_held_throttle_returns():
     assert assist.sample(0, False, False)[1] == 0  # Lifting throttle coasts immediately.
 
 
+def test_countersteering_crosses_center_quickly_and_key_release_recenters():
+    assist = KeyboardAssist()
+    for _ in range(ACTION_HZ):
+        assist.sample(1, False, False)
+    for _ in range(5):
+        steering, _ = assist.sample(-1, False, False)
+    assert steering < 0
+    for _ in range(ACTION_HZ):
+        steering, _ = assist.sample(0, False, False)
+    assert steering == 0
+
+
 @pytest.mark.parametrize("reset_key", [pygame.K_r, pygame.K_p, None])
 def test_reset_pause_and_focus_loss_clear_pending_brake_and_steering(reset_key):
     controls = Controls()
