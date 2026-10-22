@@ -8,10 +8,10 @@ from flydriver.environment import DrivingEnv
 from flydriver.vehicle import GRIP, MAX_STEERING, WHEELBASE
 
 
-def test_shanghai_can_be_completed_using_only_physical_actions():
+def test_shanghai_can_be_completed_using_only_physical_actions(record_testsuite_property):
     env = DrivingEnv(max_seconds=600)
     env.reset(seed=7)
-    for _ in range(18_000):
+    for _step_index in range(18_000):
         route = float(env.track.project(env.car.position)[0])
         lookahead = max(9, 0.65 * env.car.speed)
         target = env.track.sample(route + lookahead)[0]
@@ -30,3 +30,6 @@ def test_shanghai_can_be_completed_using_only_physical_actions():
     assert info["checkpoints_passed"] == 32
     assert 200 < info["lap_time"] < 600
     assert not truncated
+    record_testsuite_property("shanghai_physical_lap_time_seconds", float(info["lap_time"]))
+    record_testsuite_property("shanghai_physical_lap_checkpoints", info["checkpoints_passed"])
+    record_testsuite_property("shanghai_physical_lap_action_steps", _step_index + 1)

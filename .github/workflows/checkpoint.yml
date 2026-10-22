@@ -24,10 +24,11 @@ jobs:
         run: |
           uv run --no-sync ruff check .
           uv run --no-sync ruff format --check .
-      - name: Test bundled graph and controller
+      - name: Test graph, controller, and driving
         run: uv run --no-sync pytest -m "not integration"
       - name: Build and verify installed wheel
         run: |
           uv build
           uv pip install --no-deps --reinstall dist/f1fruitfly-0.1.0-py3-none-any.whl
           uv run --no-sync python -I -m flydriver check-controller
+          uv run --no-sync python -I -m flydriver play --headless --frames 3
