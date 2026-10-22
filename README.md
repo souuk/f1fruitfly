@@ -1,188 +1,138 @@
 # F1 Fruit Fly
 
-A simplified controller based on real fruit-fly brain connectivity, built toward learning to
-drive a recognizable Shanghai circuit through assisted reinforcement learning.
+A Python driving simulation that connects real fruit-fly brain wiring to artificial car
+sensors and controls on a simplified Shanghai circuit. Manual driving and an untrained neural
+probe work today. Teacher demonstrations, imitation learning, and reinforcement learning are
+planned; there is no trained driving policy yet.
 
-The project follows [PLAN.md](PLAN.md). **Checkpoints 1 and 2 are complete:** real-data extraction,
-a neural controller, and a keyboard-drivable Shanghai simulation. The current driving mode is
-manual; teacher demonstrations and reinforcement-learning training come later.
+## Run it
 
-## Development setup
-
-Install Python 3.11 and [uv](https://docs.astral.sh/uv/), then run:
+Install Python 3.11 and [uv](https://docs.astral.sh/uv/), then open a terminal in this folder:
 
 ```powershell
-uv sync --locked --extra data --extra dev
-uv run python -m flydriver --help
-```
-
-The lockfile uses CPU PyTorch wheels. No GPU or cloud account is required.
-
-## Drive Shanghai
-
-```powershell
+uv sync --locked --no-editable
 uv run --no-sync python -m flydriver play
 ```
 
-From the project directory, the existing Windows environment can also launch directly:
-
-```powershell
-.\.venv\Scripts\python.exe -m flydriver play
-```
+Dependencies use CPU PyTorch wheels. The extracted fly graph ships with the package, so driving
+and controller diagnostics need no data download after installation.
 
 | Key | Action |
 |---|---|
 | W / Up | Accelerate |
 | S / Down / Space | Brake |
 | A / Left, D / Right | Steer left/right relative to the car |
-| R | Reset the attempt |
+| R | Reset |
 | V | Toggle sensor rays |
 | P | Pause/resume |
 | Esc | Quit |
 
-Keyboard driving uses progressive steering and brake pressure. Holding brake while turning
-automatically eases the brake to leave tire grip for the corner; straight-line braking can still
-reach full strength. Releasing the brake trails pressure to zero before throttle returns. Tap
-steering or brake for smaller inputs. Acceleration, braking, power, drag, and grip limits still
-come from the calibrated physical car; this assistance shapes only manual keyboard commands.
+Keyboard controls progressively build steering and braking, ease braking during turns, and
+trail brake pressure off before restoring throttle. Add `--raw-inputs` for immediate inputs.
+Losing window focus pauses the simulation and releases the controls.
 
-For immediate keyboard inputs without assistance, run:
+Cross the start line forward to start timing, pass all 32 gates in order, and cross it again
+to finish. Leaving the road, skipping a gate, or crossing one backwards ends the attempt.
+Press R to restart; the best lap remains available for the current session.
+
+To see real neural activity while you drive:
 
 ```powershell
-.\.venv\Scripts\python.exe -m flydriver play --raw-inputs
+uv run --no-sync python -m flydriver play --probe
 ```
 
-The follow camera and full-circuit overview sit on the left; live information sits on the right,
-following the supplied reference. Start behind the checkered line. Crossing it forward starts the
-lap timer. Complete all 32 ordered gates and cross the line again to finish. Going off road,
-crossing a gate backwards, or skipping a gate ends the attempt; press R to restart. Losing
-window focus pauses and releases the controls. Best lap time persists for the current session.
+The probe observes the car's sensors through an **untrained** controller. Its outputs appear
+in the viewer but never control the car. Without `--probe`, neural activity and training
+metrics stay at zero and are labeled inactive.
 
-The smooth circuit is a recognizable trace of the user's diagram, with a nominal 5,451 m length
-and simplified 26 m road width. Vehicle handling and lap times are specific to this simulation.
-Physics runs at 120 Hz, actions at 30 Hz, and rendering independently targets 60 FPS.
-
-The car now uses the AMR24's published mass, width, and maximum wheelbase, with estimated
-power, drag, speed-dependent grip, and combined braking/cornering forces calibrated to public
-F1 performance envelopes. See the [vehicle reference](docs/vehicle-reference.md) for sources,
-assumptions, and limitations. It remains a simplified 2D model.
-
-The display follows the user's sketch at the existing GUI scale, using the portfolio's white/gray
-surfaces, blue telemetry, blossom-pink car, and Segoe UI regular/semibold type. Keybinds sit under
-the racing scene; total and remaining distance sit under the map. The lower-right panel contains
-all 256 neurons and their activity history. **In manual mode, all neural and training values are
-zero and labeled inactive.** The panel accepts real controller/training snapshots, but the training
-and trained-driving commands remain future checkpoints. Driving telemetry is compact so the fly
-has room for six continuous neuron traces, three propagation-RMS traces, a map of all 256 neurons,
-and measured network/readout statistics. Auto-scales are labeled and preserve the actual values.
-
-To watch real neural activity while driving manually, enable the optional untrained sensor probe:
+Other useful commands:
 
 ```powershell
-.\.venv\Scripts\python.exe -m flydriver play --probe
-```
-
-The probe reads real sensor observations. Its outputs are displayed and never drive the car;
-it performs no training. Ordinary manual mode keeps the inactive zero panel.
-
-![Live untrained sensor probe with continuous activity](docs/checkpoints/continuous-fly-telemetry.png)
-
-For an offscreen smoke test or reproducible still image:
-
-```powershell
+uv run --no-sync python -m flydriver --help
+uv run --no-sync python -m flydriver graph-info
+uv run --no-sync python -m flydriver check-controller
+uv run --no-sync python -m flydriver benchmark --report artifacts/controller-benchmark.json
 uv run --no-sync python -m flydriver play --headless --frames 3 --screenshot artifacts/manual.png
 ```
 
-`--width` and `--height` configure the window (default 1440 × 900; minimum 1000 × 700).
-See [checkpoint 2 results](docs/checkpoints/checkpoint-2.md) for validation and limitations.
-The [handling and theme update](docs/checkpoints/handling-update.md) records the earlier arcade tuning.
-The [F1 calibration and dashboard update](docs/checkpoints/f1-dashboard.md) supersedes that earlier
-handling profile and records the current validation.
-See [manual input assistance](docs/checkpoints/manual-inputs.md) for its behavior and checks.
-The [continuous telemetry update](docs/checkpoints/continuous-telemetry.md) records the latest
-viewer and sensor changes.
+The default window is 1440 × 900. Use `--width` and `--height` to change it; the minimum is
+1000 × 700. From PowerShell, `.\.venv\Scripts\python.exe` can also replace
+`uv run --no-sync python`.
 
-## Try checkpoint 1
+## Architecture
 
-The extracted graph is included in the package. These commands need no network access:
-
-```powershell
-uv run --no-sync python -m flydriver graph-info
-uv run --no-sync python -m flydriver check-controller
-uv run --no-sync python -m flydriver benchmark --report artifacts/benchmark.json
+```text
+Keyboard / input assistance ──> DrivingEnv ──> vehicle + track + lap rules
+                                    │
+                              20 sensor values
+                                    │
+                             optional FlyController
+                                    │
+                          measured activity snapshot
+                                    │
+                                  viewer
 ```
 
-With the existing local environment, `.\.venv\Scripts\python.exe` can replace
-`uv run --no-sync python` in PowerShell.
+`DrivingEnv` exposes a Gymnasium `reset`/`step` interface with 20 normalized observations and
+two continuous actions. Vehicle physics run at 120 Hz; each 30 Hz action advances four
+physics steps. Rendering independently targets 60 FPS and never advances the simulation.
+The controller's action interface is ready for a future learned driver.
 
-The bundled graph contains **256 actual neurons, 7,305 directed connections, and 251,332
-underlying synapses**, with 3,779 positive and 3,526 negative modeled connections.
-Large FlyWire IDs remain exact integers throughout extraction and storage.
+| Module in `src/flydriver/` | Responsibility |
+|---|---|
+| `sources.py`, `prepare.py`, `graph.py` | Verify source data, extract neurons, and load the signed graph |
+| `sensing.py`, `controller.py` | Define the observation schema and neural controller |
+| `track.py`, `vehicle.py`, `laps.py` | Road geometry, car dynamics, and ordered lap validation |
+| `environment.py` | Combine physics and sensors behind the Gymnasium interface |
+| `manual_inputs.py`, `probe.py` | Shape keyboard inputs and optionally observe neural responses |
+| `telemetry.py`, `viewer.py` | Validate activity snapshots and draw the car and live graphs |
+| `cli.py`, `diagnostics.py` | Launch the app and measure controller correctness and throughput |
 
-The controller maps 20 numerical sensor values to two bounded actions: steering and signed
-throttle/braking. Its input encoder and output readout learn; the biological wiring stays fixed.
-Every action passes through three graph-propagation rounds. Neural state resets on each observation.
+Shanghai is a smooth trace with a nominal 5,451 m length and a simplified 26 m road width.
+The 2D car uses published AMR24 dimensions alongside estimated power, drag, and grip;
+[vehicle modeling notes](docs/vehicle-reference.md) distinguish sources from assumptions.
+Lap times describe this simulation.
 
-The input layout is 17 road-edge rays (11.25° spacing across the forward semicircle), then forward
-speed, lateral speed, and yaw rate. Controller checkpoint version 2 records this sensor schema;
-earlier 12-input/version-1 checkpoints must be regenerated and are rejected on load. The real
-biological graph and its identity are unchanged. Training benefit from the denser rays remains
-to be evaluated in the next checkpoints.
+## How the fly controller works
 
-The synthetic task verifies that optimization works. It does **not** demonstrate driving ability,
-reinforcement learning, or an advantage over a conventional neural network.
+The bundled network contains **256 actual FlyWire neurons, 7,305 directed connections, and
+251,332 underlying synapses**. Extraction uses the pinned version-783 files distributed by
+[Shiu's brain-model repository](https://github.com/philshiu/Drosophila_brain_model).
+Starting from the neuron with the greatest total absolute incident weight, it expands along
+the strongest frontier edge, breaking ties with the smallest exact neuron ID. All directed
+connections within the selected population retain their source strengths and modeled signs.
+See [attribution and biological modeling notes](THIRD_PARTY_NOTICES.md).
 
-## Reproduce the biological graph
+Each driving decision follows the same path:
+
+1. **Sense:** 17 road-edge rays span the forward semicircle at 11.25° intervals, up to 180 m.
+   Forward speed, lateral speed, and yaw rate bring the input to 20 normalized values.
+2. **Encode:** a trainable linear layer maps those 20 inputs to 256 activities, bounded by `tanh`.
+3. **Propagate:** activity passes through the fixed fly graph three times, applying `tanh`
+   after each round. The matrix uses `A[postsynaptic, presynaptic]`; each row is divided by
+   its total absolute incoming strength. Connection directions, signs, and relative strengths
+   stay fixed while the input encoder and action readout learn.
+4. **Read out:** a trainable linear layer and `tanh` produce steering and a signed pedal command
+   in `[-1, 1]`. Positive pedal values mean throttle; negative values mean braking.
+
+There are 5,890 trainable parameters in the encoder and readout. Neural state resets for every
+observation: the three propagation rounds do not retain memory across driving decisions.
+Version-2 controller checkpoints record the graph identity and 17-ray sensor schema and reject
+incompatible graphs or older 12-input checkpoints.
+
+The probe displays measured neuron traces, activity across all 256 neurons, propagation RMS,
+and readout values. Synthetic controller checks show that gradients reach the trainable layers;
+they do not establish driving ability. This is a simplified connectivity-based controller,
+not a whole-brain simulation or a model of how a biological fly would drive.
+
+To reproduce the graph rather than use the bundled copy:
 
 ```powershell
+uv sync --locked --no-editable --extra data
 uv run --no-sync python -m flydriver prepare-data
 uv run --no-sync python -m flydriver graph-info --graph data/processed/flywire783-256.npz
 ```
 
-The first command downloads approximately 104 MB of public source files into the ignored
-`data/raw/` cache. The repository revision, file sizes, and Git blob hashes are pinned and
-verified; SHA-256 hashes are recorded in the generated manifest. Cached files are reverified
-on every run. Use `--offline` to require the cache, or `--neurons 128` for a smaller graph.
-
-Extraction starts from the neuron with the highest total absolute incident weight, expands
-along the strongest frontier edge, and breaks ties with the smallest FlyWire ID. Selection
-uses both directions; retained edges keep their original direction, strength, and modeled sign.
-The output `.npz` and `.json` files carry the graph identity and extraction provenance.
-
-The runtime matrix uses `A[postsynaptic, presynaptic]` and divides each row by its total absolute
-incoming strength. It is a fixed PyTorch buffer. Source weights remain unchanged in the graph artifact.
-
-Read [the attribution and modeling notes](THIRD_PARTY_NOTICES.md) before interpreting the graph
-as a biological model.
-
-## Verification
-
-```powershell
-uv run --no-sync pytest
-uv run --no-sync ruff check .
-uv run --no-sync ruff format --check .
-uv build
-```
-
-The full-source integration test runs when the raw cache exists and otherwise skips. A physical
-full-lap fixture takes about 25 seconds locally and exercises the environment through actions;
-it is a validation fixture, not a shipped teacher or trained fly policy. To run only
-portable tests, use `pytest -m "not integration"`. If a restricted Windows environment blocks
-renaming files in its temporary directory, use `pytest --basetemp artifacts/pytest-local`.
-
-See [checkpoint 1 results](docs/checkpoints/checkpoint-1.md) for measured performance,
-acceptance evidence, and the handoff to checkpoint 2. Controller checkpoints reject mismatched
-graph identities or incompatible observation/action dimensions.
-
-## Git conventions
-
-Match `souuk/bubbles-pm`: short imperative Conventional Commit messages such as
-`feat(data): extract a reproducible fly subgraph`, and branches such as
-`feat/connectome-pipeline`, `fix/controller-validation`, or `docs/checkpoint-results`.
-Commit meaningful increments and preserve each completed checkpoint on a pushed feature branch.
-
-## Biological interpretation
-
-This project uses fly connectivity with simplified continuous neural activity and artificial
-sensor/action mappings. It is not a whole-brain simulation and makes no claim to reproduce
-how a biological fly would drive.
+Preparation downloads about 104 MB of pinned public files into `data/raw/`, verifies their sizes
+and Git blob hashes, and records SHA-256 hashes and extraction provenance. Add `--offline` to
+require a verified existing cache, or `--neurons 128` to extract a smaller graph.

@@ -1,0 +1,15 @@
+# Repository workflow
+
+- Work from this `f1fruitfly` folder. Follow `PLAN.md` for checkpoint scope and acceptance.
+- Match the existing branch conventions: `feat/<short-description>`,
+  `fix/<short-description>`, or `docs/<short-description>`. Create a new branch for each
+  checkpoint or substantial new increment of progress; preserve completed branches.
+- Use short imperative Conventional Commit messages, for example
+  `fix(controller): reject invalid checkpoint weights`.
+- Commit and push each completed update to GitHub. Push new branches with an upstream.
+  Do not leave a completed update only in the local checkout. Do not merge automatically.
+- Keep README.md limited to architecture, how the fly controller works, and how to run it.
+  Put development conventions here and validation results under `docs/checkpoints/`.
+- Run appropriate regression tests for bug fixes, plus Ruff lint/format checks. Record
+  measured performance with the workload, environment, and limitations; preserve driving
+  behavior, sensor accuracy, and graph identity when optimizing.
