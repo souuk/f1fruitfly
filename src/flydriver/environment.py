@@ -7,6 +7,8 @@ import numpy as np
 from gymnasium import spaces
 
 from flydriver.laps import LapTracker
+from flydriver.sensing import OBSERVATION_NAMES as OBSERVATION_NAMES
+from flydriver.sensing import OBSERVATION_SIZE, RAY_ANGLES
 from flydriver.track import RAY_RANGE, Track
 from flydriver.vehicle import (
     ACTION_HZ,
@@ -16,12 +18,6 @@ from flydriver.vehicle import (
     PHYSICS_HZ,
     SUBSTEPS,
     Car,
-)
-
-OBSERVATION_NAMES = tuple(f"ray_{degrees:+g}_degrees" for degrees in np.linspace(-90, 90, 9)) + (
-    "speed",
-    "lateral_speed",
-    "yaw_rate",
 )
 
 
@@ -44,8 +40,8 @@ class DrivingEnv(gym.Env):
         self.max_ticks = int(max_seconds * PHYSICS_HZ)
         self.action_space = spaces.Box(-1.0, 1.0, (2,), dtype=np.float32)
         self.observation_space = spaces.Box(
-            np.array([0.0] * 10 + [-1.0] * 2, dtype=np.float32),
-            np.ones(12, dtype=np.float32),
+            np.array([0.0] * (len(RAY_ANGLES) + 1) + [-1.0] * 2, dtype=np.float32),
+            np.ones(OBSERVATION_SIZE, dtype=np.float32),
             dtype=np.float32,
         )
         self.car: Car | None = None
@@ -53,7 +49,7 @@ class DrivingEnv(gym.Env):
         self.tracker = LapTracker(self.track)
         self.done = False
         self.action = np.zeros(2)
-        self.rays = np.zeros(9)
+        self.rays = np.zeros(len(RAY_ANGLES))
         self._view = None
 
     @property

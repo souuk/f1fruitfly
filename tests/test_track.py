@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from shapely.geometry import Point
 
-from flydriver.track import CHECKPOINT_COUNT, RAY_RANGE, Track
+from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES, RAY_RANGE, Track
 from flydriver.vehicle import Car
 
 
@@ -34,9 +34,18 @@ def test_rays_hit_road_edges_in_meters(square_track):
     rays = square_track.raycast(np.array([50, 0]), 0)
     assert rays[0] == pytest.approx(10)
     assert rays[-1] == pytest.approx(10)
-    assert rays[4] == pytest.approx(160)
-    assert rays[2] == pytest.approx(10 * np.sqrt(2))
+    assert rays[8] == pytest.approx(160)
+    assert rays[4] == pytest.approx(10 * np.sqrt(2))
     assert ((rays >= 0) & (rays <= RAY_RANGE)).all()
+
+
+def test_denser_rays_preserve_old_directions_and_measure_intermediate_edges(square_track):
+    assert len(RAY_ANGLES) == 17
+    np.testing.assert_allclose(RAY_ANGLES[::2], np.linspace(-np.pi / 2, np.pi / 2, 9))
+    rays = square_track.raycast(np.array([50, 0]), 0)
+    expected = 10 / abs(np.sin(RAY_ANGLES[1]))
+    assert rays[1] == pytest.approx(expected)
+    assert rays[1] != pytest.approx((rays[0] + rays[2]) / 2)
 
 
 def test_whole_car_can_be_off_track_while_center_is_on_road(square_track):

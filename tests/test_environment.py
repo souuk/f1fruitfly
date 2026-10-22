@@ -11,9 +11,9 @@ def test_gymnasium_contract_and_sensor_shape():
     check_env(env, skip_render_check=True)
     observations, _ = env.reset(seed=7)
     assert observations.dtype == np.float32
-    assert len(OBSERVATION_NAMES) == 12
+    assert len(OBSERVATION_NAMES) == 20
     assert env.observation_space.contains(observations)
-    assert (observations[:9] > 0).all()
+    assert (observations[:17] > 0).all()
     env.step([0, 0.5])
     assert env.ticks == PHYSICS_HZ // ACTION_HZ
 

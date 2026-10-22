@@ -14,7 +14,7 @@ def single_thread_cpu():
     torch.manual_seed(7)
 
 
-@pytest.mark.parametrize("shape", [(12,), (5, 12), (2, 5, 12)])
+@pytest.mark.parametrize("shape", [(20,), (5, 20), (2, 5, 20)])
 def test_actions_have_expected_shape_and_bounds(small_graph, shape):
     model = FlyController(small_graph)
     actions = model(torch.randn(shape))
@@ -26,10 +26,10 @@ def test_actions_have_expected_shape_and_bounds(small_graph, shape):
 @pytest.mark.parametrize(
     "inputs",
     [
-        torch.zeros(11),
-        torch.full((12,), float("nan")),
-        torch.full((12,), float("inf")),
-        torch.ones(12, dtype=torch.int64),
+        torch.zeros(19),
+        torch.full((20,), float("nan")),
+        torch.full((20,), float("inf")),
+        torch.ones(20, dtype=torch.int64),
     ],
 )
 def test_invalid_sensor_inputs_are_rejected(small_graph, inputs):
@@ -39,12 +39,12 @@ def test_invalid_sensor_inputs_are_rejected(small_graph, inputs):
 
 def test_activity_is_real_and_controller_has_no_cross_step_state(small_graph):
     model = FlyController(small_graph)
-    inputs = torch.randn(4, 12)
+    inputs = torch.randn(4, 20)
     expected = model(inputs)
     actions, history = model.forward_with_activity(inputs)
     torch.testing.assert_close(actions, expected, rtol=0, atol=0)
     assert history.shape == (4, 3, small_graph.node_count)
-    model(torch.randn(8, 12))
+    model(torch.randn(8, 20))
     torch.testing.assert_close(model(inputs), expected, rtol=0, atol=0)
     assert "adjacency" not in dict(model.named_parameters())
 
@@ -52,7 +52,7 @@ def test_activity_is_real_and_controller_has_no_cross_step_state(small_graph):
 def test_gradients_cross_graph_but_do_not_train_wiring(small_graph):
     model = FlyController(small_graph)
     matrix = model.adjacency.clone()
-    loss = model(torch.randn(8, 12)).square().mean()
+    loss = model(torch.randn(8, 20)).square().mean()
     loss.backward()
     for parameter in (model.encoder.weight, model.readout.weight):
         assert parameter.grad is not None
@@ -67,7 +67,7 @@ def test_checkpoint_round_trip_and_graph_mismatch(small_graph, tmp_path):
     path = tmp_path / "controller.pt"
     model.save(path)
     restored = FlyController.load(path, small_graph)
-    inputs = torch.randn(8, 12)
+    inputs = torch.randn(8, 20)
     torch.testing.assert_close(restored(inputs), model(inputs), rtol=0, atol=0)
     wrong_graph = replace(small_graph, weights=-small_graph.weights)
     with pytest.raises(ValueError, match="incompatible"):
@@ -78,6 +78,8 @@ def test_checkpoint_round_trip_and_graph_mismatch(small_graph, tmp_path):
     "key,value",
     [
         ("observation_size", 99),
+        ("observation_size", 12),
+        ("observation_schema", "legacy-nine-rays"),
         ("action_size", 3),
         ("propagation_steps", 1),
         ("checkpoint_version", 999),

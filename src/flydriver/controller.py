@@ -8,11 +8,12 @@ import torch
 from torch import nn
 
 from flydriver.graph import FlyGraph
+from flydriver.sensing import OBSERVATION_SCHEMA
+from flydriver.sensing import OBSERVATION_SIZE as OBSERVATION_SIZE
 
-OBSERVATION_SIZE = 12
 ACTION_SIZE = 2
 PROPAGATION_STEPS = 3
-CHECKPOINT_VERSION = 1
+CHECKPOINT_VERSION = 2
 
 
 class FlyController(nn.Module):
@@ -61,6 +62,7 @@ class FlyController(nn.Module):
                 "checkpoint_version": CHECKPOINT_VERSION,
                 "graph_id": self.graph_id,
                 "observation_size": OBSERVATION_SIZE,
+                "observation_schema": OBSERVATION_SCHEMA,
                 "action_size": ACTION_SIZE,
                 "propagation_steps": PROPAGATION_STEPS,
                 "state_dict": self.state_dict(),
@@ -75,6 +77,7 @@ class FlyController(nn.Module):
             "checkpoint_version": CHECKPOINT_VERSION,
             "graph_id": graph.graph_id,
             "observation_size": OBSERVATION_SIZE,
+            "observation_schema": OBSERVATION_SCHEMA,
             "action_size": ACTION_SIZE,
             "propagation_steps": PROPAGATION_STEPS,
         }

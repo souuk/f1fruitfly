@@ -9,8 +9,9 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, Polygon
 
-RAY_ANGLES = np.linspace(-np.pi / 2, np.pi / 2, 9)
-RAY_RANGE = 180.0
+from flydriver.sensing import RAY_ANGLES as RAY_ANGLES
+from flydriver.sensing import RAY_RANGE as RAY_RANGE
+
 CHECKPOINT_COUNT = 32
 
 
