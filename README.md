@@ -1,15 +1,17 @@
 # F1 Fruit Fly
 
 A Python driving simulation that connects real fruit-fly brain wiring to artificial car
-sensors and controls on a simplified Shanghai circuit. Drive manually or watch the bundled
-imitation-trained fly controller. The teacher searches for faster valid laps using racing
-lines and grip-aware corner speeds, with straight speed determined by power and drag.
+sensors and controls on a simplified Shanghai circuit. Drive manually, watch the racing
+teacher, or select the bundled imitation-trained fly. The teacher searches for faster valid
+laps using racing lines and grip-aware corner speeds, with straight speed determined by power and drag.
 The Shanghai road uses GPS-based centerline data and varying widths. Reinforcement learning
 comes next.
 
 Teacher/geometry update: the accepted teacher completes ten of ten corrected-track starts
-at a median 1:40.476. Fly retraining is in progress. Until its validated replacement is ready,
-`watch` retains the earlier fly and resolves its schematic road from the checkpoint identity.
+at a median 1:40.476. `watch` now shows this teacher on the corrected Shanghai road, with an
+explicit teacher label and inactive fly panel. `watch --fly` retains the earlier validated fly
+and resolves its schematic road from the checkpoint identity. Corrected-track fly retraining
+has not produced a validated replacement.
 
 ## Run it
 
@@ -18,14 +20,28 @@ Install Python 3.11 and [uv](https://docs.astral.sh/uv/), then open a terminal i
 ```powershell
 uv sync --locked --no-editable
 uv run --no-sync python -m flydriver play
-uv run --no-sync python -m flydriver watch
+uv run --no-sync python -m flydriver teacher
+uv run --no-sync python -m flydriver train
+uv run --no-sync python -m flydriver fly
 ```
 
 Dependencies use CPU PyTorch wheels. The extracted fly graph ships with the package, so driving
 and controller diagnostics need no data download after installation.
-The trained controller also ships in the package. `watch` uses its sensor observations alone;
-R resets the attempt, P pauses, V toggles rays, and Esc quits. Its neural panel shows actual
-policy activity and action outputs; training metrics remain zero during playback.
+`play` lets you drive. `teacher` runs the optimized teacher live on corrected Shanghai;
+its fly panel is inactive. `fly` runs the best validated neural checkpoint with actual
+neuron activity and direct action outputs. It is a fresh live attempt, not a recorded best
+lap. R resets the attempt, P pauses, V toggles rays, and Esc quits.
+
+`train` opens no window. It fine-tunes using the frozen corrected-track curriculum and prints sample
+counts, training/validation loss and the selected epoch to PowerShell every epoch. Run it
+from this project folder. Selected candidates save to `artifacts/imitation.pt`; training
+does not overwrite the validated bundled fly. Stop with Ctrl+C to keep the last saved
+candidate. Use `fly --checkpoint artifacts/imitation.pt` to inspect it, including failures.
+The current curriculum has not yet yielded a validated complete corrected-track lap.
+
+`watch` remains compatible and shows the teacher by default; `watch --fly` selects the fly.
+Use `teacher --teacher-plan path/to/plan.npz` for a custom teacher, or
+`fly --checkpoint path/to/model.pt` for a particular neural model.
 
 Evaluate or continue experimental training locally:
 

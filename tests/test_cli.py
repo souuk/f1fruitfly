@@ -33,10 +33,33 @@ def test_teacher_speed_cannot_override_learned_evaluation(capsys):
     assert "cannot be applied to learned evaluation" in capsys.readouterr().err
 
 
-def test_training_requires_demonstrations():
-    with pytest.raises(SystemExit) as exit_info:
-        main(["train"])
-    assert exit_info.value.code == 2
+def test_training_without_arguments_uses_frozen_curriculum(monkeypatch):
+    from flydriver import cli, learning
+
+    calls = []
+    monkeypatch.setattr(
+        learning, "train_imitation", lambda *args, **kwargs: calls.append((args, kwargs)) or {}
+    )
+    assert main(["train"]) == 0
+    args, options = calls[0]
+    assert args[0] == cli.DEFAULT_TRAINING_DATA
+    assert options["initial_checkpoint"] == cli.DEFAULT_TRAINING_INITIALIZER
+    assert options["driving_selection"]
+
+
+@pytest.mark.parametrize("command", ["teacher", "fly"])
+def test_explicit_driver_commands_reach_the_correct_runner(monkeypatch, command):
+    from flydriver import cli, racing, viewer
+
+    calls = []
+    monkeypatch.setattr(viewer, "run_manual", lambda **kwargs: calls.append(kwargs))
+    assert main([command, "--headless", "--frames", "3"]) == 0
+    if command == "teacher":
+        assert calls[0]["teacher_plan"] == racing.DEFAULT_RACING_PLAN
+        assert "checkpoint" not in calls[0]
+    else:
+        assert calls[0]["checkpoint"] == cli.DEFAULT_POLICY_PATH
+        assert "teacher_plan" not in calls[0]
 
 
 def test_default_teacher_uses_bundled_racing_plan(monkeypatch):
@@ -65,6 +88,24 @@ def test_watch_checkpoint_reaches_runner(monkeypatch, tmp_path):
     path = tmp_path / "policy.pt"
     assert main(["watch", "--checkpoint", str(path), "--headless", "--frames", "3"]) == 0
     assert calls[0]["checkpoint"] == path
+
+
+def test_watch_defaults_to_racing_teacher_and_can_select_fly(monkeypatch):
+    from flydriver import cli, racing, viewer
+
+    calls = []
+    monkeypatch.setattr(viewer, "run_manual", lambda **kwargs: calls.append(kwargs))
+    assert main(["watch"]) == 0
+    assert calls[0]["teacher_plan"] == racing.DEFAULT_RACING_PLAN
+    assert "checkpoint" not in calls[0]
+    assert main(["watch", "--fly"]) == 0
+    assert calls[1]["checkpoint"] == cli.DEFAULT_POLICY_PATH
+    assert "teacher_plan" not in calls[1]
+
+
+def test_watch_rejects_combining_fly_and_teacher_plan(tmp_path, capsys):
+    assert main(["watch", "--fly", "--teacher-plan", str(tmp_path / "teacher.npz")]) == 1
+    assert "cannot be combined" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("raw,probe", [(False, False), (True, False), (False, True)])

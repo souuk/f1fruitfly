@@ -297,12 +297,12 @@ class RaceView:
             pygame.draw.circle(self.surface, INK, screen(car.position), max(2, round(zoom * 0.3)))
         self.surface.set_clip(old_clip)
 
-    def _update_neurons(self, env, neural):
+    def _update_neurons(self, env, neural, *, teacher=False):
         if neural is not None and (
             neural.graph_id != self.graph_id or neural.activity.shape != self.neural_activity.shape
         ):
             raise ValueError("Neural telemetry must match the viewer's graph and neuron order")
-        mode = neural.mode if neural is not None else "manual"
+        mode = "teacher" if teacher else (neural.mode if neural is not None else "manual")
         if mode != self.neural_mode or env.ticks < self.last_tick:
             self.neural_history.clear()
             self.round_history.clear()
@@ -321,6 +321,8 @@ class RaceView:
             neural.round_activity if neural is not None else np.zeros((3, len(self.neuron_ids)))
         )
         self.neural_readout = neural.readout if neural is not None else np.zeros(2)
+        if teacher:
+            self.neural_rounds = self.neural_readout = None
         key = env.ticks, mode, self.neural_updates
         if key != self.last_neural_key:
             self.neural_history.append(self.neural_activity.copy())
@@ -330,7 +332,11 @@ class RaceView:
                 else np.full(3, np.nan)
             )
             self.last_neural_key = key
-        if self.trace_indices is None and len(self.neural_history) >= 15 and mode != "manual":
+        if (
+            self.trace_indices is None
+            and len(self.neural_history) >= 15
+            and mode not in ("manual", "teacher")
+        ):
             variance = np.var(np.asarray(self.neural_history), axis=0)
             self.trace_indices = np.sort(np.argsort(variance, kind="stable")[-6:])
 
@@ -375,6 +381,7 @@ class RaceView:
             "manual": "MANUAL / inactive",
             "probe": "PROBE / untrained / outputs not applied",
             "policy": "POLICY",
+            "teacher": "TEACHER DRIVING / fly inactive",
             "training": "TRAINING",
         }
         self.text(modes[self.neural_mode], x, 397 * scale, 12, MUTED)
@@ -392,7 +399,7 @@ class RaceView:
             indices = np.sort(np.argsort(np.abs(self.neural_activity), kind="stable")[-6:])
         series = history[:, indices]
         chart = pygame.Rect(x + 62 * scale, 471 * scale, width - 62 * scale, 96 * scale)
-        limits = (-1.0, 1.0) if self.neural_mode == "manual" else signal_limits(series)
+        limits = (-1.0, 1.0) if self.neural_mode in ("manual", "teacher") else signal_limits(series)
         low, high = self._signal_chart(chart, series, TRACE_COLORS, limits=limits)
         self.text(signal_text(high), x, chart.top - 3 * scale, 12, MUTED)
         self.text(signal_text(low), x, chart.bottom - 14 * scale, 12, MUTED)
@@ -474,8 +481,11 @@ class RaceView:
         sensors=True,
         best_time=None,
         neural: NeuralTelemetry | None = None,
+        teacher=False,
     ):
-        self._update_neurons(env, neural)
+        if teacher and neural is not None:
+            raise ValueError("Teacher playback requires inactive fly telemetry")
+        self._update_neurons(env, neural, teacher=teacher)
         if env.ticks < self.last_tick:
             self.history.clear()
         if env.ticks != self.last_tick:
@@ -488,11 +498,12 @@ class RaceView:
         stage = self.stage
         split = round(self.height * 0.69)
         self._scene(env, pygame.Rect(0, 0, stage, split - round(56 * scale)), sensors=sensors)
-        driving_label = (
-            "Learned fly controller / sensor-only driving"
-            if neural is not None and neural.mode == "policy"
-            else "WASD / arrows  drive     SPACE  brake"
-        )
+        if teacher:
+            driving_label = "Racing teacher / optimized line / geometry-based driving"
+        elif neural is not None and neural.mode == "policy":
+            driving_label = "Learned fly controller / sensor-only driving"
+        else:
+            driving_label = "WASD / arrows  drive     SPACE  brake"
         self.text(driving_label, 24, split - 48 * scale, 13)
         self.text(
             "R  reset    V  sensors    P  pause    ESC  quit", 24, split - 24 * scale, 13, MUTED
@@ -609,14 +620,22 @@ def run_manual(
     raw_inputs=False,
     probe=False,
     checkpoint: Path | None = None,
+    teacher_plan: Path | None = None,
     legacy_track=False,
 ):
     if frames is not None and frames < 1:
         raise ValueError("Frame limit must be positive")
     if headless and frames is None:
         raise ValueError("Headless play requires --frames to bound the run")
+    if teacher_plan is not None and (checkpoint is not None or probe):
+        raise ValueError("Choose teacher playback or a fly controller/probe")
     policy = None
+    teacher = None
     driving_track = Track.shanghai(legacy=legacy_track)
+    if teacher_plan is not None:
+        from flydriver.racing import RacingTeacher
+
+        teacher = RacingTeacher.load(teacher_plan, driving_track)
     if checkpoint is not None:
         from flydriver.learning import load_policy_and_track
 
@@ -641,6 +660,8 @@ def run_manual(
     view = RaceView(width, height, headless=headless)
     if checkpoint is not None and not headless:
         pygame.display.set_caption("F1 Fruit Fly — Shanghai learned driver")
+    elif teacher is not None and not headless:
+        pygame.display.set_caption("F1 Fruit Fly — Shanghai racing teacher")
     controls = Controls(raw_inputs=raw_inputs)
     clock = pygame.time.Clock()
     accumulator, rendered, best = 0.0, 0, None
@@ -660,7 +681,10 @@ def run_manual(
             if not controls.paused and not env.done:
                 accumulator += elapsed
                 while accumulator >= 1 / ACTION_HZ and not env.done:
-                    action = sample.readout if checkpoint is not None else controls.action()
+                    if teacher is not None:
+                        action = teacher.action(env.car)
+                    else:
+                        action = sample.readout if checkpoint is not None else controls.action()
                     observation, *_ = env.step(action)
                     if neural_probe is not None:
                         sample = neural_probe.observe(observation)
@@ -674,7 +698,12 @@ def run_manual(
             else:
                 accumulator = 0
             view.draw(
-                env, paused=controls.paused, sensors=controls.sensors, best_time=best, neural=sample
+                env,
+                paused=controls.paused,
+                sensors=controls.sensors,
+                best_time=best,
+                neural=sample,
+                teacher=teacher is not None,
             )
             view.present()
             rendered += 1

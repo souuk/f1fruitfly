@@ -86,6 +86,39 @@ def test_lap_time_format():
     assert format_time(59.9999) == "01:00.000"
 
 
+def test_teacher_watch_applies_teacher_and_marks_fly_inactive(monkeypatch):
+    from flydriver.racing import DEFAULT_RACING_PLAN
+
+    snapshots = []
+    original_draw = RaceView.draw
+
+    def draw(view, env, **kwargs):
+        result = original_draw(view, env, **kwargs)
+        snapshots.append(
+            (
+                env.car.speed,
+                kwargs["teacher"],
+                kwargs["neural"],
+                view.neural_mode,
+                view.neural_activity.copy(),
+                view.neural_readout,
+            )
+        )
+        return result
+
+    monkeypatch.setattr(RaceView, "draw", draw)
+    run_manual(headless=True, frames=5, teacher_plan=DEFAULT_RACING_PLAN)
+    assert snapshots[-1][0] > 0
+    for _, teacher, neural, mode, activity, readout in snapshots:
+        assert teacher and neural is None and mode == "teacher"
+        assert not activity.any() and readout is None
+
+
+def test_teacher_watch_cannot_apply_a_fly_simultaneously(tmp_path):
+    with pytest.raises(ValueError, match="Choose teacher playback"):
+        run_manual(headless=True, frames=1, teacher_plan=tmp_path / "teacher.npz", probe=True)
+
+
 def test_live_probe_supplies_real_traces_without_applying_its_outputs(monkeypatch):
     from flydriver.vehicle import Car
 

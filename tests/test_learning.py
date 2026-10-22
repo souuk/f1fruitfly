@@ -203,6 +203,15 @@ def test_reflection_preserves_physical_sensor_and_action_parity():
     np.testing.assert_array_equal(restored_actions, actions)
 
 
+def test_headless_training_reports_every_epoch(demonstrations, small_graph, tmp_path, capsys):
+    train_imitation(demonstrations, tmp_path / "progress.pt", small_graph, epochs=3)
+    progress = capsys.readouterr().err
+    assert "Headless fly training" in progress
+    for epoch in range(1, 4):
+        assert f"Epoch {epoch}/3:" in progress
+    assert "train loss" in progress and "validation loss" in progress
+
+
 def test_reflection_augments_training_without_copying_held_out_episodes(
     demonstrations, small_graph, tmp_path
 ):

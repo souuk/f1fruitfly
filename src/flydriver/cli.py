@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 
 DEFAULT_POLICY_PATH = Path(__file__).parent / "assets" / "imitation.pt"
+DEFAULT_TRAINING_DATA = Path("data/demonstrations/visible-recovery.npz")
+DEFAULT_TRAINING_INITIALIZER = Path("data/checkpoints/visible-recovery-initializer.pt")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -72,7 +74,9 @@ def main(argv: list[str] | None = None) -> int:
         help="Teacher cruise target; brakes for corners",
     )
     train = subparsers.add_parser("train", help="Train the sensor-only imitation baseline")
-    train.add_argument("--data", type=Path, required=True)
+    train.add_argument(
+        "--data", type=Path, help="Demonstrations; defaults to the racing curriculum"
+    )
     train.add_argument("--output", type=Path, default=Path("artifacts/imitation.pt"))
     train.add_argument("--graph", type=Path)
     train.add_argument("--seed", type=int, default=7)
@@ -83,11 +87,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     train.add_argument("--epochs", type=int, default=200)
     train.add_argument("--batch-size", type=int, default=512)
-    train.add_argument("--learning-rate", type=float, default=0.003)
-    train.add_argument("--steering-weight", type=float, default=16.0)
+    train.add_argument("--learning-rate", type=float, default=0.0007)
+    train.add_argument("--steering-weight", type=float, default=64.0)
     train.add_argument(
         "--driving-selection",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
+        default=True,
         help="Select by unassisted development-lap completion, then time",
     )
     train.add_argument("--evaluation-interval", type=int, default=50)
@@ -123,13 +128,27 @@ def main(argv: list[str] | None = None) -> int:
     evaluation.add_argument(
         "--target-speed-kmh", type=float, help="Cruise target for --teacher only"
     )
-    watch = subparsers.add_parser("watch", help="Watch a trained sensor-only fly controller")
-    watch.add_argument("--checkpoint", type=Path, default=DEFAULT_POLICY_PATH)
+    watch = subparsers.add_parser("watch", help="Watch the racing teacher or a trained fly")
+    watch_source = watch.add_mutually_exclusive_group()
+    watch_source.add_argument("--fly", action="store_true", help="Watch the bundled trained fly")
+    watch_source.add_argument("--teacher", action="store_true", help="Watch the teacher (default)")
+    watch_source.add_argument("--checkpoint", type=Path, help="Watch a particular trained fly")
+    watch.add_argument("--teacher-plan", type=Path, help="Watch a particular racing teacher plan")
     watch.add_argument("--width", type=int, default=1440)
     watch.add_argument("--height", type=int, default=900)
     watch.add_argument("--frames", type=int)
     watch.add_argument("--headless", action="store_true")
     watch.add_argument("--screenshot", type=Path)
+    teacher_view = subparsers.add_parser("teacher", help="Watch the optimized racing teacher")
+    teacher_view.add_argument("--teacher-plan", type=Path)
+    fly_view = subparsers.add_parser("fly", help="Watch the best validated trained fly")
+    fly_view.add_argument("--checkpoint", type=Path, default=DEFAULT_POLICY_PATH)
+    for command in (teacher_view, fly_view):
+        command.add_argument("--width", type=int, default=1440)
+        command.add_argument("--height", type=int, default=900)
+        command.add_argument("--frames", type=int)
+        command.add_argument("--headless", action="store_true")
+        command.add_argument("--screenshot", type=Path)
     search = subparsers.add_parser(
         "optimize-teacher", help="Experiment with racing lines and corner speeds"
     )
@@ -145,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
         type=float,
         help="Constrain early line positioning to visible corners, up to 120 m",
     )
-    for command in (play, watch, evaluation, collect, train):
+    for command in (play, watch, teacher_view, fly_view, evaluation, collect, train):
         command.add_argument(
             "--legacy-track", action="store_true", help="Use the original schematic circuit"
         )
@@ -163,14 +182,26 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     try:
-        if args.command in ("play", "watch"):
+        if args.command in ("play", "watch", "teacher", "fly"):
             from flydriver.viewer import run_manual
 
-            options = (
-                {"checkpoint": args.checkpoint}
-                if args.command == "watch"
-                else {"raw_inputs": args.raw_inputs, "probe": args.probe}
-            )
+            if args.command == "fly":
+                options = {"checkpoint": args.checkpoint}
+            elif args.command == "teacher":
+                from flydriver.racing import DEFAULT_RACING_PLAN
+
+                options = {"teacher_plan": args.teacher_plan or DEFAULT_RACING_PLAN}
+            elif args.command == "watch":
+                from flydriver.racing import DEFAULT_RACING_PLAN
+
+                if args.fly or args.checkpoint is not None:
+                    if args.teacher_plan is not None:
+                        raise ValueError("--teacher-plan cannot be combined with a fly checkpoint")
+                    options = {"checkpoint": args.checkpoint or DEFAULT_POLICY_PATH}
+                else:
+                    options = {"teacher_plan": args.teacher_plan or DEFAULT_RACING_PLAN}
+            else:
+                options = {"raw_inputs": args.raw_inputs, "probe": args.probe}
             run_manual(
                 width=args.width,
                 height=args.height,
@@ -251,14 +282,15 @@ def main(argv: list[str] | None = None) -> int:
                     )
                 elif args.command == "train":
                     result = train_imitation(
-                        args.data,
+                        args.data or DEFAULT_TRAINING_DATA,
                         args.output,
                         graph,
                         seed=args.seed,
                         epochs=args.epochs,
                         batch_size=args.batch_size,
                         learning_rate=args.learning_rate,
-                        initial_checkpoint=args.initialize_from,
+                        initial_checkpoint=args.initialize_from
+                        or (DEFAULT_TRAINING_INITIALIZER if args.data is None else None),
                         steering_weight=args.steering_weight,
                         learn_edge_gains=args.learn_edge_gains,
                         readout_hidden=args.readout_hidden,

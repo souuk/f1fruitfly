@@ -34,4 +34,6 @@ jobs:
           uv run --no-sync python -I -m flydriver play --headless --frames 3
           uv run --no-sync python -I -m flydriver play --headless --frames 3 --probe
           uv run --no-sync python -I -m flydriver watch --headless --frames 3
+          uv run --no-sync python -I -m flydriver teacher --headless --frames 3
+          uv run --no-sync python -I -m flydriver fly --headless --frames 3
           uv run --no-sync python -I -m flydriver evaluate --sections --report artifacts/installed-sections.json

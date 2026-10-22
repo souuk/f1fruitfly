@@ -540,6 +540,13 @@ def train_imitation(
         saved.save(path)
 
     started = time.perf_counter()
+    print(
+        f"Headless fly training: {len(train_indices):,} training samples, "
+        f"{int(validation.sum()):,} validation samples, {epochs} epochs. "
+        f"Saving selected checkpoint to {output}",
+        file=sys.stderr,
+        flush=True,
+    )
     with torch.no_grad():
         initial_errors = (model(x[validation]) - y[validation]).square().mean(dim=0)
         initial_loss = float(initial_errors.mean())
@@ -601,12 +608,14 @@ def train_imitation(
                 flush=True,
             )
         scheduler.step()
+        print(
+            f"Epoch {epoch}/{epochs}: train loss {total / len(train_indices):.6f}, "
+            f"validation loss {validation_loss:.6f}, selected epoch {selected_epoch}, "
+            f"elapsed {time.perf_counter() - started:.1f}s",
+            file=sys.stderr,
+            flush=True,
+        )
         if epoch == 1 or epoch % 10 == 0 or epoch == epochs:
-            print(
-                f"Epoch {epoch}/{epochs}: validation weighted MSE {validation_loss:.6f}",
-                file=sys.stderr,
-                flush=True,
-            )
             history.append(
                 {
                     "epoch": epoch,
