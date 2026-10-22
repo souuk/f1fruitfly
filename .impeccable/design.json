@@ -1,10 +1,15 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-22T06:10:39.120Z",
+  "generatedAt": "2026-10-22T06:52:46.794600Z",
   "title": "Design System: F1 Fruit Fly",
   "extensions": {
-    "platform": "Native Python/Pygame desktop; user-sketch dashboard extension with manual telemetry and external neural snapshot display",
-    "source": "src/flydriver/viewer.py",
+    "platform": "Native Python/Pygame desktop; compact continuous telemetry with manual driving and optional untrained sensor probe",
+    "source": [
+      "src/flydriver/viewer.py",
+      "src/flydriver/telemetry.py",
+      "src/flydriver/probe.py",
+      "src/flydriver/sensing.py"
+    ],
     "tokenAuthority": "DESIGN.md frontmatter; extracted from the implemented user-approved light direction",
     "colorMeta": {
       "ground": {
@@ -58,6 +63,46 @@
       "neural-zero": {
         "displayName": "Inactive neural cell",
         "role": "neutral"
+      },
+      "trace-teal": {
+        "displayName": "Trace teal",
+        "role": "secondary"
+      },
+      "trace-purple": {
+        "displayName": "Trace purple",
+        "role": "secondary"
+      },
+      "trace-ochre": {
+        "displayName": "Trace ochre",
+        "role": "secondary"
+      },
+      "trace-slate": {
+        "displayName": "Trace slate",
+        "role": "secondary"
+      },
+      "trace-text-blue": {
+        "displayName": "Readable blue channel legend",
+        "role": "neutral"
+      },
+      "trace-text-blossom": {
+        "displayName": "Readable blossom channel legend",
+        "role": "neutral"
+      },
+      "trace-text-teal": {
+        "displayName": "Readable teal channel legend",
+        "role": "neutral"
+      },
+      "trace-text-purple": {
+        "displayName": "Readable purple channel legend",
+        "role": "neutral"
+      },
+      "trace-text-ochre": {
+        "displayName": "Readable ochre channel legend",
+        "role": "neutral"
+      },
+      "trace-text-slate": {
+        "displayName": "Readable slate channel legend",
+        "role": "neutral"
       }
     },
     "typographyMeta": {
@@ -66,19 +111,19 @@
         "purpose": "Primary numerical speed readout; explicit Segoe UI semibold on Windows (600)."
       },
       "headline": {
-        "displayName": "Racetrack scene heading",
-        "purpose": "Racetrack scene heading; explicit Segoe UI semibold on Windows (600)."
+        "displayName": "Neural heading",
+        "purpose": "Fly neural activity; explicit Segoe UI semibold on Windows (600)."
       },
       "title": {
         "displayName": "Dashboard title",
         "purpose": "F1 Fruitfly Shanghai title; explicit Segoe UI semibold on Windows (600)."
       },
       "body": {
-        "purpose": "Explicit Segoe UI regular on Windows (400).",
+        "purpose": "Compact driving labels; explicit Segoe UI regular on Windows (400).",
         "displayName": "Regular text"
       },
       "label": {
-        "purpose": "Regular captions, units, and keyboard guidance.",
+        "purpose": "12 px nominal regular status, chart scales, legends, neural statistics, and supporting captions.",
         "displayName": "Supporting labels"
       }
     },
@@ -97,8 +142,10 @@
       "stageSplit": "round(height * 0.69)",
       "responsiveBehavior": "Persistent side-by-side panes; no mobile stacking breakpoint.",
       "upperSceneFooter": "Two keybind lines before the existing 69% stage split.",
-      "mapFooter": "Total/remaining km, completion percentage, checkpoints, and road width.",
-      "neuralPanel": "Title y=679, subtitle y=709, heatmap/history y=731, metrics footer y=880; nominal coordinates scale with height / 900."
+      "mapFooter": "Total/remaining km, completion percentage, and checkpoints; road-width label removed.",
+      "neuralPanel": "Title y=365; mode y=397; graph summary y=418; traces y=471-567; legends y=574/594; propagation y=648-691; map label y=708; map y=733; statistics y=728 onward. Nominal coordinates scale by height / 900.",
+      "sceneStart": "Top edge; no left scene header or reference block.",
+      "horizontalInsets": "24 px in both panes."
     },
     "nativeRendering": {
       "shadows": "none",
@@ -109,70 +156,103 @@
       "previewContract": "HTML/CSS below are static documentation previews of native marks, not production widgets. No browser hover or focus behavior is implied.",
       "tonalRamps": "Not synthesized: the native renderer uses fixed RGB constants, not a tonal scale.",
       "fontLoading": "Explicit Windows Fonts/segoeui.ttf and seguisb.ttf; otherwise pygame.font.SysFont(\"DejaVu Sans,Liberation Sans,Arial\") with the requested bold flag. Fallback face and bold weight depend on installed fonts.",
-      "neuralSnapshot": "NeuralTelemetry: graph_id, normalized finite activity in graph neuron order, policy/training mode, nonnegative integer updates, finite reward, finite nonnegative loss. Viewer checks graph identity and vector shape; renderer does not infer or train.",
-      "manualNeuralState": "No snapshot: MANUAL / 256 neurons / inactive; all activity, updates, reward, loss, mean, and peak are zero."
+      "neuralSnapshot": "NeuralTelemetry: graph_id, finite normalized graph-ordered activity, policy/training/probe mode, nonnegative integer updates, finite reward and nonnegative loss. Optional round_activity shape (3,256), final row equal to activity, and readout shape (2,). Viewer checks graph identity and vector shape; renderer does not infer or train.",
+      "manualNeuralState": "No snapshot: MANUAL / inactive; graph summary separate. All activity, propagation RMS, readout, mean/RMS/peak, updates, reward, and loss are zero.",
+      "continuousHistory": "Up to 360 snapshots, keyed by simulation tick, mode, and updates. Before sample 15 channels follow current absolute activity; at sample 15 select six highest temporal variances and retain channels until reset/mode change, ordered by neuron index. Labeled automatic limits; optional three propagation RMS curves or Not supplied.",
+      "amplitudeMap": "All 256 cells; continuous signed amplitude blend from neutral toward blue/blossom. Labeled symmetric scale at 110% of current peak; all-zero fallback +/-1. Hover reveals ordinal, real neuron ID, and value.",
+      "probe": "play --probe: deterministic seed-7 untrained controller observes initial/reset state and every actual 30 Hz action result in runner. Outputs displayed, never applied; no training; rendering does no inference.",
+      "legendContrast": "Small channel legend text uses original trace RGB multiplied by 0.78 and rounded per channel. Minimum white-background contrast 5.11:1; original curve hues retained."
     },
-    "compositionAuthority": "docs/references/dashboard-sketch.png; docs/references/display-layout.png is historical context",
+    "compositionAuthority": "Latest compact-display request in PRODUCT.md; earlier sketches are historical context. Nori screenshot informs information density and continuous charts only; preserve light theme.",
     "reviewEvidence": {
       "disposition": "SHIP",
-      "scope": "Supplied user-sketch dashboard extension; independent visual review, distinct from test coverage.",
+      "scope": "Compact continuous telemetry refinement; fresh independent review after legend contrast fix, then root second/final visual pass. Test evidence is distinct.",
       "captures": [
         {
-          "path": ".impeccable/review/desktop.png",
+          "path": ".impeccable/review/desktop1440x900.png",
           "size": [
             1440,
             900
           ]
         },
         {
-          "path": ".impeccable/review/compact.png",
+          "path": ".impeccable/review/compact1024x720.png",
           "size": [
             1024,
             720
           ]
         },
         {
-          "path": ".impeccable/review/minimum.png",
+          "path": ".impeccable/review/minimum1000x700.png",
           "size": [
             1000,
             700
           ]
         },
         {
-          "path": ".impeccable/review/terminal.png",
+          "path": ".impeccable/review/manual1440x900.png",
           "size": [
             1440,
             900
           ]
         },
         {
-          "path": ".impeccable/review/controller-diagnostic.png",
+          "path": ".impeccable/review/terminal1440x900.png",
           "size": [
             1440,
             900
           ]
         }
       ],
-      "result": "All five reviewed captures have no clipping. Controller diagnostic is actual UNTRAINED activity, not learned driving or training-success evidence.",
-      "manualMainScreenshot": "docs/checkpoints/f1-dashboard.png"
+      "result": "All five passed without clipping. Darker small channel legends meet at least 5.11:1 contrast on white.",
+      "mainScreenshot": "docs/checkpoints/continuous-fly-telemetry.png",
+      "screenshotTruth": "Actual untrained probe data from actual environment driven by QA helper; no trained-driver or training-success claim.",
+      "validation": "130 full tests passed; 33 targeted tests passed after contrast fix; installed-wheel controller and plain/probe launch checks passed.",
+      "implementationCI": {
+        "run": 39736477043,
+        "result": "passed"
+      },
+      "localEvidence": [
+        "docs/checkpoints/continuous-telemetry.md",
+        "docs/checkpoints/continuous-telemetry-results.json"
+      ]
     },
-    "manualInput": "Progressive keyboard steering/braking at 30 Hz; automatic trail-braking to 55% at full steer; release before throttle; --raw-inputs bypasses manual filters. Physical car/policy interface unchanged; command meter shows applied input."
+    "manualInput": "Progressive keyboard steering/braking at 30 Hz; automatic trail-braking to 55% at full steer; release before throttle; --raw-inputs bypasses manual filters. Physical car/policy interface unchanged; command meter shows applied input.",
+    "sensorContract": {
+      "schema": "forward-road-rays-17-v2",
+      "rays": 17,
+      "fieldOfViewDegrees": 180,
+      "rayStepDegrees": 11.25,
+      "rangeMeters": 180,
+      "inputs": 20,
+      "remainingInputs": [
+        "forward speed",
+        "lateral speed",
+        "yaw rate"
+      ],
+      "checkpointVersion": 2
+    },
+    "graph": {
+      "neurons": 256,
+      "directedConnections": 7305,
+      "underlyingSynapses": 251332
+    }
   },
   "components": [
     {
       "name": "Speed readout",
       "kind": "custom",
       "refersTo": "speed-readout",
-      "description": "Dominant speed value with quieter units; static native-style preview.",
+      "description": "Compact 42 px speed value with quieter units; static native-style preview.",
       "html": "<div class=\"ds-speed\"><strong>099</strong><span>km/h</span></div>",
-      "css": ".ds-speed{background:#ffffff;color:#202020;padding:20px 28px;font-family:'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif;display:flex;align-items:baseline;gap:28px}.ds-speed strong{font-size:74px;font-weight:600}.ds-speed span{font-size:18px;color:#686868}"
+      "css": ".ds-speed{background:#ffffff;color:#202020;padding:12px 24px;font-family:'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif;display:flex;align-items:baseline;gap:18px}.ds-speed strong{font-size:42px;font-weight:600}.ds-speed span{font-size:14px;color:#686868}"
     },
     {
       "name": "Circuit map footer",
       "kind": "custom",
       "refersTo": "map-footer",
-      "description": "Static example of the lower-left map footer: distance, completion, checkpoint count, and road width.",
-      "html": "<div class=\"ds-map-footer\"><div>5.451 km total / 5.451 km remaining</div><small>0.0% complete / 0 / 32 checkpoints / 26 m road</small></div>",
+      "description": "Static lower-left footer: distance, completion, and checkpoints; no road-width label.",
+      "html": "<div class=\"ds-map-footer\"><div>5.451 km total / 5.451 km remaining</div><small>0.0% complete / 0 / 32 checkpoints</small></div>",
       "css": ".ds-map-footer{background:#ffffff;color:#202020;padding:12px 24px;font:14px \"Segoe UI\",\"DejaVu Sans\",\"Liberation Sans\",Arial,sans-serif}.ds-map-footer small{display:block;margin-top:8px;color:#686868;font-size:13px}"
     },
     {
@@ -180,40 +260,40 @@
       "kind": "custom",
       "description": "Centered throttle/brake command track; blue throttle, red braking. Measured acceleration is labeled separately in G.",
       "html": "<div class=\"ds-meter\">Throttle / brake<div class=\"ds-meter-track\"><i></i><b></b></div></div>",
-      "css": ".ds-meter{background:#ffffff;color:#202020;padding:20px 28px;font:16px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-meter-track{position:relative;height:5px;background:#d7d7d7;margin-top:16px}.ds-meter-track i{position:absolute;left:50%;width:35%;height:5px;background:#006fa6}.ds-meter-track b{position:absolute;left:50%;top:-5px;width:1px;height:15px;background:#686868}"
+      "css": ".ds-meter{background:#ffffff;color:#202020;padding:12px 24px;font:14px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-meter-track{position:relative;height:4px;background:#d7d7d7;margin-top:16px}.ds-meter-track i{position:absolute;left:50%;width:35%;height:4px;background:#006fa6}.ds-meter-track b{position:absolute;left:50%;top:-5px;width:1px;height:15px;background:#686868}"
     },
     {
       "name": "Speed graph",
       "kind": "custom",
-      "description": "Measured speed history, with up to 360 samples and a fixed 370 km/h chart ceiling; static illustrative line.",
-      "html": "<div class=\"ds-history\">Speed graph<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example speed history line\"><path d=\"M0 90H360\" stroke=\"#d7d7d7\"/><path d=\"M0 90L60 87L120 82L180 77L240 72L300 67L360 62\" fill=\"none\" stroke=\"#006fa6\" stroke-width=\"2\"/><text x=\"0\" y=\"106\">0</text><text x=\"292\" y=\"18\">370 km/h</text></svg></div>",
-      "css": ".ds-history{background:#ffffff;color:#202020;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-history svg{display:block;width:100%;margin-top:10px}.ds-history text{fill:#686868;font:12px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}"
+      "description": "Measured speed history, up to 360 distinct simulation ticks, fixed 0-370 km/h scale; static illustrative line.",
+      "html": "<div class=\"ds-history\">Speed graph<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example speed history line\"><path d=\"M0 90H360\" stroke=\"#d7d7d7\"/><path d=\"M0 90L60 87L120 82L180 77L240 72L300 67L360 62\" fill=\"none\" stroke=\"#006fa6\" stroke-width=\"1\"/><text x=\"0\" y=\"106\">0</text><text x=\"292\" y=\"18\">370 km/h</text></svg></div>",
+      "css": ".ds-history{background:#ffffff;color:#202020;padding:12px 24px;font:13px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-history svg{display:block;width:100%;margin-top:10px}.ds-history text{fill:#686868;font:12px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}"
     },
     {
       "name": "Road clearance",
       "kind": "custom",
-      "description": "Nine measured ray distances, ordered from right 90 degrees through front to left 90 degrees.",
-      "html": "<div class=\"ds-clearance\">Road clearance<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example nine-ray clearance bars\"><path d=\"M3 85h33v5H3zM43 83h33v7H43zM83 81h33v9H83zM123 77h33v13H123zM163 25h33v65H163zM203 77h33v13H203zM243 81h33v9H243zM283 83h33v7H283zM323 85h33v5H323z\" fill=\"#006fa6\"/><text x=\"0\" y=\"108\">R 90\u00c2\u00b0</text><text x=\"155\" y=\"108\">FRONT</text><text x=\"321\" y=\"108\">L 90\u00c2\u00b0</text></svg></div>",
-      "css": ".ds-clearance{background:#ffffff;color:#202020;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-clearance svg{display:block;width:100%;margin-top:10px}.ds-clearance text{fill:#686868;font:12px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}"
+      "description": "17 measured ray distances in right-to-left order across 180 degrees; 180 m range. Static illustrative bars.",
+      "html": "<div class=\"ds-clearance\">Road clearance<svg viewBox=\"0 0 340 110\" role=\"img\" aria-label=\"Static example of seventeen road-clearance bars\"><g fill=\"#006fa6\"><rect x=\"2\" y=\"83\" width=\"16\" height=\"5\"/><rect x=\"22\" y=\"82\" width=\"16\" height=\"6\"/><rect x=\"42\" y=\"81\" width=\"16\" height=\"7\"/><rect x=\"62\" y=\"80\" width=\"16\" height=\"8\"/><rect x=\"82\" y=\"78\" width=\"16\" height=\"10\"/><rect x=\"102\" y=\"75\" width=\"16\" height=\"13\"/><rect x=\"122\" y=\"69\" width=\"16\" height=\"19\"/><rect x=\"142\" y=\"53\" width=\"16\" height=\"35\"/><rect x=\"162\" y=\"23\" width=\"16\" height=\"65\"/><rect x=\"182\" y=\"53\" width=\"16\" height=\"35\"/><rect x=\"202\" y=\"69\" width=\"16\" height=\"19\"/><rect x=\"222\" y=\"75\" width=\"16\" height=\"13\"/><rect x=\"242\" y=\"78\" width=\"16\" height=\"10\"/><rect x=\"262\" y=\"80\" width=\"16\" height=\"8\"/><rect x=\"282\" y=\"81\" width=\"16\" height=\"7\"/><rect x=\"302\" y=\"82\" width=\"16\" height=\"6\"/><rect x=\"322\" y=\"83\" width=\"16\" height=\"5\"/></g><text x=\"0\" y=\"108\">17 rays / 180 m</text></svg></div>",
+      "css": ".ds-clearance{background:#ffffff;color:#202020;padding:12px 24px;font:13px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-clearance svg{display:block;width:100%;margin-top:10px}.ds-clearance text{fill:#686868;font:12px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}"
     },
     {
       "name": "Fly neural activity",
       "kind": "custom",
       "refersTo": "neural-cell-zero",
-      "description": "Static zero example only: all 256 manual neurons are inactive, all neural metrics zero, and every history trace coincides at zero. The live native heatmap hover reveals the real neuron ID and value.",
-      "html": "<div class=\"ds-neural\"><div>Fly neural activity</div><small>MANUAL / 256 neurons / inactive</small><div class=\"ds-neural-body\"><div class=\"ds-neural-grid\" role=\"img\" aria-label=\"Static example: all 256 neuron cells at zero\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class=\"ds-neural-detail\"><svg viewBox=\"0 0 150 75\" role=\"img\" aria-label=\"Static example: all neuron history traces coincide at zero\"><path d=\"M0 1H150M0 74H150\" stroke=\"#d7d7d7\"/><path d=\"M0 37.5H150\" stroke=\"#006fa6\" stroke-width=\"2\"/><text x=\"130\" y=\"13\">+1</text><text x=\"130\" y=\"70\">-1</text></svg><small>Mean +0.000</small><small>Peak 0.000</small></div></div><small>Updates 0 &nbsp; Reward +0.000 &nbsp; Loss 0.000</small></div>",
-      "css": ".ds-neural{background:#ffffff;color:#202020;padding:16px 28px;font:19px \"Segoe UI\",\"DejaVu Sans\",\"Liberation Sans\",Arial,sans-serif}.ds-neural small{display:block;color:#686868;font-size:12px;margin-top:8px}.ds-neural-body{display:flex;gap:20px;margin-top:12px}.ds-neural-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:1px;width:144px;height:144px;flex:none}.ds-neural-grid i{background:#eeeeee}.ds-neural-detail{flex:1;min-width:80px}.ds-neural-detail svg{display:block;width:100%;height:75px}.ds-neural-detail text{fill:#686868;font:10px \"Segoe UI\",Arial,sans-serif}"
+      "description": "Static all-zero manual example: six coincident neuron traces, three zero propagation RMS curves, 256 zero amplitude-map cells, and zero readout/training metrics. Live native hover reveals real neuron ID/value.",
+      "html": "<div class=\"ds-neural\"><h3>Fly neural activity</h3><small>MANUAL / inactive</small><small>256 neurons &nbsp; 7,305 links &nbsp; 20 inputs</small><p>6 neuron traces / auto scale</p><svg viewBox=\"0 0 360 90\" role=\"img\" aria-label=\"Static example: six neuron traces coincide at zero\"><path d=\"M55 8H360M55 45H360M55 82H360\" stroke=\"#d7d7d7\"/><path d=\"M55 45H360\" stroke=\"#006fa6\"/><text x=\"0\" y=\"15\">1</text><text x=\"0\" y=\"82\">-1</text></svg><div class=\"ds-neural-legends\"><span style=\"color:#005781\">N251 0</span><span style=\"color:#aa5075\">N252 0</span><span style=\"color:#1c695e\">N253 0</span><span style=\"color:#715790\">N254 0</span><span style=\"color:#8c6325\">N255 0</span><span style=\"color:#42566c\">N256 0</span></div><p>Propagation RMS / 3 rounds</p><svg viewBox=\"0 0 360 45\" role=\"img\" aria-label=\"Static example: three propagation RMS curves coincide at zero\"><path d=\"M55 4H360M55 43H360\" stroke=\"#d7d7d7\"/><path d=\"M55 43H360\" stroke=\"#006fa6\"/><text x=\"0\" y=\"12\">1</text><text x=\"0\" y=\"43\">0</text></svg><small>All 256 / map scale +/-1</small><div class=\"ds-neural-body\"><div class=\"ds-neural-grid\" role=\"img\" aria-label=\"Static example: all 256 neuron cells at zero\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class=\"ds-neural-detail\"><small>Mean 0</small><small>RMS 0</small><small>Peak 0</small><small>Steer 0</small><small>Pedal 0</small><small>Updates 0</small><small>Reward 0</small><small>Loss 0</small></div></div></div>",
+      "css": ".ds-neural{background:#ffffff;color:#202020;padding:12px 24px;font:14px \"Segoe UI\",\"DejaVu Sans\",\"Liberation Sans\",Arial,sans-serif}.ds-neural h3{font-size:21px;font-weight:600;margin:0 0 12px}.ds-neural small{display:block;color:#686868;font-size:12px;margin-top:6px}.ds-neural p{font-size:14px;margin:16px 0 8px}.ds-neural svg{display:block;width:100%}.ds-neural text{fill:#686868;font:12px \"Segoe UI\",Arial,sans-serif}.ds-neural-legends{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;margin-top:8px}.ds-neural-body{display:flex;gap:18px;margin-top:12px}.ds-neural-grid{display:grid;grid-template-columns:repeat(16,1fr);gap:1px;width:144px;height:144px;flex:none}.ds-neural-grid i{background:#eeeeee}.ds-neural-detail{flex:1;min-width:80px}.ds-neural-detail small{margin-top:0;margin-bottom:5px}"
     }
   ],
   "narrative": {
-    "overview": "This records the user-sketch dashboard extension in `src/flydriver/viewer.py`. It is a native desktop Python/Pygame application. White surfaces, gray road geometry, blue telemetry, and a blossom-pink vehicle make driving state clear against a quiet background.  The user's `docs/references/dashboard-sketch.png` governs the current composition at the existing GUI scale. `docs/references/display-layout.png` remains historical context. The approved light palette and portfolio-related Segoe UI regular/semibold typography remain in force. No new visual world or creative metaphor has been chosen.",
+    "overview": "Native Python/Pygame compact continuous-telemetry dashboard. The latest compact-display request governs a larger left driving stage, compact driving telemetry, and a dominant neural sidebar. White surfaces, gray track, blue telemetry, blossom-pink car, and Segoe UI regular/semibold remain in force. Nori informs information density and continuous charts only; earlier sketches are historical context.",
     "keyCharacteristics": [
-      "Larger driving stage and persistent telemetry sidebar.",
-      "Flat white surfaces with gray track, blue data marks, and a blossom-pink vehicle.",
-      "Portfolio-related Segoe UI regular text and semibold principal headings.",
-      "Numeric state, timing, and keyboard guidance available together.",
-      "Actual manual-driving telemetry and an explicitly inactive, zeroed manual neural panel.",
-      "All-neuron activity may be supplied by a validated external policy/training snapshot."
+      "Larger driving stage starts at the top edge, with persistent right telemetry.",
+      "Flat white surfaces, gray track, blue data, blossom-pink vehicle.",
+      "Compact Segoe UI hierarchy; neural heading starts at nominal y=365.",
+      "Six real continuous neuron traces and three optional propagation RMS curves with labeled automatic scales.",
+      "All 256 neurons in a continuous amplitude map with measured mean/RMS/peak and readout/training statistics.",
+      "Manual inactive zeros; opt-in untrained probe observes actual sensors without driving or training."
     ],
     "rules": [
       {
@@ -223,11 +303,12 @@
       }
     ],
     "dos": [
-      "Do preserve the user's dashboard sketch, larger-left simulation, and right-hand information composition.",
+      "Do follow the latest compact-display request, larger-left simulation, and dominant neural sidebar.",
       "Do use white surfaces, a gray track, blue telemetry, and a blossom-pink vehicle.",
       "Do use explicit Segoe UI regular and semibold faces on Windows.",
       "Do pair state colors with readable text and show measured simulation values.",
-      "Do check the authored car, terminal subtitle, and all-neuron panel at desktop, compact, and minimum window sizes."
+      "Do check the authored car, terminal subtitle, and all-neuron panel at desktop, compact, and minimum window sizes.",
+      "Do retain darker readable channel legends and labeled automatic amplitude scales."
     ],
     "donts": [
       "Don't present manual zero values or untrained controller diagnostics as learned driving or training success.",
