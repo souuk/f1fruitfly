@@ -30,5 +30,5 @@ def test_benchmark_rejects_invalid_arguments(capsys):
 
 def test_unimplemented_driving_commands_are_not_advertised():
     with pytest.raises(SystemExit) as exit_info:
-        main(["play"])
+        main(["train"])
     assert exit_info.value.code == 2

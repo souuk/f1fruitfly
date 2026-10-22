@@ -1,0 +1,375 @@
+"""Pygame manual-driving window: action on the left, actual telemetry on the right."""
+
+from __future__ import annotations
+
+import math
+from collections import deque
+from pathlib import Path
+
+import numpy as np
+import pygame
+
+from flydriver.environment import DrivingEnv
+from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES
+from flydriver.vehicle import ACTION_HZ, MAX_STEERING
+
+GROUND = (24, 39, 34)
+PANEL = (15, 25, 23)
+ROAD = (53, 61, 62)
+INK = (226, 234, 228)
+MUTED = (164, 186, 175)
+RULE = (52, 76, 64)
+MINT = (103, 224, 183)
+AMBER = (239, 195, 118)
+RED = (249, 134, 122)
+MIN_SIZE = (1000, 700)
+
+
+def format_time(seconds: float | None) -> str:
+    if seconds is None:
+        return "--:--.---"
+    milliseconds = max(0, round(seconds * 1000))
+    minutes, rest = divmod(milliseconds, 60_000)
+    return f"{minutes:02d}:{rest // 1000:02d}.{rest % 1000:03d}"
+
+
+class Controls:
+    def __init__(self):
+        self.held: set[int] = set()
+        self.paused = False
+        self.sensors = True
+        self.quit = False
+        self.reset = False
+
+    def handle(self, event) -> None:
+        if event.type == pygame.QUIT:
+            self.quit = True
+        elif event.type == pygame.WINDOWFOCUSLOST:
+            self.held.clear()
+            self.paused = True
+        elif event.type == pygame.KEYUP:
+            self.held.discard(event.key)
+        elif event.type == pygame.KEYDOWN:
+            self.held.add(event.key)
+            if getattr(event, "repeat", False):
+                return
+            if event.key == pygame.K_ESCAPE:
+                self.quit = True
+            elif event.key == pygame.K_p:
+                self.paused = not self.paused
+            elif event.key == pygame.K_v:
+                self.sensors = not self.sensors
+            elif event.key == pygame.K_r:
+                self.reset = True
+                self.held.clear()
+
+    def action(self) -> np.ndarray:
+        left = bool(self.held & {pygame.K_a, pygame.K_LEFT})
+        right = bool(self.held & {pygame.K_d, pygame.K_RIGHT})
+        brake = bool(self.held & {pygame.K_s, pygame.K_DOWN, pygame.K_SPACE})
+        throttle = bool(self.held & {pygame.K_w, pygame.K_UP})
+        return np.array([int(left) - int(right), -1 if brake else int(throttle)], dtype=np.float32)
+
+
+class RaceView:
+    def __init__(self, width: int = 1440, height: int = 900, *, headless: bool = False):
+        if width < MIN_SIZE[0] or height < MIN_SIZE[1]:
+            raise ValueError(f"Window must be at least {MIN_SIZE[0]} x {MIN_SIZE[1]}")
+        self.headless = headless
+        pygame.font.init()
+        if not headless:
+            pygame.display.init()
+            pygame.display.set_caption("F1 Fruit Fly — Shanghai manual drive")
+        self.fonts: dict = {}
+        self.history = deque(maxlen=360)
+        self.last_tick = -1
+        self.resize(width, height)
+
+    def resize(self, width: int, height: int) -> None:
+        self.width, self.height = max(width, MIN_SIZE[0]), max(height, MIN_SIZE[1])
+        self.scale = self.height / 900
+        self.sidebar = max(360, round(self.width / 3))
+        self.stage = self.width - self.sidebar
+        self.surface = (
+            pygame.Surface((self.width, self.height))
+            if self.headless
+            else pygame.display.set_mode((self.width, self.height), pygame.RESIZABLE)
+        )
+
+    def text(self, message, x, y, size=18, color=INK, *, bold=False):
+        key = max(12, round(size * self.scale)), bold
+        if key not in self.fonts:
+            self.fonts[key] = pygame.font.SysFont("Segoe UI,DejaVu Sans", key[0], bold=bold)
+        self.surface.blit(self.fonts[key].render(str(message), True, color), (round(x), round(y)))
+
+    def _scene(self, env, rect, *, overview=False, sensors=True):
+        track, car = env.track, env.car
+        old_clip = self.surface.get_clip()
+        self.surface.set_clip(rect)
+        pygame.draw.rect(self.surface, GROUND, rect)
+        if overview:
+            extent = np.ptp(track.center, axis=0) + track.width * 2
+            zoom = min((rect.width - 80) / extent[0], (rect.height - 32) / extent[1])
+            origin = (track.center.min(axis=0) + track.center.max(axis=0)) / 2
+        else:
+            span = 145 + car.speed * 1.5
+            zoom = min(rect.width / span, rect.height / (span * 0.60))
+            origin = car.position + np.array([math.cos(car.heading), math.sin(car.heading)]) * 28
+
+        def screen(points):
+            return (np.asarray(points) - origin) * [zoom, -zoom] + np.array(rect.center)
+
+        for index, ring in enumerate(track.rings):
+            polygon = screen(ring)
+            pygame.draw.polygon(self.surface, ROAD if index == 0 else GROUND, polygon)
+            pygame.draw.lines(self.surface, MUTED, True, polygon, max(1, round(0.6 * zoom)))
+        # Distance-spaced center markings and course arrows convey the driving direction.
+        if not overview:
+            distances = np.arange(0, track.length, 18.0)
+            points, headings = track.sample(distances)
+            for p, h in zip(points, headings, strict=True):
+                projected = screen(p)
+                if rect.collidepoint(projected):
+                    endpoint = p + np.array([math.cos(h), math.sin(h)]) * 5
+                    pygame.draw.line(self.surface, (122, 137, 129), projected, screen(endpoint), 1)
+        start, heading = track.sample(0.0)
+        forward = np.array([math.cos(heading), math.sin(heading)])
+        left = np.array([-forward[1], forward[0]])
+        for index in range(10):
+            p = start + left * (index / 10 - 0.5) * track.width
+            points = [
+                p,
+                p + left * track.width / 10,
+                p + left * track.width / 10 + forward * 2,
+                p + forward * 2,
+            ]
+            pygame.draw.polygon(self.surface, INK if index % 2 else PANEL, screen(points))
+        if overview:
+            for index, distance in enumerate((track.length / 3, 2 * track.length / 3), 1):
+                point = screen(track.sample(distance)[0])
+                pygame.draw.circle(self.surface, RULE, point, max(7, round(9 * self.scale)))
+                self.text(f"S{index}", point[0] + 12, point[1] - 9, 13, MUTED)
+            point = screen(car.position)
+            pygame.draw.circle(self.surface, PANEL, point, 7)
+            pygame.draw.circle(self.surface, MINT, point, 4)
+            point = screen(start)
+            self.text("START / FINISH", point[0] + 10, point[1] + 6, 12, MUTED)
+        else:
+            if sensors:
+                for angle, distance in zip(RAY_ANGLES, env.rays, strict=True):
+                    end = (
+                        car.position
+                        + np.array([math.cos(car.heading + angle), math.sin(car.heading + angle)])
+                        * distance
+                    )
+                    pygame.draw.line(
+                        self.surface, (71, 144, 121), screen(car.position), screen(end), 1
+                    )
+                    pygame.draw.circle(self.surface, MINT, screen(end), 3)
+            # Authored top-down car geometry, scaled in the same meters as collision checks.
+            forward = np.array([math.cos(car.heading), math.sin(car.heading)])
+            left = np.array([-forward[1], forward[0]])
+
+            def body(points, color):
+                world = (
+                    car.position
+                    + np.asarray(points)[:, :1] * forward
+                    + np.asarray(points)[:, 1:] * left
+                )
+                pygame.draw.polygon(self.surface, color, screen(world))
+
+            for axle in (-1.4, 1.4):
+                for side in (-0.9, 0.9):
+                    body(
+                        [
+                            (axle - 0.55, side - 0.22),
+                            (axle + 0.55, side - 0.22),
+                            (axle + 0.55, side + 0.22),
+                            (axle - 0.55, side + 0.22),
+                        ],
+                        PANEL,
+                    )
+            body(
+                [(-2.2, -0.55), (0.8, -0.5), (2.3, -0.2), (2.3, 0.2), (0.8, 0.5), (-2.2, 0.55)],
+                AMBER,
+            )
+            body([(1.7, -1), (1.95, -1), (1.95, 1), (1.7, 1)], INK)
+            body([(-1.9, -0.9), (-1.65, -0.9), (-1.65, 0.9), (-1.9, 0.9)], MINT)
+            pygame.draw.circle(self.surface, PANEL, screen(car.position), max(2, round(zoom * 0.3)))
+        self.surface.set_clip(old_clip)
+
+    def draw(self, env: DrivingEnv, *, paused=False, sensors=True, best_time=None):
+        if env.ticks < self.last_tick:
+            self.history.clear()
+        if env.ticks != self.last_tick:
+            self.history.append((env.car.speed * 3.6, env.car.steering / MAX_STEERING))
+            self.last_tick = env.ticks
+        self.surface.fill(PANEL)
+        scale = self.scale
+        stage = self.stage
+        self.text("Shanghai", 28, 22 * scale, 32, bold=True)
+        subtitle = "F1 FRUIT FLY  /  manual driving"
+        subtitle_color = MUTED
+        if env.done:
+            subtitle = (
+                "Valid lap — R to restart"
+                if env.tracker.complete
+                else f"{env.tracker.reason.replace('_', ' ').capitalize()} — R to reset"
+            )
+            subtitle_color = MINT if env.tracker.complete else RED
+        self.text(subtitle, 30, 65 * scale, 15, subtitle_color)
+        split = round(self.height * 0.69)
+        self._scene(
+            env,
+            pygame.Rect(0, round(100 * scale), stage, split - round(100 * scale)),
+            sensors=sensors,
+        )
+        self.text("Follow camera", 24, 114 * scale, 16, INK)
+        pygame.draw.line(self.surface, RULE, (0, split), (stage, split))
+        self._scene(
+            env,
+            pygame.Rect(
+                0, split + round(34 * scale), stage, self.height - split - round(34 * scale)
+            ),
+            overview=True,
+            sensors=False,
+        )
+        self.text("Circuit overview", 24, split + 9 * scale, 16)
+        self.text("5.451 km schematic  ·  26 m road", 24, self.height - 25 * scale, 13, MUTED)
+        pygame.draw.line(self.surface, RULE, (stage, 0), (stage, self.height))
+
+        x, right = stage + 28, self.width - 28
+        width = right - x
+        self.text("Driver telemetry", x, 26 * scale, 25, bold=True)
+        if paused:
+            status, color = "PAUSED  /  P to resume", AMBER
+        elif env.done:
+            status = (
+                "LAP COMPLETE  /  R to restart"
+                if env.tracker.complete
+                else "ATTEMPT ENDED  /  R to reset"
+            )
+            color = MINT if env.tracker.complete else RED
+        else:
+            status = "LAP RUNNING" if env.tracker.started else "READY  /  cross the start line"
+            color = MINT
+        self.text(status, x, 72 * scale, 15, color)
+        self.text(f"{env.car.speed * 3.6:03.0f}", x - 3, 102 * scale, 74, bold=True)
+        self.text("km/h", x + 155 * scale, 154 * scale, 18, MUTED)
+        self.text("CURRENT LAP", x, 207 * scale, 13, MUTED)
+        self.text(format_time(env.tracker.elapsed(env.simulation_time)), x, 229 * scale, 27)
+        self.text("BEST LAP", x + width * 0.56, 207 * scale, 13, MUTED)
+        self.text(format_time(best_time), x + width * 0.56, 229 * scale, 27)
+        pygame.draw.line(self.surface, RULE, (x, 283 * scale), (right, 283 * scale))
+        self.text("Lap progress", x, 305 * scale, 19)
+        self.text(f"{env.tracker.progress * 100:5.1f}%", right - 76 * scale, 305 * scale, 19, MINT)
+        for gate in range(CHECKPOINT_COUNT):
+            rect = pygame.Rect(
+                x + gate * width / CHECKPOINT_COUNT,
+                344 * scale,
+                max(2, width / CHECKPOINT_COUNT - 3),
+                17 * scale,
+            )
+            pygame.draw.rect(self.surface, MINT if gate < env.tracker.passed else RULE, rect)
+        self.text(f"{env.tracker.passed} / 32 checkpoints", x, 372 * scale, 14, MUTED)
+        self.text("Steering", x, 414 * scale, 16)
+        self.text("Throttle / brake", x, 462 * scale, 16)
+        for y, value, color in (
+            (444, env.car.steering / MAX_STEERING, MINT),
+            (492, env.action[1], MINT if env.action[1] >= 0 else RED),
+        ):
+            center = x + width / 2
+            pygame.draw.line(self.surface, RULE, (x, y * scale), (right, y * scale), 5)
+            pygame.draw.line(
+                self.surface, color, (center, y * scale), (center + value * width / 2, y * scale), 5
+            )
+            pygame.draw.line(
+                self.surface, MUTED, (center, (y - 5) * scale), (center, (y + 5) * scale)
+            )
+        self.text("Speed history", x, 530 * scale, 18)
+        chart = pygame.Rect(x, 567 * scale, width, 80 * scale)
+        pygame.draw.line(self.surface, RULE, chart.bottomleft, chart.bottomright)
+        if len(self.history) > 1:
+            speeds = np.array(self.history)[:, 0]
+            points = np.column_stack(
+                (
+                    np.linspace(chart.left, chart.right, len(speeds)),
+                    chart.bottom - np.clip(speeds / 310, 0, 1) * chart.height,
+                )
+            )
+            pygame.draw.lines(self.surface, MINT, False, points, 2)
+        self.text("0", chart.left, chart.bottom + 4, 12, MUTED)
+        self.text("310 km/h", chart.right - 69 * scale, chart.top - 18 * scale, 12, MUTED)
+        self.text("Road clearance", x, 682 * scale, 18)
+        bar_width = width / 9
+        for index, distance in enumerate(env.rays):
+            height = max(2, min(distance / 180, 1) * 65 * scale)
+            pygame.draw.rect(
+                self.surface,
+                MINT if distance > 10 else AMBER,
+                (x + index * bar_width + 3, 785 * scale - height, bar_width - 7, height),
+            )
+        for label, at in (("R 90°", x), ("FRONT", x + width * 0.43), ("L 90°", right - 42 * scale)):
+            self.text(label, at, 795 * scale, 12, MUTED)
+        self.text("WASD / arrows  drive     SPACE  brake", x, 838 * scale, 13)
+        self.text("R  reset    V  sensors    P  pause    ESC  quit", x, 862 * scale, 13, MUTED)
+
+    def pixels(self) -> np.ndarray:
+        return np.transpose(pygame.surfarray.array3d(self.surface), (1, 0, 2)).copy()
+
+    def present(self):
+        if not self.headless:
+            pygame.display.flip()
+
+    def close(self):
+        if not self.headless:
+            pygame.display.quit()
+
+
+def run_manual(
+    *, width=1440, height=900, headless=False, frames=None, screenshot: Path | None = None
+):
+    if frames is not None and frames < 1:
+        raise ValueError("Frame limit must be positive")
+    if headless and frames is None:
+        raise ValueError("Headless play requires --frames to bound the run")
+    env = DrivingEnv()
+    env.reset()
+    view = RaceView(width, height, headless=headless)
+    controls = Controls()
+    clock = pygame.time.Clock()
+    accumulator, rendered, best = 0.0, 0, None
+    try:
+        while not controls.quit and (frames is None or rendered < frames):
+            elapsed = 1 / 60 if headless else min(clock.tick(60) / 1000, 0.1)
+            if not headless:
+                for event in pygame.event.get():
+                    controls.handle(event)
+                    if event.type == pygame.VIDEORESIZE:
+                        view.resize(event.w, event.h)
+            if controls.reset:
+                env.reset()
+                controls.reset, controls.paused = False, False
+                accumulator = 0
+            if not controls.paused and not env.done:
+                accumulator += elapsed
+                while accumulator >= 1 / ACTION_HZ and not env.done:
+                    env.step(controls.action())
+                    accumulator -= 1 / ACTION_HZ
+                if env.tracker.complete:
+                    best = (
+                        min(best, env.tracker.lap_time)
+                        if best is not None
+                        else env.tracker.lap_time
+                    )
+            else:
+                accumulator = 0
+            view.draw(env, paused=controls.paused, sensors=controls.sensors, best_time=best)
+            view.present()
+            rendered += 1
+        if screenshot is not None:
+            screenshot.parent.mkdir(parents=True, exist_ok=True)
+            pygame.image.save(view.surface, screenshot)
+    finally:
+        view.close()
+        env.close()

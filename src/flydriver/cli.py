@@ -20,6 +20,12 @@ def main(argv: list[str] | None = None) -> int:
         "graph-info", help="Inspect the bundled graph without network access"
     )
     info.add_argument("--graph", type=Path)
+    play = subparsers.add_parser("play", help="Drive Shanghai with the keyboard")
+    play.add_argument("--width", type=int, default=1440)
+    play.add_argument("--height", type=int, default=900)
+    play.add_argument("--frames", type=int, help="Exit after a bounded number of rendered frames")
+    play.add_argument("--headless", action="store_true", help="Render offscreen; requires --frames")
+    play.add_argument("--screenshot", type=Path, help="Save the final rendered frame as a PNG")
     for name, help_text in (
         ("check-controller", "Run checkpoint-1 acceptance checks on synthetic sensor inputs"),
         ("benchmark", "Measure controller-only CPU inference and update throughput"),
@@ -34,6 +40,17 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     try:
+        if args.command == "play":
+            from flydriver.viewer import run_manual
+
+            run_manual(
+                width=args.width,
+                height=args.height,
+                headless=args.headless,
+                frames=args.frames,
+                screenshot=args.screenshot,
+            )
+            return 0
         if args.command == "prepare-data":
             from flydriver.prepare import prepare_data
 

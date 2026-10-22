@@ -17,8 +17,8 @@ Status: implementation in progress.
 - A lap starts on a forward start-line crossing and finishes after all ordered gates and the next
   forward start crossing. Whole-car boundary violations, wrong-direction crossings, skipped gates,
   and discontinuous movement invalidate attempts. Progress rewards use a high-water mark.
-- Keyboard controls: arrows/WASD, Space brake, R reset, S sensors when not using WASD braking
-  (use V as the unambiguous sensor toggle), P pause, Esc quit. Losing window focus pauses and clears
+- Keyboard controls: arrows/WASD, Space brake, R reset, V sensors, P pause, Esc quit.
+  Losing window focus pauses and clears
   held controls. Off-track/finish states wait for reset.
 - Keep the user's larger-left simulation / dark-right telemetry layout. Show a circuit overview
   plus a follow-camera driving view, live speed/inputs/rays, and timing. This is a functional
