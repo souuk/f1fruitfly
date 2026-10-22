@@ -62,6 +62,60 @@ def test_gradients_cross_graph_but_do_not_train_wiring(small_graph):
     torch.testing.assert_close(matrix, model.adjacency, rtol=0, atol=0)
 
 
+def test_positive_edge_gains_preserve_pattern_sign_and_normalization(small_graph, tmp_path):
+    model = FlyController(small_graph, learn_edge_gains=True)
+    original = model.adjacency.clone()
+    with torch.no_grad():
+        model.edge_log_gain.copy_(torch.linspace(-2, 2, len(model.edge_log_gain)))
+    effective = model.effective_adjacency()
+    assert torch.equal(effective != 0, original != 0)
+    assert torch.equal(effective.sign(), original.sign())
+    totals = effective.abs().sum(dim=1)
+    torch.testing.assert_close(totals[totals > 0], torch.ones_like(totals[totals > 0]))
+    inputs = torch.randn(8, 20)
+    actions = model(inputs)
+    actions.square().mean().backward()
+    assert model.edge_log_gain.grad is not None
+    assert torch.isfinite(model.edge_log_gain.grad).all()
+    assert model.edge_log_gain.grad.norm() > 0
+    torch.testing.assert_close(model.adjacency, original, rtol=0, atol=0)
+    path = tmp_path / "gains.pt"
+    model.save(path)
+    restored = FlyController.load(path, small_graph)
+    assert restored.connectivity_mode == "positive_edge_gains"
+    assert restored.graph_id == model.graph_id
+    torch.testing.assert_close(restored(inputs), actions, rtol=0, atol=0)
+
+
+def test_legacy_fixed_checkpoint_loads_without_connectivity_mode(small_graph, tmp_path):
+    model = FlyController(small_graph)
+    path = tmp_path / "legacy.pt"
+    model.save(path)
+    checkpoint = torch.load(path, weights_only=True)
+    del checkpoint["connectivity_mode"]
+    torch.save(checkpoint, path)
+    assert FlyController.load(path, small_graph).edge_log_gain is None
+
+
+@pytest.mark.parametrize("gains", [False, True])
+def test_nonlinear_readout_still_backpropagates_through_the_fly_graph(small_graph, tmp_path, gains):
+    model = FlyController(small_graph, learn_edge_gains=gains, readout_hidden=16)
+    observations = torch.randn(8, 20)
+    output = model(observations)
+    assert output.shape == (8, 2)
+    assert torch.isfinite(output).all() and (output.abs() <= 1).all()
+    output.square().mean().backward()
+    assert model.encoder.weight.grad.norm() > 0
+    assert model.readout[0].weight.grad.norm() > 0
+    if gains:
+        assert model.edge_log_gain.grad.norm() > 0
+    path = tmp_path / "nonlinear.pt"
+    model.save(path)
+    restored = FlyController.load(path, small_graph)
+    assert restored.readout_hidden == 16
+    torch.testing.assert_close(restored(observations), output, rtol=0, atol=0)
+
+
 def test_checkpoint_round_trip_and_graph_mismatch(small_graph, tmp_path):
     model = FlyController(small_graph)
     path = tmp_path / "controller.pt"

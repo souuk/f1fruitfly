@@ -1,0 +1,17 @@
+{
+  "action_steps": 451,
+  "lap_complete": false,
+  "lap_time_seconds": null,
+  "mean_speed_kmh": 199.88704521574238,
+  "peak_speed_kmh": 249.99999987504606,
+  "progress": 0.1510083731561665,
+  "route_distance_reached_m": 823.1466420742747,
+  "seconds_above_255_kmh": 0.0,
+  "seconds_within_245_to_255_kmh": 9.158333333333333,
+  "section_passed": false,
+  "section_survived": false,
+  "simulation_seconds": 15.025,
+  "start": {},
+  "termination_reason": "off_track",
+  "travel_distance_m": 834.5492114057162
+}

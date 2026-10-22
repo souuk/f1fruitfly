@@ -47,6 +47,29 @@ def main(argv: list[str] | None = None) -> int:
     collect.add_argument("--laps", type=int, default=3)
     collect.add_argument("--sections", type=int, default=64)
     collect.add_argument("--report", type=Path)
+    collect.add_argument(
+        "--rollout-checkpoint",
+        type=Path,
+        help="Label mixed-policy section rollouts with teacher actions",
+    )
+    collect.add_argument("--policy-probability", type=float, default=0.0)
+    collect.add_argument(
+        "--policy-laps",
+        type=int,
+        default=0,
+        help="Teacher-label independent policy starts, up to 200 seconds each",
+    )
+    collect.add_argument(
+        "--standing-starts",
+        action="store_true",
+        help="Include standing recovery starts around the circuit",
+    )
+    collect.add_argument(
+        "--target-speed-kmh",
+        type=float,
+        default=86.4,
+        help="Teacher cruise target; brakes for corners",
+    )
     train = subparsers.add_parser("train", help="Train the sensor-only imitation baseline")
     train.add_argument("--data", type=Path, required=True)
     train.add_argument("--output", type=Path, default=Path("artifacts/imitation.pt"))
@@ -55,7 +78,19 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--epochs", type=int, default=200)
     train.add_argument("--batch-size", type=int, default=512)
     train.add_argument("--learning-rate", type=float, default=0.003)
+    train.add_argument("--steering-weight", type=float, default=16.0)
+    train.add_argument(
+        "--readout-hidden", type=int, default=0, help="Optional nonlinear action readout width"
+    )
+    train.add_argument(
+        "--learn-edge-gains",
+        action="store_true",
+        help="Learn positive gains on existing fly connections; preserve signs and pattern",
+    )
     train.add_argument("--report", type=Path)
+    train.add_argument(
+        "--initialize-from", type=Path, help="Fine-tune a compatible driving checkpoint"
+    )
     evaluation = subparsers.add_parser(
         "evaluate", help="Evaluate unassisted laps or fixed sections"
     )
@@ -67,6 +102,9 @@ def main(argv: list[str] | None = None) -> int:
     evaluation.add_argument("--sections", action="store_true")
     evaluation.add_argument("--max-seconds", type=float, default=600)
     evaluation.add_argument("--report", type=Path)
+    evaluation.add_argument(
+        "--target-speed-kmh", type=float, help="Cruise target for --teacher only"
+    )
     watch = subparsers.add_parser("watch", help="Watch a trained sensor-only fly controller")
     watch.add_argument("--checkpoint", type=Path, default=DEFAULT_POLICY_PATH)
     watch.add_argument("--width", type=int, default=1440)
@@ -124,8 +162,19 @@ def main(argv: list[str] | None = None) -> int:
                 )
 
                 if args.command == "collect-demos":
+                    from flydriver.teacher import TeacherConfig
+
                     result = collect_demonstrations(
-                        args.output, graph, seed=args.seed, laps=args.laps, sections=args.sections
+                        args.output,
+                        graph,
+                        seed=args.seed,
+                        laps=args.laps,
+                        sections=args.sections,
+                        teacher_config=TeacherConfig(max_speed=args.target_speed_kmh / 3.6),
+                        rollout_checkpoint=args.rollout_checkpoint,
+                        policy_probability=args.policy_probability,
+                        standing_starts=args.standing_starts,
+                        policy_laps=args.policy_laps,
                     )
                 elif args.command == "train":
                     result = train_imitation(
@@ -136,8 +185,14 @@ def main(argv: list[str] | None = None) -> int:
                         epochs=args.epochs,
                         batch_size=args.batch_size,
                         learning_rate=args.learning_rate,
+                        initial_checkpoint=args.initialize_from,
+                        steering_weight=args.steering_weight,
+                        learn_edge_gains=args.learn_edge_gains,
+                        readout_hidden=args.readout_hidden,
                     )
                 else:
+                    from flydriver.teacher import TeacherConfig
+
                     result = evaluate(
                         graph,
                         args.checkpoint or DEFAULT_POLICY_PATH,
@@ -145,6 +200,9 @@ def main(argv: list[str] | None = None) -> int:
                         runs=args.runs,
                         sections=args.sections,
                         max_seconds=args.max_seconds,
+                        teacher_config=TeacherConfig(max_speed=args.target_speed_kmh / 3.6)
+                        if args.target_speed_kmh is not None
+                        else None,
                     )
                 if args.report:
                     write_report(args.report, result)

@@ -2,6 +2,10 @@
 
 Status: **complete** (2026-10-22). Checkpoint 4 has not started.
 
+This is the original baseline report. Its model is now retained as
+`src/flydriver/assets/imitation-baseline.pt`; the default viewer uses the later
+[faster learned controller](faster-driving.md).
+
 The scripted teacher completes ten of ten fixed full-lap starts. The sensor-only fly
 controller also completes ten of ten, with a median valid lap time of **265.246 simulated
 seconds**. This establishes the initial checkpoint for later PPO comparisons, rather than

@@ -8,6 +8,7 @@ from flydriver.controller import FlyController
 from flydriver.environment import DrivingEnv
 from flydriver.learning import (
     DATA_VERSION,
+    collect_demonstrations,
     evaluate,
     full_lap_starts,
     load_demonstrations,
@@ -114,6 +115,44 @@ def test_standing_still_cannot_pass_a_section():
     assert result["section_survived"]
     assert not result["section_passed"]
     assert result["route_distance_reached_m"] == 0
+    assert result["mean_speed_kmh"] == result["peak_speed_kmh"] == 0
+    assert result["seconds_within_245_to_255_kmh"] == 0
+
+
+def test_fine_tuning_preserves_initial_runtime_predictions(demonstrations, small_graph, tmp_path):
+    source = tmp_path / "source.pt"
+    controller = FlyController(small_graph)
+    controller.training_metadata["track_id"] = track_id(Track.shanghai())
+    controller.save(source)
+    result = train_imitation(
+        demonstrations, tmp_path / "tuned.pt", small_graph, epochs=1, initial_checkpoint=source
+    )
+    observations, actions, episodes, _ = load_demonstrations(demonstrations, small_graph)
+    selected = np.isin(episodes, result["validation_episode_ids"])
+    with torch.no_grad():
+        expected = (
+            (
+                controller(torch.from_numpy(observations[selected]))
+                - torch.from_numpy(actions[selected])
+            )
+            .square()
+            .mean()
+        )
+    assert result["initial_validation_mse"] == pytest.approx(float(expected), abs=1e-7)
+    assert result["initial_checkpoint_sha256"] is not None
+
+
+@pytest.mark.parametrize("probability", [-0.1, 1.1, float("nan"), 0.5])
+def test_invalid_mixed_rollouts_fail_before_collection(probability, small_graph, tmp_path):
+    with pytest.raises(ValueError, match="probability|checkpoint"):
+        collect_demonstrations(tmp_path / "data.npz", small_graph, policy_probability=probability)
+
+
+def test_high_speed_start_retains_the_sensor_contract():
+    env = DrivingEnv()
+    obs, _ = env.reset(options={"speed": 250 / 3.6})
+    assert env.observation_space.contains(obs)
+    assert env.car.speed * 3.6 == pytest.approx(250)
 
 
 def test_bundled_imitation_checkpoint_completes_a_valid_lap():
@@ -123,7 +162,9 @@ def test_bundled_imitation_checkpoint_completes_a_valid_lap():
     result = evaluate(load_graph(), DEFAULT_POLICY_PATH, runs=1)
     assert result["completion_rate"] == 1
     assert result["runs"][0]["progress"] == 1
-    assert 200 < result["valid_lap_times_seconds"][0] < 350
+    assert 100 < result["valid_lap_times_seconds"][0] < 200
+    assert result["peak_speed_kmh"] >= 245
+    assert result["mean_speed_kmh"] >= 120
 
 
 @pytest.mark.parametrize("payload", [{"metadata": "null"}, {"observations": np.zeros((2, 20))}])

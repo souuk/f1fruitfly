@@ -21,6 +21,10 @@ Progress: **checkpoints 1–3 complete**. See [connectivity/controller results](
 [Shanghai manual-driving results](docs/checkpoints/checkpoint-2.md), and
 [teacher/imitation results](docs/checkpoints/checkpoint-3.md). Checkpoint 4 has not started.
 
+The later [250 km/h driving update](docs/checkpoints/faster-driving.md) adds a faster imitation
+controller: 10/10 fixed laps, median 138.25 s, with positive gains on existing fly edges and a
+64-unit nonlinear readout. It preserves the original baseline for future RL comparisons.
+
 ### 1. Establish the project and real-connectivity pipeline
 
 **Deliver:** an installable Python package, reproducible data preparation, and a working neural controller on synthetic sensor inputs.

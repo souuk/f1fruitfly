@@ -2,8 +2,10 @@
 
 A Python driving simulation that connects real fruit-fly brain wiring to artificial car
 sensors and controls on a simplified Shanghai circuit. Drive manually or watch the bundled
-imitation-trained fly controller. It completed ten of ten fixed evaluation laps with a median
-time of 265.25 simulated seconds. Reinforcement learning comes next.
+imitation-trained fly controller. The faster model targets 250 km/h on suitable sections and
+brakes for corners. It completed ten of ten fixed evaluation laps with a median time of
+138.25 simulated seconds, averaging 141.18 km/h and reaching 252.64 km/h. Reinforcement
+learning comes next.
 
 ## Run it
 
@@ -27,20 +29,34 @@ Evaluate or train locally:
 uv run --no-sync python -m flydriver evaluate --report artifacts/evaluation.json
 uv run --no-sync python -m flydriver evaluate --sections --report artifacts/sections.json
 uv run --no-sync python -m flydriver evaluate --teacher --report artifacts/teacher.json
-uv run --no-sync python -m flydriver train --data data/demonstrations/checkpoint-3.npz --output artifacts/imitation.pt
+uv run --no-sync python -m flydriver train --data data/demonstrations/fast-250.npz --initialize-from data/checkpoints/fast-initializer.pt --epochs 250 --learning-rate 0.001 --output artifacts/imitation.pt
 uv run --no-sync python -m flydriver watch --checkpoint artifacts/imitation.pt
 ```
 
-The repository includes teacher demonstrations. To collect a fresh deterministic dataset, run
-`python -m flydriver collect-demos --output artifacts/demonstrations.npz`, then pass that file
-to `train --data`. Training defaults to 200 epochs, batch size 512, seed 7, and one CPU thread.
-It saves the checkpoint with the best held-out episode loss and a JSON training report.
+The repository includes the faster demonstrations and frozen training initializer. The command
+above reproduces the final fine-tuning stage. Training uses batch size 512, seed 7, and one CPU
+thread, saving the checkpoint with the best held-out episode loss and a JSON training report.
+The original slower model remains at `src/flydriver/assets/imitation-baseline.pt`.
+
+To regenerate the faster dataset:
+
+```powershell
+uv run --no-sync python -m flydriver collect-demos --target-speed-kmh 250 --sections 32 --standing-starts --policy-laps 8 --rollout-checkpoint data/checkpoints/fast-labeler.pt --policy-probability 1 --output artifacts/demonstrations.npz
+```
+
+Three full laps use the teacher. Section and policy attempts use the frozen labeler to visit
+imperfect driving states; their action targets always come from the teacher. Teacher access
+ends when collection finishes. The original conservative dataset remains under
+`data/demonstrations/checkpoint-3.npz`; `collect-demos` without speed options retains that
+teacher's 86.4 km/h cap. Training from scratch defaults to the original linear readout;
+`--learn-edge-gains` and `--readout-hidden 64` enable the faster model's additional capacity.
 This command performs imitation learning; resumable PPO training is a later checkpoint.
 
 Full-lap evaluation uses ten fixed starts with small position and heading variations. Section
 evaluation uses eight fixed 15-second approaches and reports survival separately from reaching
 75 m. Completion, distance, valid lap times, and failure reasons are recorded even when driving
-fails. See the [baseline measurements](docs/checkpoints/checkpoint-3.md) for limits and provenance.
+fails. See the [faster-driving measurements](docs/checkpoints/faster-driving.md) for limits and
+provenance, including why constant 250 km/h through the tight corners fails.
 
 | Key | Action |
 |---|---|
@@ -135,22 +151,26 @@ Each driving decision follows the same path:
 1. **Sense:** 17 road-edge rays span the forward semicircle at 11.25° intervals, up to 180 m.
    Forward speed, lateral speed, and yaw rate bring the input to 20 normalized values.
 2. **Encode:** a trainable linear layer maps those 20 inputs to 256 activities, bounded by `tanh`.
-3. **Propagate:** activity passes through the fixed fly graph three times, applying `tanh`
+3. **Propagate:** activity passes through the fly graph three times, applying `tanh`
    after each round. The matrix uses `A[postsynaptic, presynaptic]`; each row is divided by
-   its total absolute incoming strength. Connection directions, signs, and relative strengths
-   stay fixed while the input encoder and action readout learn.
-4. **Read out:** a trainable linear layer and `tanh` produce steering and a signed pedal command
+   its total absolute incoming strength. The faster model learns positive strength multipliers
+   on existing edges, then renormalizes incoming magnitudes. Neurons, edge pattern, directions,
+   and signs remain unchanged; the original model keeps strengths fixed.
+4. **Read out:** the faster model's trainable 64-unit nonlinear readout and `tanh` produce steering and a signed pedal command
    in `[-1, 1]`. Positive pedal values mean throttle; negative values mean braking.
 
-There are 5,890 trainable parameters in the encoder and readout. Neural state resets for every
+There are 29,259 trainable parameters in the faster model, including 7,305 edge gains. The
+original linear model has 5,890. Neural state resets for every
 observation: the three propagation rounds do not retain memory across driving decisions.
-Version-2 controller checkpoints record the graph identity and 17-ray sensor schema and reject
-incompatible graphs or older 12-input checkpoints.
+Version-2 checkpoints retain fixed wiring and a linear readout; version 3 adds positive edge
+gains, and version 4 records the optional nonlinear readout. All record the graph identity and
+17-ray sensor schema and reject incompatible graphs or older 12-input checkpoints.
 
-Imitation training updates only the encoder and readout. It holds out whole demonstration
+Imitation training holds out whole demonstration
 episodes, standardizes inputs using training episodes alone, and folds that transformation
-into the saved encoder. Runtime still takes the same 20 normalized sensor values. All 7,305
-fly connections retain their fixed magnitudes, signs, and directions. The checkpoint records
+into the saved encoder. Runtime still takes the same 20 normalized sensor values. Positive
+edge gains are bounded before incoming normalization; no edge can change sign or appear where
+the source graph has none. The checkpoint records
 training settings, dataset hash, and track identity; playback rejects a different track.
 
 The probe and learned-driver modes display measured neuron traces, activity across all 256

@@ -1,4 +1,4 @@
-"""A stateless, differentiable controller with fixed signed fly-connectome wiring."""
+"""A stateless controller preserving fly connectivity, with optional positive edge gains."""
 
 from __future__ import annotations
 
@@ -19,18 +19,46 @@ CHECKPOINT_VERSION = 2
 class FlyController(nn.Module):
     """Artificial sensors -> encoder -> three fly-graph rounds -> driving actions.
 
-    Graph edges and signs are fixed buffers, not trainable parameters. The graph
+    Graph edges and signs are fixed. Optional learned positive gains alter existing
+    strengths only, with incoming magnitudes renormalized after applying the gains. The graph
     has no persistent state: each decision starts with the current observation.
     This deliberately avoids needing a recurrent PPO rollout implementation.
     """
 
-    def __init__(self, graph: FlyGraph) -> None:
+    def __init__(
+        self, graph: FlyGraph, *, learn_edge_gains: bool = False, readout_hidden: int = 0
+    ) -> None:
         super().__init__()
         self.graph_id = graph.graph_id
         self.training_metadata: dict = {}
         self.encoder = nn.Linear(OBSERVATION_SIZE, graph.node_count)
-        self.readout = nn.Linear(graph.node_count, ACTION_SIZE)
+        if type(readout_hidden) is not int or not 0 <= readout_hidden <= 128:
+            raise ValueError("Controller readout architecture requires 0 to 128 hidden units")
+        self.readout_hidden = readout_hidden
+        self.readout = (
+            nn.Sequential(
+                nn.Linear(graph.node_count, readout_hidden),
+                nn.Tanh(),
+                nn.Linear(readout_hidden, ACTION_SIZE),
+            )
+            if readout_hidden
+            else nn.Linear(graph.node_count, ACTION_SIZE)
+        )
         self.register_buffer("adjacency", torch.from_numpy(graph.adjacency()))
+        self.connectivity_mode = "positive_edge_gains" if learn_edge_gains else "fixed"
+        rows, columns = self.adjacency.nonzero(as_tuple=True)
+        self.register_buffer("edge_rows", rows, persistent=False)
+        self.register_buffer("edge_columns", columns, persistent=False)
+        self.register_parameter(
+            "edge_log_gain", nn.Parameter(torch.zeros(len(rows))) if learn_edge_gains else None
+        )
+
+    def effective_adjacency(self) -> torch.Tensor:
+        if self.edge_log_gain is None:
+            return self.adjacency
+        matrix = self.adjacency.clone()
+        matrix[self.edge_rows, self.edge_columns] *= self.edge_log_gain.clamp(-2, 2).exp()
+        return matrix / matrix.abs().sum(dim=1, keepdim=True).clamp_min(1e-12)
 
     def _propagate(self, observations: torch.Tensor, *, capture: bool = False):
         if observations.ndim < 1 or observations.shape[-1] != OBSERVATION_SIZE:
@@ -38,9 +66,10 @@ class FlyController(nn.Module):
         if not torch.is_floating_point(observations) or not torch.isfinite(observations).all():
             raise ValueError("Observations must be finite floating-point values")
         activity = torch.tanh(self.encoder(observations))
+        adjacency = self.effective_adjacency()
         history = []
         for _ in range(PROPAGATION_STEPS):
-            activity = torch.tanh(nn.functional.linear(activity, self.adjacency))
+            activity = torch.tanh(nn.functional.linear(activity, adjacency))
             if capture:
                 history.append(activity)
         return activity, history
@@ -61,7 +90,11 @@ class FlyController(nn.Module):
         temporary = path.with_name(path.name + ".tmp")
         torch.save(
             {
-                "checkpoint_version": CHECKPOINT_VERSION,
+                "checkpoint_version": 4
+                if self.readout_hidden
+                else (3 if self.edge_log_gain is not None else CHECKPOINT_VERSION),
+                "connectivity_mode": self.connectivity_mode,
+                "readout_hidden": self.readout_hidden,
                 "graph_id": self.graph_id,
                 "observation_size": OBSERVATION_SIZE,
                 "observation_schema": OBSERVATION_SCHEMA,
@@ -79,8 +112,16 @@ class FlyController(nn.Module):
         checkpoint = torch.load(path, map_location="cpu", weights_only=True)
         if not isinstance(checkpoint, dict):
             raise ValueError("Controller checkpoint must contain a metadata and state dictionary")
+        mode = checkpoint.get("connectivity_mode", "fixed")
+        if mode not in ("fixed", "positive_edge_gains"):
+            raise ValueError("Unsupported controller connectivity mode")
+        hidden = checkpoint.get("readout_hidden", 0)
+        if type(hidden) is not int or not 0 <= hidden <= 128:
+            raise ValueError("Controller checkpoint has incompatible readout architecture")
         expected = {
-            "checkpoint_version": CHECKPOINT_VERSION,
+            "checkpoint_version": 4
+            if hidden
+            else (3 if mode == "positive_edge_gains" else CHECKPOINT_VERSION),
             "graph_id": graph.graph_id,
             "observation_size": OBSERVATION_SIZE,
             "observation_schema": OBSERVATION_SCHEMA,
@@ -91,7 +132,9 @@ class FlyController(nn.Module):
             raise ValueError(
                 "Controller checkpoint has incompatible graph or architecture metadata"
             )
-        controller = cls(graph)
+        controller = cls(
+            graph, learn_edge_gains=mode == "positive_edge_gains", readout_hidden=hidden
+        )
         state = checkpoint.get("state_dict")
         if not isinstance(state, dict):
             raise ValueError("Controller checkpoint requires a state dictionary")

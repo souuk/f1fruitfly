@@ -17,7 +17,7 @@ from flydriver.controller import FlyController
 from flydriver.environment import DrivingEnv
 from flydriver.graph import FlyGraph
 from flydriver.sensing import OBSERVATION_SCHEMA, OBSERVATION_SIZE
-from flydriver.teacher import TeacherDriver
+from flydriver.teacher import TeacherConfig, TeacherDriver
 from flydriver.track import Track
 from flydriver.vehicle import ACTION_HZ
 
@@ -67,10 +67,20 @@ def load_driving_controller(path: Path, graph: FlyGraph, track: Track) -> FlyCon
 def rollout(env: DrivingEnv, policy, start: dict, *, seconds: float | None = None) -> dict:
     observation, info = env.reset(options=start)
     distance = 0.0
+    speed_integral = 0.0
+    peak_speed = env.car.speed
+    cruise_seconds = 0.0
+    overspeed_seconds = 0.0
     steps = 0
     while not env.done and (seconds is None or steps < round(seconds * ACTION_HZ)):
         old_position = env.car.position
+        old_speed, old_time = env.car.speed, env.simulation_time
         observation, _, _, _, info = env.step(policy(observation))
+        elapsed = env.simulation_time - old_time
+        speed_integral += (old_speed + env.car.speed) * 0.5 * elapsed
+        peak_speed = max(peak_speed, env.car.speed)
+        cruise_seconds += elapsed if 245 <= env.car.speed * 3.6 <= 255 else 0
+        overspeed_seconds += elapsed if env.car.speed * 3.6 > 255 else 0
         distance += float(np.linalg.norm(env.car.position - old_position))
         steps += 1
     complete = bool(info["lap_complete"] and info["lap_valid"])
@@ -81,6 +91,12 @@ def rollout(env: DrivingEnv, policy, start: dict, *, seconds: float | None = Non
         "progress": info["progress"],
         "route_distance_reached_m": env.tracker.high_water * env.track.length,
         "travel_distance_m": distance,
+        "mean_speed_kmh": speed_integral / env.simulation_time * 3.6
+        if env.simulation_time
+        else 0.0,
+        "peak_speed_kmh": peak_speed * 3.6,
+        "seconds_within_245_to_255_kmh": cruise_seconds,
+        "seconds_above_255_kmh": overspeed_seconds,
         "simulation_seconds": info["simulation_time"],
         "termination_reason": info["termination_reason"]
         or ("lap_complete" if complete else "section_end"),
@@ -100,15 +116,18 @@ def evaluate(
     runs: int = 10,
     sections: bool = False,
     max_seconds: float = 600,
+    teacher_config: TeacherConfig | None = None,
 ) -> dict:
     torch.set_num_threads(1)
     env = DrivingEnv(max_seconds=max_seconds)
     if teacher:
-        driver = TeacherDriver(env.track)
+        driver = TeacherDriver(env.track, teacher_config)
 
         def policy(observation):
             return driver.action(env.car)
     else:
+        if teacher_config is not None:
+            raise ValueError("Teacher speed configuration cannot be applied to learned evaluation")
         if checkpoint is None:
             raise ValueError("Evaluation requires a checkpoint or --teacher")
         model = load_driving_controller(checkpoint, graph, env.track)
@@ -135,6 +154,7 @@ def evaluate(
     lap_times = [run["lap_time_seconds"] for run in results if run["lap_complete"]]
     return {
         "driver": "teacher" if teacher else "learned_sensor_only",
+        "teacher_config": asdict(driver.config) if teacher else None,
         "graph_id": graph.graph_id,
         "track_id": track_id(env.track),
         "observation_schema": OBSERVATION_SCHEMA,
@@ -152,6 +172,10 @@ def evaluate(
         "mean_route_distance_reached_m": float(
             np.mean([run["route_distance_reached_m"] for run in results])
         ),
+        "mean_speed_kmh": float(np.mean([run["mean_speed_kmh"] for run in results])),
+        "peak_speed_kmh": max(run["peak_speed_kmh"] for run in results),
+        "cruise_time_fraction": sum(run["seconds_within_245_to_255_kmh"] for run in results)
+        / sum(run["simulation_seconds"] for run in results),
         "valid_lap_times_seconds": lap_times,
         "median_valid_lap_time_seconds": float(np.median(lap_times)) if lap_times else None,
         "wall_seconds": time.perf_counter() - started,
@@ -159,13 +183,35 @@ def evaluate(
 
 
 def collect_demonstrations(
-    output: Path, graph: FlyGraph, *, seed: int = 7, laps: int = 3, sections: int = 64
+    output: Path,
+    graph: FlyGraph,
+    *,
+    seed: int = 7,
+    laps: int = 3,
+    sections: int = 64,
+    teacher_config: TeacherConfig | None = None,
+    rollout_checkpoint: Path | None = None,
+    policy_probability: float = 0.0,
+    standing_starts: bool = False,
+    policy_laps: int = 0,
 ) -> dict:
-    if laps < 1 or sections < 0:
+    if laps < 1 or sections < 0 or policy_laps < 0:
         raise ValueError("Collect at least one lap and a nonnegative number of sections")
+    if not np.isfinite(policy_probability) or not 0 <= policy_probability <= 1:
+        raise ValueError("Policy probability must be finite and in [0, 1]")
+    if policy_probability and rollout_checkpoint is None:
+        raise ValueError("Mixed demonstrations require a rollout checkpoint")
+    if policy_laps and rollout_checkpoint is None:
+        raise ValueError("Policy laps require a rollout checkpoint")
     rng = np.random.default_rng(seed)
     env = DrivingEnv()
-    teacher = TeacherDriver(env.track)
+    teacher = TeacherDriver(env.track, teacher_config)
+    torch.set_num_threads(1)
+    rollout_model = (
+        load_driving_controller(rollout_checkpoint, graph, env.track)
+        if rollout_checkpoint is not None
+        else None
+    )
     observations, actions, episodes, results = [], [], [], []
     starts = [
         {
@@ -183,17 +229,41 @@ def collect_demonstrations(
         }
         for index in range(sections)
     )
+    if teacher.config.max_speed > 24:
+        for index, start in enumerate(starts[laps:]):
+            route = start["start_gate"] * env.track.length / 32 - 8
+            start["speed"] = float(rng.uniform(0.5, 0.95) * teacher.target_speed(route, 0))
+            if standing_starts and (index + index // 32) % 2 == 0:
+                start["speed"] = 0.0
+    starts.extend(
+        {
+            "lateral_offset": float(rng.uniform(-1.5, 1.5)),
+            "heading_offset": float(rng.uniform(-0.05, 0.05)),
+        }
+        for _ in range(policy_laps)
+    )
     started = time.perf_counter()
     try:
         for episode, start in enumerate(starts):
             obs, info = env.reset(options=start)
-            limit = 18_000 if episode < laps else 15 * ACTION_HZ
+            policy_lap = episode >= laps + sections
+            limit = (
+                18_000 if episode < laps else (200 * ACTION_HZ if policy_lap else 15 * ACTION_HZ)
+            )
             for _ in range(limit):
                 action = teacher.action(env.car)
                 observations.append(obs)
                 actions.append(action)
                 episodes.append(episode)
-                obs, _, terminated, truncated, info = env.step(action)
+                executed = action
+                if (
+                    episode >= laps
+                    and rollout_model is not None
+                    and (policy_lap or rng.random() < policy_probability)
+                ):
+                    with torch.inference_mode():
+                        executed = rollout_model(torch.from_numpy(obs)).numpy()
+                obs, _, terminated, truncated, info = env.step(executed)
                 if terminated or truncated:
                     break
             results.append(
@@ -221,6 +291,12 @@ def collect_demonstrations(
         "observation_schema": OBSERVATION_SCHEMA,
         "seed": seed,
         "teacher_config": asdict(teacher.config),
+        "rollout_checkpoint_sha256": hashlib.sha256(rollout_checkpoint.read_bytes()).hexdigest()
+        if rollout_checkpoint is not None
+        else None,
+        "policy_probability_on_sections": policy_probability,
+        "standing_starts": standing_starts,
+        "policy_laps": policy_laps,
         "laps": laps,
         "sections": sections,
         "samples": len(observations),
@@ -292,9 +368,15 @@ def train_imitation(
     epochs: int = 200,
     batch_size: int = 512,
     learning_rate: float = 0.003,
+    initial_checkpoint: Path | None = None,
+    steering_weight: float = 16.0,
+    learn_edge_gains: bool = False,
+    readout_hidden: int = 0,
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
+    if not np.isfinite(steering_weight) or steering_weight <= 0:
+        raise ValueError("Steering loss weight must be finite and positive")
     if output.resolve() == data.resolve() or output.suffix.lower() == ".json":
         raise ValueError("Checkpoint output must differ from the input data and JSON report")
     torch.set_num_threads(1)
@@ -308,7 +390,32 @@ def train_imitation(
     mean = obs[~validation].mean(axis=0)
     scale = np.maximum(obs[~validation].std(axis=0), 0.02)
     x, y = torch.from_numpy((obs - mean) / scale), torch.from_numpy(targets)
-    model = FlyController(graph)
+    model = (
+        load_driving_controller(initial_checkpoint, graph, Track.shanghai())
+        if initial_checkpoint is not None
+        else FlyController(graph)
+    )
+    if (learn_edge_gains and model.edge_log_gain is None) or (
+        readout_hidden and readout_hidden != model.readout_hidden
+    ):
+        expanded = FlyController(
+            graph,
+            learn_edge_gains=learn_edge_gains or model.edge_log_gain is not None,
+            readout_hidden=readout_hidden or model.readout_hidden,
+        )
+        target_state = expanded.state_dict()
+        compatible = {
+            key: value
+            for key, value in model.state_dict().items()
+            if key in target_state and value.shape == target_state[key].shape
+        }
+        expanded.load_state_dict(compatible, strict=False)
+        model = expanded
+    if initial_checkpoint is not None:
+        # Convert the runtime encoder to the new dataset's standardized coordinates.
+        with torch.no_grad():
+            model.encoder.bias.add_(model.encoder.weight @ torch.from_numpy(mean))
+            model.encoder.weight.mul_(torch.from_numpy(scale))
     model.training_metadata = {
         "method": "behavior_cloning",
         "track_id": metadata["track_id"],
@@ -317,15 +424,22 @@ def train_imitation(
         "epochs": epochs,
         "batch_size": batch_size,
         "learning_rate": learning_rate,
+        "steering_loss_weight": steering_weight,
+        "connectivity_mode": model.connectivity_mode,
+        "readout_hidden": model.readout_hidden,
         "input_mean": mean.tolist(),
         "input_scale": scale.tolist(),
         "normalization_folded_into_encoder": True,
+        "initial_checkpoint_sha256": hashlib.sha256(initial_checkpoint.read_bytes()).hexdigest()
+        if initial_checkpoint is not None
+        else None,
+        "teacher_config": metadata.get("teacher_config"),
     }
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, epochs, eta_min=learning_rate / 10
     )
-    action_weights = torch.tensor([16.0, 1.0])
+    action_weights = torch.tensor([steering_weight, 1.0])
     best_loss, best_epoch, history = float("inf"), 0, []
     started = time.perf_counter()
     with torch.no_grad():
@@ -345,6 +459,9 @@ def train_imitation(
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
             optimizer.step()
+            if model.edge_log_gain is not None:
+                with torch.no_grad():
+                    model.edge_log_gain.clamp_(-2, 2)
             total += float(loss.detach()) * len(indices)
         model.eval()
         with torch.no_grad():
@@ -376,7 +493,9 @@ def train_imitation(
                 }
             )
     result = {
-        "method": "sensor_only_behavior_cloning_fixed_fly_graph",
+        "method": "sensor_only_behavior_cloning",
+        "connectivity_mode": model.connectivity_mode,
+        "readout_hidden": model.readout_hidden,
         "graph_id": graph.graph_id,
         "track_id": metadata["track_id"],
         "observation_schema": OBSERVATION_SCHEMA,
@@ -387,6 +506,8 @@ def train_imitation(
         "batch_size": batch_size,
         "learning_rate": learning_rate,
         "threads": 1,
+        "initial_checkpoint_sha256": model.training_metadata["initial_checkpoint_sha256"],
+        "teacher_config": metadata.get("teacher_config"),
         "action_loss_weights": action_weights.tolist(),
         "input_normalization": "training_episode_statistics_folded_into_encoder",
         "scheduler": "cosine_to_one_tenth_learning_rate",

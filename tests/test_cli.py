@@ -28,6 +28,11 @@ def test_benchmark_rejects_invalid_arguments(capsys):
     assert "must be positive" in capsys.readouterr().err
 
 
+def test_teacher_speed_cannot_override_learned_evaluation(capsys):
+    assert main(["evaluate", "--target-speed-kmh", "250"]) == 1
+    assert "cannot be applied to learned evaluation" in capsys.readouterr().err
+
+
 def test_training_requires_demonstrations():
     with pytest.raises(SystemExit) as exit_info:
         main(["train"])

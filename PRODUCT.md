@@ -55,8 +55,11 @@ as an option. Do not change published car dimensions or calibrated force limits 
 
 ## Evidence
 
-Checkpoint 3 adds a teacher dataset and an imitation-trained controller with unchanged fly
-wiring. The learned baseline completed 10/10 fixed full laps, median 265.25 simulated seconds;
-one isolated section start progressed slowly. This establishes a baseline on Shanghai, not
-general reliability on unseen tracks or starts. Display only actual simulation state and
-measured telemetry; playback is policy mode with zero training metrics.
+Checkpoint 3's original fixed-strength controller completed 10/10 fixed full laps, median
+265.25 simulated seconds. The later faster controller targets 250 km/h on suitable sections,
+slows for corners, and completes 10/10 fixed laps with a median 138.25 s, mean speed 141.18 km/h,
+and peak 252.64 km/h. It learns positive multipliers on existing connections and uses a 64-unit
+nonlinear readout; neuron identity, connection pattern, directions, signs, sensors, and physics
+stay unchanged. The original model remains available for comparisons. These are Shanghai
+regression results, not general reliability on unseen tracks or starts. Display actual
+simulation state and measured telemetry; playback is policy mode with zero training metrics.

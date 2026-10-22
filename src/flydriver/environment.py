@@ -70,7 +70,7 @@ class DrivingEnv(gym.Env):
             options.get("speed", 0.0),
         )
         if not np.isfinite([lateral, angle, speed]).all() or not (
-            abs(lateral) <= self.track.width / 4 and abs(angle) <= 0.3 and 0 <= speed <= 24
+            abs(lateral) <= self.track.width / 4 and abs(angle) <= 0.3 and 0 <= speed <= 250 / 3.6
         ):
             raise ValueError("Start conditions exceed safe finite perturbation bounds")
         position, heading = self.track.sample(start_gate * self.track.length / CHECKPOINT_COUNT - 8)
