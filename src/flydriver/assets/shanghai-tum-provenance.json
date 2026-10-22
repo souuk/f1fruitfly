@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/TUMFTM/racetrack-database",
+  "revision": "e59595d1f3573b30d1ded6a08984935b957688e0",
+  "source_files": {
+    "shanghai-tum.csv": "3bef7580e6ec9f8e2daac23445c4c81ae23e13aa6b92e4204281e143eabee277",
+    "shanghai-tum-raceline.csv": "db621f25b9eb3c444fa51be52cbf96cc7dc077932b32f25b424da0ff70ce7c04"
+  },
+  "centerline_points": 1090,
+  "raw_length_m": 5445.2489721562,
+  "runtime_length_m": 5451,
+  "position_scale": 1.001056155168149,
+  "source_widths_preserved_m": true,
+  "width_range_m": [
+    10.033,
+    17.816000000000003
+  ],
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "source_quality": "Smoothed OpenStreetMap GPS centerline; satellite-estimated widths; not surveyed or team telemetry",
+  "license": "LGPL-3.0; OpenStreetMap origin attribution/ODbL-1.0",
+  "runtime_network_access": false
+}

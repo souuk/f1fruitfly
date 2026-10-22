@@ -44,7 +44,9 @@ class LapTracker:
         for gate in np.flatnonzero(crossings):
             fraction = old_side[gate] / (old_side[gate] - new_side[gate])
             point = old + fraction * (new - old)
-            if abs(cross(tangents[gate], point - centers[gate])) > self.track.width / 2:
+            offset = cross(tangents[gate], point - centers[gate])
+            right, left = self.track.width_at(gate * self.track.length / CHECKPOINT_COUNT)
+            if not -right <= offset <= left:
                 continue
             if new_side[gate] < old_side[gate]:
                 self.invalidate("wrong_direction")

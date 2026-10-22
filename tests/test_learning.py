@@ -12,6 +12,7 @@ from flydriver.learning import (
     evaluate,
     full_lap_starts,
     load_demonstrations,
+    load_policy_and_track,
     rollout,
     track_id,
     train_imitation,
@@ -90,6 +91,9 @@ def test_learned_evaluation_never_calls_teacher(monkeypatch, tmp_path, small_gra
         raise AssertionError("Teacher accessed during learned evaluation")
 
     monkeypatch.setattr(TeacherDriver, "action", forbidden)
+    from flydriver.racing import RacingTeacher
+
+    monkeypatch.setattr(RacingTeacher, "action", forbidden)
     model = FlyController(small_graph)
     model.training_metadata["track_id"] = track_id(Track.shanghai())
     path = tmp_path / "policy.pt"
@@ -110,6 +114,41 @@ def test_evaluation_rejects_wrong_track(tmp_path, small_graph):
         evaluate(small_graph, path, runs=1)
 
 
+def test_known_legacy_policy_resolves_its_road_but_rejects_an_explicit_mismatch(
+    tmp_path, small_graph
+):
+    model = FlyController(small_graph)
+    model.training_metadata["track_id"] = track_id(Track.shanghai(legacy=True))
+    path = tmp_path / "legacy.pt"
+    model.save(path)
+    _, resolved = load_policy_and_track(path, small_graph)
+    assert not resolved.variable_widths
+    with pytest.raises(ValueError, match="track"):
+        load_policy_and_track(path, small_graph, Track.shanghai())
+
+
+def test_training_track_transfer_requires_an_explicit_option(demonstrations, tmp_path, small_graph):
+    model = FlyController(small_graph)
+    model.training_metadata["track_id"] = "different-training-track"
+    source = tmp_path / "source.pt"
+    model.save(source)
+    output = tmp_path / "transfer.pt"
+    with pytest.raises(ValueError, match="track"):
+        train_imitation(demonstrations, output, small_graph, epochs=1, initial_checkpoint=source)
+    result = train_imitation(
+        demonstrations,
+        output,
+        small_graph,
+        epochs=1,
+        initial_checkpoint=source,
+        allow_track_transfer=True,
+    )
+    restored = FlyController.load(output, small_graph)
+    assert result["initial_track_id"] == "different-training-track"
+    assert result["track_transfer_allowed"]
+    assert restored.training_metadata["track_id"] == track_id(Track.shanghai())
+
+
 def test_standing_still_cannot_pass_a_section():
     result = rollout(DrivingEnv(), lambda observation: [0, 0], {}, seconds=1)
     assert result["section_survived"]
@@ -119,13 +158,51 @@ def test_standing_still_cannot_pass_a_section():
     assert result["seconds_within_245_to_255_kmh"] == 0
 
 
-def test_fine_tuning_preserves_initial_runtime_predictions(demonstrations, small_graph, tmp_path):
+def test_driving_selection_keeps_completion_ahead_of_prediction_loss(
+    demonstrations, small_graph, tmp_path, monkeypatch
+):
+    from flydriver import learning
+
+    reports = iter(
+        [
+            {
+                "completion_rate": 1.0,
+                "median_valid_lap_time_seconds": 120.0,
+                "mean_route_distance_reached_m": 5451.0,
+            },
+            {
+                "completion_rate": 0.0,
+                "median_valid_lap_time_seconds": None,
+                "mean_route_distance_reached_m": 2000.0,
+            },
+        ]
+    )
+    monkeypatch.setattr(learning, "evaluate", lambda *args, **kwargs: next(reports))
+    output = tmp_path / "driving.pt"
+    result = train_imitation(
+        demonstrations, output, small_graph, epochs=2, driving_selection=True, evaluation_interval=1
+    )
+    assert result["selected_epoch"] == 1
+    assert result["selection_method"] == "development_laps"
+    assert FlyController.load(output, small_graph).training_metadata["selected_epoch"] == 1
+    assert len(result["driving_selection_history"]) == 2
+
+
+@pytest.mark.parametrize("widths", [(0, 0), (64, 128)])
+def test_fine_tuning_preserves_initial_runtime_predictions(
+    demonstrations, small_graph, tmp_path, widths
+):
     source = tmp_path / "source.pt"
-    controller = FlyController(small_graph)
+    controller = FlyController(small_graph, readout_hidden=widths[0])
     controller.training_metadata["track_id"] = track_id(Track.shanghai())
     controller.save(source)
     result = train_imitation(
-        demonstrations, tmp_path / "tuned.pt", small_graph, epochs=1, initial_checkpoint=source
+        demonstrations,
+        tmp_path / "tuned.pt",
+        small_graph,
+        epochs=1,
+        initial_checkpoint=source,
+        readout_hidden=widths[1],
     )
     observations, actions, episodes, _ = load_demonstrations(demonstrations, small_graph)
     selected = np.isin(episodes, result["validation_episode_ids"])
@@ -196,7 +273,7 @@ def test_fixed_evaluation_starts_and_perturbed_reset():
     [
         {"start_gate": -1},
         {"start_gate": True},
-        {"speed": 100},
+        {"speed": 110},
         {"heading_offset": np.nan},
         {"lateral_offset": 20},
         {"unknown": 1},

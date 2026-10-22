@@ -16,7 +16,7 @@ a funny, understandable demonstration, not a whole-brain research simulation.
 ## Confirmed constraints
 
 Local CPU-first execution; i5-12600KF, 32 GB RAM, RX 7600 XT. Use the existing Python stack.
-Preserve real fly wiring, a recognizable traced Shanghai layout, simplified 2D vehicle physics,
+Preserve real fly wiring, a recognizable Shanghai layout, simplified 2D vehicle physics,
 numerical sensors, keyboard driving, and later assisted RL. See PLAN.md for checkpoint gates.
 
 ## Display commitment
@@ -63,3 +63,12 @@ nonlinear readout; neuron identity, connection pattern, directions, signs, senso
 stay unchanged. The original model remains available for comparisons. These are Shanghai
 regression results, not general reliability on unseen tracks or starts. Display actual
 simulation state and measured telemetry; playback is policy mode with zero training metrics.
+
+The user subsequently replaced the cruise objective with fastest valid lap time and explicitly
+authorized correcting the diagram trace. Use the attributed TUM GPS/satellite centerline and
+asymmetric road widths by default, keeping the old road as `--legacy-track`. The racing teacher
+experiments with line shape, corner grip, braking and acceleration feasibility. Speed follows
+power, drag and available tire force; the old numerical speed clamp is removed. Frozen teacher
+plans feed new demonstrations. The fly's sensor-only outputs stay unfiltered; the teacher is
+absent from live learned driving. Historical schematic-track times are not corrected-track
+measurements or proof of a policy improvement across geometries.

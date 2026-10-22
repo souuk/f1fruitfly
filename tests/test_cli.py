@@ -39,6 +39,24 @@ def test_training_requires_demonstrations():
     assert exit_info.value.code == 2
 
 
+def test_default_teacher_uses_bundled_racing_plan(monkeypatch):
+    from flydriver import learning, racing
+
+    calls = []
+    monkeypatch.setattr(learning, "evaluate", lambda *args, **kwargs: calls.append(kwargs) or {})
+    assert main(["evaluate", "--teacher", "--runs", "1"]) == 0
+    assert calls[0]["teacher_plan"] == racing.DEFAULT_RACING_PLAN
+    assert calls[0]["teacher_config"] is None
+    assert main(["evaluate", "--teacher", "--target-speed-kmh", "250"]) == 0
+    assert calls[1]["teacher_plan"] is None
+    assert calls[1]["teacher_config"].max_speed == pytest.approx(250 / 3.6)
+
+
+def test_zero_cruise_target_is_rejected(capsys):
+    assert main(["collect-demos", "--target-speed-kmh", "0"]) == 1
+    assert "positive" in capsys.readouterr().err
+
+
 def test_watch_checkpoint_reaches_runner(monkeypatch, tmp_path):
     from flydriver import viewer
 

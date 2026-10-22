@@ -69,11 +69,13 @@ class DrivingEnv(gym.Env):
             options.get("heading_offset", 0.0),
             options.get("speed", 0.0),
         )
+        start_route = start_gate * self.track.length / CHECKPOINT_COUNT - 8
+        lateral_bound = min(self.track.width / 4, float(self.track.width_at(start_route).min()) - 2)
         if not np.isfinite([lateral, angle, speed]).all() or not (
-            abs(lateral) <= self.track.width / 4 and abs(angle) <= 0.3 and 0 <= speed <= 250 / 3.6
+            abs(lateral) <= lateral_bound and abs(angle) <= 0.3 and 0 <= speed <= MAX_SPEED
         ):
             raise ValueError("Start conditions exceed safe finite perturbation bounds")
-        position, heading = self.track.sample(start_gate * self.track.length / CHECKPOINT_COUNT - 8)
+        position, heading = self.track.sample(start_route)
         position = position + lateral * np.array([-np.sin(heading), np.cos(heading)])
         self.car = Car(float(position[0]), float(position[1]), float(heading + angle), float(speed))
         if not self.track.contains_car(self.car.corners()):

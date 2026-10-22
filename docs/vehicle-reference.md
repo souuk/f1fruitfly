@@ -24,7 +24,7 @@ length, power curve, drag/downforce map, or tire force map. Those values are est
 |---|---|---|
 | 0–100 km/h | 2.4–2.6 s | Generic F1 range, not an AMR24 measurement |
 | 0–200 km/h | 4.5–5.5 s | Generic F1 range, not an AMR24 measurement |
-| High-speed envelope | Up to 370 km/h | Upper normalization/safety bound; natural terminal speed comes from power versus drag |
+| High-speed envelope | Up to 370 km/h | Sensor normalization/reset reference; no hard speed clamp; terminal speed comes from power versus drag |
 | High-speed lateral load | Over 5 g around 260 km/h | Tune speed-dependent dry grip to this scale |
 | Strong braking | Around 5 g | Speed-dependent deceleration, with a 5.5 g ceiling |
 
@@ -63,8 +63,10 @@ the lateral budget; tight corners still require lower speed.
 
 Steering input remains normalized to the usable steering range at the current speed. A small
 damped slip term is retained. This is a bicycle model without a suspension, thermal tires, tire
-wear, a differential, fuel burn, an ERS energy budget, or a detailed powertrain. No real-world lap
-time comparison is valid on the schematic constant-width Shanghai track.
+wear, a differential, fuel burn, an ERS energy budget, or a detailed powertrain. Its lap times
+are not predictions for a matched real car. The current Shanghai geometry uses attributed TUM
+GPS/satellite data with asymmetric widths; the earlier schematic constant-width road is retained
+as `--legacy-track`. Neither road makes the simplified model a matched AMR24 digital twin.
 
 Manual keyboard driving applies progressive steering/braking and automatic trail-braking before
 commands reach this physical model. At full steering, a held brake key targets 55% brake input;

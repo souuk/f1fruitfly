@@ -1,4 +1,27 @@
-# Biological data and upstream model
+# Third-party data and upstream models
+
+## Shanghai geometry and reference racing line
+
+The bundled `shanghai-tum.csv` and `shanghai-tum-raceline.csv` are unmodified data files from
+[TUMFTM/racetrack-database](https://github.com/TUMFTM/racetrack-database), revision
+`e59595d1f3573b30d1ded6a08984935b957688e0`, maintained by Alexander Heilmeier and the Technical
+University of Munich, Institute of Automotive Technology. The satellite-width extraction was
+developed by Andressa de Paula Suiti. The upstream README is preserved under
+`docs/references/tum-racetrack-README.md`. Source data and its reference race line have varying
+accuracy and are not a survey or team telemetry.
+
+Upstream declares GNU LGPL version 3. The LGPL-3.0 and GPL-3.0 texts ship in
+`flydriver/assets/licenses/`. The centerline originates from © OpenStreetMap contributors,
+available under the [Open Database License](https://www.openstreetmap.org/copyright); the
+ODbL-1.0 text is included in the same directory. Data remains separately licensed from the
+project's Python code. Source CSV files and their modifications must retain applicable notices.
+
+At runtime the centerline is translated and uniformly scaled by about 1.001056 to the official
+5451 m distance. Source right/left widths remain in meters. The teacher projects the reference
+race line into those road coordinates, adds clearance, and measures subsequent line/speed
+experiments. The distributed raw source CSV files are unchanged.
+
+## Biological data and upstream model
 
 Connectivity and neuron identities are taken from the public FlyWire version 783 files
 distributed with Philip Shiu and Nico Spiller's Drosophila brain model:

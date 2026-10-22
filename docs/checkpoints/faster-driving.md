@@ -1,6 +1,9 @@
 # Faster driving: 250 km/h cruise target
 
 Status: **complete**. The default `watch` model is now the faster learned controller.
+Historical note: the later minimum-lap-time update changes the default track and model.
+These measurements use the original schematic road; reproduce it with `--legacy-track` and
+`src/flydriver/assets/imitation-250.pt`. They are not corrected-track results.
 This extends imitation learning; resumable PPO in checkpoint 4 has not started.
 
 ## Result

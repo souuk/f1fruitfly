@@ -20,7 +20,7 @@ MASS = 798.0  # Published including driver, excluding fuel; fixed low-fuel refer
 CAR_WIDTH = 2.0  # Published overall width.
 WHEELBASE = 3.6  # Published maximum, chosen for this reference model.
 CAR_LENGTH = 5.6  # Estimated collision envelope; no exact AMR24 length is published.
-MAX_SPEED = 370 / 3.6  # Numerical bound, not a claimed AMR24 terminal speed.
+MAX_SPEED = 370 / 3.6  # Sensor normalization / reset reference, not a speed limiter.
 MAX_LATERAL_SPEED = 12.0
 MAX_YAW_RATE = 3.0
 # Estimated dry-slick/aero parameters, not team telemetry or confidential coefficients.
@@ -52,6 +52,20 @@ def road_load(speed: float) -> float:
 def drive_force(speed: float) -> float:
     """Effective wheel power with a launch/rear-traction limit; no discrete gear simulation."""
     return min(WHEEL_POWER / max(speed, 1.0), MASS * DRIVEN_GRIP_FRACTION * available_grip(speed))
+
+
+def terminal_speed() -> float:
+    """Steady full-throttle speed from available power versus road load."""
+    lower, upper = 1.0, 2.0
+    while drive_force(upper) > road_load(upper):
+        upper *= 2
+    for _ in range(60):
+        middle = (lower + upper) / 2
+        if drive_force(middle) > road_load(middle):
+            lower = middle
+        else:
+            upper = middle
+    return (lower + upper) / 2
 
 
 def steering_limit(speed: float) -> float:
@@ -95,7 +109,7 @@ class Car:
         brake_limit = min(0.95 * MASS * grip, MAX_BRAKING_G * GRAVITY * MASS - load)
         brake = max(brake_limit, 0) * max(-longitudinal, 0)
         previous_speed = self.speed
-        self.speed = float(np.clip(self.speed + (drive - brake - load) / MASS * DT, 0, MAX_SPEED))
+        self.speed = max(0.0, self.speed + (drive - brake - load) / MASS * DT)
         self.acceleration = (self.speed - previous_speed) / DT
         target = float(action[0]) * steering_limit(self.speed)
         self.steering += float(

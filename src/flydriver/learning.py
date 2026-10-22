@@ -25,7 +25,7 @@ DATA_VERSION = 1
 
 
 def track_id(track: Track) -> str:
-    return hashlib.sha256(track.center.tobytes() + np.float64(track.width).tobytes()).hexdigest()
+    return hashlib.sha256(track.identity_bytes()).hexdigest()
 
 
 def write_report(path: Path, result: dict) -> None:
@@ -62,6 +62,16 @@ def load_driving_controller(path: Path, graph: FlyGraph, track: Track) -> FlyCon
     if model.training_metadata.get("track_id") != track_id(track):
         raise ValueError("Driving checkpoint requires matching training track metadata")
     return model
+
+
+def load_policy_and_track(path: Path, graph: FlyGraph, track: Track | None = None):
+    """Resolve a known bundled road from model identity, or enforce an explicit road."""
+    model = FlyController.load(path, graph).eval()
+    candidates = [track] if track is not None else [Track.shanghai(), Track.shanghai(legacy=True)]
+    for candidate in candidates:
+        if model.training_metadata.get("track_id") == track_id(candidate):
+            return model, candidate
+    raise ValueError("Driving checkpoint requires matching training track metadata")
 
 
 def rollout(env: DrivingEnv, policy, start: dict, *, seconds: float | None = None) -> dict:
@@ -117,20 +127,30 @@ def evaluate(
     sections: bool = False,
     max_seconds: float = 600,
     teacher_config: TeacherConfig | None = None,
+    teacher_plan: Path | None = None,
+    track: Track | None = None,
 ) -> dict:
+    if teacher_plan is not None and (not teacher or teacher_config is not None):
+        raise ValueError("A racing teacher plan requires --teacher and no cruise-speed override")
     torch.set_num_threads(1)
-    env = DrivingEnv(max_seconds=max_seconds)
-    if teacher:
-        driver = TeacherDriver(env.track, teacher_config)
-
-        def policy(observation):
-            return driver.action(env.car)
-    else:
+    if not teacher:
         if teacher_config is not None:
             raise ValueError("Teacher speed configuration cannot be applied to learned evaluation")
         if checkpoint is None:
             raise ValueError("Evaluation requires a checkpoint or --teacher")
-        model = load_driving_controller(checkpoint, graph, env.track)
+        model, track = load_policy_and_track(checkpoint, graph, track)
+    env = DrivingEnv(track=track, max_seconds=max_seconds)
+    if teacher:
+        if teacher_plan is None:
+            driver = TeacherDriver(env.track, teacher_config)
+        else:
+            from flydriver.racing import RacingTeacher
+
+            driver = RacingTeacher.load(teacher_plan, env.track)
+
+        def policy(observation):
+            return driver.action(env.car)
+    else:
 
         @torch.inference_mode()
         def policy(observation):
@@ -155,6 +175,9 @@ def evaluate(
     return {
         "driver": "teacher" if teacher else "learned_sensor_only",
         "teacher_config": asdict(driver.config) if teacher else None,
+        "teacher_plan_sha256": hashlib.sha256(teacher_plan.read_bytes()).hexdigest()
+        if teacher_plan is not None
+        else None,
         "graph_id": graph.graph_id,
         "track_id": track_id(env.track),
         "observation_schema": OBSERVATION_SCHEMA,
@@ -194,7 +217,11 @@ def collect_demonstrations(
     policy_probability: float = 0.0,
     standing_starts: bool = False,
     policy_laps: int = 0,
+    teacher_plan: Path | None = None,
+    track: Track | None = None,
 ) -> dict:
+    if teacher_plan is not None and teacher_config is not None:
+        raise ValueError("Choose a racing teacher plan or a cruise teacher configuration")
     if laps < 1 or sections < 0 or policy_laps < 0:
         raise ValueError("Collect at least one lap and a nonnegative number of sections")
     if not np.isfinite(policy_probability) or not 0 <= policy_probability <= 1:
@@ -204,8 +231,13 @@ def collect_demonstrations(
     if policy_laps and rollout_checkpoint is None:
         raise ValueError("Policy laps require a rollout checkpoint")
     rng = np.random.default_rng(seed)
-    env = DrivingEnv()
-    teacher = TeacherDriver(env.track, teacher_config)
+    env = DrivingEnv(track=track)
+    if teacher_plan is None:
+        teacher = TeacherDriver(env.track, teacher_config)
+    else:
+        from flydriver.racing import RacingTeacher
+
+        teacher = RacingTeacher.load(teacher_plan, env.track)
     torch.set_num_threads(1)
     rollout_model = (
         load_driving_controller(rollout_checkpoint, graph, env.track)
@@ -229,7 +261,7 @@ def collect_demonstrations(
         }
         for index in range(sections)
     )
-    if teacher.config.max_speed > 24:
+    if teacher_plan is not None or teacher.config.max_speed > 24:
         for index, start in enumerate(starts[laps:]):
             route = start["start_gate"] * env.track.length / 32 - 8
             start["speed"] = float(rng.uniform(0.5, 0.95) * teacher.target_speed(route, 0))
@@ -242,6 +274,11 @@ def collect_demonstrations(
         }
         for _ in range(policy_laps)
     )
+    if env.track.variable_widths:
+        for start in starts:
+            route = start.get("start_gate", 0) * env.track.length / 32 - 8
+            bound = min(env.track.width / 4, float(env.track.width_at(route).min()) - 2.2)
+            start["lateral_offset"] = float(np.clip(start["lateral_offset"], -bound, bound))
     started = time.perf_counter()
     try:
         for episode, start in enumerate(starts):
@@ -291,6 +328,9 @@ def collect_demonstrations(
         "observation_schema": OBSERVATION_SCHEMA,
         "seed": seed,
         "teacher_config": asdict(teacher.config),
+        "teacher_plan_sha256": hashlib.sha256(teacher_plan.read_bytes()).hexdigest()
+        if teacher_plan is not None
+        else None,
         "rollout_checkpoint_sha256": hashlib.sha256(rollout_checkpoint.read_bytes()).hexdigest()
         if rollout_checkpoint is not None
         else None,
@@ -315,7 +355,7 @@ def collect_demonstrations(
     return metadata
 
 
-def load_demonstrations(path: Path, graph: FlyGraph):
+def load_demonstrations(path: Path, graph: FlyGraph, track: Track | None = None):
     try:
         with np.load(path, allow_pickle=False) as data:
             metadata = json.loads(str(data["metadata"].item()))
@@ -331,7 +371,7 @@ def load_demonstrations(path: Path, graph: FlyGraph):
     expected = {
         "data_version": DATA_VERSION,
         "graph_id": graph.graph_id,
-        "track_id": track_id(Track.shanghai()),
+        "track_id": track_id(track or Track.shanghai()),
         "observation_schema": OBSERVATION_SCHEMA,
     }
     if any(metadata.get(key) != value for key, value in expected.items()):
@@ -372,17 +412,24 @@ def train_imitation(
     steering_weight: float = 16.0,
     learn_edge_gains: bool = False,
     readout_hidden: int = 0,
+    track: Track | None = None,
+    allow_track_transfer: bool = False,
+    driving_selection: bool = False,
+    evaluation_interval: int = 50,
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
     if not np.isfinite(steering_weight) or steering_weight <= 0:
         raise ValueError("Steering loss weight must be finite and positive")
+    if type(evaluation_interval) is not int or evaluation_interval < 1:
+        raise ValueError("Driving evaluation interval must be a positive integer")
     if output.resolve() == data.resolve() or output.suffix.lower() == ".json":
         raise ValueError("Checkpoint output must differ from the input data and JSON report")
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    obs, targets, episode_ids, metadata = load_demonstrations(data, graph)
+    track = track or Track.shanghai()
+    obs, targets, episode_ids, metadata = load_demonstrations(data, graph, track)
     ids = rng.permutation(np.unique(episode_ids))
     validation_ids = ids[: max(1, len(ids) // 5)]
     validation = np.isin(episode_ids, validation_ids)
@@ -391,10 +438,15 @@ def train_imitation(
     scale = np.maximum(obs[~validation].std(axis=0), 0.02)
     x, y = torch.from_numpy((obs - mean) / scale), torch.from_numpy(targets)
     model = (
-        load_driving_controller(initial_checkpoint, graph, Track.shanghai())
+        (
+            FlyController.load(initial_checkpoint, graph)
+            if allow_track_transfer
+            else load_driving_controller(initial_checkpoint, graph, track)
+        )
         if initial_checkpoint is not None
         else FlyController(graph)
     )
+    initial_track_id = model.training_metadata.get("track_id")
     if (learn_edge_gains and model.edge_log_gain is None) or (
         readout_hidden and readout_hidden != model.readout_hidden
     ):
@@ -410,6 +462,16 @@ def train_imitation(
             if key in target_state and value.shape == target_state[key].shape
         }
         expanded.load_state_dict(compatible, strict=False)
+        if model.readout_hidden and expanded.readout_hidden > model.readout_hidden:
+            # Add readout capacity without destroying the current policy. New
+            # hidden units start with zero contribution to the action logits.
+            with torch.no_grad():
+                count = model.readout_hidden
+                expanded.readout[0].weight[:count].copy_(model.readout[0].weight)
+                expanded.readout[0].bias[:count].copy_(model.readout[0].bias)
+                expanded.readout[2].weight.zero_()
+                expanded.readout[2].weight[:, :count].copy_(model.readout[2].weight)
+                expanded.readout[2].bias.copy_(model.readout[2].bias)
         model = expanded
     if initial_checkpoint is not None:
         # Convert the runtime encoder to the new dataset's standardized coordinates.
@@ -434,6 +496,10 @@ def train_imitation(
         if initial_checkpoint is not None
         else None,
         "teacher_config": metadata.get("teacher_config"),
+        "teacher_plan_sha256": metadata.get("teacher_plan_sha256"),
+        "initial_track_id": initial_track_id,
+        "track_transfer_allowed": allow_track_transfer,
+        "selection_method": "development_laps" if driving_selection else "held_out_episode_loss",
     }
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -441,6 +507,18 @@ def train_imitation(
     )
     action_weights = torch.tensor([steering_weight, 1.0])
     best_loss, best_epoch, history = float("inf"), 0, []
+    selected_epoch, selected_loss = 0, float("inf")
+    best_driving_score = (-1.0, 0.0)
+    selection_history = []
+
+    def save_runtime_policy(path, epoch):
+        model.training_metadata["selected_epoch"] = epoch
+        saved = deepcopy(model)
+        with torch.no_grad():
+            saved.encoder.weight.div_(torch.from_numpy(scale))
+            saved.encoder.bias.sub_(saved.encoder.weight @ torch.from_numpy(mean))
+        saved.save(path)
+
     started = time.perf_counter()
     with torch.no_grad():
         initial_errors = (model(x[validation]) - y[validation]).square().mean(dim=0)
@@ -469,14 +547,39 @@ def train_imitation(
             validation_loss = float((errors * action_weights).mean())
         if validation_loss < best_loss:
             best_loss, best_epoch = validation_loss, epoch
-            model.training_metadata["selected_epoch"] = epoch
-            # Fold training-set standardization into the existing linear encoder.
-            # Saved policies consume the original 20 observations, with no new runtime inputs.
-            saved = deepcopy(model)
-            with torch.no_grad():
-                saved.encoder.weight.div_(torch.from_numpy(scale))
-                saved.encoder.bias.sub_(saved.encoder.weight @ torch.from_numpy(mean))
-            saved.save(output)
+            if not driving_selection:
+                selected_epoch, selected_loss = epoch, validation_loss
+                save_runtime_policy(output, epoch)
+        if driving_selection and (
+            epoch == 1 or epoch % evaluation_interval == 0 or epoch == epochs
+        ):
+            candidate_path = output.with_name(output.name + ".evaluation.pt")
+            save_runtime_policy(candidate_path, epoch)
+            driving = evaluate(graph, candidate_path, runs=3, max_seconds=200, track=track)
+            score = (
+                driving["completion_rate"],
+                -driving["median_valid_lap_time_seconds"]
+                if driving["completion_rate"]
+                else driving["mean_route_distance_reached_m"],
+            )
+            selection_history.append(
+                {
+                    "epoch": epoch,
+                    "score": list(score),
+                    "validation_weighted_mse": validation_loss,
+                    "evaluation": driving,
+                }
+            )
+            if score > best_driving_score:
+                best_driving_score = score
+                selected_epoch, selected_loss = epoch, validation_loss
+                save_runtime_policy(output, epoch)
+            candidate_path.unlink(missing_ok=True)
+            print(
+                f"Driving selection epoch {epoch}: score={score}, selected={selected_epoch}",
+                file=sys.stderr,
+                flush=True,
+            )
         scheduler.step()
         if epoch == 1 or epoch % 10 == 0 or epoch == epochs:
             print(
@@ -507,7 +610,10 @@ def train_imitation(
         "learning_rate": learning_rate,
         "threads": 1,
         "initial_checkpoint_sha256": model.training_metadata["initial_checkpoint_sha256"],
+        "initial_track_id": initial_track_id,
+        "track_transfer_allowed": allow_track_transfer,
         "teacher_config": metadata.get("teacher_config"),
+        "teacher_plan_sha256": metadata.get("teacher_plan_sha256"),
         "action_loss_weights": action_weights.tolist(),
         "input_normalization": "training_episode_statistics_folded_into_encoder",
         "scheduler": "cosine_to_one_tenth_learning_rate",
@@ -518,6 +624,10 @@ def train_imitation(
         "initial_validation_weighted_mse": initial_weighted_loss,
         "best_validation_weighted_mse": best_loss,
         "best_epoch": best_epoch,
+        "selected_epoch": selected_epoch,
+        "selected_validation_weighted_mse": selected_loss,
+        "selection_method": "development_laps" if driving_selection else "held_out_episode_loss",
+        "driving_selection_history": selection_history,
         "history": history,
         "wall_seconds": time.perf_counter() - started,
     }

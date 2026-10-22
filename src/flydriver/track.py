@@ -39,7 +39,14 @@ def smooth_closed(points: np.ndarray, samples: int = 24) -> np.ndarray:
 
 
 class Track:
-    def __init__(self, center: np.ndarray, width: float = 26.0, name: str = "Shanghai"):
+    def __init__(
+        self,
+        center: np.ndarray,
+        width: float = 26.0,
+        name: str = "Shanghai",
+        *,
+        half_widths: np.ndarray | None = None,
+    ):
         center = np.asarray(center, dtype=np.float64)
         if center.ndim != 2 or center.shape[1] != 2 or len(center) < 4:
             raise ValueError("A closed track needs at least four two-dimensional points")
@@ -48,6 +55,20 @@ class Track:
                 "Track coordinates must be finite and road width must exceed car length"
             )
         self.name, self.width, self.center = name, float(width), center
+        self.variable_widths = half_widths is not None
+        self.half_widths = (
+            np.full((len(center), 2), width / 2)
+            if half_widths is None
+            else np.asarray(half_widths, dtype=np.float64).copy()
+        )
+        if (
+            self.half_widths.shape != (len(center), 2)
+            or not np.isfinite(self.half_widths).all()
+            or (self.half_widths <= 2.4).any()
+        ):
+            raise ValueError("Track needs finite right/left half widths greater than 2.4 m")
+        if self.variable_widths:
+            self.width = float(self.half_widths.sum(axis=1).max())
         self.delta = np.roll(center, -1, axis=0) - center
         self.segment_length = np.linalg.norm(self.delta, axis=1)
         if (self.segment_length < 1e-6).any():
@@ -58,10 +79,17 @@ class Track:
         vertex_tangent = self.tangent + np.roll(self.tangent, 1, axis=0)
         vertex_tangent /= np.linalg.norm(vertex_tangent, axis=1)[:, None]
         normals = np.column_stack((-vertex_tangent[:, 1], vertex_tangent[:, 0]))
-        self.left = center + normals * width / 2
-        self.right = center - normals * width / 2
+        self.left = center + normals * self.half_widths[:, 1, None]
+        self.right = center - normals * self.half_widths[:, 0, None]
         # A buffered corridor resolves overlapping offsets at the diagram's tight hairpins.
-        self.road = LineString(np.vstack((center, center[0]))).buffer(width / 2, quad_segs=16)
+        if self.variable_widths:
+            left, right = Polygon(self.left), Polygon(self.right)
+            outer, inner = (
+                (self.left, self.right) if left.area > right.area else (self.right, self.left)
+            )
+            self.road = Polygon(outer, [inner])
+        else:
+            self.road = LineString(np.vstack((center, center[0]))).buffer(width / 2, quad_segs=16)
         if self.road.geom_type != "Polygon" or not self.road.is_valid:
             raise ValueError("Track does not produce a valid connected road polygon")
         shapely.prepare(self.road)
@@ -83,7 +111,16 @@ class Track:
         )
 
     @classmethod
-    def shanghai(cls) -> Track:
+    def shanghai(cls, *, legacy: bool = False) -> Track:
+        if not legacy:
+            asset = Path(__file__).parent / "assets" / "shanghai-tum.csv"
+            source = np.loadtxt(asset, delimiter=",")
+            center = source[:, :2]
+            points = center - center.mean(axis=0)
+            # Source length is 5445.25 m. Uniformly calibrate the smoothed trace
+            # to the official 5451 m; retain source width measurements in meters.
+            points *= 5451 / np.linalg.norm(np.roll(points, -1, axis=0) - points, axis=1).sum()
+            return cls(points, name="Shanghai", half_widths=source[:, 2:])
         asset = Path(__file__).parent / "assets" / "shanghai.json"
         config = json.loads(asset.read_text(encoding="utf-8"))
         points = np.asarray(config["control_points"], dtype=np.float64)
@@ -105,6 +142,28 @@ class Track:
             / np.linalg.norm(np.roll(center, -1, axis=0) - center, axis=1).sum()
         )
         return cls(center, config["road_width_m"], config["name"])
+
+    def width_at(self, distance: float | np.ndarray) -> np.ndarray:
+        """Right/left half widths in meters at a periodic centerline distance."""
+        return np.stack(
+            [
+                np.interp(
+                    np.asarray(distance) % self.length,
+                    self.distance[:-1],
+                    self.half_widths[:, side],
+                    period=self.length,
+                )
+                for side in (0, 1)
+            ],
+            axis=-1,
+        )
+
+    def identity_bytes(self) -> bytes:
+        return (
+            self.center.tobytes()
+            + np.float64(self.width).tobytes()
+            + (self.half_widths.tobytes() if self.variable_widths else b"")
+        )
 
     def sample(self, distance: float | np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         values = np.asarray(distance) % self.length

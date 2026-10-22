@@ -25,6 +25,13 @@ The later [250 km/h driving update](docs/checkpoints/faster-driving.md) adds a f
 controller: 10/10 fixed laps, median 138.25 s, with positive gains on existing fly edges and a
 64-unit nonlinear readout. It preserves the original baseline for future RL comparisons.
 
+The [minimum-lap-time update](docs/checkpoints/minimum-lap-time.md) replaces the cruise target
+with measured racing-line/corner-speed experiments. After the user's explicit request, use
+the attributed TUM GPS/satellite Shanghai geometry with asymmetric widths instead of the
+diagram trace; retain the old track under `--legacy-track`. Retrain and validate the fly on
+the new track identity. Do not compare lap times across these different roads as a policy gain.
+Checkpoint 4 remains the separate resumable PPO milestone.
+
 ### 1. Establish the project and real-connectivity pipeline
 
 **Deliver:** an installable Python package, reproducible data preparation, and a working neural controller on synthetic sensor inputs.

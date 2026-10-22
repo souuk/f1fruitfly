@@ -47,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     collect.add_argument("--laps", type=int, default=3)
     collect.add_argument("--sections", type=int, default=64)
     collect.add_argument("--report", type=Path)
+    collect.add_argument("--teacher-plan", type=Path, help="Optimized racing teacher plan")
     collect.add_argument(
         "--rollout-checkpoint",
         type=Path,
@@ -67,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     collect.add_argument(
         "--target-speed-kmh",
         type=float,
-        default=86.4,
+        default=None,
         help="Teacher cruise target; brakes for corners",
     )
     train = subparsers.add_parser("train", help="Train the sensor-only imitation baseline")
@@ -75,10 +76,21 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--output", type=Path, default=Path("artifacts/imitation.pt"))
     train.add_argument("--graph", type=Path)
     train.add_argument("--seed", type=int, default=7)
+    train.add_argument(
+        "--transfer-track",
+        action="store_true",
+        help="Explicitly transfer initializer weights from another track",
+    )
     train.add_argument("--epochs", type=int, default=200)
     train.add_argument("--batch-size", type=int, default=512)
     train.add_argument("--learning-rate", type=float, default=0.003)
     train.add_argument("--steering-weight", type=float, default=16.0)
+    train.add_argument(
+        "--driving-selection",
+        action="store_true",
+        help="Select by unassisted development-lap completion, then time",
+    )
+    train.add_argument("--evaluation-interval", type=int, default=50)
     train.add_argument(
         "--readout-hidden", type=int, default=0, help="Optional nonlinear action readout width"
     )
@@ -102,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     evaluation.add_argument("--sections", action="store_true")
     evaluation.add_argument("--max-seconds", type=float, default=600)
     evaluation.add_argument("--report", type=Path)
+    evaluation.add_argument("--teacher-plan", type=Path)
     evaluation.add_argument(
         "--target-speed-kmh", type=float, help="Cruise target for --teacher only"
     )
@@ -112,6 +125,20 @@ def main(argv: list[str] | None = None) -> int:
     watch.add_argument("--frames", type=int)
     watch.add_argument("--headless", action="store_true")
     watch.add_argument("--screenshot", type=Path)
+    search = subparsers.add_parser(
+        "optimize-teacher", help="Experiment with racing lines and corner speeds"
+    )
+    search.add_argument("--output", type=Path, default=Path("artifacts/racing-teacher.npz"))
+    search.add_argument("--resume", type=Path)
+    search.add_argument(
+        "--trials", type=int, default=32, help="Trial count; 0 continues until Ctrl+C"
+    )
+    search.add_argument("--line-iterations", type=int, default=500)
+    search.add_argument("--seed", type=int, default=7)
+    for command in (play, watch, evaluation, collect, train):
+        command.add_argument(
+            "--legacy-track", action="store_true", help="Use the original schematic circuit"
+        )
     for name, help_text in (
         ("check-controller", "Run checkpoint-1 acceptance checks on synthetic sensor inputs"),
         ("benchmark", "Measure controller-only CPU inference and update throughput"),
@@ -140,6 +167,7 @@ def main(argv: list[str] | None = None) -> int:
                 headless=args.headless,
                 frames=args.frames,
                 screenshot=args.screenshot,
+                legacy_track=args.legacy_track,
                 **options,
             )
             return 0
@@ -149,6 +177,16 @@ def main(argv: list[str] | None = None) -> int:
             output = args.output or Path(f"data/processed/flywire783-{args.neurons}.npz")
             graph = prepare_data(output, args.cache_dir, count=args.neurons, offline=args.offline)
             result = {**graph.summary(), "output": str(output)}
+        elif args.command == "optimize-teacher":
+            from flydriver.racing import optimize_teacher
+
+            result = optimize_teacher(
+                args.output,
+                trials=args.trials,
+                seed=args.seed,
+                resume=args.resume,
+                line_iterations=args.line_iterations,
+            )
         else:
             from flydriver.graph import DEFAULT_GRAPH_PATH, load_graph
 
@@ -160,6 +198,21 @@ def main(argv: list[str] | None = None) -> int:
                     train_imitation,
                     write_report,
                 )
+                from flydriver.track import Track
+
+                driving_track = Track.shanghai(legacy=args.legacy_track)
+
+                if args.command in ("collect-demos", "evaluate"):
+                    from flydriver.racing import DEFAULT_RACING_PLAN
+
+                    if (
+                        args.teacher_plan is None
+                        and args.target_speed_kmh is None
+                        and not args.legacy_track
+                        and (args.command == "collect-demos" or args.teacher)
+                        and DEFAULT_RACING_PLAN.is_file()
+                    ):
+                        args.teacher_plan = DEFAULT_RACING_PLAN
 
                 if args.command == "collect-demos":
                     from flydriver.teacher import TeacherConfig
@@ -170,7 +223,16 @@ def main(argv: list[str] | None = None) -> int:
                         seed=args.seed,
                         laps=args.laps,
                         sections=args.sections,
-                        teacher_config=TeacherConfig(max_speed=args.target_speed_kmh / 3.6),
+                        teacher_config=TeacherConfig(
+                            max_speed=(
+                                86.4 if args.target_speed_kmh is None else args.target_speed_kmh
+                            )
+                            / 3.6
+                        )
+                        if args.teacher_plan is None or args.target_speed_kmh is not None
+                        else None,
+                        teacher_plan=args.teacher_plan,
+                        track=driving_track,
                         rollout_checkpoint=args.rollout_checkpoint,
                         policy_probability=args.policy_probability,
                         standing_starts=args.standing_starts,
@@ -189,6 +251,10 @@ def main(argv: list[str] | None = None) -> int:
                         steering_weight=args.steering_weight,
                         learn_edge_gains=args.learn_edge_gains,
                         readout_hidden=args.readout_hidden,
+                        track=driving_track,
+                        allow_track_transfer=args.transfer_track,
+                        driving_selection=args.driving_selection,
+                        evaluation_interval=args.evaluation_interval,
                     )
                 else:
                     from flydriver.teacher import TeacherConfig
@@ -200,6 +266,8 @@ def main(argv: list[str] | None = None) -> int:
                         runs=args.runs,
                         sections=args.sections,
                         max_seconds=args.max_seconds,
+                        teacher_plan=args.teacher_plan,
+                        track=driving_track if args.teacher or args.legacy_track else None,
                         teacher_config=TeacherConfig(max_speed=args.target_speed_kmh / 3.6)
                         if args.target_speed_kmh is not None
                         else None,

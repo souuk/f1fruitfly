@@ -15,7 +15,7 @@ from flydriver.environment import DrivingEnv
 from flydriver.graph import load_graph
 from flydriver.manual_inputs import KeyboardAssist
 from flydriver.telemetry import NeuralTelemetry
-from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES
+from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES, Track
 from flydriver.vehicle import (
     ACTION_HZ,
     CAR_LENGTH,
@@ -225,12 +225,14 @@ class RaceView:
         start, heading = track.sample(0.0)
         forward = np.array([math.cos(heading), math.sin(heading)])
         left = np.array([-forward[1], forward[0]])
+        right_width, left_width = track.width_at(0)
+        start_width = right_width + left_width
         for index in range(10):
-            p = start + left * (index / 10 - 0.5) * track.width
+            p = start + left * (index / 10 * start_width - right_width)
             points = [
                 p,
-                p + left * track.width / 10,
-                p + left * track.width / 10 + forward * 2,
+                p + left * start_width / 10,
+                p + left * start_width / 10 + forward * 2,
                 p + forward * 2,
             ]
             pygame.draw.polygon(self.surface, INK if index % 2 else PANEL, screen(points))
@@ -607,22 +609,30 @@ def run_manual(
     raw_inputs=False,
     probe=False,
     checkpoint: Path | None = None,
+    legacy_track=False,
 ):
     if frames is not None and frames < 1:
         raise ValueError("Frame limit must be positive")
     if headless and frames is None:
         raise ValueError("Headless play requires --frames to bound the run")
-    env = DrivingEnv()
+    policy = None
+    driving_track = Track.shanghai(legacy=legacy_track)
+    if checkpoint is not None:
+        from flydriver.learning import load_policy_and_track
+
+        policy, driving_track = load_policy_and_track(
+            checkpoint, load_graph(), driving_track if legacy_track else None
+        )
+    env = DrivingEnv(track=driving_track)
     observation, _ = env.reset()
     neural_probe = None
     if checkpoint is not None:
         import torch
 
-        from flydriver.learning import load_driving_controller
         from flydriver.probe import NeuralProbe
 
         torch.set_num_threads(1)
-        neural_probe = NeuralProbe(load_driving_controller(checkpoint, load_graph(), env.track))
+        neural_probe = NeuralProbe(policy)
     elif probe:
         from flydriver.probe import NeuralProbe
 
