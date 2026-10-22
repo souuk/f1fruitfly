@@ -2,6 +2,10 @@
 
 Status: **complete**. Checkpoint 3 has not started.
 
+This records initial checkpoint acceptance. The later [handling and theme update](handling-update.md)
+replaces the original fixed grip, dark palette, and initial font loading. Initial measurements below
+remain historical evidence; the update records current behavior and checks.
+
 ## Refinement
 
 - Trace the earlier user-supplied Shanghai diagram into periodic centripetal Catmull-Rom curves,
@@ -20,7 +24,7 @@ Status: **complete**. Checkpoint 3 has not started.
 - Keyboard controls: arrows/WASD, Space brake, R reset, V sensors, P pause, Esc quit.
   Losing window focus pauses and clears
   held controls. Off-track/finish states wait for reset.
-- Keep the user's larger-left simulation / dark-right telemetry layout. Show a circuit overview
+- Keep the user's larger-left simulation / right-side telemetry layout. Show a circuit overview
   plus a follow-camera driving view, live speed/inputs/rays, and timing. This is a functional
   foundation for checkpoint 6, not a substitute for later policy and neural visualization.
 
@@ -68,7 +72,7 @@ Machine-readable evidence is in [checkpoint-2-results.json](checkpoint-2-results
 - Observation order: rays from -90° (right) through 0° (forward) to +90° (left), then forward
   speed, lateral velocity, and yaw rate. Ray range is 180 m. Normalization constants and units
   are defined in `track.py`, `vehicle.py`, and `environment.py`.
-- The car uses a fixed simplified grip budget and no reverse gear. Leaving the road terminates
+- The car now uses a speed-dependent simplified grip budget and no reverse gear. Leaving the road ends
   rather than implementing recovery, damage, or collisions with opponents.
 - Teacher demos, alternate starts, RL, and policy driving are not implemented here. Checkpoint 3
   should use the environment API, preserve observation ordering and graph identity, and establish

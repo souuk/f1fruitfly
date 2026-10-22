@@ -50,7 +50,12 @@ The smooth circuit is a recognizable trace of the user's diagram, with a nominal
 and simplified 26 m road width. Vehicle handling and lap times are specific to this simulation.
 Physics runs at 120 Hz, actions at 30 Hz, and rendering independently targets 60 FPS.
 
-![Checkpoint 2: Shanghai manual driving](docs/checkpoints/checkpoint-2.png)
+Handling uses speed-dependent grip and steering range, with quick release/countersteering.
+Full steering stays useful at high speed; braking still helps with tight corners. This is an
+arcade model, not an F1 dynamics model. The white/gray display, blue telemetry, blossom-pink car,
+and Segoe UI regular/semibold type follow the portfolio's light theme.
+
+![Shanghai manual driving with the portfolio theme](docs/checkpoints/handling-theme.png)
 
 For an offscreen smoke test or reproducible still image:
 
@@ -60,6 +65,7 @@ uv run --no-sync python -m flydriver play --headless --frames 3 --screenshot art
 
 `--width` and `--height` configure the window (default 1440 × 900; minimum 1000 × 700).
 See [checkpoint 2 results](docs/checkpoints/checkpoint-2.md) for validation and limitations.
+The [handling and theme update](docs/checkpoints/handling-update.md) records the latest measurements.
 
 ## Try checkpoint 1
 

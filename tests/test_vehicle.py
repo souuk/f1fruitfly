@@ -76,7 +76,13 @@ def test_analog_steering_uses_available_range_and_releases_quickly():
 
 
 def test_braking_still_tightens_the_turning_radius():
-    assert 30**2 / available_grip(30) < 60**2 / available_grip(60)
+    car = Car(0, 0, 0, speed=60)
+    throttle = (0.35 + 0.0014 * car.speed**2) / 9
+    advance(car, [1, throttle], 1)
+    radius = car.speed / car.yaw_rate
+    advance(car, [1, -1], 1)
+    assert car.speed < 45
+    assert car.speed / car.yaw_rate < radius * 0.8
 
 
 def test_positive_steering_turns_left():
