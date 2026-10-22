@@ -1,4 +1,7 @@
-"""Deterministic fixed-step bicycle approximation with a simple lateral grip budget."""
+"""AMR24-sized bicycle model, calibrated to public F1 performance envelopes.
+
+Published dimensions and all estimated dynamics are distinguished in docs/vehicle-reference.md.
+"""
 
 from __future__ import annotations
 
@@ -11,21 +14,44 @@ PHYSICS_HZ = 120
 ACTION_HZ = 30
 SUBSTEPS = PHYSICS_HZ // ACTION_HZ
 DT = 1 / PHYSICS_HZ
-MAX_SPEED = 85.0
+REFERENCE_CAR = "Aston Martin AMR24 (2024)"
+GRAVITY = 9.80665
+MASS = 798.0  # Published including driver, excluding fuel; fixed low-fuel reference.
+CAR_WIDTH = 2.0  # Published overall width.
+WHEELBASE = 3.6  # Published maximum, chosen for this reference model.
+CAR_LENGTH = 5.6  # Estimated collision envelope; no exact AMR24 length is published.
+MAX_SPEED = 370 / 3.6  # Numerical bound, not a claimed AMR24 terminal speed.
 MAX_LATERAL_SPEED = 12.0
 MAX_YAW_RATE = 3.0
-GRIP = 14.0
-SPEED_GRIP = 0.006
+# Estimated dry-slick/aero parameters, not team telemetry or confidential coefficients.
+AIR_DENSITY = 1.225
+DRAG_AREA = 1.10
+DOWNFORCE_AREA = 5.7
+TYRE_FRICTION = 1.55
+GRIP = TYRE_FRICTION * GRAVITY
+MAX_LATERAL_G = 5.5
+MAX_BRAKING_G = 5.5
+WHEEL_POWER = 635_000.0
+DRIVEN_GRIP_FRACTION = 0.66
+ROLLING_RESISTANCE = 0.015
 STEERING_RATE = 2.4
-CAR_LENGTH = 4.8
-CAR_WIDTH = 2.2
-WHEELBASE = 3.2
 MAX_STEERING = 0.50
 
 
 def available_grip(speed: float) -> float:
-    """Arcade lateral-acceleration budget, with a simplified speed/downforce contribution."""
-    return GRIP + SPEED_GRIP * speed**2
+    """Dry tire/aero envelope, capped at an estimated 5.5 lateral G."""
+    normal_load = MASS * GRAVITY + 0.5 * AIR_DENSITY * DOWNFORCE_AREA * speed**2
+    return min(TYRE_FRICTION * normal_load / MASS, MAX_LATERAL_G * GRAVITY)
+
+
+def road_load(speed: float) -> float:
+    """Rolling resistance and aerodynamic drag in newtons."""
+    return MASS * GRAVITY * ROLLING_RESISTANCE + 0.5 * AIR_DENSITY * DRAG_AREA * speed**2
+
+
+def drive_force(speed: float) -> float:
+    """Effective wheel power with a launch/rear-traction limit; no discrete gear simulation."""
+    return min(WHEEL_POWER / max(speed, 1.0), MASS * DRIVEN_GRIP_FRACTION * available_grip(speed))
 
 
 def steering_limit(speed: float) -> float:
@@ -43,6 +69,7 @@ class Car:
     lateral_speed: float = 0.0
     yaw_rate: float = 0.0
     steering: float = 0.0
+    acceleration: float = 0.0
 
     @property
     def position(self) -> np.ndarray:
@@ -62,16 +89,23 @@ class Car:
 
     def advance(self, action: np.ndarray) -> None:
         longitudinal = float(action[1])
-        drive = 9.0 * max(longitudinal, 0)
-        brake = 16.0 * max(-longitudinal, 0)
-        resistance = 0.35 + 0.0014 * self.speed**2
-        self.speed = float(np.clip(self.speed + (drive - brake - resistance) * DT, 0, MAX_SPEED))
+        load = road_load(self.speed)
+        grip = available_grip(self.speed)
+        drive = drive_force(self.speed) * max(longitudinal, 0)
+        brake_limit = min(0.95 * MASS * grip, MAX_BRAKING_G * GRAVITY * MASS - load)
+        brake = max(brake_limit, 0) * max(-longitudinal, 0)
+        previous_speed = self.speed
+        self.speed = float(np.clip(self.speed + (drive - brake - load) / MASS * DT, 0, MAX_SPEED))
+        self.acceleration = (self.speed - previous_speed) / DT
         target = float(action[0]) * steering_limit(self.speed)
         self.steering += float(
             np.clip(target - self.steering, -STEERING_RATE * DT, STEERING_RATE * DT)
         )
         requested_yaw = self.speed * math.tan(self.steering) / WHEELBASE
-        yaw_limit = min(MAX_YAW_RATE, available_grip(self.speed) / max(self.speed, 1.0))
+        # Tire force used for accelerating/braking is unavailable for cornering.
+        used_grip = min(abs(drive - brake) / (MASS * grip), 1.0)
+        lateral_grip = available_grip(self.speed) * math.sqrt(max(0, 1 - used_grip**2))
+        yaw_limit = min(MAX_YAW_RATE, lateral_grip / max(self.speed, 1.0))
         desired_yaw = float(np.clip(requested_yaw, -yaw_limit, yaw_limit))
         self.yaw_rate += (desired_yaw - self.yaw_rate) * (1 - math.exp(-12 * DT))
         self.yaw_rate = float(np.clip(self.yaw_rate, -yaw_limit, yaw_limit))
