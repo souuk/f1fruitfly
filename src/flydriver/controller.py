@@ -27,6 +27,7 @@ class FlyController(nn.Module):
     def __init__(self, graph: FlyGraph) -> None:
         super().__init__()
         self.graph_id = graph.graph_id
+        self.training_metadata: dict = {}
         self.encoder = nn.Linear(OBSERVATION_SIZE, graph.node_count)
         self.readout = nn.Linear(graph.node_count, ACTION_SIZE)
         self.register_buffer("adjacency", torch.from_numpy(graph.adjacency()))
@@ -57,6 +58,7 @@ class FlyController(nn.Module):
 
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_name(path.name + ".tmp")
         torch.save(
             {
                 "checkpoint_version": CHECKPOINT_VERSION,
@@ -66,9 +68,11 @@ class FlyController(nn.Module):
                 "action_size": ACTION_SIZE,
                 "propagation_steps": PROPAGATION_STEPS,
                 "state_dict": self.state_dict(),
+                "training_metadata": self.training_metadata,
             },
-            path,
+            temporary,
         )
+        temporary.replace(path)
 
     @classmethod
     def load(cls, path: Path, graph: FlyGraph) -> FlyController:
@@ -112,4 +116,8 @@ class FlyController(nn.Module):
                     "with the expected shape and dtype"
                 )
         controller.load_state_dict(state, strict=True)
+        metadata = checkpoint.get("training_metadata", {})
+        if not isinstance(metadata, dict):
+            raise ValueError("Controller training metadata must be a dictionary")
+        controller.training_metadata = metadata
         return controller

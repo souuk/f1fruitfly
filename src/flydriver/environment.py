@@ -9,7 +9,7 @@ from gymnasium import spaces
 from flydriver.laps import LapTracker
 from flydriver.sensing import OBSERVATION_NAMES as OBSERVATION_NAMES
 from flydriver.sensing import OBSERVATION_SIZE, RAY_ANGLES
-from flydriver.track import RAY_RANGE, Track
+from flydriver.track import CHECKPOINT_COUNT, RAY_RANGE, Track
 from flydriver.vehicle import (
     ACTION_HZ,
     MAX_LATERAL_SPEED,
@@ -58,12 +58,28 @@ class DrivingEnv(gym.Env):
 
     def reset(self, *, seed: int | None = None, options: dict | None = None):
         super().reset(seed=seed)
-        if options:
-            raise ValueError("Custom start conditions belong to the later training curriculum")
-        position, heading = self.track.sample(-8.0)
-        self.car = Car(float(position[0]), float(position[1]), float(heading))
+        options = dict(options or {})
+        if options.keys() - {"start_gate", "lateral_offset", "heading_offset", "speed"}:
+            raise ValueError("Unknown start condition")
+        start_gate = options.get("start_gate", 0)
+        if type(start_gate) is not int or not 0 <= start_gate < CHECKPOINT_COUNT:
+            raise ValueError("start_gate must be an integer in [0, 32)")
+        lateral, angle, speed = (
+            options.get("lateral_offset", 0.0),
+            options.get("heading_offset", 0.0),
+            options.get("speed", 0.0),
+        )
+        if not np.isfinite([lateral, angle, speed]).all() or not (
+            abs(lateral) <= self.track.width / 4 and abs(angle) <= 0.3 and 0 <= speed <= 24
+        ):
+            raise ValueError("Start conditions exceed safe finite perturbation bounds")
+        position, heading = self.track.sample(start_gate * self.track.length / CHECKPOINT_COUNT - 8)
+        position = position + lateral * np.array([-np.sin(heading), np.cos(heading)])
+        self.car = Car(float(position[0]), float(position[1]), float(heading + angle), float(speed))
+        if not self.track.contains_car(self.car.corners()):
+            raise ValueError("Start condition places the car outside the road")
         self.ticks, self.done = 0, False
-        self.tracker = LapTracker(self.track)
+        self.tracker = LapTracker(self.track, start_gate=start_gate)
         self.action = np.zeros(2)
         return self._observation(), self._info()
 

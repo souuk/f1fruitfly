@@ -1,0 +1,404 @@
+"""Reproducible teacher demonstrations, sensor-only imitation, and independent evaluation."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import time
+from copy import deepcopy
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from flydriver.controller import FlyController
+from flydriver.environment import DrivingEnv
+from flydriver.graph import FlyGraph
+from flydriver.sensing import OBSERVATION_SCHEMA, OBSERVATION_SIZE
+from flydriver.teacher import TeacherDriver
+from flydriver.track import Track
+from flydriver.vehicle import ACTION_HZ
+
+DATA_VERSION = 1
+
+
+def track_id(track: Track) -> str:
+    return hashlib.sha256(track.center.tobytes() + np.float64(track.width).tobytes()).hexdigest()
+
+
+def write_report(path: Path, result: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+    )
+
+
+def full_lap_starts(count: int = 10) -> list[dict]:
+    """Fixed evaluation starts, independent of demonstration RNG and training seed."""
+    if count < 1:
+        raise ValueError("Start count must be positive")
+    rng = np.random.default_rng(20261022)
+    starts = [{}]
+    starts.extend(
+        {
+            "lateral_offset": float(rng.uniform(-1.5, 1.5)),
+            "heading_offset": float(rng.uniform(-0.05, 0.05)),
+        }
+        for _ in range(count - 1)
+    )
+    return starts
+
+
+def section_starts() -> list[dict]:
+    # Enter the tight hairpin from gate 19: a centerline reset at gate 20 itself
+    # fails even for the teacher, at either 7 or 14 m/s, without its approach state.
+    return [{"start_gate": gate, "speed": 7.0} for gate in (0, 4, 8, 12, 16, 19, 24, 28)]
+
+
+def load_driving_controller(path: Path, graph: FlyGraph, track: Track) -> FlyController:
+    model = FlyController.load(path, graph).eval()
+    if model.training_metadata.get("track_id") != track_id(track):
+        raise ValueError("Driving checkpoint requires matching training track metadata")
+    return model
+
+
+def rollout(env: DrivingEnv, policy, start: dict, *, seconds: float | None = None) -> dict:
+    observation, info = env.reset(options=start)
+    distance = 0.0
+    steps = 0
+    while not env.done and (seconds is None or steps < round(seconds * ACTION_HZ)):
+        old_position = env.car.position
+        observation, _, _, _, info = env.step(policy(observation))
+        distance += float(np.linalg.norm(env.car.position - old_position))
+        steps += 1
+    complete = bool(info["lap_complete"] and info["lap_valid"])
+    return {
+        "start": start,
+        "lap_complete": complete,
+        "lap_time_seconds": info["lap_time"] if complete else None,
+        "progress": info["progress"],
+        "route_distance_reached_m": env.tracker.high_water * env.track.length,
+        "travel_distance_m": distance,
+        "simulation_seconds": info["simulation_time"],
+        "termination_reason": info["termination_reason"]
+        or ("lap_complete" if complete else "section_end"),
+        "section_survived": bool(not env.done or complete),
+        "section_passed": bool(
+            (not env.done or complete) and env.tracker.high_water * env.track.length >= 75
+        ),
+        "action_steps": steps,
+    }
+
+
+def evaluate(
+    graph: FlyGraph,
+    checkpoint: Path | None,
+    *,
+    teacher: bool = False,
+    runs: int = 10,
+    sections: bool = False,
+    max_seconds: float = 600,
+) -> dict:
+    torch.set_num_threads(1)
+    env = DrivingEnv(max_seconds=max_seconds)
+    if teacher:
+        driver = TeacherDriver(env.track)
+
+        def policy(observation):
+            return driver.action(env.car)
+    else:
+        if checkpoint is None:
+            raise ValueError("Evaluation requires a checkpoint or --teacher")
+        model = load_driving_controller(checkpoint, graph, env.track)
+
+        @torch.inference_mode()
+        def policy(observation):
+            return model(torch.from_numpy(observation)).numpy()
+
+    started = time.perf_counter()
+    starts = section_starts() if sections else full_lap_starts(runs)
+    try:
+        results = []
+        for index, start in enumerate(starts):
+            result = rollout(env, policy, start, seconds=15 if sections else None)
+            results.append(result)
+            print(
+                f"Evaluated run {index + 1}/{len(starts)}: "
+                f"{result['route_distance_reached_m']:.1f} m, {result['termination_reason']}",
+                file=sys.stderr,
+                flush=True,
+            )
+    finally:
+        env.close()
+    lap_times = [run["lap_time_seconds"] for run in results if run["lap_complete"]]
+    return {
+        "driver": "teacher" if teacher else "learned_sensor_only",
+        "graph_id": graph.graph_id,
+        "track_id": track_id(env.track),
+        "observation_schema": OBSERVATION_SCHEMA,
+        "checkpoint_sha256": None
+        if teacher
+        else hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+        "task": "15_second_sections" if sections else "full_laps",
+        "max_seconds": max_seconds,
+        "runs": results,
+        "completion_rate": len(lap_times) / len(results),
+        "section_survival_rate": sum(run["section_survived"] for run in results) / len(results),
+        "section_pass_rate": sum(run["section_passed"] for run in results) / len(results)
+        if sections
+        else None,
+        "mean_route_distance_reached_m": float(
+            np.mean([run["route_distance_reached_m"] for run in results])
+        ),
+        "valid_lap_times_seconds": lap_times,
+        "median_valid_lap_time_seconds": float(np.median(lap_times)) if lap_times else None,
+        "wall_seconds": time.perf_counter() - started,
+    }
+
+
+def collect_demonstrations(
+    output: Path, graph: FlyGraph, *, seed: int = 7, laps: int = 3, sections: int = 64
+) -> dict:
+    if laps < 1 or sections < 0:
+        raise ValueError("Collect at least one lap and a nonnegative number of sections")
+    rng = np.random.default_rng(seed)
+    env = DrivingEnv()
+    teacher = TeacherDriver(env.track)
+    observations, actions, episodes, results = [], [], [], []
+    starts = [
+        {
+            "lateral_offset": float(rng.uniform(-1.5, 1.5)),
+            "heading_offset": float(rng.uniform(-0.05, 0.05)),
+        }
+        for _ in range(laps)
+    ]
+    starts.extend(
+        {
+            "start_gate": index % 32,
+            "lateral_offset": float(rng.uniform(-4, 4)),
+            "heading_offset": float(rng.uniform(-0.15, 0.15)),
+            "speed": float(rng.uniform(7, 24)),
+        }
+        for index in range(sections)
+    )
+    started = time.perf_counter()
+    try:
+        for episode, start in enumerate(starts):
+            obs, info = env.reset(options=start)
+            limit = 18_000 if episode < laps else 15 * ACTION_HZ
+            for _ in range(limit):
+                action = teacher.action(env.car)
+                observations.append(obs)
+                actions.append(action)
+                episodes.append(episode)
+                obs, _, terminated, truncated, info = env.step(action)
+                if terminated or truncated:
+                    break
+            results.append(
+                {
+                    "start": start,
+                    "complete_lap": info["lap_complete"],
+                    "valid": info["lap_valid"],
+                    "reason": info["termination_reason"],
+                    "lap_time_seconds": info["lap_time"],
+                }
+            )
+            print(
+                f"Collected episode {episode + 1}/{len(starts)}: {len(observations)} samples",
+                file=sys.stderr,
+                flush=True,
+            )
+    finally:
+        env.close()
+    if not all(result["complete_lap"] for result in results[:laps]):
+        raise RuntimeError("Teacher failed a required demonstration lap")
+    metadata = {
+        "data_version": DATA_VERSION,
+        "graph_id": graph.graph_id,
+        "track_id": track_id(env.track),
+        "observation_schema": OBSERVATION_SCHEMA,
+        "seed": seed,
+        "teacher_config": asdict(teacher.config),
+        "laps": laps,
+        "sections": sections,
+        "samples": len(observations),
+        "episodes": results,
+        "wall_seconds": time.perf_counter() - started,
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("wb") as stream:
+        np.savez_compressed(
+            stream,
+            observations=np.asarray(observations, dtype=np.float32),
+            actions=np.asarray(actions, dtype=np.float32),
+            episodes=np.asarray(episodes, dtype=np.int64),
+            metadata=json.dumps(metadata),
+        )
+    return metadata
+
+
+def load_demonstrations(path: Path, graph: FlyGraph):
+    try:
+        with np.load(path, allow_pickle=False) as data:
+            metadata = json.loads(str(data["metadata"].item()))
+            observations, actions, episodes = (
+                data[key].copy() for key in ("observations", "actions", "episodes")
+            )
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(
+            "Demonstrations require numeric arrays and scalar JSON metadata"
+        ) from error
+    if not isinstance(metadata, dict):
+        raise ValueError("Demonstration metadata must be a dictionary")
+    expected = {
+        "data_version": DATA_VERSION,
+        "graph_id": graph.graph_id,
+        "track_id": track_id(Track.shanghai()),
+        "observation_schema": OBSERVATION_SCHEMA,
+    }
+    if any(metadata.get(key) != value for key, value in expected.items()):
+        raise ValueError("Demonstrations have incompatible graph, track, or sensor metadata")
+    n = observations.shape[0] if observations.ndim else 0
+    if (
+        n < 2
+        or observations.shape != (n, OBSERVATION_SIZE)
+        or actions.shape != (n, 2)
+        or episodes.shape != (n,)
+        or observations.dtype.kind != "f"
+        or actions.dtype.kind != "f"
+    ):
+        raise ValueError("Invalid demonstration array shapes")
+    if (
+        not np.isfinite(observations).all()
+        or not np.isfinite(actions).all()
+        or (abs(actions) > 1).any()
+        or (abs(observations) > 1).any()
+        or (observations[:, :18] < 0).any()
+    ):
+        raise ValueError("Demonstration values must be finite and within sensor/action bounds")
+    if episodes.dtype.kind not in "iu" or (episodes < 0).any() or len(np.unique(episodes)) < 2:
+        raise ValueError("Demonstrations need at least two independent episodes for validation")
+    return observations.astype(np.float32), actions.astype(np.float32), episodes, metadata
+
+
+def train_imitation(
+    data: Path,
+    output: Path,
+    graph: FlyGraph,
+    *,
+    seed: int = 7,
+    epochs: int = 200,
+    batch_size: int = 512,
+    learning_rate: float = 0.003,
+) -> dict:
+    if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
+        raise ValueError("Training epochs, batch size, and learning rate must be positive")
+    if output.resolve() == data.resolve() or output.suffix.lower() == ".json":
+        raise ValueError("Checkpoint output must differ from the input data and JSON report")
+    torch.set_num_threads(1)
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    obs, targets, episode_ids, metadata = load_demonstrations(data, graph)
+    ids = rng.permutation(np.unique(episode_ids))
+    validation_ids = ids[: max(1, len(ids) // 5)]
+    validation = np.isin(episode_ids, validation_ids)
+    train_indices = np.flatnonzero(~validation)
+    mean = obs[~validation].mean(axis=0)
+    scale = np.maximum(obs[~validation].std(axis=0), 0.02)
+    x, y = torch.from_numpy((obs - mean) / scale), torch.from_numpy(targets)
+    model = FlyController(graph)
+    model.training_metadata = {
+        "method": "behavior_cloning",
+        "track_id": metadata["track_id"],
+        "data_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
+        "seed": seed,
+        "epochs": epochs,
+        "batch_size": batch_size,
+        "learning_rate": learning_rate,
+        "input_mean": mean.tolist(),
+        "input_scale": scale.tolist(),
+        "normalization_folded_into_encoder": True,
+    }
+    optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, epochs, eta_min=learning_rate / 10
+    )
+    action_weights = torch.tensor([16.0, 1.0])
+    best_loss, best_epoch, history = float("inf"), 0, []
+    started = time.perf_counter()
+    with torch.no_grad():
+        initial_errors = (model(x[validation]) - y[validation]).square().mean(dim=0)
+        initial_loss = float(initial_errors.mean())
+        initial_weighted_loss = float((initial_errors * action_weights).mean())
+    for epoch in range(1, epochs + 1):
+        model.train()
+        permutation = rng.permutation(train_indices)
+        total = 0.0
+        for begin in range(0, len(permutation), batch_size):
+            indices = permutation[begin : begin + batch_size]
+            prediction = model(x[indices])
+            # Steering gets equal influence despite its smaller typical magnitude.
+            loss = ((prediction - y[indices]).square() * action_weights).mean()
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+            optimizer.step()
+            total += float(loss.detach()) * len(indices)
+        model.eval()
+        with torch.no_grad():
+            errors = (model(x[validation]) - y[validation]).square().mean(dim=0)
+            validation_loss = float((errors * action_weights).mean())
+        if validation_loss < best_loss:
+            best_loss, best_epoch = validation_loss, epoch
+            model.training_metadata["selected_epoch"] = epoch
+            # Fold training-set standardization into the existing linear encoder.
+            # Saved policies consume the original 20 observations, with no new runtime inputs.
+            saved = deepcopy(model)
+            with torch.no_grad():
+                saved.encoder.weight.div_(torch.from_numpy(scale))
+                saved.encoder.bias.sub_(saved.encoder.weight @ torch.from_numpy(mean))
+            saved.save(output)
+        scheduler.step()
+        if epoch == 1 or epoch % 10 == 0 or epoch == epochs:
+            print(
+                f"Epoch {epoch}/{epochs}: validation weighted MSE {validation_loss:.6f}",
+                file=sys.stderr,
+                flush=True,
+            )
+            history.append(
+                {
+                    "epoch": epoch,
+                    "train_weighted_mse": total / len(train_indices),
+                    "validation_weighted_mse": validation_loss,
+                    "validation_action_mse": errors.tolist(),
+                }
+            )
+    result = {
+        "method": "sensor_only_behavior_cloning_fixed_fly_graph",
+        "graph_id": graph.graph_id,
+        "track_id": metadata["track_id"],
+        "observation_schema": OBSERVATION_SCHEMA,
+        "data_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
+        "checkpoint_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
+        "seed": seed,
+        "epochs": epochs,
+        "batch_size": batch_size,
+        "learning_rate": learning_rate,
+        "threads": 1,
+        "action_loss_weights": action_weights.tolist(),
+        "input_normalization": "training_episode_statistics_folded_into_encoder",
+        "scheduler": "cosine_to_one_tenth_learning_rate",
+        "train_samples": len(train_indices),
+        "validation_samples": int(validation.sum()),
+        "validation_episode_ids": validation_ids.tolist(),
+        "initial_validation_mse": initial_loss,
+        "initial_validation_weighted_mse": initial_weighted_loss,
+        "best_validation_weighted_mse": best_loss,
+        "best_epoch": best_epoch,
+        "history": history,
+        "wall_seconds": time.perf_counter() - started,
+    }
+    write_report(output.with_suffix(".json"), result)
+    return result

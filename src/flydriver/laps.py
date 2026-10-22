@@ -9,13 +9,14 @@ from flydriver.vehicle import DT, MAX_LATERAL_SPEED, MAX_SPEED
 
 
 class LapTracker:
-    def __init__(self, track: Track):
+    def __init__(self, track: Track, start_gate: int = 0):
         self.track = track
         self.started = False
         self.complete = False
         self.valid = True
         self.reason = ""
-        self.next_gate = 0
+        self.start_gate = start_gate
+        self.next_gate = start_gate
         self.passed = 0
         self.start_time: float | None = None
         self.lap_time: float | None = None
@@ -53,8 +54,9 @@ class LapTracker:
                 return 0.0
             crossing_time = time - DT + fraction * DT
             if not self.started:
-                self.started, self.start_time, self.next_gate = True, crossing_time, 1
-            elif gate == 0:
+                self.started, self.start_time = True, crossing_time
+                self.next_gate = (self.start_gate + 1) % CHECKPOINT_COUNT
+            elif gate == self.start_gate:
                 self.complete, self.lap_time = True, crossing_time - self.start_time
                 self.passed, self.progress = CHECKPOINT_COUNT, 1.0
             else:
@@ -63,7 +65,8 @@ class LapTracker:
         if self.started and not self.complete:
             spacing = self.track.length / CHECKPOINT_COUNT
             previous_gate = self.passed * spacing
-            fraction = np.clip((route - previous_gate) / spacing, 0, 1)
+            relative_route = (route - self.start_gate * spacing) % self.track.length
+            fraction = np.clip((relative_route - previous_gate) / spacing, 0, 1)
             self.progress = float((self.passed + fraction) / CHECKPOINT_COUNT)
         gained = max(0.0, self.progress - self.high_water)
         self.high_water = max(self.high_water, self.progress)

@@ -28,10 +28,20 @@ def test_benchmark_rejects_invalid_arguments(capsys):
     assert "must be positive" in capsys.readouterr().err
 
 
-def test_unimplemented_driving_commands_are_not_advertised():
+def test_training_requires_demonstrations():
     with pytest.raises(SystemExit) as exit_info:
         main(["train"])
     assert exit_info.value.code == 2
+
+
+def test_watch_checkpoint_reaches_runner(monkeypatch, tmp_path):
+    from flydriver import viewer
+
+    calls = []
+    monkeypatch.setattr(viewer, "run_manual", lambda **kwargs: calls.append(kwargs))
+    path = tmp_path / "policy.pt"
+    assert main(["watch", "--checkpoint", str(path), "--headless", "--frames", "3"]) == 0
+    assert calls[0]["checkpoint"] == path
 
 
 @pytest.mark.parametrize("raw,probe", [(False, False), (True, False), (False, True)])

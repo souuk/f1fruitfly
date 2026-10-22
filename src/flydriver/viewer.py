@@ -486,7 +486,12 @@ class RaceView:
         stage = self.stage
         split = round(self.height * 0.69)
         self._scene(env, pygame.Rect(0, 0, stage, split - round(56 * scale)), sensors=sensors)
-        self.text("WASD / arrows  drive     SPACE  brake", 24, split - 48 * scale, 13)
+        driving_label = (
+            "Learned fly controller / sensor-only driving"
+            if neural is not None and neural.mode == "policy"
+            else "WASD / arrows  drive     SPACE  brake"
+        )
+        self.text(driving_label, 24, split - 48 * scale, 13)
         self.text(
             "R  reset    V  sensors    P  pause    ESC  quit", 24, split - 24 * scale, 13, MUTED
         )
@@ -601,6 +606,7 @@ def run_manual(
     screenshot: Path | None = None,
     raw_inputs=False,
     probe=False,
+    checkpoint: Path | None = None,
 ):
     if frames is not None and frames < 1:
         raise ValueError("Frame limit must be positive")
@@ -609,12 +615,22 @@ def run_manual(
     env = DrivingEnv()
     observation, _ = env.reset()
     neural_probe = None
-    if probe:
+    if checkpoint is not None:
+        import torch
+
+        from flydriver.learning import load_driving_controller
+        from flydriver.probe import NeuralProbe
+
+        torch.set_num_threads(1)
+        neural_probe = NeuralProbe(load_driving_controller(checkpoint, load_graph(), env.track))
+    elif probe:
         from flydriver.probe import NeuralProbe
 
         neural_probe = NeuralProbe()
     sample = neural_probe.observe(observation) if neural_probe is not None else None
     view = RaceView(width, height, headless=headless)
+    if checkpoint is not None and not headless:
+        pygame.display.set_caption("F1 Fruit Fly — Shanghai learned driver")
     controls = Controls(raw_inputs=raw_inputs)
     clock = pygame.time.Clock()
     accumulator, rendered, best = 0.0, 0, None
@@ -634,7 +650,8 @@ def run_manual(
             if not controls.paused and not env.done:
                 accumulator += elapsed
                 while accumulator >= 1 / ACTION_HZ and not env.done:
-                    observation, *_ = env.step(controls.action())
+                    action = sample.readout if checkpoint is not None else controls.action()
+                    observation, *_ = env.step(action)
                     if neural_probe is not None:
                         sample = neural_probe.observe(observation)
                     accumulator -= 1 / ACTION_HZ

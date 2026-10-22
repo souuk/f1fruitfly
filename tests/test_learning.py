@@ -1,0 +1,166 @@
+import json
+
+import numpy as np
+import pytest
+import torch
+
+from flydriver.controller import FlyController
+from flydriver.environment import DrivingEnv
+from flydriver.learning import (
+    DATA_VERSION,
+    evaluate,
+    full_lap_starts,
+    load_demonstrations,
+    rollout,
+    track_id,
+    train_imitation,
+)
+from flydriver.sensing import OBSERVATION_SCHEMA
+from flydriver.teacher import TeacherDriver
+from flydriver.track import Track
+
+
+@pytest.fixture
+def demonstrations(tmp_path, small_graph):
+    rng = np.random.default_rng(37)
+    observations = rng.uniform(0, 1, (128, 20)).astype(np.float32)
+    actions = np.tile([0.15, 0.4], (128, 1)).astype(np.float32)
+    episodes = np.repeat(np.arange(4), 32)
+    metadata = {
+        "data_version": DATA_VERSION,
+        "graph_id": small_graph.graph_id,
+        "track_id": track_id(Track.shanghai()),
+        "observation_schema": OBSERVATION_SCHEMA,
+    }
+    path = tmp_path / "demos.npz"
+    np.savez(
+        path,
+        observations=observations,
+        actions=actions,
+        episodes=episodes,
+        metadata=json.dumps(metadata),
+    )
+    return path
+
+
+def test_training_learns_and_preserves_graph_and_episode_split(
+    demonstrations, small_graph, tmp_path
+):
+    path = tmp_path / "policy.pt"
+    result = train_imitation(demonstrations, path, small_graph, epochs=40, batch_size=32)
+    assert result["best_validation_weighted_mse"] < result["initial_validation_weighted_mse"] / 3
+    assert result["train_samples"] == 96
+    assert result["validation_samples"] == 32
+    assert len(result["validation_episode_ids"]) == 1
+    restored = FlyController.load(path, small_graph)
+    np.testing.assert_array_equal(restored.adjacency.numpy(), small_graph.adjacency())
+    assert restored.training_metadata["selected_epoch"] == result["best_epoch"]
+    second = tmp_path / "second.pt"
+    train_imitation(demonstrations, second, small_graph, epochs=40, batch_size=32)
+    for key, value in FlyController.load(second, small_graph).state_dict().items():
+        torch.testing.assert_close(value, restored.state_dict()[key], rtol=0, atol=0)
+
+
+@pytest.mark.parametrize("change", ["schema", "track", "nan", "actions", "episode", "shape"])
+def test_demonstration_validation(demonstrations, small_graph, change):
+    with np.load(demonstrations) as data:
+        arrays = {key: data[key].copy() for key in data.files}
+    metadata = json.loads(str(arrays["metadata"]))
+    if change == "schema":
+        metadata["observation_schema"] = "old"
+    elif change == "track":
+        metadata["track_id"] = "other"
+    elif change == "nan":
+        arrays["observations"][0, 0] = np.nan
+    elif change == "actions":
+        arrays["actions"][0, 0] = 2
+    elif change == "episode":
+        arrays["episodes"][:] = 0
+    else:
+        arrays["actions"] = arrays["actions"][:, :1]
+    arrays["metadata"] = json.dumps(metadata)
+    np.savez(demonstrations, **arrays)
+    with pytest.raises(ValueError):
+        load_demonstrations(demonstrations, small_graph)
+
+
+def test_learned_evaluation_never_calls_teacher(monkeypatch, tmp_path, small_graph):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Teacher accessed during learned evaluation")
+
+    monkeypatch.setattr(TeacherDriver, "action", forbidden)
+    model = FlyController(small_graph)
+    model.training_metadata["track_id"] = track_id(Track.shanghai())
+    path = tmp_path / "policy.pt"
+    model.save(path)
+    result = evaluate(small_graph, path, runs=2, max_seconds=0.1)
+    assert result["completion_rate"] == 0
+    assert result["valid_lap_times_seconds"] == []
+    assert result["driver"] == "learned_sensor_only"
+    assert all(run["termination_reason"] == "time_limit" for run in result["runs"])
+
+
+def test_evaluation_rejects_wrong_track(tmp_path, small_graph):
+    model = FlyController(small_graph)
+    model.training_metadata["track_id"] = "other"
+    path = tmp_path / "policy.pt"
+    model.save(path)
+    with pytest.raises(ValueError, match="track"):
+        evaluate(small_graph, path, runs=1)
+
+
+def test_standing_still_cannot_pass_a_section():
+    result = rollout(DrivingEnv(), lambda observation: [0, 0], {}, seconds=1)
+    assert result["section_survived"]
+    assert not result["section_passed"]
+    assert result["route_distance_reached_m"] == 0
+
+
+def test_bundled_imitation_checkpoint_completes_a_valid_lap():
+    from flydriver.cli import DEFAULT_POLICY_PATH
+    from flydriver.graph import load_graph
+
+    result = evaluate(load_graph(), DEFAULT_POLICY_PATH, runs=1)
+    assert result["completion_rate"] == 1
+    assert result["runs"][0]["progress"] == 1
+    assert 200 < result["valid_lap_times_seconds"][0] < 350
+
+
+@pytest.mark.parametrize("payload", [{"metadata": "null"}, {"observations": np.zeros((2, 20))}])
+def test_malformed_demonstrations_have_actionable_errors(payload, small_graph, tmp_path):
+    path = tmp_path / "bad.npz"
+    np.savez(path, **payload)
+    with pytest.raises(ValueError, match="Demonstration"):
+        load_demonstrations(path, small_graph)
+
+
+def test_fixed_evaluation_starts_and_perturbed_reset():
+    assert full_lap_starts() == full_lap_starts()
+    env = DrivingEnv()
+    start = {"start_gate": 8, "lateral_offset": 2, "heading_offset": 0.05, "speed": 12}
+    first, _ = env.reset(options=start)
+    second, _ = env.reset(options=start)
+    np.testing.assert_array_equal(first, second)
+    assert env.tracker.next_gate == 8
+    teacher = TeacherDriver(env.track)
+    for _ in range(60):
+        _, _, terminated, truncated, info = env.step(teacher.action(env.car))
+        assert not terminated and not truncated, info
+    assert info["lap_started"] and info["progress"] > 0
+    assert info["next_checkpoint"] == 9
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"start_gate": -1},
+        {"start_gate": True},
+        {"speed": 100},
+        {"heading_offset": np.nan},
+        {"lateral_offset": 20},
+        {"unknown": 1},
+    ],
+)
+def test_unsafe_starts_are_rejected(options):
+    with pytest.raises(ValueError):
+        DrivingEnv().reset(options=options)

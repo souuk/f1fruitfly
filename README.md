@@ -1,9 +1,9 @@
 # F1 Fruit Fly
 
 A Python driving simulation that connects real fruit-fly brain wiring to artificial car
-sensors and controls on a simplified Shanghai circuit. Manual driving and an untrained neural
-probe work today. Teacher demonstrations, imitation learning, and reinforcement learning are
-planned; there is no trained driving policy yet.
+sensors and controls on a simplified Shanghai circuit. Drive manually or watch the bundled
+imitation-trained fly controller. It completed ten of ten fixed evaluation laps with a median
+time of 265.25 simulated seconds. Reinforcement learning comes next.
 
 ## Run it
 
@@ -12,10 +12,35 @@ Install Python 3.11 and [uv](https://docs.astral.sh/uv/), then open a terminal i
 ```powershell
 uv sync --locked --no-editable
 uv run --no-sync python -m flydriver play
+uv run --no-sync python -m flydriver watch
 ```
 
 Dependencies use CPU PyTorch wheels. The extracted fly graph ships with the package, so driving
 and controller diagnostics need no data download after installation.
+The trained controller also ships in the package. `watch` uses its sensor observations alone;
+R resets the attempt, P pauses, V toggles rays, and Esc quits. Its neural panel shows actual
+policy activity and action outputs; training metrics remain zero during playback.
+
+Evaluate or train locally:
+
+```powershell
+uv run --no-sync python -m flydriver evaluate --report artifacts/evaluation.json
+uv run --no-sync python -m flydriver evaluate --sections --report artifacts/sections.json
+uv run --no-sync python -m flydriver evaluate --teacher --report artifacts/teacher.json
+uv run --no-sync python -m flydriver train --data data/demonstrations/checkpoint-3.npz --output artifacts/imitation.pt
+uv run --no-sync python -m flydriver watch --checkpoint artifacts/imitation.pt
+```
+
+The repository includes teacher demonstrations. To collect a fresh deterministic dataset, run
+`python -m flydriver collect-demos --output artifacts/demonstrations.npz`, then pass that file
+to `train --data`. Training defaults to 200 epochs, batch size 512, seed 7, and one CPU thread.
+It saves the checkpoint with the best held-out episode loss and a JSON training report.
+This command performs imitation learning; resumable PPO training is a later checkpoint.
+
+Full-lap evaluation uses ten fixed starts with small position and heading variations. Section
+evaluation uses eight fixed 15-second approaches and reports survival separately from reaching
+75 m. Completion, distance, valid lap times, and failure reasons are recorded even when driving
+fails. See the [baseline measurements](docs/checkpoints/checkpoint-3.md) for limits and provenance.
 
 | Key | Action |
 |---|---|
@@ -66,7 +91,7 @@ Keyboard / input assistance ──> DrivingEnv ──> vehicle + track + lap rul
                                     │
                               20 sensor values
                                     │
-                             optional FlyController
+                           trained FlyController ──> driving actions
                                     │
                           measured activity snapshot
                                     │
@@ -76,7 +101,8 @@ Keyboard / input assistance ──> DrivingEnv ──> vehicle + track + lap rul
 `DrivingEnv` exposes a Gymnasium `reset`/`step` interface with 20 normalized observations and
 two continuous actions. Vehicle physics run at 120 Hz; each 30 Hz action advances four
 physics steps. Rendering independently targets 60 FPS and never advances the simulation.
-The controller's action interface is ready for a future learned driver.
+The scripted teacher uses geometry to collect training targets; the learned driver receives
+only observations. Evaluation and playback never call the teacher.
 
 | Module in `src/flydriver/` | Responsibility |
 |---|---|
@@ -85,6 +111,7 @@ The controller's action interface is ready for a future learned driver.
 | `track.py`, `vehicle.py`, `laps.py` | Road geometry, car dynamics, and ordered lap validation |
 | `environment.py` | Combine physics and sensors behind the Gymnasium interface |
 | `manual_inputs.py`, `probe.py` | Shape keyboard inputs and optionally observe neural responses |
+| `teacher.py`, `learning.py` | Collect teacher demonstrations, imitate actions, and evaluate independently |
 | `telemetry.py`, `viewer.py` | Validate activity snapshots and draw the car and live graphs |
 | `cli.py`, `diagnostics.py` | Launch the app and measure controller correctness and throughput |
 
@@ -120,9 +147,16 @@ observation: the three propagation rounds do not retain memory across driving de
 Version-2 controller checkpoints record the graph identity and 17-ray sensor schema and reject
 incompatible graphs or older 12-input checkpoints.
 
-The probe displays measured neuron traces, activity across all 256 neurons, propagation RMS,
-and readout values. Synthetic controller checks show that gradients reach the trainable layers;
-they do not establish driving ability. This is a simplified connectivity-based controller,
+Imitation training updates only the encoder and readout. It holds out whole demonstration
+episodes, standardizes inputs using training episodes alone, and folds that transformation
+into the saved encoder. Runtime still takes the same 20 normalized sensor values. All 7,305
+fly connections retain their fixed magnitudes, signs, and directions. The checkpoint records
+training settings, dataset hash, and track identity; playback rejects a different track.
+
+The probe and learned-driver modes display measured neuron traces, activity across all 256
+neurons, propagation RMS, and readout values. The probe remains untrained and never drives.
+The trained baseline is evaluated on this circuit, not on unseen tracks or arbitrary starts.
+This is a simplified connectivity-based controller,
 not a whole-brain simulation or a model of how a biological fly would drive.
 
 To reproduce the graph rather than use the bundled copy:

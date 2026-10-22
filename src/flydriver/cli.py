@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+DEFAULT_POLICY_PATH = Path(__file__).parent / "assets" / "imitation.pt"
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
@@ -36,6 +38,42 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Show real untrained fly activity while you drive; network outputs are not applied",
     )
+    collect = subparsers.add_parser(
+        "collect-demos", help="Collect teacher laps and perturbed sections"
+    )
+    collect.add_argument("--output", type=Path, default=Path("artifacts/demonstrations.npz"))
+    collect.add_argument("--graph", type=Path)
+    collect.add_argument("--seed", type=int, default=7)
+    collect.add_argument("--laps", type=int, default=3)
+    collect.add_argument("--sections", type=int, default=64)
+    collect.add_argument("--report", type=Path)
+    train = subparsers.add_parser("train", help="Train the sensor-only imitation baseline")
+    train.add_argument("--data", type=Path, required=True)
+    train.add_argument("--output", type=Path, default=Path("artifacts/imitation.pt"))
+    train.add_argument("--graph", type=Path)
+    train.add_argument("--seed", type=int, default=7)
+    train.add_argument("--epochs", type=int, default=200)
+    train.add_argument("--batch-size", type=int, default=512)
+    train.add_argument("--learning-rate", type=float, default=0.003)
+    train.add_argument("--report", type=Path)
+    evaluation = subparsers.add_parser(
+        "evaluate", help="Evaluate unassisted laps or fixed sections"
+    )
+    source = evaluation.add_mutually_exclusive_group()
+    source.add_argument("--checkpoint", type=Path)
+    source.add_argument("--teacher", action="store_true")
+    evaluation.add_argument("--graph", type=Path)
+    evaluation.add_argument("--runs", type=int, default=10)
+    evaluation.add_argument("--sections", action="store_true")
+    evaluation.add_argument("--max-seconds", type=float, default=600)
+    evaluation.add_argument("--report", type=Path)
+    watch = subparsers.add_parser("watch", help="Watch a trained sensor-only fly controller")
+    watch.add_argument("--checkpoint", type=Path, default=DEFAULT_POLICY_PATH)
+    watch.add_argument("--width", type=int, default=1440)
+    watch.add_argument("--height", type=int, default=900)
+    watch.add_argument("--frames", type=int)
+    watch.add_argument("--headless", action="store_true")
+    watch.add_argument("--screenshot", type=Path)
     for name, help_text in (
         ("check-controller", "Run checkpoint-1 acceptance checks on synthetic sensor inputs"),
         ("benchmark", "Measure controller-only CPU inference and update throughput"),
@@ -50,17 +88,21 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     try:
-        if args.command == "play":
+        if args.command in ("play", "watch"):
             from flydriver.viewer import run_manual
 
+            options = (
+                {"checkpoint": args.checkpoint}
+                if args.command == "watch"
+                else {"raw_inputs": args.raw_inputs, "probe": args.probe}
+            )
             run_manual(
                 width=args.width,
                 height=args.height,
                 headless=args.headless,
                 frames=args.frames,
                 screenshot=args.screenshot,
-                raw_inputs=args.raw_inputs,
-                probe=args.probe,
+                **options,
             )
             return 0
         if args.command == "prepare-data":
@@ -73,7 +115,40 @@ def main(argv: list[str] | None = None) -> int:
             from flydriver.graph import DEFAULT_GRAPH_PATH, load_graph
 
             graph = load_graph(args.graph or DEFAULT_GRAPH_PATH)
-            if args.command == "graph-info":
+            if args.command in ("collect-demos", "train", "evaluate"):
+                from flydriver.learning import (
+                    collect_demonstrations,
+                    evaluate,
+                    train_imitation,
+                    write_report,
+                )
+
+                if args.command == "collect-demos":
+                    result = collect_demonstrations(
+                        args.output, graph, seed=args.seed, laps=args.laps, sections=args.sections
+                    )
+                elif args.command == "train":
+                    result = train_imitation(
+                        args.data,
+                        args.output,
+                        graph,
+                        seed=args.seed,
+                        epochs=args.epochs,
+                        batch_size=args.batch_size,
+                        learning_rate=args.learning_rate,
+                    )
+                else:
+                    result = evaluate(
+                        graph,
+                        args.checkpoint or DEFAULT_POLICY_PATH,
+                        teacher=args.teacher,
+                        runs=args.runs,
+                        sections=args.sections,
+                        max_seconds=args.max_seconds,
+                    )
+                if args.report:
+                    write_report(args.report, result)
+            elif args.command == "graph-info":
                 result = {**graph.summary(), "provenance": graph.provenance}
             else:
                 from flydriver.diagnostics import benchmark_controller, check_controller

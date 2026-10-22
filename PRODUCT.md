@@ -55,5 +55,8 @@ as an option. Do not change published car dimensions or calibrated force limits 
 
 ## Evidence
 
-Checkpoint 1 provides a verified 256-neuron graph and synthetic controller diagnostics. No
-trained driving policy exists yet. Display only actual simulation state and measured telemetry.
+Checkpoint 3 adds a teacher dataset and an imitation-trained controller with unchanged fly
+wiring. The learned baseline completed 10/10 fixed full laps, median 265.25 simulated seconds;
+one isolated section start progressed slowly. This establishes a baseline on Shanghai, not
+general reliability on unseen tracks or starts. Display only actual simulation state and
+measured telemetry; playback is policy mode with zero training metrics.

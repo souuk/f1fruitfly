@@ -35,6 +35,21 @@ def test_a_full_forward_lap_requires_all_gates_and_finishes_once(circle):
     assert tracker.update(circle.sample(2)[0], circle.sample(2.1)[0], 100, 2.1) == 0
 
 
+@pytest.mark.parametrize("start_gate", [1, 8, 20, 31])
+def test_rotated_starts_require_a_whole_ordered_lap(circle, start_gate):
+    tracker = LapTracker(circle, start_gate=start_gate)
+    origin = circle.length * start_gate / 32
+    time, gained = follow(tracker, origin - 5, origin + circle.length / 2)
+    assert tracker.valid and tracker.started and not tracker.complete
+    assert tracker.progress == pytest.approx(0.5, abs=0.001)
+    _, remaining = follow(
+        tracker, origin + circle.length / 2, origin + circle.length + 2, time=time
+    )
+    assert tracker.valid and tracker.complete
+    assert tracker.passed == 32
+    assert gained + remaining == pytest.approx(1)
+
+
 def test_crossing_start_backwards_never_arms_timer(circle):
     tracker = LapTracker(circle)
     follow(tracker, 2, -2)

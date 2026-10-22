@@ -160,3 +160,17 @@ def test_graph_scale_exposes_small_real_variations_without_changing_data():
     low, high = signal_limits(values)
     assert 0 < low < values.min() < values.max() < high < 0.002
     assert signal_limits(np.zeros(10), symmetric=True) == (-1, 1)
+
+
+def test_loaded_policy_snapshot_contains_its_actual_driving_command(small_graph):
+    from flydriver.controller import FlyController
+    from flydriver.probe import NeuralProbe
+
+    controller = FlyController(small_graph).eval()
+    observation = np.full(20, 0.2, dtype=np.float32)
+    sample = NeuralProbe(controller).observe(observation)
+    with torch.inference_mode():
+        expected = controller(torch.from_numpy(observation)).numpy()
+    assert sample.mode == "policy"
+    np.testing.assert_array_equal(sample.readout, expected)
+    assert sample.updates == sample.reward == sample.loss == 0

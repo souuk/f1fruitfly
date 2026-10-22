@@ -1,0 +1,146 @@
+{
+  "checkpoint_sha256": null,
+  "completion_rate": 0.0,
+  "driver": "teacher",
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "max_seconds": 600,
+  "mean_route_distance_reached_m": 269.88377502677906,
+  "median_valid_lap_time_seconds": null,
+  "observation_schema": "forward-road-rays-17-v2",
+  "runs": [
+    {
+      "action_steps": 450,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "progress": 0.061863327161194234,
+      "route_distance_reached_m": 337.2169963556743,
+      "section_passed": true,
+      "section_survived": true,
+      "simulation_seconds": 15.0,
+      "start": {
+        "speed": 7.0,
+        "start_gate": 0
+      },
+      "termination_reason": "section_end",
+      "travel_distance_m": 345.2169947686575
+    },
+    {
+      "action_steps": 450,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "progress": 0.04483817499180957,
+      "route_distance_reached_m": 244.41289188035728,
+      "section_passed": true,
+      "section_survived": true,
+      "simulation_seconds": 15.0,
+      "start": {
+        "speed": 7.0,
+        "start_gate": 4
+      },
+      "termination_reason": "section_end",
+      "travel_distance_m": 252.5899143653439
+    },
+    {
+      "action_steps": 450,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "progress": 0.04372759599556388,
+      "route_distance_reached_m": 238.35912577182194,
+      "section_passed": true,
+      "section_survived": true,
+      "simulation_seconds": 15.0,
+      "start": {
+        "speed": 7.0,
+        "start_gate": 8
+      },
+      "termination_reason": "section_end",
+      "travel_distance_m": 246.3697769547809
+    },
+    {
+      "action_steps": 450,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "progress": 0.061837393327992984,
+      "route_distance_reached_m": 337.07563103089433,
+      "section_passed": true,
+      "section_survived": true,
+      "simulation_seconds": 15.0,
+      "start": {
+        "speed": 7.0,
+        "start_gate": 12
+      },
+      "termination_reason": "section_end",
+      "travel_distance_m": 345.20251237189825
+    },
+    {
+      "action_steps": 450,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "progress": 0.06186217518058257,
+      "route_distance_reached_m": 337.21071690936014,
+      "section_passed": true,
+      "section_survived": true,
+      "simulation_seconds": 15.0,
+      "start": {
+        "speed": 7.0,
+        "start_gate": 16
+      },
+      "termination_reason": "section_end",
+      "travel_distance_m": 345.21715888094724
+    },
+    {
+      "action_steps": 450,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "progress": 0.027317161408244167,
+      "route_distance_reached_m": 148.90584683634097,
+      "section_passed": true,
+      "section_survived": true,
+      "simulation_seconds": 15.0,
+      "start": {
+        "speed": 7.0,
+        "start_gate": 19
+      },
+      "termination_reason": "section_end",
+      "travel_distance_m": 156.89927285638242
+    },
+    {
+      "action_steps": 450,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "progress": 0.06186343206072224,
+      "route_distance_reached_m": 337.2175681630015,
+      "section_passed": true,
+      "section_survived": true,
+      "simulation_seconds": 15.0,
+      "start": {
+        "speed": 7.0,
+        "start_gate": 24
+      },
+      "termination_reason": "section_end",
+      "travel_distance_m": 345.21700591021965
+    },
+    {
+      "action_steps": 450,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "progress": 0.0327777331254411,
+      "route_distance_reached_m": 178.67142326678183,
+      "section_passed": true,
+      "section_survived": true,
+      "simulation_seconds": 15.0,
+      "start": {
+        "speed": 7.0,
+        "start_gate": 28
+      },
+      "termination_reason": "section_end",
+      "travel_distance_m": 189.60226829973425
+    }
+  ],
+  "section_pass_rate": 1.0,
+  "section_survival_rate": 1.0,
+  "task": "15_second_sections",
+  "track_id": "8fc9f5b784db337fb02348b70b3e71dab293758db7e6018b0514471719780b1b",
+  "valid_lap_times_seconds": [],
+  "wall_seconds": 11.13444699999991
+}
