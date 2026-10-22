@@ -1,0 +1,324 @@
+{
+  "baseline_commit": "95a8c2dcc0d3f08d2c4f0163f5c71cced7a9fa79",
+  "method": "One process, one PyTorch CPU thread; before/after/after/before/before/after; 200 samples and 20 warmups per workload per run; median of three run medians. Baseline raycast and drawing methods loaded from the baseline commit; all other code identical.",
+  "results": {
+    "environment_step": {
+      "after_median_ms": 1.0295500032952987,
+      "before_median_ms": 1.3633499984280206,
+      "reduction_percent": 24.483807937624412,
+      "speedup": 1.3242193133546913
+    },
+    "offscreen_probe_draw": {
+      "after_median_ms": 6.998049997491762,
+      "before_median_ms": 7.876700001361314,
+      "reduction_percent": 11.155052289889122,
+      "speedup": 1.1255564055964844
+    },
+    "probe": {
+      "after_median_ms": 0.11269999959040433,
+      "before_median_ms": 0.10699999984353781,
+      "reduction_percent": -5.327102574954612,
+      "speedup": 0.9494232496221602
+    },
+    "probe_step_and_draw": {
+      "after_median_ms": 7.921199998236261,
+      "before_median_ms": 9.942999997292645,
+      "reduction_percent": 20.333903244562958,
+      "speedup": 1.2552391051237892
+    },
+    "raycast": {
+      "after_median_ms": 0.24960000882856548,
+      "before_median_ms": 0.48160000005736947,
+      "reduction_percent": 48.17275564808297,
+      "speedup": 1.9294871114694156
+    }
+  },
+  "runs": {
+    "after": [
+      {
+        "environment": {
+          "numpy": "2.4.6",
+          "platform": "Windows-10-10.0.26300-SP0",
+          "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+          "python": "3.11.15",
+          "pytorch": "2.14.1+cpu",
+          "torch_threads": 1
+        },
+        "environment_step": {
+          "mean_ms": 1.1436505003803177,
+          "median_ms": 1.0295500032952987,
+          "p95_ms": 1.64979500696063
+        },
+        "iterations": 200,
+        "limitations": "CPU wall-clock microbenchmarks, 20 warmups per workload. Rays sample the entire centerline. Simulation and rendering use a stationary car at the start, full history, and no window presentation or FPS cap. Combined workload uses one 30 Hz action per frame; this is not a live FPS or PPO benchmark.",
+        "offscreen_probe_draw": {
+          "mean_ms": 7.368947500071954,
+          "median_ms": 7.10580000304617,
+          "p95_ms": 9.830940002575515
+        },
+        "probe": {
+          "mean_ms": 0.15488800017919857,
+          "median_ms": 0.11269999959040433,
+          "p95_ms": 0.2260649889649357
+        },
+        "probe_step_and_draw": {
+          "mean_ms": 7.957511499116663,
+          "median_ms": 7.734599996183533,
+          "p95_ms": 9.437885002989788
+        },
+        "raycast": {
+          "mean_ms": 0.2689229994575726,
+          "median_ms": 0.24960000882856548,
+          "p95_ms": 0.39807000357541256
+        },
+        "workload": {
+          "boundary_segments": 4370,
+          "history_samples": 360,
+          "rays": 17,
+          "track_segments": 1816,
+          "window": [
+            1440,
+            900
+          ]
+        }
+      },
+      {
+        "environment": {
+          "numpy": "2.4.6",
+          "platform": "Windows-10-10.0.26300-SP0",
+          "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+          "python": "3.11.15",
+          "pytorch": "2.14.1+cpu",
+          "torch_threads": 1
+        },
+        "environment_step": {
+          "mean_ms": 1.2021584999456536,
+          "median_ms": 1.0180499957641587,
+          "p95_ms": 1.8234249946544876
+        },
+        "iterations": 200,
+        "limitations": "CPU wall-clock microbenchmarks, 20 warmups per workload. Rays sample the entire centerline. Simulation and rendering use a stationary car at the start, full history, and no window presentation or FPS cap. Combined workload uses one 30 Hz action per frame; this is not a live FPS or PPO benchmark.",
+        "offscreen_probe_draw": {
+          "mean_ms": 7.934897499435465,
+          "median_ms": 6.998049997491762,
+          "p95_ms": 11.32644500612514
+        },
+        "probe": {
+          "mean_ms": 0.15290899988031015,
+          "median_ms": 0.11434999760240316,
+          "p95_ms": 0.2826549927704027
+        },
+        "probe_step_and_draw": {
+          "mean_ms": 8.534454999535228,
+          "median_ms": 7.921199998236261,
+          "p95_ms": 12.495614998624655
+        },
+        "raycast": {
+          "mean_ms": 0.2595529997779522,
+          "median_ms": 0.24450000637443736,
+          "p95_ms": 0.37110499542904984
+        },
+        "workload": {
+          "boundary_segments": 4370,
+          "history_samples": 360,
+          "rays": 17,
+          "track_segments": 1816,
+          "window": [
+            1440,
+            900
+          ]
+        }
+      },
+      {
+        "environment": {
+          "numpy": "2.4.6",
+          "platform": "Windows-10-10.0.26300-SP0",
+          "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+          "python": "3.11.15",
+          "pytorch": "2.14.1+cpu",
+          "torch_threads": 1
+        },
+        "environment_step": {
+          "mean_ms": 1.1824399995384738,
+          "median_ms": 1.0477000032551587,
+          "p95_ms": 1.742330000706715
+        },
+        "iterations": 200,
+        "limitations": "CPU wall-clock microbenchmarks, 20 warmups per workload. Rays sample the entire centerline. Simulation and rendering use a stationary car at the start, full history, and no window presentation or FPS cap. Combined workload uses one 30 Hz action per frame; this is not a live FPS or PPO benchmark.",
+        "offscreen_probe_draw": {
+          "mean_ms": 6.633380998900975,
+          "median_ms": 6.416849995730445,
+          "p95_ms": 7.890505000978007
+        },
+        "probe": {
+          "mean_ms": 0.1308500005688984,
+          "median_ms": 0.10650000331224874,
+          "p95_ms": 0.2579399973910767
+        },
+        "probe_step_and_draw": {
+          "mean_ms": 8.552044499956537,
+          "median_ms": 8.209000006900169,
+          "p95_ms": 11.378550001245456
+        },
+        "raycast": {
+          "mean_ms": 0.33843799916212447,
+          "median_ms": 0.25394999829586595,
+          "p95_ms": 0.5778099963208644
+        },
+        "workload": {
+          "boundary_segments": 4370,
+          "history_samples": 360,
+          "rays": 17,
+          "track_segments": 1816,
+          "window": [
+            1440,
+            900
+          ]
+        }
+      }
+    ],
+    "before": [
+      {
+        "environment": {
+          "numpy": "2.4.6",
+          "platform": "Windows-10-10.0.26300-SP0",
+          "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+          "python": "3.11.15",
+          "pytorch": "2.14.1+cpu",
+          "torch_threads": 1
+        },
+        "environment_step": {
+          "mean_ms": 1.4507304994913284,
+          "median_ms": 1.2958500010427088,
+          "p95_ms": 2.0693049955298193
+        },
+        "iterations": 200,
+        "limitations": "CPU wall-clock microbenchmarks, 20 warmups per workload. Rays sample the entire centerline. Simulation and rendering use a stationary car at the start, full history, and no window presentation or FPS cap. Combined workload uses one 30 Hz action per frame; this is not a live FPS or PPO benchmark.",
+        "offscreen_probe_draw": {
+          "mean_ms": 7.902346499322448,
+          "median_ms": 7.700149995798711,
+          "p95_ms": 8.987490004074061
+        },
+        "probe": {
+          "mean_ms": 0.12218699957884382,
+          "median_ms": 0.10699999984353781,
+          "p95_ms": 0.1874699977634007
+        },
+        "probe_step_and_draw": {
+          "mean_ms": 9.651813999880687,
+          "median_ms": 9.608549997210503,
+          "p95_ms": 10.63845500611933
+        },
+        "raycast": {
+          "mean_ms": 0.5252484999073204,
+          "median_ms": 0.4884000009042211,
+          "p95_ms": 0.7681299983232748
+        },
+        "workload": {
+          "boundary_segments": 4370,
+          "history_samples": 360,
+          "rays": 17,
+          "track_segments": 1816,
+          "window": [
+            1440,
+            900
+          ]
+        }
+      },
+      {
+        "environment": {
+          "numpy": "2.4.6",
+          "platform": "Windows-10-10.0.26300-SP0",
+          "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+          "python": "3.11.15",
+          "pytorch": "2.14.1+cpu",
+          "torch_threads": 1
+        },
+        "environment_step": {
+          "mean_ms": 1.5291460002481472,
+          "median_ms": 1.3633499984280206,
+          "p95_ms": 2.341959999466779
+        },
+        "iterations": 200,
+        "limitations": "CPU wall-clock microbenchmarks, 20 warmups per workload. Rays sample the entire centerline. Simulation and rendering use a stationary car at the start, full history, and no window presentation or FPS cap. Combined workload uses one 30 Hz action per frame; this is not a live FPS or PPO benchmark.",
+        "offscreen_probe_draw": {
+          "mean_ms": 7.942065999377519,
+          "median_ms": 7.876700001361314,
+          "p95_ms": 8.94134000118356
+        },
+        "probe": {
+          "mean_ms": 0.11964999997871928,
+          "median_ms": 0.10369999654358253,
+          "p95_ms": 0.21158500676392564
+        },
+        "probe_step_and_draw": {
+          "mean_ms": 10.17316999976174,
+          "median_ms": 9.942999997292645,
+          "p95_ms": 12.986125006136708
+        },
+        "raycast": {
+          "mean_ms": 0.5441775004874216,
+          "median_ms": 0.48160000005736947,
+          "p95_ms": 0.8364150075067299
+        },
+        "workload": {
+          "boundary_segments": 4370,
+          "history_samples": 360,
+          "rays": 17,
+          "track_segments": 1816,
+          "window": [
+            1440,
+            900
+          ]
+        }
+      },
+      {
+        "environment": {
+          "numpy": "2.4.6",
+          "platform": "Windows-10-10.0.26300-SP0",
+          "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+          "python": "3.11.15",
+          "pytorch": "2.14.1+cpu",
+          "torch_threads": 1
+        },
+        "environment_step": {
+          "mean_ms": 1.6641684997011907,
+          "median_ms": 1.4128500042716041,
+          "p95_ms": 3.012935005972392
+        },
+        "iterations": 200,
+        "limitations": "CPU wall-clock microbenchmarks, 20 warmups per workload. Rays sample the entire centerline. Simulation and rendering use a stationary car at the start, full history, and no window presentation or FPS cap. Combined workload uses one 30 Hz action per frame; this is not a live FPS or PPO benchmark.",
+        "offscreen_probe_draw": {
+          "mean_ms": 8.833979999399162,
+          "median_ms": 8.439549994363915,
+          "p95_ms": 11.555895002675241
+        },
+        "probe": {
+          "mean_ms": 0.21281950059346855,
+          "median_ms": 0.11205000919289887,
+          "p95_ms": 0.4337299913458981
+        },
+        "probe_step_and_draw": {
+          "mean_ms": 10.466382000231533,
+          "median_ms": 10.107100002642255,
+          "p95_ms": 14.161364992469313
+        },
+        "raycast": {
+          "mean_ms": 0.5362949999835109,
+          "median_ms": 0.47975000052247196,
+          "p95_ms": 0.8259299975179599
+        },
+        "workload": {
+          "boundary_segments": 4370,
+          "history_samples": 360,
+          "rays": 17,
+          "track_segments": 1816,
+          "window": [
+            1440,
+            900
+          ]
+        }
+      }
+    ]
+  }
+}

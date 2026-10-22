@@ -72,6 +72,9 @@ class Track:
         self.boundary_delta = np.concatenate(
             [np.roll(ring, -1, axis=0) - ring for ring in self.rings]
         )
+        boundary_end = self.boundary_start + self.boundary_delta
+        self.boundary_min = np.minimum(self.boundary_start, boundary_end)
+        self.boundary_max = np.maximum(self.boundary_start, boundary_end)
         self.gate_positions, self.gate_headings = self.sample(
             np.arange(CHECKPOINT_COUNT) * self.length / CHECKPOINT_COUNT
         )
@@ -126,12 +129,20 @@ class Track:
         return route, offset, error
 
     def raycast(self, position: np.ndarray, heading: float) -> np.ndarray:
+        # Only segments whose bounding boxes intersect sensor range can be hit.
+        # Bounding boxes also retain long edges with both endpoints outside range.
+        nearby = np.all(self.boundary_max >= position - RAY_RANGE, axis=1) & np.all(
+            self.boundary_min <= position + RAY_RANGE, axis=1
+        )
+        if not nearby.any():
+            return np.full(len(RAY_ANGLES), RAY_RANGE)
+        boundary_delta = self.boundary_delta[nearby]
         angles = heading + RAY_ANGLES
         direction = np.column_stack((np.cos(angles), np.sin(angles)))
-        relative = self.boundary_start - position
-        denominator = cross(direction[:, None, :], self.boundary_delta)
+        relative = self.boundary_start[nearby] - position
+        denominator = cross(direction[:, None, :], boundary_delta)
         safe = np.where(abs(denominator) > 1e-12, denominator, 1.0)
-        distance = cross(relative, self.boundary_delta)[None, :] / safe
+        distance = cross(relative, boundary_delta)[None, :] / safe
         fraction = cross(relative[None, :, :], direction[:, None, :]) / safe
         valid = (abs(denominator) > 1e-12) & (distance >= 0) & (fraction >= 0) & (fraction <= 1)
         return np.minimum(np.where(valid, distance, np.inf).min(axis=1), RAY_RANGE)

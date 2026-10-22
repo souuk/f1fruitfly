@@ -208,11 +208,20 @@ class RaceView:
         if not overview:
             distances = np.arange(0, track.length, 18.0)
             points, headings = track.sample(distances)
-            for p, h in zip(points, headings, strict=True):
-                projected = screen(p)
-                if rect.collidepoint(projected):
-                    endpoint = p + np.array([math.cos(h), math.sin(h)]) * 5
-                    pygame.draw.line(self.surface, PANEL, projected, screen(endpoint), 1)
+            projected = screen(points)
+            # Match Rect.collidepoint's integer conversion, including negative coordinates.
+            pixels = np.trunc(projected)
+            visible = (
+                (pixels[:, 0] >= rect.left)
+                & (pixels[:, 0] < rect.right)
+                & (pixels[:, 1] >= rect.top)
+                & (pixels[:, 1] < rect.bottom)
+            )
+            for p, h, start_pixel in zip(
+                points[visible], headings[visible], projected[visible], strict=True
+            ):
+                endpoint = p + np.array([math.cos(h), math.sin(h)]) * 5
+                pygame.draw.line(self.surface, PANEL, start_pixel, screen(endpoint), 1)
         start, heading = track.sample(0.0)
         forward = np.array([math.cos(heading), math.sin(heading)])
         left = np.array([-forward[1], forward[0]])
@@ -421,14 +430,13 @@ class RaceView:
         subtitle = f"All {count} / map scale ±{signal_text(bound)}"
         mouse = pygame.mouse.get_pos() if not self.headless else (-1, -1)
         neutral = np.array([238, 238, 238])
-        for index, value in enumerate(self.neural_activity):
+        accents = np.where((self.neural_activity >= 0)[:, None], BLUE, BLOSSOM)
+        amplitudes = np.minimum(np.abs(self.neural_activity.astype(float)) / bound, 1)
+        colors = np.rint(neutral + (accents - neutral) * amplitudes[:, None]).astype(int)
+        for index, (value, color) in enumerate(zip(self.neural_activity, colors, strict=True)):
             rect = pygame.Rect(
                 x + index % columns * cell, top + index // columns * cell, cell, cell
             )
-            accent = np.array(BLUE if value >= 0 else BLOSSOM)
-            color = np.rint(
-                neutral + (accent - neutral) * min(abs(float(value)) / bound, 1)
-            ).astype(int)
             pygame.draw.rect(self.surface, tuple(color), rect.inflate(-1, -1))
             if rect.collidepoint(mouse):
                 subtitle = f"N{index + 1:03d} / {self.neuron_ids[index]} / {signal_text(value)}"

@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from shapely.geometry import Point
+from shapely.geometry import LineString, Point
 
 from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES, RAY_RANGE, Track
 from flydriver.vehicle import Car
@@ -52,6 +52,31 @@ def test_whole_car_can_be_off_track_while_center_is_on_road(square_track):
     car = Car(50, 9.8, 0)
     assert square_track.road.covers(Point(car.position))
     assert not square_track.contains_car(car.corners())
+
+
+def test_accelerated_rays_match_independent_polygon_intersections():
+    track = Track.shanghai()
+    rng = np.random.default_rng(17)
+    positions, headings = track.sample(np.linspace(0, track.length, 96, endpoint=False))
+    positions += rng.uniform(-20, 20, positions.shape)
+    headings += rng.uniform(-np.pi, np.pi, headings.shape)
+    for position, heading in zip(positions, headings, strict=True):
+        expected = []
+        for angle in heading + RAY_ANGLES:
+            endpoint = position + RAY_RANGE * np.array([np.cos(angle), np.sin(angle)])
+            hits = LineString([position, endpoint]).intersection(track.road.boundary)
+            expected.append(RAY_RANGE if hits.is_empty else hits.distance(Point(position)))
+        np.testing.assert_allclose(track.raycast(position, heading), expected, atol=1e-8)
+
+
+def test_sensor_filter_keeps_long_edges_and_handles_no_nearby_boundary():
+    track = Track(np.array([[0, 0], [10000, 0], [10000, 10000], [0, 10000]]), width=20)
+    # Neither endpoint of either horizontal road edge is within sensor range.
+    rays = track.raycast(np.array([5000, 0]), 0)
+    assert rays[0] == pytest.approx(10)
+    assert rays[-1] == pytest.approx(10)
+    assert rays[8] == RAY_RANGE
+    np.testing.assert_array_equal(track.raycast(np.array([5000, 5000]), 0), RAY_RANGE)
 
 
 @pytest.mark.parametrize(
