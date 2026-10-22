@@ -1,24 +1,92 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-22T05:05:50Z",
+  "generatedAt": "2026-10-22T05:31:41Z",
   "title": "Design System: F1 Fruit Fly",
   "extensions": {
     "platform": "Native Python/Pygame desktop; checkpoint-2 manual driving",
     "source": "src/flydriver/viewer.py",
-    "tokenAuthority": "DESIGN.md frontmatter; extracted implementation defaults",
+    "tokenAuthority": "DESIGN.md frontmatter; extracted from the implemented user-approved light direction",
     "colorMeta": {
-      "mint": { "role": "primary", "displayName": "Mint" },
-      "amber": { "role": "secondary", "displayName": "Amber" },
-      "red": { "role": "tertiary", "displayName": "Red" }
+      "ground": {
+        "displayName": "White scene",
+        "role": "neutral"
+      },
+      "panel": {
+        "displayName": "White information surface",
+        "role": "neutral"
+      },
+      "road": {
+        "displayName": "Gray road",
+        "role": "neutral"
+      },
+      "road-edge": {
+        "displayName": "Road boundary",
+        "role": "neutral"
+      },
+      "ink": {
+        "displayName": "Dark ink",
+        "role": "neutral"
+      },
+      "muted": {
+        "displayName": "Muted text",
+        "role": "neutral"
+      },
+      "rule": {
+        "displayName": "Light gray rule",
+        "role": "neutral"
+      },
+      "blue": {
+        "displayName": "Portfolio blue",
+        "role": "primary"
+      },
+      "blossom": {
+        "displayName": "Blossom pink",
+        "role": "secondary"
+      },
+      "sensor-line": {
+        "displayName": "Quiet sensor blue",
+        "role": "primary"
+      },
+      "warning": {
+        "displayName": "Clearance and pause warning",
+        "role": "tertiary"
+      },
+      "red": {
+        "displayName": "Brake and invalid attempt red",
+        "role": "tertiary"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Speed", "purpose": "Primary numerical speed readout; Pygame bold." },
-      "headline": { "displayName": "Circuit heading", "purpose": "Shanghai heading; Pygame bold." },
-      "title": { "displayName": "Telemetry heading", "purpose": "Driver telemetry heading; Pygame bold." }
+      "display": {
+        "displayName": "Speed",
+        "purpose": "Primary numerical speed readout; explicit Segoe UI semibold on Windows (600)."
+      },
+      "headline": {
+        "displayName": "Circuit heading",
+        "purpose": "Shanghai heading; explicit Segoe UI semibold on Windows (600)."
+      },
+      "title": {
+        "displayName": "Telemetry heading",
+        "purpose": "Driver telemetry heading; explicit Segoe UI semibold on Windows (600)."
+      },
+      "body": {
+        "purpose": "Explicit Segoe UI regular on Windows (400).",
+        "displayName": "Regular text"
+      },
+      "label": {
+        "purpose": "Regular captions, units, and keyboard guidance.",
+        "displayName": "Supporting labels"
+      }
     },
     "nativeLayout": {
-      "defaultWindow": [1440, 900],
-      "minimumWindow": [1000, 700],
+      "defaultWindow": [
+        1440,
+        900
+      ],
+      "minimumWindow": [
+        1000,
+        700
+      ],
       "sidebarWidth": "max(360, round(width / 3))",
       "verticalScale": "height / 900",
       "fontSize": "max(12, round(nominal_size * verticalScale))",
@@ -32,7 +100,8 @@
       "physicsHz": 120,
       "motion": "Simulation-driven camera and telemetry; no decorative transition system.",
       "previewContract": "HTML/CSS below are static documentation previews of native marks, not production widgets. No browser hover or focus behavior is implied.",
-      "tonalRamps": "Not synthesized: the native renderer uses fixed RGB constants, not a tonal scale."
+      "tonalRamps": "Not synthesized: the native renderer uses fixed RGB constants, not a tonal scale.",
+      "fontLoading": "Explicit Windows Fonts/segoeui.ttf and seguisb.ttf; otherwise pygame.font.SysFont(\"DejaVu Sans,Liberation Sans,Arial\") with the requested bold flag. Fallback face and bold weight depend on installed fonts."
     }
   },
   "components": [
@@ -42,7 +111,7 @@
       "refersTo": "speed-readout",
       "description": "Dominant speed value with quieter units; static native-style preview.",
       "html": "<div class=\"ds-speed\"><strong>099</strong><span>km/h</span></div>",
-      "css": ".ds-speed{background:#0f1917;color:#e2eae4;padding:20px 28px;font-family:'Segoe UI','DejaVu Sans',sans-serif;display:flex;align-items:baseline;gap:28px}.ds-speed strong{font-size:74px;font-weight:700}.ds-speed span{font-size:18px;color:#a4baaf}"
+      "css": ".ds-speed{background:#ffffff;color:#202020;padding:20px 28px;font-family:'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif;display:flex;align-items:baseline;gap:28px}.ds-speed strong{font-size:74px;font-weight:600}.ds-speed span{font-size:18px;color:#686868}"
     },
     {
       "name": "Gate progress",
@@ -50,50 +119,57 @@
       "refersTo": "progress-passed",
       "description": "A row of 32 ordered segments, with passed count and percentage.",
       "html": "<div class=\"ds-gates\"><div>Lap progress <span>25.0%</span></div><div class=\"ds-gate-track\"></div><small>8 / 32 checkpoints</small></div>",
-      "css": ".ds-gates{background:#0f1917;color:#e2eae4;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans',sans-serif}.ds-gates span{float:right;color:#67e0b7}.ds-gate-track{height:17px;margin:16px 0 10px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(3.125% - 3px),#0f1917 calc(3.125% - 3px),#0f1917 3.125%),linear-gradient(to right,#67e0b7 25%,#344c40 25%)}.ds-gates small{font-size:14px;color:#a4baaf}"
+      "css": ".ds-gates{background:#ffffff;color:#202020;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-gates span{float:right;color:#006fa6}.ds-gate-track{height:17px;margin:16px 0 10px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(3.125% - 3px),#ffffff calc(3.125% - 3px),#ffffff 3.125%),linear-gradient(to right,#006fa6 25%,#d7d7d7 25%)}.ds-gates small{font-size:14px;color:#686868}"
     },
     {
       "name": "Signed input meter",
       "kind": "custom",
-      "description": "Centered command track; mint positive input, red braking.",
+      "description": "Centered command track; blue steering or throttle, red braking.",
       "html": "<div class=\"ds-meter\">Throttle / brake<div class=\"ds-meter-track\"><i></i><b></b></div></div>",
-      "css": ".ds-meter{background:#0f1917;color:#e2eae4;padding:20px 28px;font:16px 'Segoe UI','DejaVu Sans',sans-serif}.ds-meter-track{position:relative;height:5px;background:#344c40;margin-top:16px}.ds-meter-track i{position:absolute;left:50%;width:35%;height:5px;background:#67e0b7}.ds-meter-track b{position:absolute;left:50%;top:-5px;width:1px;height:15px;background:#a4baaf}"
+      "css": ".ds-meter{background:#ffffff;color:#202020;padding:20px 28px;font:16px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-meter-track{position:relative;height:5px;background:#d7d7d7;margin-top:16px}.ds-meter-track i{position:absolute;left:50%;width:35%;height:5px;background:#006fa6}.ds-meter-track b{position:absolute;left:50%;top:-5px;width:1px;height:15px;background:#686868}"
     },
     {
       "name": "Speed history",
       "kind": "custom",
       "description": "Measured speed history, with up to 360 samples and a fixed 310 km/h chart ceiling.",
-      "html": "<div class=\"ds-history\">Speed history<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example speed history line\"><path d=\"M0 90H360\" stroke=\"#344c40\"/><path d=\"M0 90L60 87L120 82L180 77L240 72L300 67L360 62\" fill=\"none\" stroke=\"#67e0b7\" stroke-width=\"2\"/><text x=\"0\" y=\"106\">0</text><text x=\"292\" y=\"18\">310 km/h</text></svg></div>",
-      "css": ".ds-history{background:#0f1917;color:#e2eae4;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans',sans-serif}.ds-history svg{display:block;width:100%;margin-top:10px}.ds-history text{fill:#a4baaf;font:12px 'Segoe UI','DejaVu Sans',sans-serif}"
+      "html": "<div class=\"ds-history\">Speed history<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example speed history line\"><path d=\"M0 90H360\" stroke=\"#d7d7d7\"/><path d=\"M0 90L60 87L120 82L180 77L240 72L300 67L360 62\" fill=\"none\" stroke=\"#006fa6\" stroke-width=\"2\"/><text x=\"0\" y=\"106\">0</text><text x=\"292\" y=\"18\">310 km/h</text></svg></div>",
+      "css": ".ds-history{background:#ffffff;color:#202020;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-history svg{display:block;width:100%;margin-top:10px}.ds-history text{fill:#686868;font:12px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}"
     },
     {
       "name": "Road clearance",
       "kind": "custom",
       "description": "Nine measured ray distances, ordered from right 90 degrees through front to left 90 degrees.",
-      "html": "<div class=\"ds-clearance\">Road clearance<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example nine-ray clearance bars\"><path d=\"M3 85h33v5H3zM43 83h33v7H43zM83 81h33v9H83zM123 77h33v13H123zM163 25h33v65H163zM203 77h33v13H203zM243 81h33v9H243zM283 83h33v7H283zM323 85h33v5H323z\" fill=\"#67e0b7\"/><text x=\"0\" y=\"108\">R 90°</text><text x=\"155\" y=\"108\">FRONT</text><text x=\"321\" y=\"108\">L 90°</text></svg></div>",
-      "css": ".ds-clearance{background:#0f1917;color:#e2eae4;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans',sans-serif}.ds-clearance svg{display:block;width:100%;margin-top:10px}.ds-clearance text{fill:#a4baaf;font:12px 'Segoe UI','DejaVu Sans',sans-serif}"
+      "html": "<div class=\"ds-clearance\">Road clearance<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example nine-ray clearance bars\"><path d=\"M3 85h33v5H3zM43 83h33v7H43zM83 81h33v9H83zM123 77h33v13H123zM163 25h33v65H163zM203 77h33v13H203zM243 81h33v9H243zM283 83h33v7H283zM323 85h33v5H323z\" fill=\"#006fa6\"/><text x=\"0\" y=\"108\">R 90°</text><text x=\"155\" y=\"108\">FRONT</text><text x=\"321\" y=\"108\">L 90°</text></svg></div>",
+      "css": ".ds-clearance{background:#ffffff;color:#202020;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}.ds-clearance svg{display:block;width:100%;margin-top:10px}.ds-clearance text{fill:#686868;font:12px 'Segoe UI','DejaVu Sans','Liberation Sans',Arial,sans-serif}"
     }
   ],
   "narrative": {
-    "overview": "This records the functional checkpoint-2 manual-driving surface in `src/flydriver/viewer.py`. It is a native desktop Python/Pygame application. Dark green surfaces, direct geometric marks, and a large speed readout keep the road and measured driving state readable.\n\nThe user's confirmed visual requirement is the larger simulation at left with a dark information sidebar at right, following `docs/references/display-layout.png`. The palette, type choices, measurements, and camera arrangement below are current implementation defaults, not separately confirmed user preferences. No creative metaphor or broader brand identity has been chosen.",
+    "overview": "This records the functional checkpoint-2 manual-driving surface in `src/flydriver/viewer.py`. It is a native desktop Python/Pygame application. White surfaces, gray road geometry, blue telemetry, and a blossom-pink vehicle make driving state clear against a quiet background.\n\nThe user's confirmed direction preserves the larger simulation at left and information sidebar at right from `docs/references/display-layout.png`, with a light palette and typography matching the portfolio. The native implementation uses Segoe UI regular and semibold to follow that portfolio's Segoe UI Variable/Segoe UI typography. Camera arrangement and exact measurements remain implementation choices. No creative metaphor has been chosen.",
     "keyCharacteristics": [
       "Larger driving stage and persistent telemetry sidebar.",
-      "Flat, dark surfaces with mint data marks and an amber vehicle.",
+      "Flat white surfaces with gray track, blue data marks, and a blossom-pink vehicle.",
+      "Portfolio-related Segoe UI regular text and semibold principal headings.",
       "Numeric state, timing, and keyboard guidance available together.",
       "Actual manual-driving telemetry; policy and neural displays remain later work."
     ],
     "rules": [
-      { "name": "The Measured State Rule", "body": "Status text accompanies state colors; charts represent actual simulation data rather than decorative activity.", "section": "colors" }
+      {
+        "name": "The Measured State Rule",
+        "body": "Status text accompanies state colors; charts represent actual simulation data rather than decorative activity.",
+        "section": "colors"
+      }
     ],
     "dos": [
-      "Do preserve the user's larger-left simulation and dark-right information composition.",
+      "Do preserve the user's larger-left simulation and right-hand information composition.",
+      "Do use white surfaces, a gray track, blue telemetry, and a blossom-pink vehicle.",
+      "Do use explicit Segoe UI regular and semibold faces on Windows.",
       "Do pair state colors with readable text and show measured simulation values.",
       "Do check the authored car and terminal subtitle at desktop and compact window sizes."
     ],
     "donts": [
       "Don't present checkpoint-2 manual telemetry as trained policy or neural activity.",
       "Don't treat native keyboard guidance as evidence of a web button or form system.",
-      "Don't treat current implementation defaults as a user-approved final presentation identity."
+      "Don't replace the confirmed light palette with the reference image's former dark palette."
     ]
   }
 }

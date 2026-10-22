@@ -2,34 +2,37 @@
 name: F1 Fruit Fly
 description: Native Pygame driving simulation with measured telemetry.
 colors:
-  ground: "#182722"
-  panel: "#0f1917"
-  road: "#353d3e"
-  ink: "#e2eae4"
-  muted: "#a4baaf"
-  rule: "#344c40"
-  mint: "#67e0b7"
-  amber: "#efc376"
-  red: "#f9867a"
+  ground: "#ffffff"
+  panel: "#ffffff"
+  road: "#cacdd0"
+  road-edge: "#777d82"
+  ink: "#202020"
+  muted: "#686868"
+  rule: "#d7d7d7"
+  blue: "#006fa6"
+  blossom: "#da6796"
+  sensor-line: "#5a8fad"
+  warning: "#915f10"
+  red: "#b83745"
 typography:
   display:
-    fontFamily: "Segoe UI, DejaVu Sans"
+    fontFamily: "Segoe UI, DejaVu Sans, Liberation Sans, Arial"
     fontSize: "74px"
-    fontWeight: 700
+    fontWeight: 600
   headline:
-    fontFamily: "Segoe UI, DejaVu Sans"
+    fontFamily: "Segoe UI, DejaVu Sans, Liberation Sans, Arial"
     fontSize: "32px"
-    fontWeight: 700
+    fontWeight: 600
   title:
-    fontFamily: "Segoe UI, DejaVu Sans"
+    fontFamily: "Segoe UI, DejaVu Sans, Liberation Sans, Arial"
     fontSize: "25px"
-    fontWeight: 700
+    fontWeight: 600
   body:
-    fontFamily: "Segoe UI, DejaVu Sans"
+    fontFamily: "Segoe UI, DejaVu Sans, Liberation Sans, Arial"
     fontSize: "18px"
     fontWeight: 400
   label:
-    fontFamily: "Segoe UI, DejaVu Sans"
+    fontFamily: "Segoe UI, DejaVu Sans, Liberation Sans, Arial"
     fontSize: "13px"
     fontWeight: 400
 spacing:
@@ -43,7 +46,7 @@ components:
     textColor: "{colors.ink}"
     typography: "{typography.display}"
   progress-passed:
-    backgroundColor: "{colors.mint}"
+    backgroundColor: "{colors.blue}"
   progress-pending:
     backgroundColor: "{colors.rule}"
 ---
@@ -53,51 +56,61 @@ components:
 ## Overview
 
 This records the functional checkpoint-2 manual-driving surface in `src/flydriver/viewer.py`.
-It is a native desktop Python/Pygame application. Dark green surfaces, direct geometric marks,
-and a large speed readout keep the road and measured driving state readable.
+It is a native desktop Python/Pygame application. White surfaces, gray road geometry, blue
+telemetry, and a blossom-pink vehicle make driving state clear against a quiet background.
 
-The user's confirmed visual requirement is the larger simulation at left with a dark information
-sidebar at right, following `docs/references/display-layout.png`. The palette, type choices,
-measurements, and camera arrangement below are current implementation defaults, not separately
-confirmed user preferences. No creative metaphor or broader brand identity has been chosen.
+The user's confirmed direction preserves the larger simulation at left and information sidebar
+at right from `docs/references/display-layout.png`, with a light palette and typography matching
+the portfolio. The native implementation uses Segoe UI regular and semibold to follow that
+portfolio's Segoe UI Variable/Segoe UI typography. Camera arrangement and exact measurements
+remain implementation choices. No creative metaphor has been chosen.
 
 **Key Characteristics:**
 - Larger driving stage and persistent telemetry sidebar.
-- Flat, dark surfaces with mint data marks and an amber vehicle.
+- Flat white surfaces with gray track, blue data marks, and a blossom-pink vehicle.
+- Portfolio-related Segoe UI regular text and semibold principal headings.
 - Numeric state, timing, and keyboard guidance available together.
 - Actual manual-driving telemetry; policy and neural displays remain later work.
 
 ## Colors
 
-The palette uses green-tinted neutrals with three functional accents; frontmatter records the
-shared RGB constants from the renderer as hex values.
+The palette pairs portfolio-related white and dark neutral text with blue telemetry and a
+blossom-pink car; frontmatter records the renderer's shared RGB constants as hex values.
 
 ### Primary
-- **Mint:** live telemetry, passed gates, ray endpoints, overview position, and valid completion.
+- **Blue:** live telemetry, passed gates, ray endpoints, ready/running state, and valid completion.
+- **Sensor Line:** quieter blue rays keep the nine-ray fan distinct from telemetry marks.
 
 ### Secondary
-- **Amber:** car body, paused state, and short road-clearance readings.
+- **Blossom:** the car body and its circuit-overview position marker.
 
 ### Tertiary
+- **Warning:** paused state and road-clearance readings at 10 m or below.
 - **Red:** braking input and an ended invalid attempt.
 
 ### Neutral
-- **Ground / Panel / Road:** distinguish the world, information surface, and drivable area.
-- **Ink / Muted / Rule:** main text and front wing; supporting text and road edges; separators,
-  unpassed gates, and meter tracks.
+- **Ground / Panel:** white scene and information surfaces; rules and composition separate panes.
+- **Road / Road Edge:** gray drivable area with darker boundaries.
+- **Ink:** main text, tires, cockpit, front wing, and dark start-line checks.
+- **Muted:** supporting text and input-meter center marks.
+- **Rule:** separators, unpassed gates, meter tracks, chart baseline, and overview sector markers.
 
 **The Measured State Rule.** Status text accompanies state colors; charts represent actual
 simulation data rather than decorative activity.
 
 ## Typography
 
-Pygame requests `Segoe UI,DejaVu Sans` through `pygame.font.SysFont`; installed-font resolution
-is platform-dependent. The frontmatter sizes are nominal values at the reference height (900 px).
+On Windows, Pygame loads `segoeui.ttf` for regular text and `seguisb.ttf` for semibold directly
+from the Windows Fonts directory. Explicit faces avoid `SysFont` selecting Segoe UI Light.
+When these files are unavailable, `SysFont` requests DejaVu Sans, Liberation Sans, then Arial;
+the fallback's bold face and installed-font resolution are platform-dependent. The frontmatter
+records the Windows regular (400) and semibold (600) roles, with nominal sizes at the reference
+height (900 px).
 Rendered sizes are rounded after multiplying by `height / 900`, with a minimum of 12 px.
 
 Speed uses the display role; Shanghai uses headline; Driver telemetry uses title. Timing uses
 regular 27 px. Section labels use 16–19 px; status/subtitle use 15 px; support text uses 12–14 px.
-Bold is limited to speed and the two principal headings. Line positions are explicitly placed,
+Semibold is limited to speed and the two principal headings. Line positions are explicitly placed,
 not governed by a browser line-height or letter-spacing scale.
 
 ## Layout
@@ -117,8 +130,8 @@ The current compact evidence is 1024 × 720; this is desktop resizing, not a mob
 ## Elevation & Depth
 
 There are no shadows. Flat surface colors, thin rules, road boundaries, and clipped scene panes
-establish separation. The car's amber body, dark wheels/cockpit, light front wing, and mint rear
-wing distinguish its heading against the road and sensor fan.
+establish separation. The car's blossom-pink body, dark tires/cockpit/front wing, and white rear
+wing distinguish its heading against the gray road and blue sensor fan.
 
 ## Shapes
 
@@ -133,14 +146,14 @@ uses a small circular position marker. There is no rounded-card or button system
 - **Status and timing:** ready, running, paused, invalid attempt, and valid completion states.
   Terminal explanations replace the subtitle. Unavailable times use `--:--.---`; measured times
   use `MM:SS.mmm`. Best time persists within the running manual session.
-- **Progress:** percentage, 32 ordered gate segments, and passed count. Passed gates use mint;
+- **Progress:** percentage, 32 ordered gate segments, and passed count. Passed gates use blue;
   remaining gates use rule.
-- **Input meters:** centered signed steering and throttle/brake tracks; mint for steering and
+- **Input meters:** centered signed steering and throttle/brake tracks; blue for steering and
   throttle, red for braking. Tracks are 5 px thick in the current renderer.
 - **Speed history:** up to 360 distinct simulation-tick samples, a 0–310 km/h display scale,
-  and a 2 px mint line. A reset clears history; drawing alone does not add samples.
+  and a 2 px blue line. A reset clears history; drawing alone does not add samples.
 - **Road clearance:** nine bars in right-to-left ray order, right 90° / front / left 90° labels,
-  a 180 m display scale, and amber readings at 10 m or below.
+  a 180 m display scale, and warning-colored readings at 10 m or below.
 - **Keyboard guidance:** WASD/arrows drive; Space brakes; R resets; V toggles scene sensors;
   P pauses; Esc quits. Focus loss clears held keys and pauses. Ended attempts wait for reset.
   These are keyboard actions, not clickable widgets with hover or focus styles.
@@ -148,11 +161,13 @@ uses a small circular position marker. There is no rounded-card or button system
 ## Do's and Don'ts
 
 ### Do:
-- **Do** preserve the user's larger-left simulation and dark-right information composition.
+- **Do** preserve the user's larger-left simulation and right-hand information composition.
+- **Do** use white surfaces, a gray track, blue telemetry, and a blossom-pink vehicle.
+- **Do** use explicit Segoe UI regular and semibold faces on Windows.
 - **Do** pair state colors with readable text and show measured simulation values.
 - **Do** check the authored car and terminal subtitle at desktop and compact window sizes.
 
 ### Don't:
 - **Don't** present checkpoint-2 manual telemetry as trained policy or neural activity.
 - **Don't** treat native keyboard guidance as evidence of a web button or form system.
-- **Don't** treat current implementation defaults as a user-approved final presentation identity.
+- **Don't** replace the confirmed light palette with the reference image's former dark palette.

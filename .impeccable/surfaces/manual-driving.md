@@ -1,9 +1,12 @@
 # Manual-driving surface
 
 Scope: functional checkpoint 2, native Python/Pygame desktop. Source: `src/flydriver/viewer.py`.
-The user supplied `docs/references/display-layout.png`; its larger simulation at left and dark
-information sidebar at right are the confirmed composition. Other visual choices are extracted
-implementation defaults; see `DESIGN.md`.
+The user supplied `docs/references/display-layout.png`; its larger simulation at left and
+information sidebar at right are the confirmed composition. The user's later direction replaces
+the reference's dark palette with white backgrounds, gray track, blue or blossom-pink accents,
+and typography matching the portfolio. The renderer uses blue telemetry and sensor marks,
+a blossom-pink car, and explicit Segoe UI regular/semibold faces on Windows, with portable
+fallbacks. Exact tokens and implementation measurements are recorded in `DESIGN.md`.
 
 - **Task:** drive the schematic Shanghai circuit, read the car's state, and reset or pause an attempt.
 - **First view:** circuit heading and manual-driving subtitle; follow camera above overview at
@@ -15,10 +18,13 @@ implementation defaults; see `DESIGN.md`.
 - **Truth boundary:** show actual manual state and measured telemetry. No trained policy,
   network activity, replay controls, or training history is implemented on this surface. The
   current foundation does not fulfill checkpoint 6's final presentation/replay scope.
-- **Reviewed evidence:** `.impeccable/review/desktop.png` and `compact.png`. The reviewer
-  resolved the car-distinction and terminal-subtitle-overlap findings and accepted this surface
-  at checkpoint-2 scope. This is visual acceptance, not a claim that all checkpoint tests passed.
+- **Review evidence:** `.impeccable/review/desktop.png`, `compact.png`, and `terminal.png`
+  show the updated light theme at desktop and compact sizes and an ended attempt. The independent
+  review found the visible palette, type, car distinction, controls, and terminal subtitle
+  acceptable at checkpoint-2 scope. Its remaining finding was stale palette/font documentation,
+  reconciled in this update; final reviewer confirmation is separate. This records visual review
+  evidence, not a claim that all checkpoint tests passed.
 
 Maintain car heading readability against road and rays, status explanations without subtitle
-overlap, and legible sidebar controls at compact desktop sizes. Do not promote these defaults
-to a final user-approved brand identity.
+overlap, and legible sidebar controls at compact desktop sizes. Preserve the confirmed light
+palette and portfolio-related type while keeping later policy/replay presentation out of this scope.
