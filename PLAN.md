@@ -17,8 +17,8 @@ Routine technical decisions do not require another approval round. Changes to th
 
 ## Checkpoints
 
-Progress: **checkpoint 1 complete**. See [implementation decisions, verification, and CPU
-measurements](docs/checkpoints/checkpoint-1.md). Checkpoint 2 has not started.
+Progress: **checkpoints 1 and 2 complete**. See [connectivity/controller results](docs/checkpoints/checkpoint-1.md)
+and [Shanghai manual-driving results](docs/checkpoints/checkpoint-2.md). Checkpoint 3 has not started.
 
 ### 1. Establish the project and real-connectivity pipeline
 

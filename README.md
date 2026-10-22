@@ -3,9 +3,9 @@
 A simplified controller based on real fruit-fly brain connectivity, built toward learning to
 drive a recognizable Shanghai circuit through assisted reinforcement learning.
 
-The project follows [PLAN.md](PLAN.md). **Checkpoint 1 is complete:** real-data extraction,
-a working neural controller, acceptance checks, and CPU measurements. Driving physics and
-reinforcement-learning training come later.
+The project follows [PLAN.md](PLAN.md). **Checkpoints 1 and 2 are complete:** real-data extraction,
+a neural controller, and a keyboard-drivable Shanghai simulation. The current driving mode is
+manual; teacher demonstrations and reinforcement-learning training come later.
 
 ## Development setup
 
@@ -17,6 +17,49 @@ uv run python -m flydriver --help
 ```
 
 The lockfile uses CPU PyTorch wheels. No GPU or cloud account is required.
+
+## Drive Shanghai
+
+```powershell
+uv run --no-sync python -m flydriver play
+```
+
+From the project directory, the existing Windows environment can also launch directly:
+
+```powershell
+.\.venv\Scripts\python.exe -m flydriver play
+```
+
+| Key | Action |
+|---|---|
+| W / Up | Accelerate |
+| S / Down / Space | Brake |
+| A / Left, D / Right | Steer left/right relative to the car |
+| R | Reset the attempt |
+| V | Toggle sensor rays |
+| P | Pause/resume |
+| Esc | Quit |
+
+The follow camera and full-circuit overview sit on the left; live information sits on the right,
+following the supplied reference. Start behind the checkered line. Crossing it forward starts the
+lap timer. Complete all 32 ordered gates and cross the line again to finish. Going off road,
+crossing a gate backwards, or skipping a gate ends the attempt; press R to restart. Losing
+window focus pauses and releases the controls. Best lap time persists for the current session.
+
+The smooth circuit is a recognizable trace of the user's diagram, with a nominal 5,451 m length
+and simplified 26 m road width. Vehicle handling and lap times are specific to this simulation.
+Physics runs at 120 Hz, actions at 30 Hz, and rendering independently targets 60 FPS.
+
+![Checkpoint 2: Shanghai manual driving](docs/checkpoints/checkpoint-2.png)
+
+For an offscreen smoke test or reproducible still image:
+
+```powershell
+uv run --no-sync python -m flydriver play --headless --frames 3 --screenshot artifacts/manual.png
+```
+
+`--width` and `--height` configure the window (default 1440 × 900; minimum 1000 × 700).
+See [checkpoint 2 results](docs/checkpoints/checkpoint-2.md) for validation and limitations.
 
 ## Try checkpoint 1
 
@@ -74,7 +117,9 @@ uv run --no-sync ruff format --check .
 uv build
 ```
 
-The full-source integration test runs when the raw cache exists and otherwise skips. To run only
+The full-source integration test runs when the raw cache exists and otherwise skips. A physical
+full-lap fixture takes about 25 seconds locally and exercises the environment through actions;
+it is a validation fixture, not a shipped teacher or trained fly policy. To run only
 portable tests, use `pytest -m "not integration"`. If a restricted Windows environment blocks
 renaming files in its temporary directory, use `pytest --basetemp artifacts/pytest-local`.
 

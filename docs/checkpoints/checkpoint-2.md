@@ -1,6 +1,6 @@
 # Checkpoint 2: Shanghai manual driving
 
-Status: implementation in progress.
+Status: **complete**. Checkpoint 3 has not started.
 
 ## Refinement
 
@@ -26,6 +26,50 @@ Status: implementation in progress.
 
 ## Acceptance
 
-Pending: deterministic trajectory, Gymnasium contract, grip/braking checks, road sensing,
-lap validity/shortcut checks, physical complete-lap exercise, keyboard/event checks, packaged
-headless rendering, and visual inspection at desktop and compact window sizes.
+- **81 tests passed locally**, including checkpoint 1 regressions and the full-source extraction test.
+- Gymnasium's environment checker passes; 12 finite, normalized float32 observations and two bounded
+  actions retain the controller's existing dimensional contract.
+- Identical actions and seeds reproduce identical trajectories. Rendering does not advance physics.
+- Partial throttle can start from rest; braking stops without reverse; drag slows the car and grip
+  bounds cornering acceleration. Positive steering means left relative to the car.
+- Ray distances match known road edges. Whole-body collision detection catches a car whose center
+  is still inside the road. A prepared Shapely corridor handles tight hairpin offsets consistently.
+- Ordered forward crossings complete a lap exactly once. Reverse crossings, skipped gates, teleporting,
+  and start-line crossings outside the gate cannot complete a lap. Oscillation cannot earn progress twice.
+- A deterministic feasibility fixture drove the actual Shanghai environment through ordinary actions,
+  completing all 32 gates with a valid lap of approximately **287.791 simulation seconds**. No state
+  teleporting was used. This fixture has privileged geometric access and is not a learned policy.
+- Synthetic keyboard events drive and brake the real environment. Focus loss clears input and pauses;
+  R, V, P, and Esc have dedicated actions. Time limits truncate rather than count as a finish.
+- Desktop (1440 × 900), compact (1024 × 720), and terminal-state captures were inspected. The independent
+  visual reviewer scored both requested fixes resolved: distinguishable amber car and non-overlapping
+  end-reason text. That scoped verdict is `ship`; final portfolio presentation remains checkpoint 6.
+- Built-wheel installation and offscreen driving verify that the track asset and rendering code ship
+  with the package. No raw biological data is needed for manual driving.
+
+## Measurements and implementation notes
+
+The diagram produces 1,816 centerline samples and 4,370 road-boundary segments. Baseline local
+measurements on the i5-12600KF were approximately **537 stationary headless environment actions/s**
+and **5.84 ms median offscreen frame draw time**. Clipping fill geometry before Pygame scan conversion
+reduced drawing from approximately 52 ms, preserving the reviewed view (identical desktop camera
+pixels; a small raster-boundary rounding difference at compact size).
+
+These are isolated physics/sensing and software-render measurements. They do not measure real
+input latency or predict PPO training speed. Frame presentation can vary with desktop load.
+Machine-readable evidence is in [checkpoint-2-results.json](checkpoint-2-results.json).
+
+## Public interfaces and handoff
+
+- `python -m flydriver play` starts keyboard driving. Headless operation requires `--frames`;
+  optional `--screenshot` saves the final frame.
+- `DrivingEnv` implements `reset`, `step`, `render`, and `close`. The default is headless;
+  `rgb_array` produces an H×W×3 uint8 image. After completion or failure, callers must reset.
+- Observation order: rays from -90° (right) through 0° (forward) to +90° (left), then forward
+  speed, lateral velocity, and yaw rate. Ray range is 180 m. Normalization constants and units
+  are defined in `track.py`, `vehicle.py`, and `environment.py`.
+- The car uses a fixed simplified grip budget and no reverse gear. Leaving the road terminates
+  rather than implementing recovery, damage, or collisions with opponents.
+- Teacher demos, alternate starts, RL, and policy driving are not implemented here. Checkpoint 3
+  should use the environment API, preserve observation ordering and graph identity, and establish
+  its teacher and demonstration baseline before any RL performance claim.

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-22T05:05:50Z",
+  "title": "Design System: F1 Fruit Fly",
+  "extensions": {
+    "platform": "Native Python/Pygame desktop; checkpoint-2 manual driving",
+    "source": "src/flydriver/viewer.py",
+    "tokenAuthority": "DESIGN.md frontmatter; extracted implementation defaults",
+    "colorMeta": {
+      "mint": { "role": "primary", "displayName": "Mint" },
+      "amber": { "role": "secondary", "displayName": "Amber" },
+      "red": { "role": "tertiary", "displayName": "Red" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Speed", "purpose": "Primary numerical speed readout; Pygame bold." },
+      "headline": { "displayName": "Circuit heading", "purpose": "Shanghai heading; Pygame bold." },
+      "title": { "displayName": "Telemetry heading", "purpose": "Driver telemetry heading; Pygame bold." }
+    },
+    "nativeLayout": {
+      "defaultWindow": [1440, 900],
+      "minimumWindow": [1000, 700],
+      "sidebarWidth": "max(360, round(width / 3))",
+      "verticalScale": "height / 900",
+      "fontSize": "max(12, round(nominal_size * verticalScale))",
+      "stageSplit": "round(height * 0.69)",
+      "responsiveBehavior": "Persistent side-by-side panes; no mobile stacking breakpoint."
+    },
+    "nativeRendering": {
+      "shadows": "none",
+      "targetRenderHz": 60,
+      "actionHz": 30,
+      "physicsHz": 120,
+      "motion": "Simulation-driven camera and telemetry; no decorative transition system.",
+      "previewContract": "HTML/CSS below are static documentation previews of native marks, not production widgets. No browser hover or focus behavior is implied.",
+      "tonalRamps": "Not synthesized: the native renderer uses fixed RGB constants, not a tonal scale."
+    }
+  },
+  "components": [
+    {
+      "name": "Speed readout",
+      "kind": "custom",
+      "refersTo": "speed-readout",
+      "description": "Dominant speed value with quieter units; static native-style preview.",
+      "html": "<div class=\"ds-speed\"><strong>099</strong><span>km/h</span></div>",
+      "css": ".ds-speed{background:#0f1917;color:#e2eae4;padding:20px 28px;font-family:'Segoe UI','DejaVu Sans',sans-serif;display:flex;align-items:baseline;gap:28px}.ds-speed strong{font-size:74px;font-weight:700}.ds-speed span{font-size:18px;color:#a4baaf}"
+    },
+    {
+      "name": "Gate progress",
+      "kind": "custom",
+      "refersTo": "progress-passed",
+      "description": "A row of 32 ordered segments, with passed count and percentage.",
+      "html": "<div class=\"ds-gates\"><div>Lap progress <span>25.0%</span></div><div class=\"ds-gate-track\"></div><small>8 / 32 checkpoints</small></div>",
+      "css": ".ds-gates{background:#0f1917;color:#e2eae4;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans',sans-serif}.ds-gates span{float:right;color:#67e0b7}.ds-gate-track{height:17px;margin:16px 0 10px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(3.125% - 3px),#0f1917 calc(3.125% - 3px),#0f1917 3.125%),linear-gradient(to right,#67e0b7 25%,#344c40 25%)}.ds-gates small{font-size:14px;color:#a4baaf}"
+    },
+    {
+      "name": "Signed input meter",
+      "kind": "custom",
+      "description": "Centered command track; mint positive input, red braking.",
+      "html": "<div class=\"ds-meter\">Throttle / brake<div class=\"ds-meter-track\"><i></i><b></b></div></div>",
+      "css": ".ds-meter{background:#0f1917;color:#e2eae4;padding:20px 28px;font:16px 'Segoe UI','DejaVu Sans',sans-serif}.ds-meter-track{position:relative;height:5px;background:#344c40;margin-top:16px}.ds-meter-track i{position:absolute;left:50%;width:35%;height:5px;background:#67e0b7}.ds-meter-track b{position:absolute;left:50%;top:-5px;width:1px;height:15px;background:#a4baaf}"
+    },
+    {
+      "name": "Speed history",
+      "kind": "custom",
+      "description": "Measured speed history, with up to 360 samples and a fixed 310 km/h chart ceiling.",
+      "html": "<div class=\"ds-history\">Speed history<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example speed history line\"><path d=\"M0 90H360\" stroke=\"#344c40\"/><path d=\"M0 90L60 87L120 82L180 77L240 72L300 67L360 62\" fill=\"none\" stroke=\"#67e0b7\" stroke-width=\"2\"/><text x=\"0\" y=\"106\">0</text><text x=\"292\" y=\"18\">310 km/h</text></svg></div>",
+      "css": ".ds-history{background:#0f1917;color:#e2eae4;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans',sans-serif}.ds-history svg{display:block;width:100%;margin-top:10px}.ds-history text{fill:#a4baaf;font:12px 'Segoe UI','DejaVu Sans',sans-serif}"
+    },
+    {
+      "name": "Road clearance",
+      "kind": "custom",
+      "description": "Nine measured ray distances, ordered from right 90 degrees through front to left 90 degrees.",
+      "html": "<div class=\"ds-clearance\">Road clearance<svg viewBox=\"0 0 360 110\" role=\"img\" aria-label=\"Example nine-ray clearance bars\"><path d=\"M3 85h33v5H3zM43 83h33v7H43zM83 81h33v9H83zM123 77h33v13H123zM163 25h33v65H163zM203 77h33v13H203zM243 81h33v9H243zM283 83h33v7H283zM323 85h33v5H323z\" fill=\"#67e0b7\"/><text x=\"0\" y=\"108\">R 90°</text><text x=\"155\" y=\"108\">FRONT</text><text x=\"321\" y=\"108\">L 90°</text></svg></div>",
+      "css": ".ds-clearance{background:#0f1917;color:#e2eae4;padding:20px 28px;font:18px 'Segoe UI','DejaVu Sans',sans-serif}.ds-clearance svg{display:block;width:100%;margin-top:10px}.ds-clearance text{fill:#a4baaf;font:12px 'Segoe UI','DejaVu Sans',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "overview": "This records the functional checkpoint-2 manual-driving surface in `src/flydriver/viewer.py`. It is a native desktop Python/Pygame application. Dark green surfaces, direct geometric marks, and a large speed readout keep the road and measured driving state readable.\n\nThe user's confirmed visual requirement is the larger simulation at left with a dark information sidebar at right, following `docs/references/display-layout.png`. The palette, type choices, measurements, and camera arrangement below are current implementation defaults, not separately confirmed user preferences. No creative metaphor or broader brand identity has been chosen.",
+    "keyCharacteristics": [
+      "Larger driving stage and persistent telemetry sidebar.",
+      "Flat, dark surfaces with mint data marks and an amber vehicle.",
+      "Numeric state, timing, and keyboard guidance available together.",
+      "Actual manual-driving telemetry; policy and neural displays remain later work."
+    ],
+    "rules": [
+      { "name": "The Measured State Rule", "body": "Status text accompanies state colors; charts represent actual simulation data rather than decorative activity.", "section": "colors" }
+    ],
+    "dos": [
+      "Do preserve the user's larger-left simulation and dark-right information composition.",
+      "Do pair state colors with readable text and show measured simulation values.",
+      "Do check the authored car and terminal subtitle at desktop and compact window sizes."
+    ],
+    "donts": [
+      "Don't present checkpoint-2 manual telemetry as trained policy or neural activity.",
+      "Don't treat native keyboard guidance as evidence of a web button or form system.",
+      "Don't treat current implementation defaults as a user-approved final presentation identity."
+    ]
+  }
+}
