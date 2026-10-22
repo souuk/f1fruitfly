@@ -35,6 +35,15 @@ all-neuron activity at lower right. Keep neural activity, updates, reward, and l
 manual driving, explicitly labeled inactive. Accept actual graph-bound activity snapshots from
 a policy/training runner without performing inference or training inside the renderer.
 
+The later compact-display request removes the whole left racetrack header/reference block and
+the road-width label. Driving telemetry should take less vertical space so the fly dominates
+the sidebar. Show measured continuous neuron traces and propagation RMS with labeled auto-scales,
+an amplitude-scaled map of every neuron, and actual readout statistics. Keep default manual zeros;
+an optional clearly labeled untrained sensor probe may observe manual driving without controlling
+the car. The runner performs probe inference, never the renderer. No diagnostic output is training
+progress. The active sensor contract is 17 forward rays plus three car-state inputs, versioned
+separately from the unchanged biological wiring.
+
 Use published real F1 specifications where available. The current car uses the AMR24's 798 kg,
 2.0 m width, and published 3.6 m wheelbase maximum. Distinguish estimated dynamics from measured
 team data; docs/vehicle-reference.md records primary sources and calibration assumptions.

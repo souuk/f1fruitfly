@@ -1,0 +1,86 @@
+{
+  "tests": {
+    "tests": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "physical_shanghai_lap": {
+    "shanghai_physical_lap_time_seconds": 270.3272292842129,
+    "shanghai_physical_lap_checkpoints": 32.0,
+    "shanghai_physical_lap_action_steps": 8148.0
+  },
+  "layout": {
+    "default_window": [
+      1440,
+      900
+    ],
+    "minimum_window": [
+      1000,
+      700
+    ],
+    "neural_section_y_before": 679,
+    "neural_section_y_after": 365,
+    "removed": [
+      "left scene header/reference",
+      "road-width footer label"
+    ],
+    "traces": 6,
+    "propagation_rms_traces": 3,
+    "heatmap_neurons": 256,
+    "history_samples": 360
+  },
+  "sensors": {
+    "rays": 17,
+    "previous_rays": 9,
+    "spacing_degrees": 11.25,
+    "range_m": 180,
+    "observation_size": 20,
+    "schema": "forward-road-rays-17-v2",
+    "checkpoint_version": 2,
+    "legacy_12_input_checkpoints_rejected": true,
+    "biological_graph_unchanged": true,
+    "training_improvement_proven": false
+  },
+  "local_microbenchmarks": {
+    "raycast_samples_each": 120,
+    "raycast_position_m": 500,
+    "nine_ray_median_ms": 0.906349998,
+    "seventeen_ray_median_ms": 1.266700001,
+    "probe_samples": 40,
+    "probe_default_torch_threads": 10,
+    "probe_median_ms": 0.187
+  },
+  "probe": {
+    "untrained": true,
+    "outputs_applied_to_car": false,
+    "optimizer_runs": false,
+    "caller_rng_preserved": true,
+    "manual_default_neural_values_zero": true
+  },
+  "validation": {
+    "post_contrast_targeted_tests": 33,
+    "ruff_check": true,
+    "ruff_format": true,
+    "installed_wheel_controller_acceptance": true,
+    "installed_wheel_manual_launch": true,
+    "installed_wheel_probe_launch": true,
+    "visual_review": "SHIP",
+    "small_channel_legend_contrast": [
+      7.84,
+      5.11,
+      6.5,
+      6.06,
+      5.35,
+      7.56
+    ],
+    "captures": [
+      "1440x900 probe",
+      "1024x720 probe",
+      "1000x700 probe",
+      "1440x900 inactive manual",
+      "1440x900 off-track recovery"
+    ]
+  },
+  "interpretation": "Continuous simplified rate-model activity from actual sensors. Probe is untrained and cannot drive. More rays are not evidence of better learned driving."
+}

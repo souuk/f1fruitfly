@@ -72,9 +72,20 @@ surfaces, blue telemetry, blossom-pink car, and Segoe UI regular/semibold type. 
 the racing scene; total and remaining distance sit under the map. The lower-right panel contains
 all 256 neurons and their activity history. **In manual mode, all neural and training values are
 zero and labeled inactive.** The panel accepts real controller/training snapshots, but the training
-and trained-driving commands remain future checkpoints.
+and trained-driving commands remain future checkpoints. Driving telemetry is compact so the fly
+has room for six continuous neuron traces, three propagation-RMS traces, a map of all 256 neurons,
+and measured network/readout statistics. Auto-scales are labeled and preserve the actual values.
 
-![Shanghai driving with the requested dashboard](docs/checkpoints/f1-dashboard.png)
+To watch real neural activity while driving manually, enable the optional untrained sensor probe:
+
+```powershell
+.\.venv\Scripts\python.exe -m flydriver play --probe
+```
+
+The probe reads real sensor observations. Its outputs are displayed and never drive the car;
+it performs no training. Ordinary manual mode keeps the inactive zero panel.
+
+![Live untrained sensor probe with continuous activity](docs/checkpoints/continuous-fly-telemetry.png)
 
 For an offscreen smoke test or reproducible still image:
 
@@ -88,6 +99,8 @@ The [handling and theme update](docs/checkpoints/handling-update.md) records the
 The [F1 calibration and dashboard update](docs/checkpoints/f1-dashboard.md) supersedes that earlier
 handling profile and records the current validation.
 See [manual input assistance](docs/checkpoints/manual-inputs.md) for its behavior and checks.
+The [continuous telemetry update](docs/checkpoints/continuous-telemetry.md) records the latest
+viewer and sensor changes.
 
 ## Try checkpoint 1
 
@@ -106,9 +119,15 @@ The bundled graph contains **256 actual neurons, 7,305 directed connections, and
 underlying synapses**, with 3,779 positive and 3,526 negative modeled connections.
 Large FlyWire IDs remain exact integers throughout extraction and storage.
 
-The controller maps 12 numerical sensor values to two bounded actions: steering and signed
+The controller maps 20 numerical sensor values to two bounded actions: steering and signed
 throttle/braking. Its input encoder and output readout learn; the biological wiring stays fixed.
 Every action passes through three graph-propagation rounds. Neural state resets on each observation.
+
+The input layout is 17 road-edge rays (11.25° spacing across the forward semicircle), then forward
+speed, lateral speed, and yaw rate. Controller checkpoint version 2 records this sensor schema;
+earlier 12-input/version-1 checkpoints must be regenerated and are rejected on load. The real
+biological graph and its identity are unchanged. Training benefit from the denser rays remains
+to be evaluated in the next checkpoints.
 
 The synthetic task verifies that optimization works. It does **not** demonstrate driving ability,
 reinforcement learning, or an advantage over a conventional neural network.

@@ -43,7 +43,7 @@ and [Shanghai manual-driving results](docs/checkpoints/checkpoint-2.md). Checkpo
 - Use the AMR24's public mass/width/wheelbase maximum and calibrate estimated 2D dynamics
   against published F1 envelopes; retain the source/estimate distinction in the vehicle reference.
 - Run physics at a fixed 120 Hz and controller decisions at 30 Hz; render independently.
-- Use nine road-edge rays spanning the forward semicircle, plus speed, lateral velocity, and yaw rate.
+- Use 17 road-edge rays spanning the forward semicircle, plus speed, lateral velocity, and yaw rate.
 - Provide keyboard steering, throttle, braking, reset, and sensor visibility.
 - Implement ordered checkpoints, direction-aware progress, boundary detection, and valid-lap timing.
 
@@ -107,6 +107,9 @@ If learning stalls, return to checkpoint 3 or 4. Presentation work must not subs
 - Display speed, lap progress, current and best lap times, sensor rays, and actual network activations.
 - The activity panel is present in manual mode with zero values. Its snapshot API is ready;
   connecting a trained driving/training runner remains part of later checkpoints.
+- Compact the driving telemetry to prioritize continuous neuron and propagation traces. An optional
+  untrained sensor probe observes manual driving without applying its outputs; this is diagnostic
+  activity, not training or a learned driver. Remove the racetrack header and road-width label.
 - Include manual driving, live policy driving, and recorded replay.
 - Add pause, reset, playback-speed controls, and visibility toggles.
 - Show training history separately from the driving view.
@@ -128,7 +131,7 @@ If learning stalls, return to checkpoint 3 or 4. Presentation work must not subs
 
 ## Shared implementation contracts
 
-- Use Gymnasium’s standard `reset` and `step` interface. Observations contain 12 normalized numerical values; actions contain two continuous values.
+- Use Gymnasium’s standard `reset` and `step` interface. Observations contain 20 normalized numerical values; actions contain two continuous values. Version 2 checkpoints identify the 17-ray sensor schema and reject earlier 12-input checkpoints.
 - Keep physics and rendering separate so training requires no display.
 - Expose commands through `python -m flydriver`: `prepare-data`, `play`, `watch`, `train`, `evaluate`, and `record`.
 - Store configuration and graph identity with each checkpoint. Reject incompatible graph, observation, or action configurations when loading.
