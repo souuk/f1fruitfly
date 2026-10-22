@@ -26,7 +26,18 @@ on the right. The user's later direction replaces its dark palette: white backgr
 track, blue or blossom-pink accents, and typography matching the portfolio website.
 The portfolio's light styles use Segoe UI Variable with Segoe UI fallback, dark #202020 text,
 muted #686868 text, #d7d7d7 rules, and #006fa6 links. Use native Segoe UI regular/semibold on
-Windows, blue telemetry, and a blossom-pink car. Neural activity belongs to later policy driving.
+Windows, blue telemetry, and a blossom-pink car.
+
+Follow docs/references/dashboard-sketch.png at the existing window, pane, and font scale:
+racetrack scene at upper left with keybinds beneath; circuit map below with total and remaining
+distance; speed, timings, steering, acceleration, speed graph, and clearance at upper right;
+all-neuron activity at lower right. Keep neural activity, updates, reward, and loss at zero in
+manual driving, explicitly labeled inactive. Accept actual graph-bound activity snapshots from
+a policy/training runner without performing inference or training inside the renderer.
+
+Use published real F1 specifications where available. The current car uses the AMR24's 798 kg,
+2.0 m width, and published 3.6 m wheelbase maximum. Distinguish estimated dynamics from measured
+team data; docs/vehicle-reference.md records primary sources and calibration assumptions.
 
 ## Evidence
 

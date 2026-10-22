@@ -40,6 +40,8 @@ and [Shanghai manual-driving results](docs/checkpoints/checkpoint-2.md). Checkpo
 
 - Trace the Shanghai reference supplied in the earlier chat into a smooth, closed centerline with constant simplified road width.
 - Implement acceleration, braking, drag, steering, and a lateral-grip limit.
+- Use the AMR24's public mass/width/wheelbase maximum and calibrate estimated 2D dynamics
+  against published F1 envelopes; retain the source/estimate distinction in the vehicle reference.
 - Run physics at a fixed 120 Hz and controller decisions at 30 Hz; render independently.
 - Use nine road-edge rays spanning the forward semicircle, plus speed, lateral velocity, and yaw rate.
 - Provide keyboard steering, throttle, braking, reset, and sensor visibility.
@@ -98,9 +100,13 @@ If learning stalls, return to checkpoint 3 or 4. Presentation work must not subs
 - Use a restrained motorsport presentation with a clearly readable circuit and car.
 - Follow the user's [display layout reference](docs/references/display-layout.png): place the
   live racing simulation in the larger left pane and information in a dedicated right sidebar.
-  Use the right side for readable telemetry, status, neural activity, and live graphs, with a
-  dark background similar to the reference. Keep the planned 2D overhead racing view.
+  Follow the user's later [dashboard sketch](docs/references/dashboard-sketch.png) at the existing
+  GUI scale: keybinds under the racing scene, distance under the map, ordered telemetry at upper
+  right, and all-neuron activity at lower right. Use the portfolio's white/gray/blue/pink light
+  theme and Segoe UI. Keep the planned 2D overhead racing view.
 - Display speed, lap progress, current and best lap times, sensor rays, and actual network activations.
+- The activity panel is present in manual mode with zero values. Its snapshot API is ready;
+  connecting a trained driving/training runner remains part of later checkpoints.
 - Include manual driving, live policy driving, and recorded replay.
 - Add pause, reset, playback-speed controls, and visibility toggles.
 - Show training history separately from the driving view.
