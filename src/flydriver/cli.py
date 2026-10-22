@@ -31,6 +31,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Disable keyboard smoothing and automatic trail-braking assistance",
     )
+    play.add_argument(
+        "--probe",
+        action="store_true",
+        help="Show real untrained fly activity while you drive; network outputs are not applied",
+    )
     for name, help_text in (
         ("check-controller", "Run checkpoint-1 acceptance checks on synthetic sensor inputs"),
         ("benchmark", "Measure controller-only CPU inference and update throughput"),
@@ -55,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
                 frames=args.frames,
                 screenshot=args.screenshot,
                 raw_inputs=args.raw_inputs,
+                probe=args.probe,
             )
             return 0
         if args.command == "prepare-data":

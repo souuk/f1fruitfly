@@ -84,3 +84,28 @@ def test_lap_time_format():
     assert format_time(None) == "--:--.---"
     assert format_time(65.125) == "01:05.125"
     assert format_time(59.9999) == "01:00.000"
+
+
+def test_live_probe_supplies_real_traces_without_applying_its_outputs(monkeypatch):
+    from flydriver.vehicle import Car
+
+    actions, snapshots = [], []
+    original_advance = Car.advance
+    original_draw = RaceView.draw
+
+    def advance(car, action):
+        actions.append(action.copy())
+        return original_advance(car, action)
+
+    def draw(view, env, **kwargs):
+        snapshots.append(kwargs.get("neural"))
+        return original_draw(view, env, **kwargs)
+
+    monkeypatch.setattr(Car, "advance", advance)
+    monkeypatch.setattr(RaceView, "draw", draw)
+    run_manual(headless=True, frames=5, probe=True)
+    assert actions and snapshots
+    assert not np.asarray(actions).any()
+    assert all(sample.mode == "probe" for sample in snapshots)
+    assert snapshots[-1].round_activity.shape == (3, 256)
+    assert np.any(snapshots[-1].readout != 0)

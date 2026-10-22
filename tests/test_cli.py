@@ -34,8 +34,8 @@ def test_unimplemented_driving_commands_are_not_advertised():
     assert exit_info.value.code == 2
 
 
-@pytest.mark.parametrize("raw", [False, True])
-def test_manual_input_mode_reaches_the_play_runner(monkeypatch, raw):
+@pytest.mark.parametrize("raw,probe", [(False, False), (True, False), (False, True)])
+def test_manual_input_mode_reaches_the_play_runner(monkeypatch, raw, probe):
     from flydriver import viewer
 
     calls = []
@@ -43,5 +43,8 @@ def test_manual_input_mode_reaches_the_play_runner(monkeypatch, raw):
     args = ["play", "--headless", "--frames", "3"]
     if raw:
         args.append("--raw-inputs")
+    if probe:
+        args.append("--probe")
     assert main(args) == 0
     assert calls[0]["raw_inputs"] is raw
+    assert calls[0]["probe"] is probe

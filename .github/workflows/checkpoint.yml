@@ -32,3 +32,4 @@ jobs:
           uv pip install --no-deps --reinstall dist/f1fruitfly-0.1.0-py3-none-any.whl
           uv run --no-sync python -I -m flydriver check-controller
           uv run --no-sync python -I -m flydriver play --headless --frames 3
+          uv run --no-sync python -I -m flydriver play --headless --frames 3 --probe

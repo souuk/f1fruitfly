@@ -22,7 +22,6 @@ from flydriver.vehicle import (
     CAR_WIDTH,
     GRAVITY,
     MAX_SPEED,
-    REFERENCE_CAR,
     WHEELBASE,
     steering_limit,
 )
@@ -40,6 +39,26 @@ SENSOR_LINE = (90, 143, 173)
 WARNING = (145, 95, 16)
 RED = (184, 55, 69)
 MIN_SIZE = (1000, 700)
+TRACE_COLORS = (BLUE, BLOSSOM, (36, 135, 120), (145, 112, 185), (180, 127, 48), (85, 110, 139))
+TRACE_TEXT_COLORS = tuple(
+    tuple(round(channel * 0.78) for channel in color) for color in TRACE_COLORS
+)
+
+
+def signal_text(value):
+    return f"{float(value):.3g}"
+
+
+def signal_limits(values, *, symmetric=False):
+    finite = np.asarray(values)[np.isfinite(values)]
+    if not finite.size or not np.any(finite):
+        return (-1.0, 1.0) if symmetric else (0.0, 1.0)
+    low, high = float(finite.min()), float(finite.max())
+    if symmetric:
+        bound = max(abs(low), abs(high)) * 1.1
+        return -bound, bound
+    pad = max((high - low) * 0.1, abs(high) * 0.01, 1e-6)
+    return low - pad, high + pad
 
 
 def load_font(size: int, *, bold: bool = False) -> pygame.font.Font:
@@ -119,9 +138,14 @@ class RaceView:
         self.history = deque(maxlen=360)
         graph = load_graph()
         self.graph_id = graph.graph_id
+        self.graph_edges = len(graph.pre)
         self.neuron_ids = graph.neuron_ids.copy()
         self.neural_activity = np.zeros(graph.node_count, dtype=np.float32)
-        self.neural_history = deque(maxlen=120)
+        self.neural_history = deque(maxlen=360)
+        self.round_history = deque(maxlen=360)
+        self.neural_rounds = None
+        self.neural_readout = None
+        self.trace_indices = None
         self.neural_mode = "manual"
         self.neural_updates = 0
         self.neural_reward = self.neural_loss = 0.0
@@ -270,6 +294,8 @@ class RaceView:
         mode = neural.mode if neural is not None else "manual"
         if mode != self.neural_mode or env.ticks < self.last_tick:
             self.neural_history.clear()
+            self.round_history.clear()
+            self.trace_indices = None
             self.last_neural_key = None
         self.neural_mode = mode
         self.neural_activity = (
@@ -280,62 +306,155 @@ class RaceView:
         self.neural_updates = neural.updates if neural is not None else 0
         self.neural_reward = neural.reward if neural is not None else 0.0
         self.neural_loss = neural.loss if neural is not None else 0.0
+        self.neural_rounds = (
+            neural.round_activity if neural is not None else np.zeros((3, len(self.neuron_ids)))
+        )
+        self.neural_readout = neural.readout if neural is not None else np.zeros(2)
         key = env.ticks, mode, self.neural_updates
         if key != self.last_neural_key:
             self.neural_history.append(self.neural_activity.copy())
+            self.round_history.append(
+                np.sqrt(np.mean(self.neural_rounds**2, axis=1))
+                if self.neural_rounds is not None
+                else np.full(3, np.nan)
+            )
             self.last_neural_key = key
+        if self.trace_indices is None and len(self.neural_history) >= 15 and mode != "manual":
+            variance = np.var(np.asarray(self.neural_history), axis=0)
+            self.trace_indices = np.sort(np.argsort(variance, kind="stable")[-6:])
+
+    def _signal_chart(self, rect, series, colors, *, limits=None):
+        values = np.asarray(series)
+        if values.ndim == 1:
+            values = values[:, None]
+        low, high = limits or signal_limits(values)
+        old_clip = self.surface.get_clip()
+        self.surface.set_clip(rect)
+        for y in (rect.top, rect.centery, rect.bottom - 1):
+            pygame.draw.line(self.surface, RULE, (rect.left, y), (rect.right, y))
+        if len(values) > 1:
+            horizontal = np.linspace(rect.left, rect.right - 1, len(values))
+            for channel in range(values.shape[1]):
+                valid = np.isfinite(values[:, channel])
+                if not valid.all():
+                    # Optional traces start at the first genuinely supplied sample.
+                    first = np.flatnonzero(valid)
+                    if not len(first) or not valid[first[0] :].all():
+                        continue
+                    start = first[0]
+                else:
+                    start = 0
+                if len(values) - start < 2:
+                    continue
+                vertical = (
+                    rect.bottom
+                    - 1
+                    - (values[start:, channel] - low) / (high - low) * (rect.height - 1)
+                )
+                points = np.column_stack((horizontal[start:], vertical))
+                pygame.draw.lines(self.surface, colors[channel % len(colors)], False, points, 1)
+        self.surface.set_clip(old_clip)
+        return low, high
 
     def _neurons(self, x, right):
         scale, width = self.scale, right - x
-        self.text("Fly neural activity", x, 679 * scale, 19)
         count = len(self.neuron_ids)
-        subtitle = f"{self.neural_mode.upper()}  /  {count} neurons"
-        if self.neural_mode == "manual":
-            subtitle += "  /  inactive"
+        self.text("Fly neural activity", x, 365 * scale, 21, bold=True)
+        modes = {
+            "manual": "MANUAL / inactive",
+            "probe": "PROBE / untrained / outputs not applied",
+            "policy": "POLICY",
+            "training": "TRAINING",
+        }
+        self.text(modes[self.neural_mode], x, 397 * scale, 12, MUTED)
+        self.text(
+            f"{count} neurons   {self.graph_edges:,} links   {len(RAY_ANGLES) + 3} inputs",
+            x,
+            418 * scale,
+            12,
+            MUTED,
+        )
+        self.text("6 neuron traces / auto scale", x, 444 * scale, 15)
+        history = np.asarray(self.neural_history)
+        indices = self.trace_indices
+        if indices is None:
+            indices = np.sort(np.argsort(np.abs(self.neural_activity), kind="stable")[-6:])
+        series = history[:, indices]
+        chart = pygame.Rect(x + 62 * scale, 471 * scale, width - 62 * scale, 96 * scale)
+        limits = (-1.0, 1.0) if self.neural_mode == "manual" else signal_limits(series)
+        low, high = self._signal_chart(chart, series, TRACE_COLORS, limits=limits)
+        self.text(signal_text(high), x, chart.top - 3 * scale, 12, MUTED)
+        self.text(signal_text(low), x, chart.bottom - 14 * scale, 12, MUTED)
+        for slot, index in enumerate(indices):
+            label = f"N{index + 1:03d} {signal_text(self.neural_activity[index])}"
+            self.text(
+                label,
+                x + slot % 3 * width / 3,
+                (574 + slot // 3 * 20) * scale,
+                12,
+                TRACE_TEXT_COLORS[slot],
+            )
+        self.text("Propagation RMS / 3 rounds", x, 623 * scale, 14)
+        rounds = np.asarray(self.round_history)
+        rect = pygame.Rect(x + 62 * scale, 648 * scale, width - 62 * scale, 43 * scale)
+        finite = rounds[np.isfinite(rounds)]
+        upper = max(float(finite.max()) * 1.1, 1e-6) if finite.size and finite.max() > 0 else 1.0
+        self._signal_chart(rect, rounds, TRACE_COLORS, limits=(0, upper))
+        self.text(signal_text(upper), x, rect.top - 3 * scale, 12, MUTED)
+        self.text("0", x, rect.bottom - 14 * scale, 12, MUTED)
+        if self.neural_rounds is None:
+            self.text("Not supplied", rect.left + 8, rect.top + 12 * scale, 12, MUTED)
+        else:
+            for index in range(3):
+                self.text(
+                    f"R{index + 1}",
+                    right - (72 - index * 24) * scale,
+                    624 * scale,
+                    12,
+                    TRACE_TEXT_COLORS[index],
+                )
+        _, bound = signal_limits(self.neural_activity, symmetric=True)
         grid_size = min(144 * scale, width * 0.42)
         columns = math.ceil(math.sqrt(count))
         cell = grid_size / columns
-        top = 731 * scale
+        top = 733 * scale
+        subtitle = f"All {count} / map scale ±{signal_text(bound)}"
         mouse = pygame.mouse.get_pos() if not self.headless else (-1, -1)
+        neutral = np.array([238, 238, 238])
         for index, value in enumerate(self.neural_activity):
             rect = pygame.Rect(
                 x + index % columns * cell, top + index // columns * cell, cell, cell
             )
-            neutral = np.array([238, 238, 238])
             accent = np.array(BLUE if value >= 0 else BLOSSOM)
-            color = np.rint(neutral + (accent - neutral) * abs(float(value))).astype(int)
+            color = np.rint(
+                neutral + (accent - neutral) * min(abs(float(value)) / bound, 1)
+            ).astype(int)
             pygame.draw.rect(self.surface, tuple(color), rect.inflate(-1, -1))
             if rect.collidepoint(mouse):
-                subtitle = f"Neuron {self.neuron_ids[index]}  /  {value:+.3f}"
-        self.text(subtitle, x, 709 * scale, 13, MUTED)
-        chart_x = x + columns * cell + 20 * scale
-        chart = pygame.Rect(chart_x, top, right - chart_x, 75 * scale)
-        for y in (chart.top, chart.centery, chart.bottom):
-            pygame.draw.line(self.surface, RULE, (chart.left, y), (chart.right, y))
-        history = np.asarray(self.neural_history)
-        if len(history) > 1:
-            horizontal = np.linspace(chart.left, chart.right, len(history))
-            if self.neural_mode == "manual":
-                pygame.draw.line(self.surface, BLUE, chart.midleft, chart.midright, 2)
-            else:
-                # Every neuron has a trace; the grid retains individual values at high density.
-                for index in range(count):
-                    points = np.column_stack(
-                        (horizontal, chart.centery - history[:, index] * chart.height / 2)
-                    )
-                    color = BLUE if self.neural_activity[index] >= 0 else BLOSSOM
-                    pygame.draw.lines(self.surface, color, False, points, 1)
-        self.text("+1", chart.right - 20 * scale, chart.top, 12, MUTED)
-        self.text("−1", chart.right - 20 * scale, chart.bottom - 16 * scale, 12, MUTED)
-        mean = float(np.mean(self.neural_activity))
+                subtitle = f"N{index + 1:03d} / {self.neuron_ids[index]} / {signal_text(value)}"
+        self.text(subtitle, x, 708 * scale, 12, MUTED)
+        stat_x = x + columns * cell + 18 * scale
+        rms = float(np.sqrt(np.mean(self.neural_activity**2)))
         peak = float(np.max(np.abs(self.neural_activity)))
-        self.text(f"Mean  {mean:+.3f}", chart_x, 822 * scale, 13, MUTED)
-        self.text(f"Peak   {peak:.3f}", chart_x, 846 * scale, 13, MUTED)
-        footer = (
-            f"Updates {self.neural_updates}   "
-            f"Reward {self.neural_reward:+.3f}   Loss {self.neural_loss:.3f}"
-        )
-        self.text(footer, x, 880 * scale, 12, MUTED)
+        rows = [
+            f"Mean  {signal_text(np.mean(self.neural_activity))}",
+            f"RMS   {signal_text(rms)}",
+            f"Peak   {signal_text(peak)}",
+        ]
+        if self.neural_readout is None:
+            rows += ["Readout not supplied", ""]
+        else:
+            rows += [
+                f"Steer  {signal_text(self.neural_readout[0])}",
+                f"Pedal  {signal_text(self.neural_readout[1])}",
+            ]
+        rows += [
+            f"Updates {self.neural_updates}",
+            f"Reward {signal_text(self.neural_reward)}",
+            f"Loss     {signal_text(self.neural_loss)}",
+        ]
+        for index, row in enumerate(rows):
+            self.text(row, stat_x, (728 + index * 21.5) * scale, 12, MUTED)
 
     def draw(
         self,
@@ -357,24 +476,8 @@ class RaceView:
         self.surface.fill(PANEL)
         scale = self.scale
         stage = self.stage
-        self.text("Racetrack scene", 28, 22 * scale, 32, bold=True)
-        subtitle = f"{REFERENCE_CAR} reference  /  {self.neural_mode} driving"
-        subtitle_color = MUTED
-        if env.done:
-            subtitle = (
-                "Valid lap — R to restart"
-                if env.tracker.complete
-                else f"{env.tracker.reason.replace('_', ' ').capitalize()} — R to reset"
-            )
-            subtitle_color = BLUE if env.tracker.complete else RED
-        self.text(subtitle, 30, 65 * scale, 15, subtitle_color)
         split = round(self.height * 0.69)
-        self._scene(
-            env,
-            pygame.Rect(0, round(100 * scale), stage, split - round(156 * scale)),
-            sensors=sensors,
-        )
-        self.text("Follow camera", 24, 114 * scale, 16, INK)
+        self._scene(env, pygame.Rect(0, 0, stage, split - round(56 * scale)), sensors=sensors)
         self.text("WASD / arrows  drive     SPACE  brake", 24, split - 48 * scale, 13)
         self.text(
             "R  reset    V  sensors    P  pause    ESC  quit", 24, split - 24 * scale, 13, MUTED
@@ -398,8 +501,7 @@ class RaceView:
         )
         self.text(
             f"{env.tracker.progress * 100:.1f}% complete   /   "
-            f"{env.tracker.passed} / {CHECKPOINT_COUNT} checkpoints   /   "
-            f"{env.track.width:g} m road",
+            f"{env.tracker.passed} / {CHECKPOINT_COUNT} checkpoints",
             24,
             self.height - 25 * scale,
             13,
@@ -407,82 +509,67 @@ class RaceView:
         )
         pygame.draw.line(self.surface, RULE, (stage, 0), (stage, self.height))
 
-        x, right = stage + 28, self.width - 28
+        x, right = stage + 24, self.width - 24
         width = right - x
-        self.text("F1 Fruitfly Shanghai", x, 26 * scale, 25, bold=True)
+        self.text("F1 Fruitfly Shanghai", x, 18 * scale, 22, bold=True)
         if paused:
-            status, color = "PAUSED  /  P to resume", WARNING
+            status, color = "PAUSED / P to resume", WARNING
         elif env.done:
-            status = (
-                "LAP COMPLETE  /  R to restart"
-                if env.tracker.complete
-                else "ATTEMPT ENDED  /  R to reset"
+            reason = (
+                "Lap complete" if env.tracker.complete else env.tracker.reason.replace("_", " ")
             )
-            color = BLUE if env.tracker.complete else RED
+            status, color = f"{reason.upper()} / R to reset", BLUE if env.tracker.complete else RED
         else:
-            status = "LAP RUNNING" if env.tracker.started else "READY  /  cross the start line"
+            status = "LAP RUNNING" if env.tracker.started else "READY / cross the start line"
             color = BLUE
-        self.text(status, x, 64 * scale, 13, color)
-        self.text("Speed", x, 94 * scale, 13, MUTED)
-        self.text(f"{env.car.speed * 3.6:03.0f}", x - 3, 106 * scale, 74, bold=True)
-        self.text("km/h", x + 155 * scale, 158 * scale, 18, MUTED)
-        self.text("CURRENT LAP", x, 207 * scale, 13, MUTED)
-        self.text(format_time(env.tracker.elapsed(env.simulation_time)), x, 229 * scale, 27)
-        self.text("BEST LAP", x + width * 0.56, 207 * scale, 13, MUTED)
-        self.text(format_time(best_time), x + width * 0.56, 229 * scale, 27)
-        self.text("Steering", x, 285 * scale, 16)
+        self.text(status, x, 51 * scale, 12, color)
+        self.text(f"{env.car.speed * 3.6:03.0f}", x - 2, 76 * scale, 42, bold=True)
+        self.text("km/h", x + 92 * scale, 106 * scale, 14, MUTED)
+        lap_x = x + width * 0.48
+        self.text("CURRENT LAP", lap_x, 77 * scale, 12, MUTED)
+        self.text(format_time(env.tracker.elapsed(env.simulation_time)), lap_x, 94 * scale, 20)
+        self.text("BEST LAP", lap_x, 123 * scale, 12, MUTED)
+        self.text(format_time(best_time), lap_x, 140 * scale, 20)
+        self.text("Steering", x, 174 * scale, 14)
         self.text(
-            f"{math.degrees(env.car.steering):+.1f}°", right - 65 * scale, 285 * scale, 15, BLUE
+            f"{math.degrees(env.car.steering):+.1f}°", right - 60 * scale, 174 * scale, 13, BLUE
         )
-        self.text("Acceleration", x, 339 * scale, 16)
+        self.text("Acceleration", x, 214 * scale, 14)
         self.text(
-            f"{env.car.acceleration / GRAVITY:+.2f} g", right - 70 * scale, 339 * scale, 15, BLUE
+            f"{env.car.acceleration / GRAVITY:+.2f} g", right - 65 * scale, 214 * scale, 13, BLUE
         )
         for y, value, color in (
-            (315, np.clip(env.car.steering / steering_limit(env.car.speed), -1, 1), BLUE),
-            (369, env.action[1], BLUE if env.action[1] >= 0 else RED),
+            (200, np.clip(env.car.steering / steering_limit(env.car.speed), -1, 1), BLUE),
+            (240, env.action[1], BLUE if env.action[1] >= 0 else RED),
         ):
             center = x + width / 2
-            pygame.draw.line(self.surface, RULE, (x, y * scale), (right, y * scale), 5)
+            pygame.draw.line(self.surface, RULE, (x, y * scale), (right, y * scale), 4)
             pygame.draw.line(
-                self.surface, color, (center, y * scale), (center + value * width / 2, y * scale), 5
+                self.surface, color, (center, y * scale), (center + value * width / 2, y * scale), 4
             )
             pygame.draw.line(
-                self.surface, MUTED, (center, (y - 5) * scale), (center, (y + 5) * scale)
+                self.surface, MUTED, (center, (y - 4) * scale), (center, (y + 4) * scale)
             )
-        self.text("Throttle / brake command", x, 380 * scale, 12, MUTED)
-        self.text("Speed graph", x, 412 * scale, 18)
-        chart = pygame.Rect(x, 446 * scale, width, 65 * scale)
-        pygame.draw.line(self.surface, RULE, chart.bottomleft, chart.bottomright)
-        if len(self.history) > 1:
-            speeds = np.array(self.history)[:, 0]
-            points = np.column_stack(
-                (
-                    np.linspace(chart.left, chart.right, len(speeds)),
-                    chart.bottom - np.clip(speeds / (MAX_SPEED * 3.6), 0, 1) * chart.height,
-                )
-            )
-            pygame.draw.lines(self.surface, BLUE, False, points, 2)
-        self.text("0", chart.left, chart.bottom + 4, 12, MUTED)
-        self.text(
-            f"{MAX_SPEED * 3.6:.0f} km/h",
-            chart.right - 69 * scale,
-            chart.top - 18 * scale,
-            12,
-            MUTED,
+        self.text("Throttle / brake command", x, 249 * scale, 12, MUTED)
+        sensor_x = x + width * 0.61
+        self.text("Speed", x, 278 * scale, 13)
+        self.text("Road clearance", sensor_x, 278 * scale, 13)
+        speed_rect = pygame.Rect(x, 302 * scale, width * 0.54, 35 * scale)
+        self._signal_chart(
+            speed_rect, np.asarray(self.history)[:, :1], (BLUE,), limits=(0, MAX_SPEED * 3.6)
         )
-        self.text("Road clearance", x, 543 * scale, 18)
-        bar_width = width / 9
+        self.text("0–370 km/h", x, 339 * scale, 12, MUTED)
+        bars_width = right - sensor_x
         for index, distance in enumerate(env.rays):
-            height = max(2, min(distance / 180, 1) * 50 * scale)
+            height = max(1, min(distance / 180, 1) * 35 * scale)
+            bar_width = bars_width / len(env.rays)
             pygame.draw.rect(
                 self.surface,
                 BLUE if distance > 10 else WARNING,
-                (x + index * bar_width + 3, 626 * scale - height, bar_width - 7, height),
+                (sensor_x + index * bar_width, 337 * scale - height, max(1, bar_width - 2), height),
             )
-        for label, at in (("R 90°", x), ("FRONT", x + width * 0.43), ("L 90°", right - 42 * scale)):
-            self.text(label, at, 635 * scale, 12, MUTED)
-        pygame.draw.line(self.surface, RULE, (x, 664 * scale), (right, 664 * scale))
+        self.text(f"{len(env.rays)} rays / 180 m", sensor_x, 339 * scale, 12, MUTED)
+        pygame.draw.line(self.surface, RULE, (x, 358 * scale), (right, 358 * scale))
         self._neurons(x, right)
 
     def pixels(self) -> np.ndarray:
@@ -505,13 +592,20 @@ def run_manual(
     frames=None,
     screenshot: Path | None = None,
     raw_inputs=False,
+    probe=False,
 ):
     if frames is not None and frames < 1:
         raise ValueError("Frame limit must be positive")
     if headless and frames is None:
         raise ValueError("Headless play requires --frames to bound the run")
     env = DrivingEnv()
-    env.reset()
+    observation, _ = env.reset()
+    neural_probe = None
+    if probe:
+        from flydriver.probe import NeuralProbe
+
+        neural_probe = NeuralProbe()
+    sample = neural_probe.observe(observation) if neural_probe is not None else None
     view = RaceView(width, height, headless=headless)
     controls = Controls(raw_inputs=raw_inputs)
     clock = pygame.time.Clock()
@@ -525,13 +619,16 @@ def run_manual(
                     if event.type == pygame.VIDEORESIZE:
                         view.resize(event.w, event.h)
             if controls.reset:
-                env.reset()
+                observation, _ = env.reset()
+                sample = neural_probe.observe(observation) if neural_probe is not None else None
                 controls.reset, controls.paused = False, False
                 accumulator = 0
             if not controls.paused and not env.done:
                 accumulator += elapsed
                 while accumulator >= 1 / ACTION_HZ and not env.done:
-                    env.step(controls.action())
+                    observation, *_ = env.step(controls.action())
+                    if neural_probe is not None:
+                        sample = neural_probe.observe(observation)
                     accumulator -= 1 / ACTION_HZ
                 if env.tracker.complete:
                     best = (
@@ -541,7 +638,9 @@ def run_manual(
                     )
             else:
                 accumulator = 0
-            view.draw(env, paused=controls.paused, sensors=controls.sensors, best_time=best)
+            view.draw(
+                env, paused=controls.paused, sensors=controls.sensors, best_time=best, neural=sample
+            )
             view.present()
             rendered += 1
         if screenshot is not None:

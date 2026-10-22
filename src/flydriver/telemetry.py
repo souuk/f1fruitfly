@@ -23,6 +23,8 @@ class NeuralTelemetry:
     updates: int = 0
     reward: float = 0.0
     loss: float = 0.0
+    round_activity: np.ndarray | None = None
+    readout: np.ndarray | None = None
 
     def __post_init__(self):
         values = np.array(self.activity, dtype=np.float32, copy=True)
@@ -32,8 +34,8 @@ class NeuralTelemetry:
             raise ValueError("Neural activity must be normalized to [-1, 1]")
         if not isinstance(self.graph_id, str) or not self.graph_id:
             raise ValueError("Neural telemetry requires a graph identity")
-        if self.mode not in ("policy", "training"):
-            raise ValueError("Neural telemetry mode must be policy or training")
+        if self.mode not in ("policy", "training", "probe"):
+            raise ValueError("Neural telemetry mode must be policy, training, or probe")
         if (
             isinstance(self.updates, bool)
             or not isinstance(self.updates, Integral)
@@ -44,3 +46,16 @@ class NeuralTelemetry:
             raise ValueError("Training reward/loss must be finite, with nonnegative loss")
         values.setflags(write=False)
         object.__setattr__(self, "activity", values)
+        for name, shape in (("round_activity", (3, len(values))), ("readout", (2,))):
+            source = getattr(self, name)
+            if source is None:
+                continue
+            captured = np.array(source, dtype=np.float32, copy=True)
+            if captured.shape != shape or not np.isfinite(captured).all():
+                raise ValueError(f"{name} must be a finite array of shape {shape}")
+            if np.any(np.abs(captured) > 1):
+                raise ValueError(f"{name} must be normalized to [-1, 1]")
+            if name == "round_activity" and not np.array_equal(captured[-1], values):
+                raise ValueError("Final propagation round must equal displayed activity")
+            captured.setflags(write=False)
+            object.__setattr__(self, name, captured)
