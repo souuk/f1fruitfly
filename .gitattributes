@@ -4,3 +4,5 @@
 *.md text eol=lf
 *.toml text eol=lf
 *.npz binary
+src/flydriver/assets/shanghai-tum*.csv text eol=lf
+src/flydriver/assets/licenses/*.txt text eol=lf
