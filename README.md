@@ -33,7 +33,7 @@ Evaluate or train locally:
 uv run --no-sync python -m flydriver evaluate --report artifacts/evaluation.json
 uv run --no-sync python -m flydriver evaluate --sections --report artifacts/sections.json
 uv run --no-sync python -m flydriver evaluate --teacher --report artifacts/teacher.json
-uv run --no-sync python -m flydriver train --data data/demonstrations/racing.npz --initialize-from data/checkpoints/racing-initializer.pt --readout-hidden 128 --steering-weight 128 --epochs 450 --learning-rate 0.0007 --driving-selection --output artifacts/imitation.pt
+uv run --no-sync python -m flydriver train --data data/demonstrations/visible-racing.npz --initialize-from data/checkpoints/visible-initializer.pt --readout-hidden 128 --steering-weight 64 --epochs 200 --learning-rate 0.0007 --driving-selection --evaluation-interval 25 --mirror-augmentation --output artifacts/imitation.pt
 uv run --no-sync python -m flydriver watch --checkpoint artifacts/imitation.pt
 ```
 

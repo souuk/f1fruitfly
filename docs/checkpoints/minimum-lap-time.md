@@ -150,3 +150,15 @@ Its search and evaluation are saved alongside this report. The sensor-visible te
 left/right training augmentation pass 45 focused tests; Ruff lint and format checks pass.
 Reflected samples enter training only, after whole-episode validation splitting. Neural
 connectivity, sensor inputs, runtime propagation and direct action outputs are unchanged.
+
+The new frozen curriculum contains **75,356 samples / 146 episodes**, collected with seed 31:
+six valid teacher laps, 128 sections (10% policy actions, alternating standing starts), and
+12 independent policy attempts. Twenty-one attempts end off track and are retained for
+correction labels. Collection takes 134.27 s on the local CPU. Its report records teacher,
+graph, track and labeler hashes. `visible-initializer.pt` is the selected epoch 350 from the
+unsuccessful unrestricted-line run, whose full report is retained as
+`unrestricted-line-training.json`; it is a development input, not a successful driver.
+
+Training this curriculum uses 200 epochs, learning rate 0.0007, steering weight 64, mirror
+augmentation and unassisted development-lap selection every 25 epochs. Full regression suite:
+**211 passed, 1 integration test deselected**, in 63.56 s. Fly validation remains in progress.
