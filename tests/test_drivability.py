@@ -5,7 +5,7 @@ import math
 import numpy as np
 
 from flydriver.environment import DrivingEnv
-from flydriver.vehicle import GRIP, MAX_STEERING, WHEELBASE
+from flydriver.vehicle import GRIP, WHEELBASE, steering_limit
 
 
 def test_shanghai_can_be_completed_using_only_physical_actions(record_testsuite_property):
@@ -17,7 +17,9 @@ def test_shanghai_can_be_completed_using_only_physical_actions(record_testsuite_
         target = env.track.sample(route + lookahead)[0]
         offset = target - env.car.position
         angle = math.atan2(offset[1], offset[0]) - env.car.heading
-        steering = math.atan2(2 * WHEELBASE * math.sin(angle), lookahead) / MAX_STEERING
+        steering = math.atan2(2 * WHEELBASE * math.sin(angle), lookahead) / steering_limit(
+            env.car.speed
+        )
         headings = env.track.sample(route + np.arange(5, 65, 5))[1]
         curvature = max(abs(np.diff(np.unwrap(headings))) / 5)
         target_speed = np.clip(math.sqrt(0.6 * GRIP / max(curvature, 0.002)), 7, 24)
