@@ -17,6 +17,7 @@ jobs:
         with:
           version: "0.13.5"
           python-version: "3.11"
+          download-from-astral-mirror: false
       - name: Install locked CPU dependencies
         run: uv sync --locked --extra data --extra dev
       - name: Check style

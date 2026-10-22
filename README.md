@@ -28,8 +28,8 @@ uv run --no-sync python -m flydriver check-controller
 uv run --no-sync python -m flydriver benchmark --report artifacts/benchmark.json
 ```
 
-With the existing local environment, `\.venv\Scripts\python.exe` can replace
-`uv run --no-sync python` (use `.\.venv\Scripts\python.exe` in PowerShell).
+With the existing local environment, `.\.venv\Scripts\python.exe` can replace
+`uv run --no-sync python` in PowerShell.
 
 The bundled graph contains **256 actual neurons, 7,305 directed connections, and 251,332
 underlying synapses**, with 3,779 positive and 3,526 negative modeled connections.
