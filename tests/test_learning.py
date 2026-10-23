@@ -65,6 +65,59 @@ def test_training_learns_and_preserves_graph_and_episode_split(
         torch.testing.assert_close(value, restored.state_dict()[key], rtol=0, atol=0)
 
 
+@pytest.mark.parametrize("mix", [0.0, 0.2, 1.0])
+def test_teacher_mix_uses_frozen_initial_actions_but_validation_stays_teacher_only(
+    demonstrations, small_graph, tmp_path, monkeypatch, mix
+):
+    from flydriver import learning
+
+    controller = FlyController(small_graph)
+    controller.training_metadata["track_id"] = SHANGHAI_TRACK_ID
+    source = tmp_path / "initial.pt"
+    controller.save(source)
+    source_bytes = source.read_bytes()
+    # Freeze updates to inspect the actual training objective without optimizer effects.
+    monkeypatch.setattr(torch.optim.Adam, "step", lambda *args, **kwargs: None)
+    output = tmp_path / "mixed.pt"
+    result = learning.train_imitation(
+        demonstrations,
+        output,
+        small_graph,
+        epochs=1,
+        batch_size=32,
+        initial_checkpoint=source,
+        teacher_mix=mix,
+    )
+    obs, actions, episodes, _ = load_demonstrations(demonstrations, small_graph)
+    validation = np.isin(episodes, result["validation_episode_ids"])
+    with torch.inference_mode():
+        prediction = controller(torch.from_numpy(obs))
+        errors = (prediction - torch.from_numpy(actions)).square() * torch.tensor([16.0, 1.0])
+    expected_training_loss = float(errors[~validation].mean()) * mix**2
+    expected_validation_loss = float(errors[validation].mean())
+    assert result["history"][0]["train_weighted_mse"] == pytest.approx(
+        expected_training_loss, abs=2e-7
+    )
+    assert result["best_validation_weighted_mse"] == pytest.approx(
+        expected_validation_loss, abs=2e-7
+    )
+    assert result["teacher_mix"] == mix
+    restored = FlyController.load(output, small_graph)
+    assert restored.training_metadata["teacher_mix"] == mix
+    assert source.read_bytes() == source_bytes
+
+
+@pytest.mark.parametrize("mix", [-0.1, 1.1, float("nan"), float("inf")])
+def test_invalid_teacher_mix_fails_before_training(demonstrations, small_graph, tmp_path, mix):
+    with pytest.raises(ValueError, match="Teacher mix"):
+        train_imitation(demonstrations, tmp_path / "bad.pt", small_graph, teacher_mix=mix)
+
+
+def test_teacher_blend_requires_an_existing_fly(demonstrations, small_graph, tmp_path):
+    with pytest.raises(ValueError, match="initial checkpoint"):
+        train_imitation(demonstrations, tmp_path / "bad.pt", small_graph, teacher_mix=0.2)
+
+
 @pytest.mark.parametrize("change", ["schema", "track", "nan", "actions", "episode", "shape"])
 def test_demonstration_validation(demonstrations, small_graph, change):
     with np.load(demonstrations) as data:

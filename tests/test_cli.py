@@ -68,6 +68,18 @@ def test_training_without_arguments_uses_frozen_curriculum_and_best_saved_weight
     assert options["initial_checkpoint"] == options["best_policy_store"].checkpoint
     assert options["best_policy_store"].state["selected_global_epoch"] == 225
     assert options["driving_selection"]
+    assert options["teacher_mix"] == 1
+
+
+def test_gentle_teacher_mix_routes_to_training_without_changing_inference(monkeypatch):
+    from flydriver import learning
+
+    calls = []
+    monkeypatch.setattr(learning, "train_imitation", lambda *a, **kw: calls.append(kw) or {})
+    assert main(["train", "--teacher-mix", "0.2", "--learning-rate", "0.00001"]) == 0
+    assert calls[0]["teacher_mix"] == 0.2
+    assert calls[0]["learning_rate"] == 0.00001
+    assert calls[0]["initial_checkpoint"] == calls[0]["best_policy_store"].checkpoint
 
 
 @pytest.mark.parametrize(

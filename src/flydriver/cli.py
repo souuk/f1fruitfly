@@ -108,6 +108,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     cpu.add_argument("--threads", type=int, help="Explicit CPU training thread count")
     train.add_argument("--learning-rate", type=float, default=0.0007)
+    train.add_argument(
+        "--teacher-mix",
+        type=float,
+        default=1.0,
+        help="Teacher share of training targets, blended with frozen starting fly outputs (0–1; "
+        "default 1). Values below 1 require an initializer; validation stays teacher-only.",
+    )
     train.add_argument("--steering-weight", type=float, default=64.0)
     train.add_argument(
         "--driving-selection",
@@ -345,6 +352,7 @@ def main(argv: list[str] | None = None) -> int:
                             mirror_augmentation=args.mirror_augmentation,
                             best_policy_store=best,
                             threads=training_threads,
+                            teacher_mix=args.teacher_mix,
                         )
                 else:
                     from flydriver.teacher import TeacherConfig

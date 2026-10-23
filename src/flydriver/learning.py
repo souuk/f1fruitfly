@@ -484,11 +484,16 @@ def train_imitation(
     mirror_augmentation: bool = False,
     best_policy_store: BestPolicyStore | None = None,
     threads: int = 1,
+    teacher_mix: float = 1.0,
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
     if not np.isfinite(steering_weight) or steering_weight <= 0:
         raise ValueError("Steering loss weight must be finite and positive")
+    if not np.isfinite(teacher_mix) or not 0 <= teacher_mix <= 1:
+        raise ValueError("Teacher mix must be finite and in [0, 1]")
+    if teacher_mix < 1 and initial_checkpoint is None:
+        raise ValueError("Gentle teacher mixing requires saved initial checkpoint weights")
     if type(evaluation_interval) is not int or evaluation_interval < 1:
         raise ValueError("Driving evaluation interval must be a positive integer")
     from flydriver.resources import training_thread_count
@@ -534,6 +539,18 @@ def train_imitation(
         if initial_checkpoint is not None
         else FlyController(graph)
     )
+    # Capture the incumbent's outputs once, before changing normalization or training.
+    # Validation still measures error against the unblended expert actions.
+    training_targets = y
+    if teacher_mix < 1:
+        training_targets = y.clone()
+        with torch.inference_mode():
+            for begin in range(0, len(train_indices), batch_size):
+                indices = train_indices[begin : begin + batch_size]
+                incumbent_actions = model(torch.from_numpy(obs[indices]))
+                training_targets[indices] = incumbent_actions + teacher_mix * (
+                    y[indices] - incumbent_actions
+                )
     initial_track_id = model.training_metadata.get("track_id")
     if (learn_edge_gains and model.edge_log_gain is None) or (
         readout_hidden and readout_hidden != model.readout_hidden
@@ -589,6 +606,8 @@ def train_imitation(
         "selection_method": "development_laps" if driving_selection else "held_out_episode_loss",
         "mirror_augmentation": mirror_augmentation,
         "threads": threads,
+        "teacher_mix": teacher_mix,
+        "training_target": "teacher_actions" if teacher_mix == 1 else "frozen_initial_policy_blend",
     }
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -638,7 +657,7 @@ def train_imitation(
             indices = permutation[begin : begin + batch_size]
             prediction = model(x[indices])
             # Steering gets equal influence despite its smaller typical magnitude.
-            loss = ((prediction - y[indices]).square() * action_weights).mean()
+            loss = ((prediction - training_targets[indices]).square() * action_weights).mean()
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
@@ -735,6 +754,8 @@ def train_imitation(
         "batch_size": batch_size,
         "learning_rate": learning_rate,
         "threads": threads,
+        "teacher_mix": teacher_mix,
+        "training_target": "teacher_actions" if teacher_mix == 1 else "frozen_initial_policy_blend",
         "initial_checkpoint_sha256": model.training_metadata["initial_checkpoint_sha256"],
         "initial_track_id": initial_track_id,
         "teacher_config": metadata.get("teacher_config"),
