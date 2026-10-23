@@ -17,6 +17,7 @@ from flydriver.learning import (
     rollout,
     track_id,
     train_imitation,
+    write_report,
 )
 from flydriver.sensing import OBSERVATION_SCHEMA
 from flydriver.teacher import TeacherDriver
@@ -113,6 +114,21 @@ def test_evaluation_rejects_wrong_track(tmp_path, small_graph):
     model.save(path)
     with pytest.raises(ValueError, match="track"):
         evaluate(small_graph, path, runs=1)
+
+
+@pytest.mark.parametrize(
+    "report",
+    [
+        {"track_id": "retired", "peak_speed_kmh": 250},
+        {"track_id": SHANGHAI_TRACK_ID, "runs": [{"track_id": "retired"}]},
+        {"runs": [{"lap_time_seconds": 138}]},
+    ],
+)
+def test_reports_reject_unidentified_or_other_track_metrics(tmp_path, report):
+    path = tmp_path / "report.json"
+    with pytest.raises(ValueError, match="updated Shanghai"):
+        write_report(path, report)
+    assert not path.exists()
 
 
 @pytest.mark.parametrize("explicit_track", [False, True])

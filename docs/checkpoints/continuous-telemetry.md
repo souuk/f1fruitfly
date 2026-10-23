@@ -1,5 +1,9 @@
 # Continuous fly telemetry and denser road sensing
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 This refinement removes the left scene heading/reference block and the road-width footer label.
 The follow-camera view uses the reclaimed space. Track geometry, physical car calibration,
 keyboard assistance, and the existing window sizes remain unchanged.
@@ -76,5 +80,5 @@ effect on learned lap completion still needs training experiments.
   captures were inspected. The independent visual reviewer returned **SHIP**. Small channel legend
   text has at least 5.11:1 contrast against white, while plot hues keep the existing accent family.
 
-Machine-readable local results: [continuous-telemetry-results.json](continuous-telemetry-results.json).
+Machine-readable local results: [continuous-telemetry-results.json](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/continuous-telemetry-results.json).
 Earlier dated checkpoint reports preserve their original sensor and display contracts.

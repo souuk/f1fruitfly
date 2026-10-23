@@ -7,11 +7,10 @@ laps using racing lines and grip-aware corner speeds, with straight speed determ
 The Shanghai road uses GPS-based centerline data and varying widths. Reinforcement learning
 comes next.
 
-Teacher/geometry update: the accepted teacher completes ten of ten corrected-track starts
-at a median 1:40.476. `watch` now shows this teacher on the corrected Shanghai road, with an
-explicit teacher label and inactive fly panel. `watch --fly` retains the earlier validated fly
-and resolves its schematic road from the checkpoint identity. Corrected-track fly retraining
-has not produced a validated replacement.
+All driving modes use the updated TUM Shanghai circuit. `watch` shows the racing teacher,
+with an explicit teacher label and inactive fly panel. `watch --fly` runs the bundled
+experimental corrected-track candidate with real neural activity. This candidate has not
+completed a validated lap. Historical circuit models and playback options have been removed.
 
 ## Run it
 
@@ -28,14 +27,14 @@ uv run --no-sync python -m flydriver fly
 Dependencies use CPU PyTorch wheels. The extracted fly graph ships with the package, so driving
 and controller diagnostics need no data download after installation.
 `play` lets you drive. `teacher` runs the optimized teacher live on corrected Shanghai;
-its fly panel is inactive. `fly` runs the best validated neural checkpoint with actual
+its fly panel is inactive. `fly` runs the experimental updated-Shanghai checkpoint with actual
 neuron activity and direct action outputs. It is a fresh live attempt, not a recorded best
 lap. R resets the attempt, P pauses, V toggles rays, and Esc quits.
 
 `train` opens no window. It fine-tunes using the frozen corrected-track curriculum and prints sample
 counts, training/validation loss and the selected epoch to PowerShell every epoch. Run it
 from this project folder. Selected candidates save to `artifacts/imitation.pt`; training
-does not overwrite the validated bundled fly. Stop with Ctrl+C to keep the last saved
+does not overwrite the bundled experimental fly. Stop with Ctrl+C to keep the last saved
 candidate. Use `fly --checkpoint artifacts/imitation.pt` to inspect it, including failures.
 The current curriculum has not yet yielded a validated complete corrected-track lap.
 
@@ -55,11 +54,12 @@ uv run --no-sync python -m flydriver watch --checkpoint artifacts/imitation.pt
 
 The repository includes demonstrations, an accepted racing teacher, and a frozen initializer.
 The corrected-track training command is experimental: its candidates have not completed a
-validated full lap. The bundled default fly remains the validated schematic-track model.
+validated full lap. The bundled default fly is the frozen corrected-track recovery initializer,
+provided for inspection and continued training rather than as a successful driver.
 Training uses batch size 512, seed 7, and one CPU thread. With `--driving-selection`, it saves
 the best unassisted development-lap completion rate, then lap time, while reporting held-out
-episode loss. `--transfer-track` explicitly permits initializer
-weights from an earlier track; evaluation still requires the exact training geometry.
+episode loss. Initializers, demonstrations, evaluation and playback must match the updated
+Shanghai geometry; cross-track transfer is unavailable.
 `--mirror-augmentation` adds physically reflected training observations/actions while keeping
 held-out episodes separate. It changes training data only.
 
@@ -77,18 +77,11 @@ plan and records its hash. Add `--rollout-checkpoint`, `--policy-probability`, a
 to label states visited by an imperfect fly. Teacher access ends when collection finishes.
 This is imitation learning; resumable PPO is a later checkpoint.
 
-The original schematic road remains available with `--legacy-track`. Its models are retained
-as `src/flydriver/assets/imitation-250.pt` and `imitation-baseline.pt`:
-
-```powershell
-uv run --no-sync python -m flydriver watch --legacy-track --checkpoint src/flydriver/assets/imitation-250.pt
-uv run --no-sync python -m flydriver evaluate --teacher --legacy-track --target-speed-kmh 250
-```
-
 Full-lap evaluation uses ten fixed starts with small position and heading variations. Section
 evaluation uses eight fixed 15-second approaches and reports survival separately from reaching
 75 m. Completion, distance, valid lap times, and failure reasons are recorded even when driving
-fails. See the [racing teacher and corrected-track measurements](docs/checkpoints/minimum-lap-time.md)
+fails. Driving reports include the updated track identity and the best valid completed-lap
+time, which is null when no lap completes. See the [current Shanghai measurements](docs/checkpoints/current-shanghai-only.md)
 for provenance, training details, results, and the limits of real-F1 comparisons.
 
 | Key | Action |
@@ -189,12 +182,12 @@ Each driving decision follows the same path:
    after each round. The matrix uses `A[postsynaptic, presynaptic]`; each row is divided by
    its total absolute incoming strength. The faster model learns positive strength multipliers
    on existing edges, then renormalizes incoming magnitudes. Neurons, edge pattern, directions,
-   and signs remain unchanged; the original model keeps strengths fixed.
+   and signs remain unchanged.
 4. **Read out:** the racing model's trainable 128-unit nonlinear readout and `tanh` produce steering and a signed pedal command
    in `[-1, 1]`. Positive pedal values mean throttle; negative values mean braking.
 
-There are 45,835 trainable parameters in the racing model, including 7,305 edge gains. The
-original linear model has 5,890. Neural state resets for every
+There are 45,835 trainable parameters in the racing model, including 7,305 edge gains.
+Neural state resets for every
 observation: the three propagation rounds do not retain memory across driving decisions.
 Version-2 checkpoints retain fixed wiring and a linear readout; version 3 adds positive edge
 gains, and version 4 records the optional nonlinear readout. All record the graph identity and
@@ -209,7 +202,7 @@ training settings, dataset hash, and track identity; playback rejects a differen
 
 The probe and learned-driver modes display measured neuron traces, activity across all 256
 neurons, propagation RMS, and readout values. The probe remains untrained and never drives.
-The trained baseline is evaluated on this circuit, not on unseen tracks or arbitrary starts.
+The experimental fly is evaluated on this circuit, not on unseen tracks or arbitrary starts.
 This is a simplified connectivity-based controller,
 not a whole-brain simulation or a model of how a biological fly would drive.
 

@@ -1,5 +1,9 @@
 # Checkpoint 2: Shanghai manual driving
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 Status: **complete**. Checkpoint 3 has not started.
 
 This records initial checkpoint acceptance. The later [handling and theme update](handling-update.md)
@@ -61,7 +65,7 @@ pixels; a small raster-boundary rounding difference at compact size).
 
 These are isolated physics/sensing and software-render measurements. They do not measure real
 input latency or predict PPO training speed. Frame presentation can vary with desktop load.
-Machine-readable evidence is in [checkpoint-2-results.json](checkpoint-2-results.json).
+Machine-readable evidence is in [checkpoint-2-results.json](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-2-results.json).
 
 ## Public interfaces and handoff
 

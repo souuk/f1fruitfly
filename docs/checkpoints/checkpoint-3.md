@@ -1,5 +1,9 @@
 # Checkpoint 3: teacher and imitation baseline
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 Status: **complete** (2026-10-22). Checkpoint 4 has not started.
 
 This is the original baseline report. Its model is now retained as
@@ -115,12 +119,12 @@ float32 observations/actions, and integer episode IDs, with pickle loading disab
 
 Machine-readable evidence in this directory:
 
-- [Demonstration provenance](checkpoint-3-demonstrations.json)
-- [Selected training run](checkpoint-3-training.json)
-- [Full-lap evaluation](checkpoint-3-evaluation.json) and [section evaluation](checkpoint-3-sections.json)
-- [Teacher full laps](checkpoint-3-teacher.json) and [teacher sections](checkpoint-3-teacher-sections.json)
-- [Initial unscaled training](checkpoint-3-unscaled-training.json) and [failed full-lap baseline](checkpoint-3-unscaled-evaluation.json)
-- [Verification](checkpoint-3-verification.json)
+- [Demonstration provenance](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-demonstrations.json)
+- [Selected training run](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-training.json)
+- [Full-lap evaluation](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-evaluation.json) and [section evaluation](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-sections.json)
+- [Teacher full laps](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-teacher.json) and [teacher sections](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-teacher-sections.json)
+- [Initial unscaled training](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-unscaled-training.json) and [failed full-lap baseline](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-unscaled-evaluation.json)
+- [Verification](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/checkpoint-3-verification.json)
 
 Checkpoint 4 can initialize its actor from this controller. Focus early RL work on recovery
 starts, the slow gate-19 section, and stop/resume behavior; compare future models against these

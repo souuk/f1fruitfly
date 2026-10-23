@@ -1,5 +1,9 @@
 # Minimum-lap-time teacher and fly training
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 ## Objective and physical reference
 
 The user replaced the 250 km/h cruise objective with minimum valid lap time. The teacher may

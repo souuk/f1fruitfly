@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+
 import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
@@ -36,6 +38,7 @@ class DrivingEnv(gym.Env):
         if not np.isfinite(max_seconds) or max_seconds <= 0:
             raise ValueError("Episode duration must be finite and positive")
         self.track = track if track is not None else Track.shanghai()
+        self.track_id = hashlib.sha256(self.track.identity_bytes()).hexdigest()
         self.render_mode = render_mode
         self.max_ticks = int(max_seconds * PHYSICS_HZ)
         self.action_space = spaces.Box(-1.0, 1.0, (2,), dtype=np.float32)
@@ -104,6 +107,7 @@ class DrivingEnv(gym.Env):
     def _info(self) -> dict:
         _, offset, _ = self.track.project(self.car.position)
         return {
+            "track_id": self.track_id,
             "simulation_time": self.simulation_time,
             "lap_time": self.tracker.lap_time,
             "elapsed_lap_time": self.tracker.elapsed(self.simulation_time),

@@ -1,5 +1,9 @@
 # Handling and portfolio theme update
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 The user reported weak maneuverability, especially at high speed, and requested white backgrounds,
 a gray track, a blue or blossom-pink accent, and typography matching the portfolio.
 
@@ -59,5 +63,5 @@ available DejaVu Sans, Liberation Sans, or Arial; no proprietary font files are 
   runs headless driving and the controller diagnostic without raw biological data.
 - Desktop 1440 × 900, compact 1024 × 720, and off-track recovery captures were inspected.
 
-Machine-readable measurements and test evidence: [handling-results.json](handling-results.json).
+Machine-readable measurements and test evidence: [handling-results.json](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/handling-results.json).
 Checkpoint 3 training remains future work.

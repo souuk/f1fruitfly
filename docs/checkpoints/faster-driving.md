@@ -1,5 +1,9 @@
 # Faster driving: 250 km/h cruise target
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 Status: **complete**. The default `watch` model is now the faster learned controller.
 Historical note: the later minimum-lap-time update changes the default track and model.
 These measurements use the original schematic road; reproduce it with `--legacy-track` and
@@ -117,7 +121,7 @@ gradients through nonlinear readouts, old checkpoint compatibility, finite high-
 teacher separation, and a bundled-model lap exceeding 245 km/h. Source/wheel builds and
 installed playback/evaluation are checked separately.
 
-Evidence: [full laps](faster-driving-evaluation.json), [sections](faster-driving-sections.json),
-[teacher](faster-driving-teacher.json), [constant-speed failure](faster-driving-constant-250.json),
-[baseline speed](faster-driving-baseline-speed.json), [dataset](faster-driving-demonstrations.json),
-[training](faster-driving-training.json), and [verification](faster-driving-verification.json).
+Evidence: [full laps](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/faster-driving-evaluation.json), [sections](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/faster-driving-sections.json),
+[teacher](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/faster-driving-teacher.json), [constant-speed failure](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/faster-driving-constant-250.json),
+[baseline speed](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/faster-driving-baseline-speed.json), [dataset](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/faster-driving-demonstrations.json),
+[training](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/faster-driving-training.json), and [verification](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/faster-driving-verification.json).

@@ -13,3 +13,10 @@
 - Run appropriate regression tests for bug fixes, plus Ruff lint/format checks. Record
   measured performance with the workload, environment, and limitations; preserve driving
   behavior, sensor accuracy, and graph identity when optimizing.
+- Use only the updated TUM Shanghai circuit for driving, training, playback, and metrics.
+  Its identity is `c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb`.
+  Record this identity with driving measurements. Report lap records only for this road;
+  keep teacher and neural results distinct, and leave failed-attempt lap times unavailable.
+  Do not restore schematic-track code, assets, models, datasets, or machine-readable history.
+  Historical prose and reference images may remain as documentation; old branches preserve
+  the executable artifacts. Generic controller/vehicle calibration is separate from lap pace.

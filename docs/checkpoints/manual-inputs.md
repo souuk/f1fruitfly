@@ -1,5 +1,9 @@
 # Progressive keyboard controls and trail-braking
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 The user requested racing-game-style brake/turn controls while retaining the F1 reference profile.
 Manual driving now shapes keyboard intent before sending normal actions to the same physical car.
 It does not add tire grip, increase steering force, or bypass the combined-force limit.
@@ -42,4 +46,4 @@ fast countersteering, reset/pause/focus clearing, bounded deterministic action s
 physical brake-and-turn comparison, raw-mode CLI dispatch, all existing calibration checks,
 and a complete physical Shanghai lap. The rebuilt wheel launches in both input modes.
 
-Results: [manual-input-results.json](manual-input-results.json).
+Results: [manual-input-results.json](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/manual-input-results.json).

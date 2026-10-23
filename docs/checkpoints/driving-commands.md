@@ -1,5 +1,9 @@
 # Driving commands
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 The four entry points are `play`, `teacher`, `train`, and `fly`.
 
 - `play`: keyboard driving on the corrected Shanghai road.

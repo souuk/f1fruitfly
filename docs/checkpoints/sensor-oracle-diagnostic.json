@@ -1,10 +1,6 @@
 {
-  "diagnostic_only": "No fly graph propagation; not a release candidate",
-  "epochs": 100,
-  "selected_epoch": 50,
   "best_epoch": 85,
   "best_validation_weighted_mse": 0.38383132219314575,
-  "wall_seconds": 250.24782389999928,
   "development_selection": [
     {
       "epoch": 1,
@@ -41,5 +37,10 @@
         466.69240871879225
       ]
     }
-  ]
+  ],
+  "diagnostic_only": "No fly graph propagation; not a release candidate",
+  "epochs": 100,
+  "selected_epoch": 50,
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "wall_seconds": 250.24782389999928
 }

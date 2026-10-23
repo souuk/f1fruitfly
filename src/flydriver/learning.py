@@ -18,7 +18,7 @@ from flydriver.environment import DrivingEnv
 from flydriver.graph import FlyGraph
 from flydriver.sensing import OBSERVATION_SCHEMA, OBSERVATION_SIZE, RAY_ANGLES
 from flydriver.teacher import TeacherConfig, TeacherDriver
-from flydriver.track import Track, require_shanghai
+from flydriver.track import SHANGHAI_TRACK_ID, Track, require_shanghai
 from flydriver.vehicle import ACTION_HZ
 
 DATA_VERSION = 1
@@ -29,6 +29,36 @@ def track_id(track: Track) -> str:
 
 
 def write_report(path: Path, result: dict) -> None:
+    def validate(value, inherited_track=None):
+        if isinstance(value, dict):
+            identity = value.get("track_id", inherited_track)
+            if identity is not None and identity != SHANGHAI_TRACK_ID:
+                raise ValueError("Reports require the updated Shanghai track identity")
+            if (
+                value.keys()
+                & {
+                    "lap_time",
+                    "lap_time_seconds",
+                    "best_lap_time_seconds",
+                    "best_valid_lap_time_seconds",
+                    "median_valid_lap_time_seconds",
+                    "valid_lap_times_seconds",
+                    "completion_rate",
+                    "mean_speed_kmh",
+                    "peak_speed_kmh",
+                    "mean_route_distance_reached_m",
+                    "route_distance_reached_m",
+                }
+                and identity != SHANGHAI_TRACK_ID
+            ):
+                raise ValueError("Driving metrics require the updated Shanghai track identity")
+            for child in value.values():
+                validate(child, identity)
+        elif isinstance(value, list):
+            for child in value:
+                validate(child, inherited_track)
+
+    validate(result)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"

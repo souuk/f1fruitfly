@@ -21,15 +21,14 @@ Progress: **checkpoints 1–3 complete**. See [connectivity/controller results](
 [Shanghai manual-driving results](docs/checkpoints/checkpoint-2.md), and
 [teacher/imitation results](docs/checkpoints/checkpoint-3.md). Checkpoint 4 has not started.
 
-The later [250 km/h driving update](docs/checkpoints/faster-driving.md) adds a faster imitation
-controller: 10/10 fixed laps, median 138.25 s, with positive gains on existing fly edges and a
-64-unit nonlinear readout. It preserves the original baseline for future RL comparisons.
-
 The [minimum-lap-time update](docs/checkpoints/minimum-lap-time.md) replaces the cruise target
 with measured racing-line/corner-speed experiments. After the user's explicit request, use
 the attributed TUM GPS/satellite Shanghai geometry with asymmetric widths instead of the
-diagram trace; retain the old track under `--legacy-track`. Retrain and validate the fly on
-the new track identity. Do not compare lap times across these different roads as a policy gain.
+diagram trace. The [current-track cleanup](docs/checkpoints/current-shanghai-only.md) removes
+the old circuit, policies, datasets, playback options and machine-readable driving history.
+All new metrics, training and playback use the updated Shanghai identity. Historical checkpoint
+prose remains documentation. Retrain and validate the experimental fly on the updated circuit;
+there is no validated neural full lap on this road yet.
 Checkpoint 4 remains the separate resumable PPO milestone.
 
 ### 1. Establish the project and real-connectivity pipeline
@@ -50,7 +49,7 @@ Checkpoint 4 remains the separate resumable PPO milestone.
 
 **Deliver:** the recognizable circuit, vehicle physics, numerical sensors, and keyboard controls.
 
-- Trace the Shanghai reference supplied in the earlier chat into a smooth, closed centerline with constant simplified road width.
+- Use the attributed TUM Shanghai centerline and asymmetric measured road widths, calibrated to 5,451 m.
 - Implement acceleration, braking, drag, steering, and a lateral-grip limit.
 - Use the AMR24's public mass/width/wheelbase maximum and calibrate estimated 2D dynamics
   against published F1 envelopes; retain the source/estimate distinction in the vehicle reference.
@@ -148,6 +147,8 @@ If learning stalls, return to checkpoint 3 or 4. Presentation work must not subs
 - Expose commands through `python -m flydriver`: `prepare-data`, `play`, `watch`, `train`, `evaluate`, and `record`.
 - Store configuration and graph identity with each checkpoint. Reject incompatible graph, observation, or action configurations when loading.
 - Keep evaluation free of teacher intervention and temporary training assistance.
+- Record only updated-Shanghai driving metrics, with explicit track identity. Keep teacher
+  results distinct from neural results, and report failed-attempt lap times as unavailable.
 - Treat full laps as the final evaluation task even when training begins from intermediate track sections.
 
 ## Assumptions and boundaries

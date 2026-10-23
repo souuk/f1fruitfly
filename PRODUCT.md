@@ -55,20 +55,13 @@ as an option. Do not change published car dimensions or calibrated force limits 
 
 ## Evidence
 
-Checkpoint 3's original fixed-strength controller completed 10/10 fixed full laps, median
-265.25 simulated seconds. The later faster controller targets 250 km/h on suitable sections,
-slows for corners, and completes 10/10 fixed laps with a median 138.25 s, mean speed 141.18 km/h,
-and peak 252.64 km/h. It learns positive multipliers on existing connections and uses a 64-unit
-nonlinear readout; neuron identity, connection pattern, directions, signs, sensors, and physics
-stay unchanged. The original model remains available for comparisons. These are Shanghai
-regression results, not general reliability on unseen tracks or starts. Display actual
-simulation state and measured telemetry; playback is policy mode with zero training metrics.
-
-The user subsequently replaced the cruise objective with fastest valid lap time and explicitly
-authorized correcting the diagram trace. Use the attributed TUM GPS/satellite centerline and
-asymmetric road widths by default, keeping the old road as `--legacy-track`. The racing teacher
+Use only the attributed TUM GPS/satellite Shanghai centerline and asymmetric road widths for
+driving, training, playback and performance metrics. The old diagram trace, models, datasets
+and machine-readable history are removed; historical documentation remains. The racing teacher
 experiments with line shape, corner grip, braking and acceleration feasibility. Speed follows
 power, drag and available tire force; the old numerical speed clamp is removed. Frozen teacher
 plans feed new demonstrations. The fly's sensor-only outputs stay unfiltered; the teacher is
-absent from live learned driving. Historical schematic-track times are not corrected-track
-measurements or proof of a policy improvement across geometries.
+absent from live learned driving. The bundled fly is an experimental corrected-track candidate
+that has not completed a valid lap. Record the updated track identity with all driving results,
+distinguish teacher from neural records, and leave lap times unavailable for failed attempts.
+Display actual simulation state and measured telemetry; playback has zero training metrics.

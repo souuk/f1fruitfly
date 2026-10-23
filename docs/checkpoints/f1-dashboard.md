@@ -1,5 +1,9 @@
 # F1 calibration and requested dashboard
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 The user requested published real-F1 specifications where possible and a display matching the
 [new dashboard sketch](../references/dashboard-sketch.png), keeping the existing GUI scale.
 This update refines checkpoint 2. Checkpoint 3's teacher and learned driving remain future work.
@@ -79,6 +83,6 @@ environment observations, verifying only that actual activity reaches the panel.
   diagnostic captures were opened and inspected. The independent review returned **ship** at the
   requested retained-scale sketch scope, with no material visual fixes.
 
-Machine-readable results: [f1-dashboard-results.json](f1-dashboard-results.json).
+Machine-readable results: [f1-dashboard-results.json](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/f1-dashboard-results.json).
 Earlier [handling measurements](handling-update.md) remain historical and describe the replaced
 arcade profile. Lap times remain specific to the schematic track and this simplified physics.

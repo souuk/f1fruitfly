@@ -1,5 +1,9 @@
 # Runtime audit — 2026-10-22
 
+Historical checkpoint documentation. Current commands and measurements use only the
+updated Shanghai circuit; see [current status](current-shanghai-only.md). Removed
+executable artifacts and old-road result files remain available in prior Git branches.
+
 Reviewed the graph pipeline, controller/checkpoint loading, physics/environment, lap rules,
 manual inputs, telemetry, viewer, CLI, and packaging. This maintenance update does not advance
 checkpoint 3 or add a trained driver.
@@ -51,7 +55,7 @@ or training-throughput claims. The unchanged probe-only workload varied by about
 timing noise. These measurements were collected on this execution host, not the user's previously
 documented i5-12600KF.
 
-See [all samples and environment details](runtime-audit-results.json) and the updated
+See [all samples and environment details](https://github.com/souuk/f1fruitfly/blob/f25df69/docs/checkpoints/runtime-audit-results.json) and the updated
 [20-input controller microbenchmark](runtime-controller-benchmark.json). Standalone controller
 inference measured 0.057 ms for one observation; neural math was not changed by this update.
 
