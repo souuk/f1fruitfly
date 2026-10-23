@@ -6,6 +6,7 @@ from flydriver.readout_refinement import (
     corrected_actor,
     mixed_logit_delta,
     readout_features,
+    refine_hidden_readout,
     solve_readout_delta,
 )
 
@@ -55,3 +56,62 @@ def test_invalid_regularizers_are_rejected(anchor, ridge):
         solve_readout_delta(
             torch.ones(2, 3), torch.ones(2, 2), torch.ones(2, 3), anchor_weight=anchor, ridge=ridge
         )
+
+
+def test_hidden_refinement_learns_without_changing_core_or_parent(small_graph, tmp_path):
+    torch.manual_seed(73)
+    parent = FlyController(small_graph, readout_hidden=8, learn_edge_gains=True)
+    initial = {key: value.clone() for key, value in parent.state_dict().items()}
+    activity = torch.rand(128, 4) * 0.1
+    activity[:, 0] += 1
+    anchors = -activity
+    delta = torch.full((128, 2), 0.04)
+    fitted = refine_hidden_readout(
+        parent,
+        activity,
+        delta,
+        anchors,
+        learning_rate=0.003,
+        anchor_weight=10,
+        snapshots=(150,),
+    )
+    child, metrics = fitted[0]
+    assert metrics["correction_logit_mse"] < metrics["initial_correction_logit_mse"] / 10
+    assert metrics["anchor_action_max"] < 0.01
+    for key, value in initial.items():
+        torch.testing.assert_close(parent.state_dict()[key], value, rtol=0, atol=0)
+        if not key.startswith("readout."):
+            torch.testing.assert_close(child.state_dict()[key], value, rtol=0, atol=0)
+    path = tmp_path / "refined.pt"
+    child.save(path)
+    restored = FlyController.load(path, small_graph)
+    observation = torch.rand(8, 20)
+    torch.testing.assert_close(child(observation), restored(observation), rtol=0, atol=0)
+
+
+def test_zero_correction_preserves_hidden_readout_exactly(small_graph):
+    parent = FlyController(small_graph, readout_hidden=8)
+    activity = torch.rand(4, 4)
+    fitted = refine_hidden_readout(parent, activity, torch.zeros(4, 2), activity, snapshots=(2,))
+    for key, value in parent.state_dict().items():
+        torch.testing.assert_close(fitted[0][0].state_dict()[key], value, rtol=0, atol=0)
+
+
+@pytest.mark.parametrize(
+    "options", [{"snapshots": (2, 1)}, {"anchor_weight": -1}, {"batch_size": 0}]
+)
+def test_hidden_refinement_rejects_invalid_config(small_graph, options):
+    parent = FlyController(small_graph, readout_hidden=8)
+    with pytest.raises(ValueError, match="schedule"):
+        refine_hidden_readout(
+            parent, torch.ones(2, 4), torch.zeros(2, 2), torch.ones(2, 4), **options
+        )
+
+
+def test_hidden_refinement_rejects_invalid_activity_and_missing_hidden(small_graph):
+    parent = FlyController(small_graph)
+    with pytest.raises(ValueError, match="existing hidden"):
+        refine_hidden_readout(parent, torch.ones(2, 4), torch.zeros(2, 2), torch.ones(2, 4))
+    parent = FlyController(small_graph, readout_hidden=8)
+    with pytest.raises(ValueError, match="finite neural"):
+        refine_hidden_readout(parent, torch.ones(2, 3), torch.zeros(2, 2), torch.ones(2, 4))

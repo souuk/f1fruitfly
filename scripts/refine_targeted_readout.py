@@ -29,6 +29,7 @@ from flydriver.readout_refinement import (
     corrected_actor,
     mixed_logit_delta,
     readout_features,
+    refine_hidden_readout,
     solve_readout_delta,
 )
 from flydriver.resources import training_thread_count
@@ -108,18 +109,104 @@ def collect_corrections(parent, baseline, base_data):
     return np.asarray(correction_obs), np.asarray(targets), np.asarray(anchors), metadata
 
 
+@torch.inference_mode()
+def prefix_anchors(parent, baseline):
+    """Protect the successful prefix across every canonical start, not just the best."""
+    env = DrivingEnv(track=Track.shanghai())
+    observations = []
+    try:
+        for run in baseline["evaluation"]["runs"]:
+            observation, _ = env.reset(options=run["start"])
+            step = 0
+            while not env.done and env.tracker.high_water * env.track.length < 1000:
+                if step % 2 == 0:
+                    observations.append(observation.copy())
+                observation, _, _, _, _ = env.step(parent(torch.from_numpy(observation)).numpy())
+                step += 1
+    finally:
+        env.close()
+    return np.asarray(observations)
+
+
+def generate_candidates(parent, obs, targets, anchors, *, nonlinear):
+    if nonlinear:
+        with torch.no_grad():
+            activity, _ = parent._propagate(torch.as_tensor(obs))
+            anchor_activity, _ = parent._propagate(torch.as_tensor(anchors))
+            logits = parent.readout(activity)
+        for mix in (0.1, 0.3):
+            delta = mixed_logit_delta(logits, targets, mix)
+            for anchor_weight in (10.0, 100.0):
+                for learning_rate in (1e-5, 1e-4):
+                    fitted = refine_hidden_readout(
+                        parent,
+                        activity,
+                        delta,
+                        anchor_activity,
+                        anchor_weight=anchor_weight,
+                        learning_rate=learning_rate,
+                    )
+                    for candidate, metrics in fitted:
+                        yield (
+                            candidate,
+                            {
+                                "mix": mix,
+                                "anchor_weight": anchor_weight,
+                                "learning_rate": learning_rate,
+                                **metrics,
+                            },
+                        )
+        return
+    x, a = readout_features(parent, obs), readout_features(parent, anchors)
+    head = parent.readout[-1]
+    weights = torch.cat(
+        (head.weight.detach().double(), head.bias.detach().double()[:, None]), dim=1
+    )
+    logits = x @ weights.T
+    for mix in (0.03, 0.1, 0.3, 1.0):
+        for anchor_weight in (0.1, 1.0, 10.0):
+            for ridge in (0.0001, 0.01):
+                delta = solve_readout_delta(
+                    x,
+                    mixed_logit_delta(logits, targets, mix),
+                    a,
+                    anchor_weight=anchor_weight,
+                    ridge=ridge,
+                )
+                yield (
+                    corrected_actor(parent, delta, {}),
+                    {
+                        "mix": mix,
+                        "anchor_weight": anchor_weight,
+                        "ridge": ridge,
+                        "delta_norm": float(delta.norm()),
+                    },
+                )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--cpu-percent", type=float, default=75)
     parser.add_argument("--dataset", type=Path)
+    parser.add_argument(
+        "--nonlinear", action="store_true", help="Refine the existing hidden readout"
+    )
     args = parser.parse_args()
     threads = training_thread_count(cpu_percent=args.cpu_percent)
     if not 1 <= args.workers <= threads or args.output.exists():
         raise ValueError("Choose a fresh output directory and workers within the CPU budget")
     args.output.mkdir(parents=True)
-    report = {"track_id": SHANGHAI_TRACK_ID, "candidates": []}
+    report = {
+        "track_id": SHANGHAI_TRACK_ID,
+        "method": "anchored_hidden_readout_distillation"
+        if args.nonlinear
+        else "anchored_teacher_readout_ridge",
+        "workers": args.workers,
+        "cpu_percent": args.cpu_percent,
+        "candidates": [],
+    }
     started = time.perf_counter()
     store = BestPolicyStore(load_graph())
     try:
@@ -135,12 +222,20 @@ def main():
                         data[k].copy() for k in ("observations", "targets", "anchors")
                     )
                     metadata = json.loads(str(data["metadata"].item()))
-                if metadata["parent_sha256"] != baseline["checkpoint_sha256"]:
-                    raise ValueError("Correction data must match its parent best")
+                if (
+                    metadata["parent_sha256"] != baseline["checkpoint_sha256"]
+                    or metadata["track_id"] != SHANGHAI_TRACK_ID
+                    or metadata["graph_id"] != parent.graph_id
+                ):
+                    raise ValueError("Correction data must match its parent best, track and graph")
             else:
                 obs, targets, anchors, metadata = collect_corrections(
                     parent, baseline, Path("data/demonstrations/visible-recovery.npz")
                 )
+            if args.nonlinear:
+                extra = prefix_anchors(parent, baseline)
+                anchors = np.concatenate((anchors, extra))
+                metadata["extra_canonical_prefix_anchors"] = len(extra)
             np.savez_compressed(
                 args.output / "corrections.npz",
                 observations=obs,
@@ -148,37 +243,21 @@ def main():
                 anchors=anchors,
                 metadata=json.dumps(metadata),
             )
-            x, a = readout_features(parent, obs), readout_features(parent, anchors)
-            head = parent.readout[-1]
-            weights = torch.cat(
-                (head.weight.detach().double(), head.bias.detach().double()[:, None]), dim=1
-            )
-            logits = x @ weights.T
             torch.set_num_threads(threads)
             epoch = store.state["epochs_trained"] + 1
             paths, configs = [], []
-            for mix in (0.03, 0.1, 0.3, 1.0):
-                for anchor_weight in (0.1, 1.0, 10.0):
-                    for ridge in (0.0001, 0.01):
-                        delta = solve_readout_delta(
-                            x,
-                            mixed_logit_delta(logits, targets, mix),
-                            a,
-                            anchor_weight=anchor_weight,
-                            ridge=ridge,
-                        )
-                        config = {
-                            "mix": mix,
-                            "anchor_weight": anchor_weight,
-                            "ridge": ridge,
-                            "selected_global_epoch": epoch,
-                            "parent_global_epoch": baseline["selected_global_epoch"],
-                        }
-                        candidate = corrected_actor(parent, delta, config)
-                        path = args.output / f"candidate-{len(paths):02d}.pt"
-                        candidate.save(path)
-                        paths.append(path)
-                        configs.append({**config, "delta_norm": float(delta.norm())})
+            for candidate, config in generate_candidates(
+                parent, obs, targets, anchors, nonlinear=args.nonlinear
+            ):
+                config.update(
+                    selected_global_epoch=epoch,
+                    parent_global_epoch=baseline["selected_global_epoch"],
+                )
+                candidate.training_metadata.update(config)
+                path = args.output / f"candidate-{len(paths):02d}.pt"
+                candidate.save(path)
+                paths.append(path)
+                configs.append(config)
             torch.set_num_threads(1)
             with ProcessPoolExecutor(
                 max_workers=args.workers,

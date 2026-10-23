@@ -81,3 +81,91 @@ def corrected_actor(parent, delta, metadata):
         "method": "anchored_teacher_readout_ridge",
     }
     return child
+
+
+def refine_hidden_readout(
+    parent,
+    activity,
+    target_delta,
+    anchor_activity,
+    *,
+    snapshots=(25, 100, 400),
+    anchor_weight=10.0,
+    learning_rate=1e-4,
+    batch_size=256,
+    seed=20261031,
+):
+    """Fit state-dependent readout changes while keeping the biological core exact.
+
+    Activities are cached outputs of the parent's three graph propagation rounds.
+    Correction targets and anchor logits are fixed to the parent throughout training;
+    the teacher is never consulted during subsequent autonomous driving.
+    """
+    if not parent.readout_hidden:
+        raise ValueError("Nonlinear refinement requires an existing hidden readout")
+    if (
+        not math.isfinite(anchor_weight)
+        or anchor_weight < 0
+        or not math.isfinite(learning_rate)
+        or learning_rate <= 0
+        or type(batch_size) is not int
+        or batch_size < 1
+        or not snapshots
+        or any(type(step) is not int or step < 1 for step in snapshots)
+        or tuple(sorted(set(snapshots))) != tuple(snapshots)
+    ):
+        raise ValueError("Invalid nonlinear refinement schedule or regularization")
+    x, delta, a = (
+        torch.as_tensor(item, dtype=torch.float32).detach().clone()
+        for item in (activity, target_delta, anchor_activity)
+    )
+    width = parent.encoder.out_features
+    if (
+        x.ndim != 2
+        or a.ndim != 2
+        or x.shape[1] != width
+        or a.shape[1] != width
+        or not len(x)
+        or not len(a)
+        or delta.shape != (len(x), 2)
+        or not all(torch.isfinite(item).all() for item in (x, delta, a))
+    ):
+        raise ValueError("Expected finite neural activities and matching two-action deltas")
+    child = deepcopy(parent).eval()
+    with torch.no_grad():
+        baseline = parent.readout(x).detach()
+        target = baseline + delta
+        anchor_logits = parent.readout(a).detach()
+    optimizer = torch.optim.Adam(child.readout.parameters(), lr=learning_rate)
+    rng = torch.Generator().manual_seed(seed)
+    results = []
+    for step in range(1, snapshots[-1] + 1):
+        selected = torch.randint(len(x), (min(batch_size, len(x)),), generator=rng)
+        anchored = torch.randint(len(a), (min(batch_size, len(a)),), generator=rng)
+        correction_loss = (child.readout(x[selected]) - target[selected]).square().mean()
+        anchor_loss = (child.readout(a[anchored]) - anchor_logits[anchored]).square().mean()
+        loss = correction_loss + anchor_weight * anchor_loss
+        if not torch.isfinite(loss):
+            raise ValueError("Non-finite nonlinear readout loss")
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        nn.utils.clip_grad_norm_(child.readout.parameters(), 1.0, error_if_nonfinite=True)
+        optimizer.step()
+        if step in snapshots:
+            with torch.no_grad():
+                anchor_actions = (child.readout(a).tanh() - anchor_logits.tanh()).abs()
+                metrics = {
+                    "steps": step,
+                    "correction_logit_mse": float((child.readout(x) - target).square().mean()),
+                    "initial_correction_logit_mse": float(delta.square().mean()),
+                    "anchor_action_mae": float(anchor_actions.mean()),
+                    "anchor_action_max": float(anchor_actions.max()),
+                }
+            candidate = deepcopy(child).eval()
+            candidate.training_metadata = {
+                **parent.training_metadata,
+                "method": "anchored_hidden_readout_distillation",
+                "readout_fit": metrics,
+            }
+            results.append((candidate, metrics))
+    return results
