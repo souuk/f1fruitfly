@@ -1,5 +1,8 @@
 # First validated neural laps on updated Shanghai
 
+Historical milestone: the [subsequent faster checkpoint](faster-neural-laps.md)
+supersedes this bundled default while preserving its portable archive.
+
 The fresh conservative curriculum produces the first saved fly that finishes the
 updated TUM Shanghai circuit: **10/10 canonical laps and 20/20 additional-start laps**.
 Selected global epoch **6,260** is bundled and is the default for `fly`, `watch --fly`,

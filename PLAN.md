@@ -28,9 +28,10 @@ the attributed TUM GPS/satellite Shanghai geometry with asymmetric widths instea
 diagram trace. The [current-track cleanup](docs/checkpoints/current-shanghai-only.md) removes
 the old circuit, policies, datasets, playback options and machine-readable driving history.
 All new metrics, training and playback use the updated Shanghai identity. Historical checkpoint
-prose remains documentation. The [conservative curriculum's epoch 6,260](docs/checkpoints/first-neural-laps.md)
-now completes ten canonical and twenty additional unassisted full laps on the updated road.
-Faster driving and PPO improvement over this full-lap baseline remain outstanding.
+prose remains documentation. The [recovered speed curriculum's epoch 6,710](docs/checkpoints/faster-neural-laps.md)
+now completes ten canonical and twenty additional unassisted full laps on the updated road,
+improving the canonical median from 379.465 to 258.975 seconds.
+Racing-teacher pace and PPO improvement over this full-lap baseline remain outstanding.
 Checkpoint 4 remains the separate resumable PPO milestone.
 
 ### 1. Establish the project and real-connectivity pipeline
