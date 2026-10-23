@@ -222,7 +222,7 @@ def main(argv: list[str] | None = None) -> int:
         "--curriculum",
         choices=("sections", "recovery"),
         default=None,
-        help="New sessions default to recovery practice; resume keeps saved settings",
+        help="Select section or experimental recovery practice; resume keeps saved settings",
     )
     for flag, kind in (
         ("environments", int),
@@ -251,8 +251,6 @@ def main(argv: list[str] | None = None) -> int:
             }
             if args.resume is not None and fresh:
                 raise ValueError("Resume restores PPO settings; omit fresh training options")
-            if args.resume is None:
-                fresh.setdefault("curriculum", "recovery")
             result = train_ppo(
                 timesteps=args.timesteps,
                 output=args.output,

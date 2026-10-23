@@ -99,6 +99,9 @@ The teacher is never called during `fly` or learned evaluation.
 
 Checkpoint 4 adds a separate headless PPO trainer that learns from on-track progress:
 
+For development, keep the project installed editably (`uv pip install --editable . --no-deps`).
+This lets `uv run --no-sync` use the current checkout after updates or branch changes.
+
 ```powershell
 uv run --no-sync python -m flydriver train-ppo --timesteps 100000 --output artifacts/ppo
 uv run --no-sync python -m flydriver train-ppo --resume artifacts/ppo/latest.json --timesteps 100000
@@ -106,12 +109,15 @@ uv run --no-sync python -m flydriver train-ppo --resume artifacts/ppo/latest.jso
 
 It starts from the best saved fly, with four environment processes and one CPU thread per
 worker. Optimization uses the requested CPU budget (`--cpu-percent 75` by default).
-New sessions mix circuit sections with slightly perturbed, real-speed states collected from
-the best fly's strongest attempt. Recovery attempts use the actor's pedal without assistance;
-section braking assistance fades to zero over `--assistance-steps 20000` decisions. Select
-`--curriculum sections` for the original section curriculum. `--clearance-weight 2` enables
+The default curriculum uses short circuit sections with temporary speed regulation.
+`--curriculum recovery` selects experimental practice mixing sections with slightly
+perturbed, real-speed states collected from the best fly's strongest attempt. Recovery
+attempts use the actor's pedal without assistance; section braking assistance fades to zero
+over `--assistance-steps 20000` decisions. `--clearance-weight 2` enables
 an experimental training penalty within 0.75 m of the full car footprint's road-edge margin;
-the default weight is zero. Full-lap evaluation always uses the unassisted fly. Only a driving improvement
+the default weight is zero. Recovery mode also supports `--anchor-weight 10` to penalize
+departures from the starting best's recorded decisions during optimization. Full-lap evaluation
+always uses the unassisted fly. Only a driving improvement
 replaces the persistent best used by `fly`; training reward alone cannot promote a model.
 PPO's decision count and optimization passes are reported separately from imitation epochs.
 

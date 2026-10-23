@@ -1,6 +1,12 @@
 # Repository workflow
 
 - Work from this `f1fruitfly` folder. Follow `PLAN.md` for checkpoint scope and acceptance.
+- Keep the user's active `.venv` on an editable checkout install. Verify built wheels in
+  a separate environment; replacing the active install with an old wheel can hide current
+  viewer features when the user runs `uv run --no-sync`.
+- The full unit suite needs both development and data extras (`uv sync --extra dev
+  --extra data`); its small source-extraction test imports pandas even when full-source
+  integration tests are excluded.
 - Match the existing branch conventions: `feat/<short-description>`,
   `fix/<short-description>`, or `docs/<short-description>`. Create a new branch for each
   checkpoint or substantial new increment of progress; preserve completed branches.

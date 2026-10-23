@@ -99,7 +99,7 @@ def build_recovery_bank(checkpoint, evaluation, stop_requested=None):
         # Avoid starting directly at the recorded failure or awarding inherited progress.
         states = [state for state in states if state["distance_m"] < next_mark - 140]
         if len(states) < 2:
-            raise ValueError("Best fly must drive at least 220 m to collect recovery starts")
+            raise ValueError("Best fly must drive farther to collect two usable recovery starts")
         bank = {
             "version": 1,
             "track_id": SHANGHAI_TRACK_ID,

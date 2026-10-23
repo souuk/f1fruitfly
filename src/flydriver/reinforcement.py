@@ -344,7 +344,7 @@ def train_ppo(
         directory, state = read_session(resume)
         config = PPOConfig(**state["config"])
     else:
-        config = config or PPOConfig(curriculum="recovery")
+        config = config or PPOConfig()
     root = Path(output or (Path(resume).resolve().parent if resume else "artifacts/ppo"))
     if resume is None and (root / "latest.json").exists():
         raise ValueError(

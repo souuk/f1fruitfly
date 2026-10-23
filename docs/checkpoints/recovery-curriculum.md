@@ -6,9 +6,10 @@ actor architecture, physics, collisions and ten-start best-promotion protocol.
 
 ## Training changes
 
-Fresh CLI sessions default to `--curriculum recovery`. The Python configuration's missing
-curriculum field still means `sections`, so pre-existing sessions resume their original
-behaviour. `--resume` rejects fresh curriculum, assistance and reward overrides.
+Select `--curriculum recovery` explicitly. Initial comparisons did not beat the incumbent,
+so the final implementation keeps `sections` as the default. Missing curriculum fields
+also mean `sections`, so pre-existing sessions resume their original behaviour.
+`--resume` rejects fresh curriculum, assistance and reward overrides.
 
 Before optimization, collect one unassisted attempt from the starting best's strongest
 fixed start. Retain complete car, tracker and simulation-time states every 40 m, beginning
@@ -48,7 +49,7 @@ the same budget and optimizer settings, and evaluates the same unassisted ten st
 Seeds 7 and 19 are tested separately. Its isolated stores prevent one trial's winner
 from changing another's initialization; actual optimization passes still advance the
 global epoch ledger. A candidate can only replace the real saved best through the
-normal measured driving comparison. Results will be recorded after the bounded run.
+normal measured driving comparison. The measured results follow below.
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path src).Path
@@ -74,3 +75,74 @@ Coefficient, reference arrays, optimizer and RNG survive resume; an exact next-u
 test covers anchoring too. Exported driving actors have no reference-data dependency.
 The default coefficient is zero pending the anchored comparison; it requires recovery
 mode so that its frozen reference bank is available.
+
+## Completed bounded experiments
+
+Ten fresh trials used 20,480 decisions each, four environments, 256 steps per worker,
+four optimizer passes per update, learning rate 0.00001, evaluation every ten updates,
+and seeds 7 and 19. Each starts from the identical epoch-4,254 weights. Two canonical
+ten-start evaluations are made per trial. Values below are the stronger evaluated mean
+from those two checkpoints, not a claim of generalization beyond the fixed starts.
+
+| Training variant | Seed 7 strongest mean | Seed 19 strongest mean |
+|---|---:|---:|
+| Original sections | 788.505 m | 733.417 m |
+| Recovery + fading assistance | 763.441 m | 768.705 m |
+| Recovery + clearance weight 2 | 801.683 m | 764.289 m |
+| Recovery + clearance 2 + anchor 0.1 | 641.365 m | 641.350 m |
+| Recovery + clearance 2 + anchor 10 | **1,085.105 m** | 784.929 m |
+| Preserved incumbent, epoch 4,254 | **1,163.112 m** | Same frozen model |
+
+The strongest experimental checkpoint is global epoch **5,694**, at 20,480 decisions
+in the strong-anchor seed-7 trial. Its furthest attempt reaches **1,580.323 m**. It has
+no completed lap and does not beat the incumbent's mean. One further 20,480-decision
+continuation of that trial evaluates at means 640.944 m and 835.740 m. Every trial and
+the continuation finish normally in stage 0; no candidate is promoted.
+
+Thus recovery and margin shaping alone do not solve the measured instability at this
+budget. Strong anchoring retains more useful behaviour in one seed, but this is not a
+reliable improvement, and extending that trajectory does not recover the gain. The
+final default remains the original sections mode; all new options are explicit experiments.
+No unassisted lap exists yet. More unchanged training is not an established fix.
+
+In total these experiments collect **225,280 decisions** and perform **880 PPO optimizer
+passes**, advancing the global ledger from 4,974 to **5,854** while retaining best epoch
+4,254 and its exact weights/hash. The trials use the same local i5-12600KF / 16 logical
+CPU runtime as the earlier checkpoint: four one-thread workers, one-thread driving
+inference, and twelve optimizer threads (75% budget). This is not a fixed utilization
+quota or a controlled throughput speedup comparison.
+
+Measured rollout/optimization time totals **204.139 s**; validation totals **252.607 s**;
+the comparison drivers plus continuation take **567.180 s** overall. Approximately
+110.434 s is setup, state serialization and other overhead. Deliberate idle time while
+waiting to inspect completion is excluded. The original sections and recovery variants
+use different lesson-validation workloads, so their evaluation times are not directly
+comparable performance benchmarks. Two seeds and this bounded budget do not establish
+convergence, optimal hyperparameters or the impossibility of improving the policy.
+
+All full recorded trials and the continuation are in
+[recovery-comparison.json](recovery-comparison.json), including configuration, initial
+weights, training diagnostics, unassisted runs and separately labeled section checks.
+Three complete resumable snapshots are archived:
+
+- `data/checkpoints/recovery-strong-best-trial/`: global 5,694, the strongest measured
+  experimental actor with its optimizer and frozen reference data.
+- `data/checkpoints/recovery-strong-continuation/`: its completed 40,960-decision continuation.
+- `data/checkpoints/recovery-sections-control/`: the seed-7 original-sections control.
+
+The ordinary `fly` command still selects epoch 4,254, never an experimental archive by
+its filename. To inspect the strongest experiment, pass its archived `actor.pt` explicitly;
+its manifest identifies the exact snapshot path. To resume it, use its `latest.json`
+and a new local output directory. Resume preserves its original anchor, bank and optimizer.
+
+During final verification the active environment was found to contain an outdated
+noneditable package lacking `brain_view.py`. Reinstalling this checkout editably restored
+the 3D panel; a headless `uv run --no-sync ... fly` frame was visually verified with its
+brain atlas, circuit map and neural metrics intact. The saved best weights were unchanged.
+Development guidance now keeps wheel verification separate from the user's active environment.
+
+Final verification: **340 tests pass**, with one full-source integration test deselected,
+using the development and data extras. Ruff lint/format and whitespace checks pass.
+Archived snapshots pass production checksum/runtime checks and restore their actor,
+optimizer, reference bank and exact saved observations. The editable installed CLI
+exposes the new flags and selects the unchanged best model for playback.
