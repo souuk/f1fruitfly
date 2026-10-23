@@ -50,6 +50,7 @@ def test_separate_robustness_gate_rejects_regression_and_canonical_ties():
 def test_robustness_starts_are_deterministic_distinct_and_candidates_are_unique():
     starts = robustness_starts()
     assert starts == robustness_starts() and len(starts) == 20
+    assert starts != robustness_starts(20261026)
     assert all(start not in full_lap_starts() for start in starts)
     assert len(set(offsets())) == len(offsets()) == 20
     assert (0, 0) not in offsets()

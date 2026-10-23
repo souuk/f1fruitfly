@@ -58,8 +58,8 @@ def offsets():
     return result
 
 
-def robustness_starts():
-    rng = np.random.default_rng(20261025)
+def robustness_starts(seed=20261025):
+    rng = np.random.default_rng(seed)
     return [
         {
             "lateral_offset": float(rng.uniform(-1.5, 1.5)),
@@ -75,7 +75,8 @@ def worker_setup():
 
 
 def measured_evaluation(job):
-    path, held_out = job
+    path, held_out, *options = job
+    seed = options[0] if options else 20261025
     path = Path(path)
     torch.set_num_threads(1)
     if not held_out:
@@ -89,7 +90,7 @@ def measured_evaluation(job):
         return model(torch.from_numpy(observation)).numpy()
 
     try:
-        results = [rollout(env, policy, start) for start in robustness_starts()]
+        results = [rollout(env, policy, start) for start in robustness_starts(seed)]
     finally:
         env.close()
     lap_times = [r["lap_time_seconds"] for r in results if r["lap_complete"]]
@@ -97,7 +98,7 @@ def measured_evaluation(job):
         "track_id": SHANGHAI_TRACK_ID,
         "checkpoint_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "task": "independent_perturbed_starts",
-        "start_seed": 20261025,
+        "start_seed": seed,
         "max_seconds": 600,
         "runs": results,
         "completion_rate": len(lap_times) / len(results),
