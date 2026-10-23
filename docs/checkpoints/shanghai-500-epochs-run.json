@@ -1,6 +1,8 @@
 {
   "baseline_completion_rate": 0.0,
   "baseline_mean_route_distance_reached_m": 573.9643232995398,
+  "checkpoint_sha256": "caadd0434ba1eae458c500ef208f3bbb97995d4eee38394514a719a650b21bee",
+  "completed_additional_epochs": 500,
   "configuration": {
     "batch_size": 512,
     "driving_selection": true,
@@ -16,17 +18,36 @@
   "environment": {
     "numpy": "2.4.6",
     "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
     "python": "3.11.9",
     "torch": "2.14.1+cpu"
   },
   "initial_checkpoint_sha256": "27bab4715b3f16e87f83f7ab6e59461594a6067323ceb07165c2a1ffd0b30e78",
   "initial_evaluation": "shanghai-500-epochs-before.json",
+  "last_epoch_checkpoint_sha256": "14327509f04e3e9db3a21b83576bfa4622493d857f33f6dab9b4f08a05620b2b",
+  "last_epoch_evaluation": "shanghai-500-epochs-training.json#/driving_selection_history/20/evaluation",
+  "last_epoch_weights_retained": false,
   "latest_evaluation": "shanghai-500-epochs-after.json",
-  "latest_observed_epoch": 275,
+  "latest_observed_epoch": 500,
   "limitation": "Fine-tunes the available frozen recovery initializer with a fresh Adam optimizer and cosine schedule. The previously reviewed user checkpoint binary is absent; this is not a continuation of that exact candidate.",
+  "milestones": [
+    {
+      "completion_rate": 0.0,
+      "mean_route_distance_reached_m": 623.1028191763197,
+      "selected_epoch": 50
+    },
+    {
+      "completion_rate": 0.0,
+      "furthest_route_distance_reached_m": 1575.4619070352057,
+      "mean_route_distance_reached_m": 1043.578722513473,
+      "selected_epoch": 225
+    }
+  ],
   "requested_additional_epochs": 500,
   "saved_checkpoint": "data/checkpoints/shanghai-500-epochs.pt",
   "selected_epoch": 225,
-  "status": "running",
-  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+  "status": "complete",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "training_report": "shanghai-500-epochs-training.json",
+  "wall_seconds": 936.4994539000036
 }
