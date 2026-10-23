@@ -1,0 +1,28 @@
+{
+  "baseline_completion_rate": 0.0,
+  "baseline_mean_route_distance_reached_m": 573.9643232995398,
+  "configuration": {
+    "batch_size": 512,
+    "driving_selection": true,
+    "evaluation_interval": 25,
+    "learning_rate": 0.0007,
+    "mirror_augmentation": false,
+    "readout_hidden": 128,
+    "seed": 7,
+    "steering_weight": 64.0,
+    "torch_threads": 1
+  },
+  "data_sha256": "473189efd35d4502704681acc35faedf0edc643ad33fda055778fef6adae5ef5",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9",
+    "torch": "2.14.1+cpu"
+  },
+  "initial_checkpoint_sha256": "27bab4715b3f16e87f83f7ab6e59461594a6067323ceb07165c2a1ffd0b30e78",
+  "initial_evaluation": "shanghai-500-epochs-before.json",
+  "limitation": "Fine-tunes the available frozen recovery initializer with a fresh Adam optimizer and cosine schedule. The previously reviewed user checkpoint binary is absent; this is not a continuation of that exact candidate.",
+  "requested_additional_epochs": 500,
+  "status": "running",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}
