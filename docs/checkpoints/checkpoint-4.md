@@ -165,3 +165,7 @@ the Windows sandbox's redirected temp path rejects atomic replacements.
 New sessions also retain per-update PPO loss/KL/entropy diagnostics and recent episode
 returns in `training_history`. That logging was added after this initial pilot; its archived
 state preserves the actual recorded counters/evaluations rather than fabricating a history.
+
+Checkpoint JSON is saved with canonical LF bytes before hashing. The archived model, actor
+and state checksums were also verified directly against their committed Git blob bytes,
+so Windows CRLF normalization does not invalidate a fresh checkout's session.
