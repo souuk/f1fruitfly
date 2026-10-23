@@ -1,0 +1,86 @@
+{
+  "batch_size": 512,
+  "checkpoint_sha256": "caadd0434ba1eae458c500ef208f3bbb97995d4eee38394514a719a650b21bee",
+  "data_sha256": "473189efd35d4502704681acc35faedf0edc643ad33fda055778fef6adae5ef5",
+  "environment": {
+    "available_logical_cpus": 16,
+    "logical_cpus": 16,
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "python": "3.11.9",
+    "torch": "2.14.1+cpu"
+  },
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "learning_rate": 0.0007,
+  "limitations": "Each configuration starts from identical saved weights and repeats the same data order. Includes optimizer updates and held-out prediction loss, excludes driving checks, checkpoint I/O, preprocessing and startup. CPU share is process CPU time divided by wall time and machine logical CPU count, not a Task Manager measurement or hard quota. Alternating forward/reverse passes reduce timing-order bias. Floating-point reduction order varies with thread count; training is not bitwise identical across thread counts.",
+  "measured_epochs_per_pass": 3,
+  "passes": 2,
+  "results": [
+    {
+      "epoch_seconds": [
+        1.7441938999982085,
+        1.6470202000054996,
+        1.7319171999988612
+      ],
+      "final_validation_weighted_loss": 0.20306122303009033,
+      "median_epoch_seconds": 1.7319171999988612,
+      "pass": 1,
+      "process_cpu_percent_of_machine": 6.177986267573927,
+      "threads": 1
+    },
+    {
+      "epoch_seconds": [
+        0.7135460999998031,
+        0.7037768000009237,
+        0.7055134999973234
+      ],
+      "final_validation_weighted_loss": 0.20323185622692108,
+      "median_epoch_seconds": 0.7055134999973234,
+      "pass": 1,
+      "process_cpu_percent_of_machine": 71.43779817956435,
+      "threads": 12
+    },
+    {
+      "epoch_seconds": [
+        0.6975451000034809,
+        0.6975537999969674,
+        0.7013837999984389
+      ],
+      "final_validation_weighted_loss": 0.20323185622692108,
+      "median_epoch_seconds": 0.6975537999969674,
+      "pass": 2,
+      "process_cpu_percent_of_machine": 72.57605989374376,
+      "threads": 12
+    },
+    {
+      "epoch_seconds": [
+        1.6745743000064977,
+        1.6786598000035156,
+        1.6030927000101656
+      ],
+      "final_validation_weighted_loss": 0.20306122303009033,
+      "median_epoch_seconds": 1.6745743000064977,
+      "pass": 2,
+      "process_cpu_percent_of_machine": 6.069748263332717,
+      "threads": 1
+    }
+  ],
+  "scope": "Training-only CPU benchmark; no model publication or global epoch ledger updates",
+  "seed": 7,
+  "summary": {
+    "1": {
+      "median_epoch_seconds": 1.7032457500026794,
+      "process_cpu_percent_of_machine": 6.123867265453322
+    },
+    "12": {
+      "median_epoch_seconds": 0.7015336499971454,
+      "process_cpu_percent_of_machine": 72.00692903665406
+    }
+  },
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "training_epoch_speedup": 2.4278888831770367,
+  "training_samples": 72732,
+  "validation_samples": 23314,
+  "warmup_epochs": 1
+}

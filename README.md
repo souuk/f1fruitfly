@@ -58,7 +58,7 @@ Evaluate or continue experimental training locally:
 uv run --no-sync python -m flydriver evaluate --report artifacts/evaluation.json
 uv run --no-sync python -m flydriver evaluate --sections --report artifacts/sections.json
 uv run --no-sync python -m flydriver evaluate --teacher --report artifacts/teacher.json
-uv run --no-sync python -m flydriver train --epochs 500 --evaluation-interval 25
+uv run --no-sync python -m flydriver train --epochs 500 --evaluation-interval 25 --cpu-percent 75
 uv run --no-sync python -m flydriver fly
 ```
 
@@ -66,7 +66,16 @@ The repository includes demonstrations, an accepted racing teacher, and a frozen
 The corrected-track training command is experimental: its candidates have not completed a
 validated full lap. The bundled default is the epoch-225 candidate, provided for inspection
 and continued training rather than as a successful driver.
-Training uses batch size 512, seed 7, and one CPU thread. Best-checkpoint selection ranks
+Training uses batch size 512, seed 7, and a default budget of 75% of available logical CPU
+threads. On a 16-thread CPU this selects 12 training threads. `--cpu-percent 50` leaves a larger
+share available for other work; `--threads 1` restores the original single-thread setting.
+The budget controls the training thread pool, rather than enforcing a constant CPU-use quota
+or reserving RAM/GPU memory. Actual CPU use depends on the workload. Driving checks deliberately
+use one thread, then restore the training pool; those checks remain part of elapsed training time.
+Thread counts are recorded in training reports and saved candidate metadata. Different thread
+counts can produce slightly different floating-point reductions and learned weights.
+
+Best-checkpoint selection ranks
 completed-lap fraction first, then faster median valid lap time; when no lap completes,
 it ranks mean route distance. Ties keep the incumbent. Held-out prediction loss is reported
 separately. Candidates are checked at epoch 1, the evaluation interval, and the final epoch.
@@ -92,6 +101,15 @@ continue until Ctrl+C, or `--resume` to begin from an accepted plan. Training fr
 plan and records its hash. Add `--rollout-checkpoint`, `--policy-probability`, and `--policy-laps`
 to label states visited by an imperfect fly. Teacher access ends when collection finishes.
 This is imitation learning; resumable PPO is a later checkpoint.
+
+To benchmark CPU thread counts on your machine without publishing new weights:
+
+```powershell
+uv run --no-sync python scripts/benchmark_training.py --threads 1 12 --report artifacts/cpu-thread-benchmark.json
+```
+
+See the [CPU training measurements](docs/checkpoints/cpu-training-budget.md) for the measured
+speedup, workload and limits of this benchmark.
 
 Full-lap evaluation uses ten fixed starts with small position and heading variations. Section
 evaluation uses eight fixed 15-second approaches and reports survival separately from reaching

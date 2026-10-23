@@ -26,3 +26,7 @@
   lap time, or mean distance when none complete; retain the incumbent on ties/regression.
   Preserve the global epoch ledger across sessions. Publishing new bundled weights requires
   updating `assets/best-fly.json` with the matching hash, evaluation and global epoch counts.
+- Honor the CPU training budget (CLI default 75% of available logical CPUs). Driving checks
+  use single-thread inference; always restore the requested training thread count afterward,
+  including on failure/interruption. Benchmark identical data, batch size and model before
+  claiming a speedup, and distinguish training-only epoch time from total time with driving checks.
