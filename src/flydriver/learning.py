@@ -9,6 +9,7 @@ import time
 from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
@@ -17,15 +18,35 @@ from flydriver.controller import FlyController
 from flydriver.environment import DrivingEnv
 from flydriver.graph import FlyGraph
 from flydriver.sensing import OBSERVATION_SCHEMA, OBSERVATION_SIZE, RAY_ANGLES
+from flydriver.storage import atomic_replace
 from flydriver.teacher import TeacherConfig, TeacherDriver
 from flydriver.track import SHANGHAI_TRACK_ID, Track, require_shanghai
 from flydriver.vehicle import ACTION_HZ
 
 DATA_VERSION = 1
 
+if TYPE_CHECKING:
+    from flydriver.best_policy import BestPolicyStore
+
 
 def track_id(track: Track) -> str:
     return hashlib.sha256(track.identity_bytes()).hexdigest()
+
+
+def driving_score(result: dict) -> tuple[float, float]:
+    completion = result["completion_rate"]
+    distance = result["mean_route_distance_reached_m"]
+    lap_time = result["median_valid_lap_time_seconds"]
+    if not np.isfinite([completion, distance]).all() or not (
+        0 <= completion <= 1 and 0 <= distance <= 5451.001
+    ):
+        raise ValueError("Driving scores require finite completion and Shanghai distance metrics")
+    if completion:
+        if lap_time is None or not np.isfinite(lap_time) or lap_time <= 0:
+            raise ValueError("Completed laps require a finite positive median time")
+    elif lap_time is not None:
+        raise ValueError("Failed driving attempts cannot have a valid lap time")
+    return completion, -lap_time if completion else distance
 
 
 def write_report(path: Path, result: dict) -> None:
@@ -461,6 +482,7 @@ def train_imitation(
     driving_selection: bool = False,
     evaluation_interval: int = 50,
     mirror_augmentation: bool = False,
+    best_policy_store: BestPolicyStore | None = None,
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
@@ -470,10 +492,23 @@ def train_imitation(
         raise ValueError("Driving evaluation interval must be a positive integer")
     if output.resolve() == data.resolve() or output.suffix.lower() == ".json":
         raise ValueError("Checkpoint output must differ from the input data and JSON report")
+    if best_policy_store is not None and (
+        output.resolve() == best_policy_store.bundled_checkpoint.resolve()
+        or output.with_suffix(".json").resolve() == best_policy_store.path.resolve()
+        or output.resolve().is_relative_to(best_policy_store.path.with_suffix("").resolve())
+    ):
+        raise ValueError("Training output must not overwrite the best-fly record or its snapshots")
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     track = require_shanghai(track)
+    epoch_offset = best_policy_store.state["epochs_trained"] if best_policy_store else 0
+    initial_is_best = (
+        best_policy_store is not None
+        and initial_checkpoint is not None
+        and hashlib.sha256(initial_checkpoint.read_bytes()).hexdigest()
+        == best_policy_store.state["checkpoint_sha256"]
+    )
     obs, targets, episode_ids, metadata = load_demonstrations(data, graph, track)
     ids = rng.permutation(np.unique(episode_ids))
     validation_ids = ids[: max(1, len(ids) // 5)]
@@ -562,6 +597,9 @@ def train_imitation(
 
     def save_runtime_policy(path, epoch):
         model.training_metadata["selected_epoch"] = epoch
+        if best_policy_store is not None:
+            model.training_metadata["selected_global_epoch"] = epoch_offset + epoch
+            model.training_metadata["global_epoch_offset"] = epoch_offset
         saved = deepcopy(model)
         with torch.no_grad():
             saved.encoder.weight.div_(torch.from_numpy(scale))
@@ -580,6 +618,13 @@ def train_imitation(
         initial_errors = (model(x[validation]) - y[validation]).square().mean(dim=0)
         initial_loss = float(initial_errors.mean())
         initial_weighted_loss = float((initial_errors * action_weights).mean())
+    if driving_selection and initial_is_best:
+        best_driving_score = driving_score(best_policy_store.state["evaluation"])
+        selected_loss = initial_weighted_loss
+        output.parent.mkdir(parents=True, exist_ok=True)
+        temporary = output.with_name(output.name + ".tmp")
+        temporary.write_bytes(initial_checkpoint.read_bytes())
+        atomic_replace(temporary, output)
     for epoch in range(1, epochs + 1):
         model.train()
         permutation = rng.permutation(train_indices)
@@ -601,23 +646,26 @@ def train_imitation(
         with torch.no_grad():
             errors = (model(x[validation]) - y[validation]).square().mean(dim=0)
             validation_loss = float((errors * action_weights).mean())
+        if best_policy_store is not None:
+            best_policy_store.record_epoch(epoch_offset + epoch)
         if validation_loss < best_loss:
             best_loss, best_epoch = validation_loss, epoch
             if not driving_selection:
                 selected_epoch, selected_loss = epoch, validation_loss
                 save_runtime_policy(output, epoch)
-        if driving_selection and (
+        if (driving_selection or best_policy_store is not None) and (
             epoch == 1 or epoch % evaluation_interval == 0 or epoch == epochs
         ):
             candidate_path = output.with_name(output.name + ".evaluation.pt")
             save_runtime_policy(candidate_path, epoch)
-            driving = evaluate(graph, candidate_path, runs=3, max_seconds=200, track=track)
-            score = (
-                driving["completion_rate"],
-                -driving["median_valid_lap_time_seconds"]
-                if driving["completion_rate"]
-                else driving["mean_route_distance_reached_m"],
+            driving = evaluate(
+                graph,
+                candidate_path,
+                runs=10 if best_policy_store is not None else 3,
+                max_seconds=600 if best_policy_store is not None else 200,
+                track=track,
             )
+            score = driving_score(driving)
             selection_history.append(
                 {
                     "epoch": epoch,
@@ -626,10 +674,20 @@ def train_imitation(
                     "evaluation": driving,
                 }
             )
-            if score > best_driving_score:
+            if driving_selection and score > best_driving_score:
                 best_driving_score = score
                 selected_epoch, selected_loss = epoch, validation_loss
                 save_runtime_policy(output, epoch)
+            if best_policy_store is not None:
+                promoted = best_policy_store.consider(candidate_path, driving, epoch_offset + epoch)
+                selection_history[-1]["global_epoch"] = epoch_offset + epoch
+                selection_history[-1]["promoted_to_best"] = promoted
+                if promoted:
+                    print(
+                        f"Saved new best fly at global epoch {epoch_offset + epoch}: score={score}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
             candidate_path.unlink(missing_ok=True)
             print(
                 f"Driving selection epoch {epoch}: score={score}, selected={selected_epoch}",
@@ -690,5 +748,17 @@ def train_imitation(
         "history": history,
         "wall_seconds": time.perf_counter() - started,
     }
+    if best_policy_store is not None:
+        result.update(
+            global_epoch_offset=epoch_offset,
+            global_epochs_trained=epoch_offset + epochs,
+            selected_global_epoch=epoch_offset + selected_epoch
+            if selected_epoch
+            else best_policy_store.state["selected_global_epoch"],
+            best_saved_global_epoch=best_policy_store.state["selected_global_epoch"],
+            best_saved_checkpoint=str(best_policy_store.checkpoint),
+            driving_evaluation_runs=10,
+            driving_evaluation_max_seconds=600,
+        )
     write_report(output.with_suffix(".json"), result)
     return result

@@ -3,11 +3,23 @@
 import argparse
 import json
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 DEFAULT_POLICY_PATH = Path(__file__).parent / "assets" / "imitation.pt"
 DEFAULT_TRAINING_DATA = Path("data/demonstrations/visible-recovery.npz")
-DEFAULT_TRAINING_INITIALIZER = Path("data/checkpoints/visible-recovery-initializer.pt")
+
+
+def best_checkpoint(graph=None) -> Path:
+    from flydriver.best_policy import BestPolicyStore
+    from flydriver.graph import load_graph
+
+    best = BestPolicyStore(graph or load_graph())
+    print(
+        f"Using best fly: global epoch {best.state['selected_global_epoch']} ({best.checkpoint})",
+        file=sys.stderr,
+    )
+    return best.checkpoint
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -77,7 +89,12 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument(
         "--data", type=Path, help="Demonstrations; defaults to the racing curriculum"
     )
-    train.add_argument("--output", type=Path, default=Path("artifacts/imitation.pt"))
+    train.add_argument(
+        "--output",
+        type=Path,
+        default=Path("artifacts/imitation.pt"),
+        help="This run's weights; driving improvements also update the persistent best fly",
+    )
     train.add_argument("--graph", type=Path)
     train.add_argument("--seed", type=int, default=7)
     train.add_argument("--epochs", type=int, default=200)
@@ -126,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     watch = subparsers.add_parser("watch", help="Watch the racing teacher or a trained fly")
     watch_source = watch.add_mutually_exclusive_group()
     watch_source.add_argument(
-        "--fly", action="store_true", help="Watch the experimental Shanghai fly"
+        "--fly", action="store_true", help="Watch the best saved Shanghai fly"
     )
     watch_source.add_argument("--teacher", action="store_true", help="Watch the teacher (default)")
     watch_source.add_argument("--checkpoint", type=Path, help="Watch a particular trained fly")
@@ -138,8 +155,12 @@ def main(argv: list[str] | None = None) -> int:
     watch.add_argument("--screenshot", type=Path)
     teacher_view = subparsers.add_parser("teacher", help="Watch the optimized racing teacher")
     teacher_view.add_argument("--teacher-plan", type=Path)
-    fly_view = subparsers.add_parser("fly", help="Watch the experimental updated-Shanghai fly")
-    fly_view.add_argument("--checkpoint", type=Path, default=DEFAULT_POLICY_PATH)
+    fly_view = subparsers.add_parser(
+        "fly", help="Watch a fresh attempt by the best saved Shanghai fly"
+    )
+    fly_view.add_argument(
+        "--checkpoint", type=Path, help="Override the automatic best-checkpoint selection"
+    )
     for command in (teacher_view, fly_view):
         command.add_argument("--width", type=int, default=1440)
         command.add_argument("--height", type=int, default=900)
@@ -179,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
             from flydriver.viewer import run_manual
 
             if args.command == "fly":
-                options = {"checkpoint": args.checkpoint}
+                options = {"checkpoint": args.checkpoint or best_checkpoint()}
             elif args.command == "teacher":
                 from flydriver.racing import DEFAULT_RACING_PLAN
 
@@ -190,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
                 if args.fly or args.checkpoint is not None:
                     if args.teacher_plan is not None:
                         raise ValueError("--teacher-plan cannot be combined with a fly checkpoint")
-                    options = {"checkpoint": args.checkpoint or DEFAULT_POLICY_PATH}
+                    options = {"checkpoint": args.checkpoint or best_checkpoint()}
                 else:
                     options = {"teacher_plan": args.teacher_plan or DEFAULT_RACING_PLAN}
             else:
@@ -272,30 +293,46 @@ def main(argv: list[str] | None = None) -> int:
                         policy_laps=args.policy_laps,
                     )
                 elif args.command == "train":
-                    result = train_imitation(
-                        args.data or DEFAULT_TRAINING_DATA,
-                        args.output,
-                        graph,
-                        seed=args.seed,
-                        epochs=args.epochs,
-                        batch_size=args.batch_size,
-                        learning_rate=args.learning_rate,
-                        initial_checkpoint=args.initialize_from
-                        or (DEFAULT_TRAINING_INITIALIZER if args.data is None else None),
-                        steering_weight=args.steering_weight,
-                        learn_edge_gains=args.learn_edge_gains,
-                        readout_hidden=args.readout_hidden,
-                        track=driving_track,
-                        driving_selection=args.driving_selection,
-                        evaluation_interval=args.evaluation_interval,
-                        mirror_augmentation=args.mirror_augmentation,
+                    from flydriver.best_policy import BestPolicyStore
+
+                    store = (
+                        BestPolicyStore(graph) if graph.graph_id == load_graph().graph_id else None
                     )
+                    with store.training_session() if store else nullcontext(None) as best:
+                        initializer = args.initialize_from or (
+                            best.checkpoint if args.data is None and best is not None else None
+                        )
+                        if best is not None:
+                            print(
+                                f"Global training epochs {best.state['epochs_trained'] + 1}–"
+                                f"{best.state['epochs_trained'] + args.epochs}; "
+                                f"best saved epoch {best.state['selected_global_epoch']}",
+                                file=sys.stderr,
+                            )
+                        result = train_imitation(
+                            args.data or DEFAULT_TRAINING_DATA,
+                            args.output,
+                            graph,
+                            seed=args.seed,
+                            epochs=args.epochs,
+                            batch_size=args.batch_size,
+                            learning_rate=args.learning_rate,
+                            initial_checkpoint=initializer,
+                            steering_weight=args.steering_weight,
+                            learn_edge_gains=args.learn_edge_gains,
+                            readout_hidden=args.readout_hidden,
+                            track=driving_track,
+                            driving_selection=args.driving_selection,
+                            evaluation_interval=args.evaluation_interval,
+                            mirror_augmentation=args.mirror_augmentation,
+                            best_policy_store=best,
+                        )
                 else:
                     from flydriver.teacher import TeacherConfig
 
                     result = evaluate(
                         graph,
-                        args.checkpoint or DEFAULT_POLICY_PATH,
+                        args.checkpoint or (None if args.teacher else best_checkpoint(graph)),
                         teacher=args.teacher,
                         runs=args.runs,
                         sections=args.sections,

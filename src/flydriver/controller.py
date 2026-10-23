@@ -10,6 +10,7 @@ from torch import nn
 from flydriver.graph import FlyGraph
 from flydriver.sensing import OBSERVATION_SCHEMA
 from flydriver.sensing import OBSERVATION_SIZE as OBSERVATION_SIZE
+from flydriver.storage import atomic_replace
 
 ACTION_SIZE = 2
 PROPAGATION_STEPS = 3
@@ -105,7 +106,7 @@ class FlyController(nn.Module):
             },
             temporary,
         )
-        temporary.replace(path)
+        atomic_replace(temporary, path)
 
     @classmethod
     def load(cls, path: Path, graph: FlyGraph) -> FlyController:

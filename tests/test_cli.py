@@ -5,6 +5,11 @@ import pytest
 from flydriver.cli import main
 
 
+@pytest.fixture(autouse=True)
+def isolated_training_artifacts(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+
 def test_graph_info_is_available_offline(capsys):
     assert main(["graph-info"]) == 0
     report = json.loads(capsys.readouterr().out)
@@ -50,7 +55,7 @@ def test_teacher_speed_cannot_override_learned_evaluation(capsys):
     assert "cannot be applied to learned evaluation" in capsys.readouterr().err
 
 
-def test_training_without_arguments_uses_frozen_curriculum(monkeypatch):
+def test_training_without_arguments_uses_frozen_curriculum_and_best_saved_weights(monkeypatch):
     from flydriver import cli, learning
 
     calls = []
@@ -60,7 +65,8 @@ def test_training_without_arguments_uses_frozen_curriculum(monkeypatch):
     assert main(["train"]) == 0
     args, options = calls[0]
     assert args[0] == cli.DEFAULT_TRAINING_DATA
-    assert options["initial_checkpoint"] == cli.DEFAULT_TRAINING_INITIALIZER
+    assert options["initial_checkpoint"] == options["best_policy_store"].checkpoint
+    assert options["best_policy_store"].state["selected_global_epoch"] == 225
     assert options["driving_selection"]
 
 
@@ -118,6 +124,21 @@ def test_watch_defaults_to_racing_teacher_and_can_select_fly(monkeypatch):
     assert main(["watch", "--fly"]) == 0
     assert calls[1]["checkpoint"] == cli.DEFAULT_POLICY_PATH
     assert "teacher_plan" not in calls[1]
+
+
+@pytest.mark.parametrize("command", [["fly"], ["watch", "--fly"], ["evaluate"]])
+def test_automatic_neural_commands_resolve_the_current_best(monkeypatch, tmp_path, command):
+    from flydriver import cli, learning, viewer
+
+    winner = tmp_path / "new-best-at-871.pt"
+    calls = []
+    monkeypatch.setattr(cli, "best_checkpoint", lambda graph=None: winner)
+    monkeypatch.setattr(viewer, "run_manual", lambda **kwargs: calls.append(kwargs["checkpoint"]))
+    monkeypatch.setattr(
+        learning, "evaluate", lambda graph, checkpoint, **kw: calls.append(checkpoint) or {}
+    )
+    assert main(command) == 0
+    assert calls == [winner]
 
 
 def test_watch_rejects_combining_fly_and_teacher_plan(tmp_path, capsys):
