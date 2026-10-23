@@ -26,6 +26,7 @@ from flydriver.learning import (
 )
 from flydriver.racing import DEFAULT_RACING_PLAN, RacingTeacher
 from flydriver.readout_refinement import (
+    blend_readout,
     corrected_actor,
     mixed_logit_delta,
     readout_features,
@@ -128,7 +129,29 @@ def prefix_anchors(parent, baseline):
     return np.asarray(observations)
 
 
-def generate_candidates(parent, obs, targets, anchors, *, nonlinear):
+def generate_candidates(parent, obs, targets, anchors, *, nonlinear, blend_reports=()):
+    if blend_reports:
+        for source, report in blend_reports:
+            promising = sorted(
+                report["candidates"], key=lambda c: driving_score(c["canonical"]), reverse=True
+            )[:3]
+            for candidate in promising:
+                path = Path(candidate["path"])
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                if digest != candidate["canonical"]["checkpoint_sha256"]:
+                    raise ValueError("Fitted checkpoint no longer matches its measured hash")
+                fitted = load_driving_controller(path, load_graph(), Track.shanghai())
+                for fraction in (0.003, 0.01, 0.03, 0.1):
+                    yield (
+                        blend_readout(parent, fitted, fraction),
+                        {
+                            "blend_fraction": fraction,
+                            "fitted_checkpoint": str(path),
+                            "fitted_sha256": digest,
+                            "source_report": str(source),
+                        },
+                    )
+        return
     if nonlinear:
         with torch.no_grad():
             activity, _ = parent._propagate(torch.as_tensor(obs))
@@ -193,14 +216,19 @@ def main():
     parser.add_argument(
         "--nonlinear", action="store_true", help="Refine the existing hidden readout"
     )
+    parser.add_argument("--blend-report", type=Path, action="append", default=[])
     args = parser.parse_args()
+    if args.blend_report and (args.nonlinear or args.dataset):
+        raise ValueError("Blending existing candidates is separate from fitting new corrections")
     threads = training_thread_count(cpu_percent=args.cpu_percent)
     if not 1 <= args.workers <= threads or args.output.exists():
         raise ValueError("Choose a fresh output directory and workers within the CPU budget")
     args.output.mkdir(parents=True)
     report = {
         "track_id": SHANGHAI_TRACK_ID,
-        "method": "anchored_hidden_readout_distillation"
+        "method": "anchored_readout_blend"
+        if args.blend_report
+        else "anchored_hidden_readout_distillation"
         if args.nonlinear
         else "anchored_teacher_readout_ridge",
         "workers": args.workers,
@@ -216,7 +244,20 @@ def main():
             initial = args.output / "initial.pt"
             initial.write_bytes(store.checkpoint.read_bytes())
             torch.set_num_threads(1)
-            if args.dataset:
+            blend_reports = []
+            if args.blend_report:
+                for path in args.blend_report:
+                    previous = json.loads(path.read_text())
+                    if (
+                        previous["track_id"] != SHANGHAI_TRACK_ID
+                        or previous["initial_best"]["checkpoint_sha256"]
+                        != baseline["checkpoint_sha256"]
+                    ):
+                        raise ValueError("Blend reports must match the parent best and track")
+                    blend_reports.append((path, previous))
+                metadata = {"source_reports": [str(p) for p in args.blend_report]}
+                obs, targets, anchors = np.empty((0, 20)), np.empty((0, 2)), np.empty((0, 20))
+            elif args.dataset:
                 with np.load(args.dataset, allow_pickle=False) as data:
                     obs, targets, anchors = (
                         data[k].copy() for k in ("observations", "targets", "anchors")
@@ -247,7 +288,7 @@ def main():
             epoch = store.state["epochs_trained"] + 1
             paths, configs = [], []
             for candidate, config in generate_candidates(
-                parent, obs, targets, anchors, nonlinear=args.nonlinear
+                parent, obs, targets, anchors, nonlinear=args.nonlinear, blend_reports=blend_reports
             ):
                 config.update(
                     selected_global_epoch=epoch,

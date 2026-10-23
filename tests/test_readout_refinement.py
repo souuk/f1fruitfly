@@ -3,6 +3,7 @@ import torch
 
 from flydriver.controller import FlyController
 from flydriver.readout_refinement import (
+    blend_readout,
     corrected_actor,
     mixed_logit_delta,
     readout_features,
@@ -115,3 +116,27 @@ def test_hidden_refinement_rejects_invalid_activity_and_missing_hidden(small_gra
     parent = FlyController(small_graph, readout_hidden=8)
     with pytest.raises(ValueError, match="finite neural"):
         refine_hidden_readout(parent, torch.ones(2, 3), torch.zeros(2, 2), torch.ones(2, 4))
+
+
+def test_readout_blend_endpoints_and_core_are_exact(small_graph):
+    parent = FlyController(small_graph, readout_hidden=8)
+    fitted = corrected_actor(parent, torch.full((2, 9), 0.01), {})
+    for fraction, expected in ((0.0, parent), (1.0, fitted)):
+        blended = blend_readout(parent, fitted, fraction)
+        for key, value in expected.state_dict().items():
+            torch.testing.assert_close(blended.state_dict()[key], value, rtol=0, atol=0)
+    shrunk = blend_readout(parent, fitted, 0.01)
+    torch.testing.assert_close(
+        shrunk.readout[-1].bias - parent.readout[-1].bias, torch.full((2,), 1e-4)
+    )
+    with torch.no_grad():
+        fitted.encoder.bias.add_(0.001)
+    with pytest.raises(ValueError, match="unchanged neural core"):
+        blend_readout(parent, fitted, 0.01)
+
+
+@pytest.mark.parametrize("fraction", [-0.001, 1.001, float("nan")])
+def test_readout_blend_rejects_invalid_fraction(small_graph, fraction):
+    parent = FlyController(small_graph, readout_hidden=8)
+    with pytest.raises(ValueError, match="blend fraction"):
+        blend_readout(parent, parent, fraction)

@@ -83,6 +83,44 @@ def corrected_actor(parent, delta, metadata):
     return child
 
 
+def blend_readout(parent, fitted, fraction):
+    """Shrink a fitted correction without changing any neural-core tensor."""
+    if not math.isfinite(fraction) or not 0 <= fraction <= 1:
+        raise ValueError("Readout blend fraction must be finite and in [0, 1]")
+    original, target = parent.state_dict(), fitted.state_dict()
+    if (
+        parent.graph_id != fitted.graph_id
+        or original.keys() != target.keys()
+        or any(
+            original[key].shape != target[key].shape
+            or not torch.isfinite(target[key]).all()
+            or (not key.startswith("readout.") and not torch.equal(original[key], target[key]))
+            for key in original
+        )
+    ):
+        raise ValueError(
+            "Readout blending requires matching architecture and unchanged neural core"
+        )
+    child = deepcopy(parent).eval()
+    with torch.no_grad():
+        for key, value in child.state_dict().items():
+            if key.startswith("readout."):
+                value.copy_(
+                    target[key]
+                    if fraction == 1
+                    else original[key]
+                    if fraction == 0
+                    else torch.lerp(original[key], target[key], fraction)
+                )
+    child.training_metadata = {
+        **parent.training_metadata,
+        "method": "anchored_readout_blend",
+        "blend_fraction": fraction,
+        "fitted_method": fitted.training_metadata.get("method"),
+    }
+    return child
+
+
 def refine_hidden_readout(
     parent,
     activity,
