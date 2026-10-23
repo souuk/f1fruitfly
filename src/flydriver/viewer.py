@@ -777,6 +777,9 @@ def run_manual(
                     observation, *_ = env.step(action)
                     if neural_probe is not None:
                         sample = neural_probe.observe(observation)
+                        # Keep every decision even when a slow frame contains several actions.
+                        # Repeated draw calls consume this sample without adding another one.
+                        view._update_neurons(env, sample)
                     accumulator -= 1 / ACTION_HZ
                 if env.tracker.complete:
                     best = (

@@ -1,4 +1,4 @@
-"""Validated snapshots supplied by a future policy/training runner to the viewer."""
+"""Validated measurements passed from the policy/training runner to the viewer."""
 
 from __future__ import annotations
 
@@ -17,6 +17,11 @@ class NeuralTelemetry:
     Pass no snapshot to RaceView.draw for manual driving: activity and training values
     are then zero. Supplying a snapshot displays its measured values without running
     or training a controller inside the renderer.
+
+    Optional diagnostics: per-neuron pre-tanh readout logit terms plus the zero-activity
+    baseline (their sum reconstructs the action), per-sensor weighted encoder inputs,
+    and final-round edge messages in adjacency.nonzero() order (post, pre). These are
+    controller measurements, not inferred biological functions or action probabilities.
     """
 
     graph_id: str

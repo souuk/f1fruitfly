@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import numpy as np
 import pygame
@@ -147,3 +148,28 @@ def test_f1_camera_orientation_keeps_track_identity_and_distances():
     np.testing.assert_allclose(rotation.T @ rotation, np.eye(2), atol=1e-15)
     assert track.identity_bytes() == original
     assert hashlib.sha256(original).hexdigest() == SHANGHAI_TRACK_ID
+
+
+def test_runner_records_every_decision_when_multiple_actions_share_a_frame(monkeypatch):
+    from flydriver import viewer
+
+    # Force two real environment decisions per bounded headless rendered frame.
+    monkeypatch.setattr(viewer, "ACTION_HZ", 120)
+    histories, samples, deltas = [], [], []
+    observe, draw = NeuralProbe.observe, RaceView.draw
+
+    def observe_each(probe, observation):
+        sample = observe(probe, observation)
+        samples.append(sample)
+        return sample
+
+    def draw_each(view, env, **kwargs):
+        draw(view, env, **kwargs)
+        histories.append(len(view.neural_history))
+        deltas.append(view.neural_delta.copy())
+
+    monkeypatch.setattr(NeuralProbe, "observe", observe_each)
+    monkeypatch.setattr(RaceView, "draw", draw_each)
+    viewer.run_manual(headless=True, frames=3, checkpoint=Path("src/flydriver/assets/imitation.pt"))
+    assert histories == [2, 4, 6]
+    np.testing.assert_array_equal(deltas[-1], samples[-1].activity - samples[-2].activity)
