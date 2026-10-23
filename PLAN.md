@@ -35,6 +35,8 @@ improving the canonical median from 379.465 through 258.975 to 179.339 seconds.
 The subsequent PPO pilot reduces that median to **179.269 seconds**, retaining
 30/30 completed validation laps. The [centerline speed curriculum](docs/checkpoints/centerline-speed-curriculum.md)
 then reaches **166.066 seconds** at epoch **7,988**, again completing all 30 gate laps.
+The [48 m/s centerline stage](docs/checkpoints/centerline-48mps.md) reaches
+**153.528 seconds** at selected epoch **8,013**, retaining **30/30** completed gate laps.
 Racing-teacher pace and sub-90-second neural laps remain outstanding; broader
 reliability and pace work continues in Checkpoint 5.
 

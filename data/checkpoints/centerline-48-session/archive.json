@@ -1,0 +1,15 @@
+{
+  "collection_command": "python -m flydriver collect-demos --target-speed-kmh 172.8 --laps 2 --sections 128 --standing-starts --seed 20261216 --output artifacts/centerline-48-session/raw.npz --report artifacts/centerline-48-session/collection.json",
+  "epochs_trained": 8138,
+  "experiment_sources_sha256": {
+    "archive_session.txt": "6f0cbc9591db9e9a6c5b2bbb5209d1e0006b7df8c496c9b27e1872e7204cecdc"
+  },
+  "filter_command": "python scripts/filter_teacher_demonstrations.py --source artifacts/centerline-48-session/raw.npz --output artifacts/centerline-48-session/accepted.npz",
+  "imitation_optimizer_resume_available": false,
+  "original_workspace_path": "C:\\Users\\xling\\OneDrive\\Desktop\\resume_larp\\f1fruitfly\\artifacts\\centerline-48-session",
+  "selected_checkpoint_sha256": "7c660622c549f32554190bf332f012c8956076488c375a2323b29be26f19a00a",
+  "selected_global_epoch": 8013,
+  "source_revision": "76c2668c7c0dc48898d9116d4bedc13ef2ea288e",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "training_command": "python scripts/train_curriculum_trial.py --dataset artifacts/centerline-48-session/accepted.npz --output artifacts/centerline-48-session/trial --epochs 150 --evaluation-interval 25 --learning-rate 0.0001 --initialize-from data/checkpoints/centerline-lap-7988/actor.pt --seed 97 --validation-seed 20261217 --evaluation-workers 6"
+}

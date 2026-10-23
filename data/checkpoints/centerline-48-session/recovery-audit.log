@@ -1,0 +1,2 @@
+{'parent42': {'cold_start_completed': 32, 'recovery_summary': {'attempts': 40, 'legal_starts': 40, 'outside_road_starts': 0, 'completed_remaining_routes': 40, 'control_completed': 8, 'control_attempts': 8, 'disturbed_completed': 32, 'disturbed_legal_attempts': 32}}}
+{'candidate48': {'cold_start_completed': 32, 'recovery_summary': {'attempts': 40, 'legal_starts': 40, 'outside_road_starts': 0, 'completed_remaining_routes': 40, 'control_completed': 8, 'control_attempts': 8, 'disturbed_completed': 32, 'disturbed_legal_attempts': 32}}}
