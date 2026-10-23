@@ -1,0 +1,1582 @@
+{
+  "data_version": 1,
+  "episodes": [
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 179.6948311005281,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0462817910562898,
+        "lateral_offset": -0.4349484510532884
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 179.69460056474452,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.018567272328440784,
+        "lateral_offset": -0.5715309056445889
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1464910392276504,
+        "lateral_offset": -2.1589373197976167,
+        "speed": 24.999900782982845,
+        "start_gate": 0
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08411185653266307,
+        "lateral_offset": 2.282278646750811,
+        "speed": 30.508699815443904,
+        "start_gate": 1
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08757026408456905,
+        "lateral_offset": -3.7930827598255483,
+        "speed": 23.29720373132445,
+        "start_gate": 2
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.018019031499067695,
+        "lateral_offset": -3.361900421132151,
+        "speed": 14.288933161276018,
+        "start_gate": 3
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11703064502549962,
+        "lateral_offset": 2.070362091613821,
+        "speed": 19.074929163470056,
+        "start_gate": 4
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14579745009643705,
+        "lateral_offset": -1.349612789571962,
+        "speed": 23.354584337287392,
+        "start_gate": 5
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.01475190024729528,
+        "lateral_offset": -1.3339426370685254,
+        "speed": 23.930909047570218,
+        "start_gate": 6
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.03931872702896248,
+        "lateral_offset": 1.1240911163771035,
+        "speed": 20.026503616711622,
+        "start_gate": 7
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.10126552810153752,
+        "lateral_offset": -1.7350286755746946,
+        "speed": 30.116752732928376,
+        "start_gate": 8
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.05118535884517347,
+        "lateral_offset": -3.322307039987443,
+        "speed": 26.420501462926282,
+        "start_gate": 9
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.009854267731387478,
+        "lateral_offset": -1.4169649788098235,
+        "speed": 32.39809529650226,
+        "start_gate": 10
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.02665294572176588,
+        "lateral_offset": 3.6582502166800417,
+        "speed": 29.39256643374146,
+        "start_gate": 11
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0876986610225256,
+        "lateral_offset": 3.2129534565754927,
+        "speed": 29.378628549292955,
+        "start_gate": 12
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0019599944973363037,
+        "lateral_offset": 1.9743263947529694,
+        "speed": 18.894961102656413,
+        "start_gate": 13
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.10477909617032569,
+        "lateral_offset": -0.8124513383214103,
+        "speed": 17.772237965433135,
+        "start_gate": 14
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0761616215454291,
+        "lateral_offset": -2.960111781949121,
+        "speed": 11.749139866521219,
+        "start_gate": 15
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.00787996975975297,
+        "lateral_offset": 3.5392510840243903,
+        "speed": 30.52699034989212,
+        "start_gate": 16
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.14621659332087772,
+        "lateral_offset": -0.6925098744762304,
+        "speed": 27.142707688071724,
+        "start_gate": 17
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07774889101711553,
+        "lateral_offset": 2.2488166867387136,
+        "speed": 24.080738744686112,
+        "start_gate": 18
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.06786689438872334,
+        "lateral_offset": -0.036779604772362084,
+        "speed": 10.361197144738915,
+        "start_gate": 19
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07411763180368121,
+        "lateral_offset": -2.255758690589949,
+        "speed": 23.39232788202427,
+        "start_gate": 20
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11921669674070506,
+        "lateral_offset": 2.8205142269794843,
+        "speed": 22.036647698533457,
+        "start_gate": 21
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.049035667934953314,
+        "lateral_offset": -0.21583973491337627,
+        "speed": 22.805722403098745,
+        "start_gate": 22
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.05168758839549384,
+        "lateral_offset": 0.5515565241530558,
+        "speed": 27.23917376687703,
+        "start_gate": 23
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.007070578237851011,
+        "lateral_offset": 1.6675985423538249,
+        "speed": 20.388194739565932,
+        "start_gate": 24
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14747886930152618,
+        "lateral_offset": 1.953843764876285,
+        "speed": 32.86635148031621,
+        "start_gate": 25
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13341311150767013,
+        "lateral_offset": -3.4237808312988847,
+        "speed": 28.306337705543772,
+        "start_gate": 26
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.04008424206684644,
+        "lateral_offset": -1.914825731535589,
+        "speed": 31.15589405981054,
+        "start_gate": 27
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.10539992064738254,
+        "lateral_offset": 3.1794383719119557,
+        "speed": 16.921026630979682,
+        "start_gate": 28
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.03494224238444335,
+        "lateral_offset": 2.259250295468922,
+        "speed": 23.72330501741229,
+        "start_gate": 29
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.011267591884794786,
+        "lateral_offset": 0.3947763694196933,
+        "speed": 21.174635824546357,
+        "start_gate": 30
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13091622492789426,
+        "lateral_offset": -3.1779434116889966,
+        "speed": 19.953261482830737,
+        "start_gate": 31
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0915102305460376,
+        "lateral_offset": -2.294108983233998,
+        "speed": 24.684632504811677,
+        "start_gate": 0
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14524178982483274,
+        "lateral_offset": 1.5304430249238017,
+        "speed": 18.544218852948326,
+        "start_gate": 1
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.01885722109801133,
+        "lateral_offset": 3.6245372159900198,
+        "speed": 29.250600883400907,
+        "start_gate": 2
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.09844969084418509,
+        "lateral_offset": -3.6299584713238957,
+        "speed": 18.473702552703912,
+        "start_gate": 3
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.06052274586057374,
+        "lateral_offset": 1.8227809172302685,
+        "speed": 18.291503328093345,
+        "start_gate": 4
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.04395719086334607,
+        "lateral_offset": 3.8392842426322753,
+        "speed": 21.805011819617206,
+        "start_gate": 5
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.022054985436768537,
+        "lateral_offset": 2.8294392849462824,
+        "speed": 23.44457691546845,
+        "start_gate": 6
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07715643995555045,
+        "lateral_offset": -0.6572654279535923,
+        "speed": 33.3168405255455,
+        "start_gate": 7
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.023807494882819413,
+        "lateral_offset": -1.775509789144044,
+        "speed": 30.70971313214064,
+        "start_gate": 8
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.04851266433500037,
+        "lateral_offset": 1.4161665020240184,
+        "speed": 27.950187127993008,
+        "start_gate": 9
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14397870021710832,
+        "lateral_offset": 1.133969227837726,
+        "speed": 24.431958167192533,
+        "start_gate": 10
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.05267101573730762,
+        "lateral_offset": 3.8020279141967377,
+        "speed": 23.070853483540887,
+        "start_gate": 11
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.005947163478233236,
+        "lateral_offset": 0.030303175629919465,
+        "speed": 19.759442263074032,
+        "start_gate": 12
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.05187645798990076,
+        "lateral_offset": -1.076246715252542,
+        "speed": 27.833629386927644,
+        "start_gate": 13
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.14948588084934086,
+        "lateral_offset": -2.349503560837798,
+        "speed": 25.467840613200934,
+        "start_gate": 14
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.055071784638123567,
+        "lateral_offset": 1.5888491742562652,
+        "speed": 16.41479161480627,
+        "start_gate": 15
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.08757512017555039,
+        "lateral_offset": -0.13039029479524888,
+        "speed": 20.337558509161845,
+        "start_gate": 16
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14159823674662494,
+        "lateral_offset": -3.632005331160231,
+        "speed": 24.543129860771078,
+        "start_gate": 17
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.053136559172520734,
+        "lateral_offset": 3.165443780174897,
+        "speed": 33.774794158426126,
+        "start_gate": 18
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.019518256495611397,
+        "lateral_offset": -1.3958204705877497,
+        "speed": 16.22469967697258,
+        "start_gate": 19
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.04401515954757347,
+        "lateral_offset": 0.41836691407925475,
+        "speed": 19.184818608390486,
+        "start_gate": 20
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.06253364516647036,
+        "lateral_offset": -2.290356774059698,
+        "speed": 20.636926172281882,
+        "start_gate": 21
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07690026816579276,
+        "lateral_offset": 1.955358243531398,
+        "speed": 20.89440658375379,
+        "start_gate": 22
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08239957553940588,
+        "lateral_offset": 3.3440295354490113,
+        "speed": 18.936773606546886,
+        "start_gate": 23
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14192672538487747,
+        "lateral_offset": 0.7711456009001418,
+        "speed": 33.10549331943011,
+        "start_gate": 24
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.04109945523651182,
+        "lateral_offset": 0.9113462362777653,
+        "speed": 24.74202778216473,
+        "start_gate": 25
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.007265600850454024,
+        "lateral_offset": -1.5268797372951566,
+        "speed": 32.04953507490229,
+        "start_gate": 26
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.006714829229706981,
+        "lateral_offset": 0.8523339142926876,
+        "speed": 31.921584935613186,
+        "start_gate": 27
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.08724221145048525,
+        "lateral_offset": 3.953181791392076,
+        "speed": 20.471805621039323,
+        "start_gate": 28
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.09546488349493291,
+        "lateral_offset": -2.837580538787731,
+        "speed": 19.140207532676587,
+        "start_gate": 29
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.03641482563157544,
+        "lateral_offset": -0.816821319137027,
+        "speed": 28.890513583044932,
+        "start_gate": 30
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.11010403016167306,
+        "lateral_offset": 2.9588229986178707,
+        "speed": 27.05588908071565,
+        "start_gate": 31
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.05608195462710286,
+        "lateral_offset": 3.6638562028042614,
+        "speed": 33.520195181770006,
+        "start_gate": 0
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.043559065187109364,
+        "lateral_offset": -2.461613892668413,
+        "speed": 30.575548255510494,
+        "start_gate": 1
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07108687378728117,
+        "lateral_offset": 2.4775626224750367,
+        "speed": 20.155194074589033,
+        "start_gate": 2
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.004155152594258665,
+        "lateral_offset": -2.267548414362053,
+        "speed": 23.420569385441098,
+        "start_gate": 3
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.08399805035718225,
+        "lateral_offset": 1.597729463910901,
+        "speed": 22.28691972610231,
+        "start_gate": 4
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.016802520144524408,
+        "lateral_offset": -0.9280694842549151,
+        "speed": 22.006597426715707,
+        "start_gate": 5
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.03692877221945301,
+        "lateral_offset": -1.663674803318564,
+        "speed": 16.44676430866857,
+        "start_gate": 6
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.06961356607302177,
+        "lateral_offset": -3.3589751607958345,
+        "speed": 27.46882227018393,
+        "start_gate": 7
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.021517992229203475,
+        "lateral_offset": -3.553137467488553,
+        "speed": 19.29111738125699,
+        "start_gate": 8
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0393356195203287,
+        "lateral_offset": -1.1588887576327638,
+        "speed": 16.076967999385374,
+        "start_gate": 9
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07810778813829262,
+        "lateral_offset": -0.6636429957138441,
+        "speed": 23.95025293504443,
+        "start_gate": 10
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.01941145138421413,
+        "lateral_offset": -2.4705803345654367,
+        "speed": 32.40737848968999,
+        "start_gate": 11
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.12267291699591451,
+        "lateral_offset": -0.00889792606775508,
+        "speed": 23.4064959738,
+        "start_gate": 12
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07228591262756895,
+        "lateral_offset": 1.2854924705835709,
+        "speed": 24.601389012163907,
+        "start_gate": 13
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.10778661861974984,
+        "lateral_offset": -2.3714072888089666,
+        "speed": 14.926938278491681,
+        "start_gate": 14
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.01624095751566057,
+        "lateral_offset": 0.43404904956985746,
+        "speed": 20.995473004211224,
+        "start_gate": 15
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.11338584499045287,
+        "lateral_offset": 2.563378690542522,
+        "speed": 28.197235077885836,
+        "start_gate": 16
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11468348183041019,
+        "lateral_offset": -0.8317688403714527,
+        "speed": 28.03678475286426,
+        "start_gate": 17
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.14445441502114842,
+        "lateral_offset": 0.31057191352806157,
+        "speed": 31.867003163876213,
+        "start_gate": 18
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.12053756652707225,
+        "lateral_offset": 3.6893362228907183,
+        "speed": 18.08662139734761,
+        "start_gate": 19
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.09308153531537927,
+        "lateral_offset": -2.981620707209742,
+        "speed": 24.0387410268502,
+        "start_gate": 20
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.09794993836757779,
+        "lateral_offset": -2.5701177677037466,
+        "speed": 25.237586753038,
+        "start_gate": 21
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.025168516428953944,
+        "lateral_offset": 2.5364153273236862,
+        "speed": 27.34536457751958,
+        "start_gate": 22
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.024029705456471484,
+        "lateral_offset": 0.7893002227836527,
+        "speed": 18.824770866888812,
+        "start_gate": 23
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11804934603024736,
+        "lateral_offset": -3.810750097118685,
+        "speed": 21.164489199395472,
+        "start_gate": 24
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08687014160066539,
+        "lateral_offset": -2.091875610491665,
+        "speed": 32.06389029328004,
+        "start_gate": 25
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.012778731331940796,
+        "lateral_offset": 1.06879018241579,
+        "speed": 26.971765298927927,
+        "start_gate": 26
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.062194380966117846,
+        "lateral_offset": 3.2807244771264834,
+        "speed": 23.371441272778945,
+        "start_gate": 27
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.1235664662000586,
+        "lateral_offset": 1.6826613636225654,
+        "speed": 22.82562397013554,
+        "start_gate": 28
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.044847914870741135,
+        "lateral_offset": -2.5477414295640637,
+        "speed": 18.429027416254428,
+        "start_gate": 29
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.13908718484431187,
+        "lateral_offset": -0.21896166108278337,
+        "speed": 22.174572080925696,
+        "start_gate": 30
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.029315651750862218,
+        "lateral_offset": 0.25641698608809094,
+        "speed": 26.045939118201424,
+        "start_gate": 31
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08274920364172347,
+        "lateral_offset": -3.243345788948158,
+        "speed": 30.366340815384472,
+        "start_gate": 0
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.035878702207621876,
+        "lateral_offset": 3.257382426626358,
+        "speed": 30.46901117414507,
+        "start_gate": 1
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.11522800138609232,
+        "lateral_offset": 2.5262382500518834,
+        "speed": 33.85919252548289,
+        "start_gate": 2
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.13070019402171584,
+        "lateral_offset": -2.046475567411087,
+        "speed": 17.779514129571247,
+        "start_gate": 3
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.02538050064156183,
+        "lateral_offset": 1.2265977889952886,
+        "speed": 31.712866431696852,
+        "start_gate": 4
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.021748609379313305,
+        "lateral_offset": 0.7920901250065464,
+        "speed": 15.397749061068916,
+        "start_gate": 5
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11373269890346724,
+        "lateral_offset": 1.6218520756202457,
+        "speed": 20.729347013458764,
+        "start_gate": 6
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.055971034939725245,
+        "lateral_offset": -1.389572896540277,
+        "speed": 25.146727118969203,
+        "start_gate": 7
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1384413366497191,
+        "lateral_offset": -1.4376690674590433,
+        "speed": 30.9335810023797,
+        "start_gate": 8
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.07833969166332808,
+        "lateral_offset": 2.8137242017699204,
+        "speed": 18.59900941406407,
+        "start_gate": 9
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.05948893980580197,
+        "lateral_offset": -2.1691343610545024,
+        "speed": 33.4608743095747,
+        "start_gate": 10
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.10477356244773715,
+        "lateral_offset": 3.4496614205666036,
+        "speed": 25.626141950112473,
+        "start_gate": 11
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.05298997793150542,
+        "lateral_offset": 3.240114533690506,
+        "speed": 33.621282390346096,
+        "start_gate": 12
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.042032480668485556,
+        "lateral_offset": 2.799526553388536,
+        "speed": 33.676430953270895,
+        "start_gate": 13
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.024459881206987305,
+        "lateral_offset": -2.505818486893933,
+        "speed": 18.32325935836313,
+        "start_gate": 14
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.06805805840777093,
+        "lateral_offset": 1.4534237198455475,
+        "speed": 18.61276348299078,
+        "start_gate": 15
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.007723171612541213,
+        "lateral_offset": -1.9285751198686514,
+        "speed": 33.70804447125588,
+        "start_gate": 16
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.027783006614468364,
+        "lateral_offset": 0.3691819074060705,
+        "speed": 30.652796642250166,
+        "start_gate": 17
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.07696118886195422,
+        "lateral_offset": -0.6130496227369262,
+        "speed": 19.206826750118992,
+        "start_gate": 18
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1300658025790738,
+        "lateral_offset": -2.7112093867609586,
+        "speed": 15.485705875594501,
+        "start_gate": 19
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.09923371543744122,
+        "lateral_offset": -3.7101684598699833,
+        "speed": 14.79419498586839,
+        "start_gate": 20
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.0942622495036842,
+        "lateral_offset": 2.581719759250438,
+        "speed": 32.0114043721067,
+        "start_gate": 21
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07337011198938984,
+        "lateral_offset": 1.1848980117792633,
+        "speed": 18.646594921572305,
+        "start_gate": 22
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.017288807862611333,
+        "lateral_offset": 3.9440682654987222,
+        "speed": 21.510119212601417,
+        "start_gate": 23
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.09758246590534805,
+        "lateral_offset": -1.0922180524703275,
+        "speed": 24.499907593404593,
+        "start_gate": 24
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.054008800699341136,
+        "lateral_offset": -3.8262487785113084,
+        "speed": 25.246625646597398,
+        "start_gate": 25
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1423804393121723,
+        "lateral_offset": 2.7756711979556803,
+        "speed": 19.678443946514335,
+        "start_gate": 26
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0362530993795219,
+        "lateral_offset": -1.0613548873147334,
+        "speed": 19.605232333901608,
+        "start_gate": 27
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.016508579613122604,
+        "lateral_offset": 3.6003744768622683,
+        "speed": 19.706915971950597,
+        "start_gate": 28
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.10245620044852974,
+        "lateral_offset": 3.172684314787759,
+        "speed": 30.32951080067585,
+        "start_gate": 29
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13421040506870727,
+        "lateral_offset": 3.073838459643734,
+        "speed": 30.184120265583648,
+        "start_gate": 30
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.10936049506006015,
+        "lateral_offset": -1.1919345064399023,
+        "speed": 25.854437403819727,
+        "start_gate": 31
+      },
+      "valid": true
+    }
+  ],
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "laps": 2,
+  "observation_schema": "forward-road-rays-17-v2",
+  "policy_lap_seconds": 200,
+  "policy_laps": 0,
+  "policy_probability_on_sections": 0.0,
+  "rollout_checkpoint_sha256": null,
+  "samples": 68458,
+  "sections": 128,
+  "seed": 20261125,
+  "standing_starts": false,
+  "teacher_config": {
+    "braking_deceleration": 8.0,
+    "grip_fraction": 0.6,
+    "lookahead_seconds": 0.65,
+    "max_speed": 36,
+    "min_speed": 7.0
+  },
+  "teacher_plan_sha256": null,
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "wall_seconds": 169.13735740000266
+}
