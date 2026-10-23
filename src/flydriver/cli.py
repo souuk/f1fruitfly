@@ -235,6 +235,7 @@ def main(argv: list[str] | None = None) -> int:
         ("checkpoint-seconds", float),
         ("assistance-steps", int),
         ("clearance-weight", float),
+        ("anchor-weight", float),
     ):
         ppo.add_argument("--" + flag, type=kind, default=None)
 

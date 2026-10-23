@@ -58,3 +58,19 @@ uv run --no-sync python scripts/benchmark_recovery_training.py --output artifact
 All measurements use updated Shanghai identity
 `c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb`.
 The Checkpoint 4 full-lap requirement remains outstanding.
+
+## Reference-action anchoring
+
+`--anchor-weight` optionally adds a fixed-reference auxiliary loss at each PPO Adam step.
+The bank retains every second observation/action from the original best attempt. Sample
+64 pairs per optimizer step and penalize half the squared action difference, scaled by
+the original exploration standard deviations (0.03 steering, 0.1 pedal). The coefficient
+controls how strongly PPO retains the original decisions. This is a fixed-covariance
+Gaussian action divergence, not a claim about the full changing exploration distribution.
+
+The auxiliary gradient joins PPO's gradient before Adam and is clipped again using
+PPO's existing norm bound. The temporary optimizer hook is removed even on failure.
+Coefficient, reference arrays, optimizer and RNG survive resume; an exact next-update
+test covers anchoring too. Exported driving actors have no reference-data dependency.
+The default coefficient is zero pending the anchored comparison; it requires recovery
+mode so that its frozen reference bank is available.

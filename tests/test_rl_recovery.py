@@ -117,6 +117,7 @@ def test_recovery_resume_preserves_next_update_fade_and_reset_distribution(tmp_p
         subprocess=False,
         curriculum="recovery",
         assistance_steps=16,
+        anchor_weight=0.1,
     )
     workers = make_workers(config, recovery_bank=recovery_bank)
     restored_workers = None
@@ -131,6 +132,11 @@ def test_recovery_resume_preserves_next_update_fade_and_reset_distribution(tmp_p
             policy_kwargs={"learn_edge_gains": True, "readout_hidden": 128},
         )
         model.learn(8)
+        model.anchor_weight = config.anchor_weight
+        model.anchor_observations = np.asarray(
+            recovery_bank["reference_observations"], dtype=np.float32
+        )
+        model.anchor_actions = np.asarray(recovery_bank["reference_actions"], dtype=np.float32)
         progress = {"track_id": SHANGHAI_TRACK_ID, "global_epochs_trained": 5000, "stage": 0}
         pointer = save_session(tmp_path, model, workers, config, progress)
         model.learn(8, reset_num_timesteps=False)
@@ -140,7 +146,10 @@ def test_recovery_resume_preserves_next_update_fade_and_reset_distribution(tmp_p
         assert json.loads(json.dumps(state["recovery_bank"])) == recovery_bank
         restored_workers = make_workers(config, recovery_bank=state["recovery_bank"])
         restored = restore_session(directory, state, restored_workers, 1)
+        assert restored.anchor_weight == config.anchor_weight
         restored.learn(8, reset_num_timesteps=False)
+        assert np.isfinite(restored.logger.name_to_value["train/reference_action_kl"])
+        assert not restored.policy.optimizer._optimizer_step_pre_hooks
         for key, value in restored.policy.state_dict().items():
             torch.testing.assert_close(value, expected[key], rtol=0, atol=0)
         assert restored_workers.env_method("snapshot") == expected_workers

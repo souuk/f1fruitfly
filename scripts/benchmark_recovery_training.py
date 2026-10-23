@@ -22,6 +22,13 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timesteps", type=int, default=20480)
     parser.add_argument("--seeds", type=int, nargs="+", default=[7, 19])
+    parser.add_argument(
+        "--variants",
+        nargs="+",
+        default=["sections", "recovery", "recovery-clearance"],
+        choices=("sections", "recovery", "recovery-clearance", "recovery-anchored"),
+    )
+    parser.add_argument("--anchor-weight", type=float, default=0.1)
     args = parser.parse_args()
     if args.output.exists():
         raise ValueError("Choose a new benchmark directory")
@@ -40,11 +47,9 @@ def main():
         initial = args.output / "initial.pt"
         shutil.copyfile(official.checkpoint, initial)
         report["initial_best"] = frozen
-        for name, curriculum, clearance in (
-            ("sections", "sections", 0.0),
-            ("recovery", "recovery", 0.0),
-            ("recovery-clearance", "recovery", 2.0),
-        ):
+        for name in args.variants:
+            curriculum = "sections" if name == "sections" else "recovery"
+            clearance = 2.0 if name in ("recovery-clearance", "recovery-anchored") else 0.0
             for seed in args.seeds:
                 trial = args.output / f"{name}-{seed}"
                 trial.mkdir()
@@ -62,6 +67,7 @@ def main():
                     clearance_weight=clearance,
                     seed=seed,
                     evaluation_updates=10,
+                    anchor_weight=args.anchor_weight if name == "recovery-anchored" else 0.0,
                 )
                 progress = train_ppo(
                     timesteps=args.timesteps, output=trial, config=config, best_store=store

@@ -80,6 +80,8 @@ def build_recovery_bank(checkpoint, evaluation, stop_requested=None):
     env = DrivingEnv(track=track)
     observation, _ = env.reset(options=start)
     states, next_mark = [], 100.0
+    reference_observations, reference_actions = [], []
+    steps = 0
     try:
         while not env.done:
             if stop_requested is not None and stop_requested():
@@ -88,7 +90,12 @@ def build_recovery_bank(checkpoint, evaluation, stop_requested=None):
             if distance >= next_mark:
                 states.append({"distance_m": distance, **capture_driving_state(env)})
                 next_mark += 40
-            observation, _, _, _, _ = env.step(model(torch.from_numpy(observation)).numpy())
+            action = model(torch.from_numpy(observation)).numpy()
+            if steps % 2 == 0:
+                reference_observations.append(observation.tolist())
+                reference_actions.append(action.tolist())
+            observation, _, _, _, _ = env.step(action)
+            steps += 1
         # Avoid starting directly at the recorded failure or awarding inherited progress.
         states = [state for state in states if state["distance_m"] < next_mark - 140]
         if len(states) < 2:
@@ -100,6 +107,8 @@ def build_recovery_bank(checkpoint, evaluation, stop_requested=None):
             "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
             "start": start,
             "states": states,
+            "reference_observations": reference_observations,
+            "reference_actions": reference_actions,
         }
         bank["sha256"] = bank_digest(bank)
         return bank

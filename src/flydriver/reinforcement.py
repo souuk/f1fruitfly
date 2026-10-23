@@ -46,6 +46,7 @@ class PPOConfig:
     curriculum: str = "sections"
     assistance_steps: int = 20000
     clearance_weight: float = 0.0
+    anchor_weight: float = 0.0
 
     def __post_init__(self):
         for name in (
@@ -73,6 +74,10 @@ class PPOConfig:
             raise ValueError("PPO assistance steps must be a nonnegative integer")
         if not math.isfinite(self.clearance_weight) or self.clearance_weight < 0:
             raise ValueError("PPO clearance weight must be finite and nonnegative")
+        if not math.isfinite(self.anchor_weight) or self.anchor_weight < 0:
+            raise ValueError("PPO anchor weight must be finite and nonnegative")
+        if self.anchor_weight and self.curriculum != "recovery":
+            raise ValueError("PPO action anchoring requires the recovery reference bank")
 
 
 def random_state():
@@ -395,6 +400,12 @@ def train_ppo(
                 model.training_threads = threads
                 model.policy.actor.load_state_dict(initializer.state_dict())
                 model.policy.actor.training_metadata = deepcopy(initializer.training_metadata)
+                model.anchor_weight = config.anchor_weight
+                if model.anchor_weight:
+                    model.anchor_observations = np.asarray(
+                        bank["reference_observations"], dtype=np.float32
+                    )
+                    model.anchor_actions = np.asarray(bank["reference_actions"], dtype=np.float32)
                 model._last_obs = workers.reset()
                 model._last_episode_starts = np.ones(config.environments, dtype=bool)
                 progress = {

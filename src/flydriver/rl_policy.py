@@ -93,6 +93,36 @@ class FlyActorCritic(ActorCriticPolicy):
 
 class FlyPPO(PPO):
     training_threads = 1
+    anchor_weight = 0.0
+    anchor_observations = None
+    anchor_actions = None
+
+    def train(self):
+        if not self.anchor_weight:
+            return super().train()
+        observations = torch.as_tensor(self.anchor_observations, dtype=torch.float32)
+        actions = torch.as_tensor(self.anchor_actions, dtype=torch.float32)
+        scale = torch.tensor([0.03, 0.1])
+        losses = []
+
+        def add_anchor_gradient(optimizer, args, kwargs):
+            # Keep PPO's library implementation. Add a fixed-reference auxiliary gradient
+            # immediately before each real Adam step, then reapply its gradient limit.
+            indices = torch.randint(len(observations), (64,))
+            with torch.enable_grad():
+                predicted = self.policy.actor(observations[indices])
+                loss = 0.5 * ((predicted - actions[indices]) / scale).square().sum(dim=-1).mean()
+                (self.anchor_weight * loss).backward()
+            torch.nn.utils.clip_grad_norm_(self.policy.parameters(), self.max_grad_norm)
+            losses.append(float(loss.detach()))
+
+        hook = self.policy.optimizer.register_step_pre_hook(add_anchor_gradient)
+        try:
+            result = super().train()
+            self.logger.record("train/reference_action_kl", float(np.mean(losses)))
+            return result
+        finally:
+            hook.remove()
 
     def collect_rollouts(self, *args, **kwargs):
         torch.set_num_threads(1)
