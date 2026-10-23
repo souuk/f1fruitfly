@@ -9,7 +9,7 @@ import pytest
 
 from flydriver.graph import load_graph
 from flydriver.track import SHANGHAI_TRACK_ID
-from scripts.collect_failure_recoveries import select_handoffs
+from scripts.collect_failure_recoveries import collect, select_handoffs
 from scripts.recover_curriculum_trial import recovery_actor
 
 
@@ -56,7 +56,19 @@ def test_recovery_actor_rejects_unmatched_identity_or_already_promoted_trial(tmp
         recovery_actor(report)
 
 
-@pytest.mark.parametrize("outcome", ["accept", "reject", "collection_failure", "wrong_base"])
+@pytest.mark.parametrize(
+    "outcome",
+    [
+        "accept",
+        "reject",
+        "collection_failure",
+        "wrong_base",
+        "racing",
+        "wrong_plan",
+        "missing_plan",
+        "cruise_plan",
+    ],
+)
 def test_bounded_recovery_uses_measured_failed_actor_and_stops_on_errors(
     tmp_path, monkeypatch, outcome
 ):
@@ -70,13 +82,24 @@ def test_bounded_recovery_uses_measured_failed_actor_and_stops_on_errors(
     if outcome == "wrong_base":
         base.write_bytes(b"another curriculum")
     output = tmp_path / "recovery"
-    monkeypatch.setattr(
-        "sys.argv", ["recover", "--trial", str(trial), "--base", str(base), "--output", str(output)]
-    )
+    arguments = ["recover", "--trial", str(trial), "--base", str(base), "--output", str(output)]
+    plan = tmp_path / "teacher.npz"
+    plan.write_bytes(b"fixture racing plan")
+    metadata = {"teacher_config": {"max_speed": 36}}
+    if outcome in ("racing", "wrong_plan", "missing_plan"):
+        metadata = {
+            "teacher_config": {"speed_cap_mps": 48},
+            "teacher_plan_sha256": hashlib.sha256(plan.read_bytes()).hexdigest(),
+        }
+    if outcome == "wrong_plan":
+        plan.write_bytes(b"different racing plan")
+    if outcome in ("racing", "wrong_plan", "cruise_plan"):
+        arguments.extend(["--teacher-plan", str(plan)])
+    monkeypatch.setattr("sys.argv", arguments)
     monkeypatch.setitem(
         namespace,
         "load_demonstrations",
-        lambda *a: (None, None, None, {"teacher_config": {"max_speed": 36}}),
+        lambda *a: (None, None, None, metadata),
     )
     commands = []
 
@@ -84,7 +107,11 @@ def test_bounded_recovery_uses_measured_failed_actor_and_stops_on_errors(
         commands.append(command)
         if len(commands) == 1:
             assert command[command.index("--checkpoint") + 1] == str(tmp_path / "late.pt")
-            assert command[command.index("--max-speed") + 1] == "36"
+            if outcome == "racing":
+                assert command[command.index("--teacher-plan") + 1] == str(plan)
+                assert "--max-speed" not in command
+            else:
+                assert command[command.index("--max-speed") + 1] == "36"
             if outcome == "collection_failure":
                 raise subprocess.CalledProcessError(1, command)
         if len(commands) == 3:
@@ -96,8 +123,8 @@ def test_bounded_recovery_uses_measured_failed_actor_and_stops_on_errors(
             )
 
     monkeypatch.setattr(namespace["subprocess"], "run", run)
-    if outcome == "wrong_base":
-        with pytest.raises(ValueError, match="base dataset"):
+    if outcome in ("wrong_base", "wrong_plan", "missing_plan", "cruise_plan"):
+        with pytest.raises(ValueError, match="base dataset|teacher plan"):
             main()
         assert not commands
         assert not output.exists()
@@ -116,6 +143,13 @@ def test_bounded_recovery_uses_measured_failed_actor_and_stops_on_errors(
     assert base.read_bytes() == (
         b"another curriculum" if outcome == "wrong_base" else b"base fixture"
     )
+
+
+def test_racing_recovery_cannot_also_override_cruise_speed(tmp_path):
+    output = tmp_path / "corrections.npz"
+    with pytest.raises(ValueError, match="Choose one teacher"):
+        collect(tmp_path / "absent.pt", output, max_speed=36, teacher_plan=tmp_path / "absent.npz")
+    assert not output.exists()
 
 
 def test_failure_handoffs_precede_requested_lag_and_do_not_duplicate_states():

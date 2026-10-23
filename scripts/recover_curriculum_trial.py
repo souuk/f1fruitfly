@@ -1,4 +1,4 @@
-"""Collect actor-state corrections and fit one gated recovery of a rejected cruise trial."""
+"""Collect actor-state corrections and fit one gated recovery of a rejected speed trial."""
 
 from __future__ import annotations
 
@@ -45,6 +45,9 @@ def main():
     parser.add_argument("--collection-seed", type=int, default=20261202)
     parser.add_argument("--validation-seed", type=int, default=20261203)
     parser.add_argument("--evaluation-workers", type=int, default=1)
+    parser.add_argument(
+        "--teacher-plan", type=Path, help="Required for matching racing-plan datasets"
+    )
     args = parser.parse_args()
     if not 1 <= args.evaluation_workers <= training_thread_count():
         raise ValueError("Evaluation workers must fit the default 75% CPU budget")
@@ -56,9 +59,19 @@ def main():
     if base_digest != source["training"]["data_sha256"]:
         raise ValueError("The base dataset does not match the rejected trial")
     metadata = load_demonstrations(args.base, load_graph())[3]
-    if metadata.get("teacher_plan_sha256") is not None:
-        raise ValueError("This recovery runner requires a conservative cruise dataset")
-    max_speed = metadata["teacher_config"]["max_speed"]
+    plan_digest = metadata.get("teacher_plan_sha256")
+    max_speed = metadata["teacher_config"].get("max_speed")
+    if plan_digest is None:
+        if args.teacher_plan is not None:
+            raise ValueError("A cruise dataset cannot use a racing teacher plan")
+        teacher_options = ["--max-speed", str(max_speed)]
+    else:
+        if (
+            args.teacher_plan is None
+            or hashlib.sha256(args.teacher_plan.read_bytes()).hexdigest() != plan_digest
+        ):
+            raise ValueError("Recovery requires the dataset's matching teacher plan")
+        teacher_options = ["--teacher-plan", str(args.teacher_plan)]
     args.output.mkdir(parents=True)
     raw = args.output / "corrections.npz"
     merged = args.output / "demonstrations.npz"
@@ -72,8 +85,7 @@ def main():
             str(raw),
             "--attempts",
             str(args.attempts),
-            "--max-speed",
-            str(max_speed),
+            *teacher_options,
             "--seed",
             str(args.collection_seed),
         ],
@@ -118,6 +130,8 @@ def main():
             "source_actor_sha256": hashlib.sha256(actor.read_bytes()).hexdigest(),
             "base_sha256": base_digest,
             "max_speed_mps": max_speed,
+            "teacher_plan_sha256": plan_digest,
+            "teacher_config": metadata["teacher_config"],
             "commands": commands,
         },
     )

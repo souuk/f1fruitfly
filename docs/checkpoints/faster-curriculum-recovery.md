@@ -78,7 +78,7 @@ The completed recovery procedure can also run as one bounded experiment:
 uv run --no-sync python scripts/recover_curriculum_trial.py --trial artifacts/cruise-36-trial/report.json --base artifacts/cruise-36-data/demonstrations.npz --output artifacts/cruise-36-recovery
 ```
 
-This requires a rejected conservative-cruise trial and its byte-identical base
+This requires a rejected speed trial and its byte-identical base
 dataset. It chooses the best checked actor by measured driving score, verifies
 its retained hash, graph and track, then collects four independent attempts,
 merges accepted teacher labels and fits one separate 150-epoch trial. The teacher
@@ -86,8 +86,9 @@ target comes from the original dataset. It retains source hashes, commands,
 datasets, step logs and both trial reports. A collection or fitting error stops
 the sequence; it never substitutes teacher rescue outcomes for neural scores.
 The isolated trial still requires canonical improvement and the additional-start
-gate before promotion. This command does not support racing-plan datasets or
-repeat indefinitely after rejection. For an interrupted final gate, use the
+gate before promotion. Racing-plan datasets also require `--teacher-plan` with
+the exact plan hash recorded by that dataset; a cruise dataset cannot use that
+override. The command does not repeat indefinitely after rejection. For an interrupted final gate, use the
 validation-only restart on the recovery's `training/` folder.
 
 The bounded runner's regression checks cover selecting the strongest measured

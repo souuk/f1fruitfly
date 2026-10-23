@@ -41,15 +41,25 @@ def select_handoffs(states, failure_time, seconds=(3, 6, 9)):
 
 
 @torch.inference_mode()
-def collect(checkpoint, output, *, attempts=4, max_speed=15, seed=20261104):
+def collect(checkpoint, output, *, attempts=4, max_speed=None, seed=20261104, teacher_plan=None):
     if output.exists() or output.with_suffix(".json").exists():
         raise ValueError("Choose a new recovery output path")
     if type(attempts) is not int or attempts < 2:
         raise ValueError("Collect at least two independent policy attempts")
+    if teacher_plan is not None and max_speed is not None:
+        raise ValueError("Choose one teacher: a cruise target or a racing plan")
     graph, track = load_graph(), Track.shanghai()
     parent_digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
     actor = load_driving_controller(checkpoint, graph, track)
-    teacher = TeacherDriver(track, TeacherConfig(max_speed=max_speed))
+    plan_digest = hashlib.sha256(teacher_plan.read_bytes()).hexdigest() if teacher_plan else None
+    if teacher_plan is None:
+        teacher = TeacherDriver(
+            track, TeacherConfig(max_speed=15 if max_speed is None else max_speed)
+        )
+    else:
+        from flydriver.racing import RacingTeacher
+
+        teacher = RacingTeacher.load(teacher_plan, track)
     env = DrivingEnv(track=track, max_seconds=600)
     torch.set_num_threads(1)
     rng = np.random.default_rng(seed)
@@ -148,6 +158,8 @@ def collect(checkpoint, output, *, attempts=4, max_speed=15, seed=20261104):
         env.close()
     if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != parent_digest:
         raise ValueError("Source checkpoint changed during recovery collection")
+    if teacher_plan and hashlib.sha256(teacher_plan.read_bytes()).hexdigest() != plan_digest:
+        raise ValueError("Teacher plan changed during recovery collection")
     if len(set(episodes)) < 2:
         raise ValueError("Recovery collection did not yield two usable independent episodes")
     metadata = {
@@ -159,6 +171,7 @@ def collect(checkpoint, output, *, attempts=4, max_speed=15, seed=20261104):
         "method": "independent_policy_prefixes_and_filtered_teacher_recoveries",
         "checkpoint_sha256": parent_digest,
         "teacher_config": asdict(teacher.config),
+        "teacher_plan_sha256": plan_digest,
         "attempts": attempts,
         "samples": len(observations),
         "episodes": outcomes,
@@ -183,7 +196,11 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--attempts", type=int, default=4)
-    parser.add_argument("--max-speed", type=float, default=15, help="Teacher target in m/s")
+    teacher_source = parser.add_mutually_exclusive_group()
+    teacher_source.add_argument(
+        "--max-speed", type=float, help="Teacher target in m/s (default 15)"
+    )
+    teacher_source.add_argument("--teacher-plan", type=Path, help="Matching racing-teacher plan")
     parser.add_argument("--seed", type=int, default=20261104)
     args = parser.parse_args()
     result = collect(
@@ -192,5 +209,6 @@ if __name__ == "__main__":
         attempts=args.attempts,
         max_speed=args.max_speed,
         seed=args.seed,
+        teacher_plan=args.teacher_plan,
     )
     print({"samples": result["samples"], "wall_seconds": result["wall_seconds"]})

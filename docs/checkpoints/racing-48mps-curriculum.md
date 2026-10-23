@@ -42,9 +42,27 @@ failure can still provide useful teacher labels, so it must not be discarded by
 this teacher-execution rule. It also refuses fewer than two retained episodes,
 missing indexed validity outcomes and existing output files.
 
-Six regression tests pass, covering exact retained arrays and labels, independent
+Seven filter regression tests pass, covering exact retained arrays and labels, independent
 episode IDs, immutable source/output files, source hash, preserved plan identity,
 and rejection of neural rollouts and invalid selections. Both committed datasets
 pass the standard graph/track/sensor loader; Ruff lint/format and whitespace checks
 pass. Training on this prepared dataset still needs independent canonical and
 additional-start driving checks before any model can replace the incumbent.
+
+For a rejected retained racing trial, recovery can use the same teacher plan:
+
+```powershell
+uv run --no-sync python scripts/recover_curriculum_trial.py --trial artifacts/racing-48mps-trial/report.json --base data/demonstrations/racing-48mps.npz --teacher-plan data/teachers/racing-cap-48mps.npz --output artifacts/racing-48mps-recovery --evaluation-workers 4
+```
+
+The runner verifies both the original dataset hash and its teacher-plan hash before
+writing output. Collection uses the actual racing line and bounded speed profile,
+records the plan hash with its teacher labels, and checks that neither source
+actor nor teacher plan changes during collection. Accepted rescues remain offline
+training data. Cruise collection retains its original 15 m/s default; choosing
+both a cruise target and racing plan is rejected.
+
+Twenty-one targeted curriculum/filter tests pass, including matching-plan routing,
+missing or wrong plan rejection before collection, cruise/plan conflict rejection,
+retained actor integrity and preserved source datasets. Existing driving gates
+still determine whether any recovery actor becomes best.
