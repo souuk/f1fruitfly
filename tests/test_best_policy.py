@@ -138,7 +138,9 @@ def test_another_writer_is_rejected_and_interrupt_releases_lock(best_store):
         assert other.state["epochs_trained"] == 501
 
 
-@pytest.mark.parametrize("outcome", ["accept", "reject", "interrupt", "validation_failure"])
+@pytest.mark.parametrize(
+    "outcome", ["accept", "reject", "interrupt", "validation_failure", "stale_resume"]
+)
 def test_isolated_curriculum_preserves_global_epochs_and_gates_promotion(
     best_store, tmp_path, monkeypatch, outcome
 ):
@@ -161,10 +163,15 @@ def test_isolated_curriculum_preserves_global_epochs_and_gates_promotion(
         assert best_store.state["checkpoint_sha256"] == original_hash
         if outcome == "interrupt":
             raise KeyboardInterrupt
-        return {}
+        report = {
+            "best_saved_checkpoint": str(trial.checkpoint),
+            "best_saved_global_epoch": trial.state["selected_global_epoch"],
+        }
+        (output / "candidate.json").write_text(json.dumps(report))
+        return report
 
     def validation(job):
-        if outcome == "validation_failure":
+        if outcome in ("validation_failure", "stale_resume"):
             raise RuntimeError("validation failed")
         path = Path(job[0])
         return measured(
@@ -183,14 +190,40 @@ def test_isolated_curriculum_preserves_global_epochs_and_gates_promotion(
     if outcome == "interrupt":
         with pytest.raises(KeyboardInterrupt):
             main()
-    elif outcome == "validation_failure":
+    elif outcome in ("validation_failure", "stale_resume"):
         with pytest.raises(RuntimeError, match="validation failed"):
             main()
+        monkeypatch.setitem(
+            namespace,
+            "train_imitation",
+            lambda *a, **kw: pytest.fail("A validation restart must not repeat training"),
+        )
+        monkeypatch.setattr("sys.argv", ["trial", "--validate-only", "--output", str(output)])
+        monkeypatch.setitem(
+            namespace,
+            "measured_evaluation",
+            lambda job: measured(
+                Path(job[0]), best_store.graph, 900 if Path(job[0]).name == "initial.pt" else 901
+            ),
+        )
+        if outcome == "stale_resume":
+            newer = candidate(best_store, tmp_path, "newer.pt")
+            with best_store.training_session():
+                best_store.record_epoch(504)
+                best_store.consider(newer, measured(newer, best_store.graph, 1600), 504)
+            with pytest.raises(ValueError, match="incumbent changed"):
+                main()
+            assert reopen(best_store).state["selected_global_epoch"] == 504
+            assert restored_threads[-1] == 2
+            return
+        main()
     else:
         main()
     reloaded = reopen(best_store)
     assert reloaded.state["epochs_trained"] == 503
-    assert (reloaded.state["checkpoint_sha256"] != original_hash) == (outcome == "accept")
+    assert (reloaded.state["checkpoint_sha256"] != original_hash) == (
+        outcome in ("accept", "validation_failure")
+    )
     assert restored_threads[-1] == 2
     with reloaded.training_session():
         pass  # Both nested writer locks must be released, including on interruption.

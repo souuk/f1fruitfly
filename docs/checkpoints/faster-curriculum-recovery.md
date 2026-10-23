@@ -59,6 +59,19 @@ the road. Merge those examples with the same-speed base dataset and fine-tune th
 actor in another isolated trial. The protected full-lap model remains the comparator.
 Successful teacher handoffs are training data, never neural performance records.
 
+If fitting finishes but the final driving gate is interrupted, resume the saved
+trial without running more epochs:
+
+```powershell
+uv run --no-sync python scripts/train_curriculum_trial.py --validate-only --output artifacts/cruise-24-recovery-training --validation-seed 20261116
+```
+
+Use the original additional-start seed. The restart reads the saved training report
+and validated private best, reruns both parent and candidate on that start set, and
+keeps the completed epoch ledger. It refuses an already completed trial or a changed
+incumbent. It does not resume a partially fitted optimizer. Its report marks the
+restart and records only the new validation invocation's elapsed time.
+
 The measured repeat's strongest failed actor is local epoch 100. Four independently
 sampled starts produce **26,163** teacher-labeled prefix/recovery examples, including
 **36/36 accepted teacher handoffs** passing the failed region. The follow-up model
