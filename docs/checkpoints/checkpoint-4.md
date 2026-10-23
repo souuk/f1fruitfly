@@ -1,7 +1,9 @@
 # Checkpoint 4: assisted PPO
 
-Status: **in progress**. This starts the planned reinforcement-learning milestone;
-completion still requires measured improvement and an unassisted full lap.
+Status: **complete through the later [full-lap PPO pilot](full-lap-ppo-pilot.md)**.
+That pilot demonstrates an actual stop/load/resume and a small improvement from
+179.339 to 179.269 seconds with 30/30 unassisted validation laps. The historical
+initial experiment below did not meet those driving criteria.
 
 Update: [epoch 4,254 and subsequent completed sessions](ppo-4254-checkpoint.md) records
 the first unassisted mean-distance improvement and the then-bundled best. The

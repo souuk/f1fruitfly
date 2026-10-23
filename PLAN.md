@@ -17,10 +17,11 @@ Routine technical decisions do not require another approval round. Changes to th
 
 ## Checkpoints
 
-Progress: **checkpoints 1–3 complete**. See [connectivity/controller results](docs/checkpoints/checkpoint-1.md),
+Progress: **checkpoints 1–4 complete**. See [connectivity/controller results](docs/checkpoints/checkpoint-1.md),
 [Shanghai manual-driving results](docs/checkpoints/checkpoint-2.md), and
-[teacher/imitation results](docs/checkpoints/checkpoint-3.md). Checkpoint 4 is
-[in progress: resumable assisted PPO](docs/checkpoints/checkpoint-4.md).
+[teacher/imitation results](docs/checkpoints/checkpoint-3.md). The
+[full-lap PPO pilot](docs/checkpoints/full-lap-ppo-pilot.md) completes Checkpoint 4
+with an actual stop/load/resume and a small validated pace improvement.
 
 The [minimum-lap-time update](docs/checkpoints/minimum-lap-time.md) replaces the cruise target
 with measured racing-line/corner-speed experiments. After the user's explicit request, use
@@ -31,8 +32,9 @@ All new metrics, training and playback use the updated Shanghai identity. Histor
 prose remains documentation. The [recovered speed curriculum's epoch 7,035](docs/checkpoints/faster-neural-laps-36mps.md)
 now completes ten canonical and twenty additional unassisted full laps on the updated road,
 improving the canonical median from 379.465 through 258.975 to 179.339 seconds.
-Racing-teacher pace and PPO improvement over this full-lap baseline remain outstanding.
-Checkpoint 4 remains the separate resumable PPO milestone.
+The subsequent PPO pilot reduces that median to **179.269 seconds**, retaining
+30/30 completed validation laps. Racing-teacher pace and sub-90-second neural
+laps remain outstanding; broader reliability and pace work continues in Checkpoint 5.
 
 ### 1. Establish the project and real-connectivity pipeline
 
