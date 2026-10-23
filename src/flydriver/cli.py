@@ -218,6 +218,12 @@ def main(argv: list[str] | None = None) -> int:
         "--resume", type=Path, help="Resume a session's latest.json and saved settings"
     )
     ppo.add_argument("--cpu-percent", type=float, default=75)
+    ppo.add_argument(
+        "--curriculum",
+        choices=("sections", "recovery"),
+        default=None,
+        help="New sessions default to recovery practice; resume keeps saved settings",
+    )
     for flag, kind in (
         ("environments", int),
         ("rollout-steps", int),
@@ -227,6 +233,8 @@ def main(argv: list[str] | None = None) -> int:
         ("evaluation-updates", int),
         ("seed", int),
         ("checkpoint-seconds", float),
+        ("assistance-steps", int),
+        ("clearance-weight", float),
     ):
         ppo.add_argument("--" + flag, type=kind, default=None)
 
@@ -242,6 +250,8 @@ def main(argv: list[str] | None = None) -> int:
             }
             if args.resume is not None and fresh:
                 raise ValueError("Resume restores PPO settings; omit fresh training options")
+            if args.resume is None:
+                fresh.setdefault("curriculum", "recovery")
             result = train_ppo(
                 timesteps=args.timesteps,
                 output=args.output,

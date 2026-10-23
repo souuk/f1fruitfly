@@ -106,13 +106,19 @@ uv run --no-sync python -m flydriver train-ppo --resume artifacts/ppo/latest.jso
 
 It starts from the best saved fly, with four environment processes and one CPU thread per
 worker. Optimization uses the requested CPU budget (`--cpu-percent 75` by default).
-Training begins on short sections with temporary speed regulation, then advances as section
-checks succeed. Full-lap evaluation always uses the unassisted fly. Only a driving improvement
+New sessions mix circuit sections with slightly perturbed, real-speed states collected from
+the best fly's strongest attempt. Recovery attempts use the actor's pedal without assistance;
+section braking assistance fades to zero over `--assistance-steps 20000` decisions. Select
+`--curriculum sections` for the original section curriculum. `--clearance-weight 2` enables
+an experimental training penalty within 0.75 m of the full car footprint's road-edge margin;
+the default weight is zero. Full-lap evaluation always uses the unassisted fly. Only a driving improvement
 replaces the persistent best used by `fly`; training reward alone cannot promote a model.
 PPO's decision count and optimization passes are reported separately from imitation epochs.
 
 Ctrl+C saves weights, optimizer, curriculum, environment states and random state. Keep the
 entire session directory: `latest.json` points to complete snapshots under `snapshots/`.
+Recovery snapshots include the source states and their checksum; they remain portable
+even if a later model becomes best. Older sessions resume their original section settings.
 Resume restores its saved settings, so pass additional timesteps and optionally a CPU budget;
 use a new output directory to start a different configuration. A partial rollout at interruption
 is discarded before collecting fresh experience. Snapshot `actor.pt` files work with

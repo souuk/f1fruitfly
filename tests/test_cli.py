@@ -109,6 +109,7 @@ def test_ppo_cli_routes_fresh_settings_and_restores_settings_on_resume(monkeypat
     assert calls[0]["config"].environments == 4
     assert calls[0]["config"].rollout_steps == 128
     assert calls[0]["config"].batch_size == 128
+    assert calls[0]["config"].curriculum == "recovery"
     pointer = tmp_path / "latest.json"
     assert main(["train-ppo", "--resume", str(pointer), "--timesteps", "8192"]) == 0
     assert calls[1]["config"] is None and calls[1]["resume"] == pointer

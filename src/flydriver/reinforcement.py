@@ -26,6 +26,7 @@ from flydriver.learning import evaluate, load_driving_controller, write_report
 from flydriver.resources import training_thread_count
 from flydriver.rl_environment import LESSONS, CurriculumEnv, WorkerFactory
 from flydriver.rl_policy import FlyActorCritic, FlyPPO
+from flydriver.rl_recovery import build_recovery_bank, validate_recovery_bank
 from flydriver.sensing import OBSERVATION_SCHEMA
 from flydriver.storage import atomic_replace
 from flydriver.track import SHANGHAI_TRACK_ID, Track
@@ -42,6 +43,9 @@ class PPOConfig:
     seed: int = 7
     checkpoint_seconds: float = 300.0
     subprocess: bool = True
+    curriculum: str = "sections"
+    assistance_steps: int = 20000
+    clearance_weight: float = 0.0
 
     def __post_init__(self):
         for name in (
@@ -63,6 +67,12 @@ class PPOConfig:
             raise ValueError("PPO checkpoint interval must be in (0, 300] seconds")
         if type(self.seed) is not int or not 0 <= self.seed < 2**32:
             raise ValueError("PPO seed must be an integer in [0, 2**32)")
+        if self.curriculum not in ("sections", "recovery"):
+            raise ValueError("PPO curriculum must be sections or recovery")
+        if type(self.assistance_steps) is not int or self.assistance_steps < 0:
+            raise ValueError("PPO assistance steps must be a nonnegative integer")
+        if not math.isfinite(self.clearance_weight) or self.clearance_weight < 0:
+            raise ValueError("PPO clearance weight must be finite and nonnegative")
 
 
 def random_state():
@@ -84,9 +94,20 @@ def restore_random_state(state):
     torch.random.set_rng_state(torch.tensor(state["torch"], dtype=torch.uint8))
 
 
-def make_workers(config, stage=0):
+def make_workers(config, stage=0, recovery_bank=None):
+    if config.curriculum == "recovery":
+        if recovery_bank is None:
+            raise ValueError("Recovery PPO requires its portable starting-state bank")
+        validate_recovery_bank(recovery_bank)
     factories = [
-        WorkerFactory(stage, config.seed + index, config.subprocess)
+        WorkerFactory(
+            stage,
+            config.seed + index,
+            config.subprocess,
+            recovery_bank,
+            math.ceil(config.assistance_steps / config.environments),
+            config.clearance_weight,
+        )
         for index in range(config.environments)
     ]
     return (
@@ -125,6 +146,7 @@ def save_session(root, model, workers, config, progress):
         "vec_seeds": workers._seeds,
         "vec_options": workers._options,
         "actor_metadata": model.policy.actor.training_metadata,
+        "recovery_bank": workers.get_attr("recovery_bank")[0],
     }
     write_report(directory / "state.json", {"track_id": SHANGHAI_TRACK_ID, **state})
     # Hash a portable byte representation: Git text normalization must not invalidate
@@ -235,6 +257,51 @@ def assess_sections(actor, stage, stop_requested=None):
     }
 
 
+def assess_recovery(actor, bank, stage, stop_requested=None):
+    """Fixed perturbed real-speed starts with all braking assistance removed."""
+    env = CurriculumEnv(stage, recovery_bank=bank, assistance_steps=0)
+    runs = []
+    try:
+        for index in np.linspace(0, len(bank["states"]) - 1, 16).astype(int):
+            for direction in (-1, 1):
+                observation, _ = env.reset(
+                    options={
+                        "recovery_index": int(index),
+                        "lateral_offset": direction * 0.1,
+                        "heading_offset": direction * np.radians(0.25),
+                    }
+                )
+                done = False
+                while not done:
+                    if stop_requested is not None and stop_requested():
+                        raise InterruptedError("Recovery assessment cancelled")
+                    with torch.inference_mode():
+                        action = actor(torch.from_numpy(observation)).numpy()
+                    observation, _, terminated, truncated, info = env.step(action)
+                    done = terminated or truncated
+                runs.append(
+                    {
+                        "recovery_index": int(index),
+                        "direction": direction,
+                        "section_success": info["section_success"],
+                        "distance_m": info["reward_distance_m"],
+                        "termination_reason": info["termination_reason"],
+                        "cap_interventions": info["cap_interventions"],
+                    }
+                )
+    finally:
+        env.close()
+    return {
+        "track_id": SHANGHAI_TRACK_ID,
+        "stage": stage,
+        "curriculum": "recovery",
+        "training_assistance": {"braking": 0, "recovery_starts": True},
+        "recovery_bank_sha256": bank["sha256"],
+        "section_success_rate": sum(run["section_success"] for run in runs) / len(runs),
+        "runs": runs,
+    }
+
+
 class SaveBoundary(BaseCallback):
     def __init__(self, should_stop, seconds):
         super().__init__()
@@ -272,7 +339,7 @@ def train_ppo(
         directory, state = read_session(resume)
         config = PPOConfig(**state["config"])
     else:
-        config = config or PPOConfig()
+        config = config or PPOConfig(curriculum="recovery")
     root = Path(output or (Path(resume).resolve().parent if resume else "artifacts/ppo"))
     if resume is None and (root / "latest.json").exists():
         raise ValueError(
@@ -287,7 +354,14 @@ def train_ppo(
     started = time.perf_counter()
     try:
         with store.training_session():
-            workers = make_workers(config, state["progress"]["stage"] if state else 0)
+            bank = state.get("recovery_bank") if state else None
+            if not state and config.curriculum == "recovery":
+                bank = build_recovery_bank(
+                    store.checkpoint,
+                    store.state["evaluation"],
+                    lambda: stop[0] or (stop_requested and stop_requested()),
+                )
+            workers = make_workers(config, state["progress"]["stage"] if state else 0, bank)
             if state:
                 model = restore_session(directory, state, workers, threads)
                 progress = state["progress"]
@@ -407,8 +481,14 @@ def train_ppo(
                             max_seconds=600,
                             stop_requested=evaluation_stop,
                         )
-                        sections = assess_sections(
-                            model.policy.actor.eval(), progress["stage"], evaluation_stop
+                        sections = (
+                            assess_recovery(
+                                model.policy.actor.eval(), bank, progress["stage"], evaluation_stop
+                            )
+                            if bank
+                            else assess_sections(
+                                model.policy.actor.eval(), progress["stage"], evaluation_stop
+                            )
                         )
                         promoted = store.consider(
                             candidate, evaluation, store.state["epochs_trained"]
