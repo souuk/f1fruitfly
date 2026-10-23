@@ -15,6 +15,7 @@ from flydriver.best_policy import BestPolicyStore
 from flydriver.graph import load_graph
 from flydriver.learning import collect_demonstrations, write_report
 from flydriver.racing import RacingTeacher
+from flydriver.resources import training_thread_count
 from flydriver.teacher import TeacherConfig
 from flydriver.track import SHANGHAI_TRACK_ID, Track
 
@@ -24,6 +25,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--speeds", nargs="+", type=float, default=[24, 36])
     parser.add_argument("--epochs", type=int, default=200)
+    parser.add_argument("--evaluation-workers", type=int, default=1)
     parser.add_argument("--seed", type=int, default=20261106)
     parser.add_argument(
         "--racing-plan",
@@ -31,6 +33,8 @@ def main():
         help="Use an existing racing line with bounded offline speed targets",
     )
     args = parser.parse_args()
+    if not 1 <= args.evaluation_workers <= training_thread_count():
+        raise ValueError("Evaluation workers must fit the default 75% CPU budget")
     if args.racing_plan and any(value <= 0 for value in args.speeds):
         raise ValueError("Racing curriculum stages require positive offline speed targets")
     track = Track.shanghai() if args.racing_plan else None
@@ -100,6 +104,8 @@ def main():
                     "0.0003",
                     "--evaluation-interval",
                     "50",
+                    "--evaluation-workers",
+                    str(args.evaluation_workers),
                     "--seed",
                     str(31 + index),
                     "--validation-seed",

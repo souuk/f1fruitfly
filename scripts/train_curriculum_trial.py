@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=200)
     parser.add_argument("--evaluation-interval", type=int, default=50)
+    parser.add_argument("--evaluation-workers", type=int, default=1)
     parser.add_argument("--learning-rate", type=float, default=0.003)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--validation-seed", type=int, default=20261103)
@@ -43,6 +44,8 @@ def main():
     elif args.output.exists():
         raise ValueError("Choose a new output directory to preserve completed trials")
     threads = training_thread_count(cpu_percent=args.cpu_percent)
+    if type(args.evaluation_workers) is not int or not 1 <= args.evaluation_workers <= threads:
+        raise ValueError("Evaluation workers must fit the requested training CPU pool")
     graph = load_graph()
     store = BestPolicyStore(graph)
     started = time.perf_counter()
@@ -94,6 +97,7 @@ def main():
                             best_policy_store=trial_store,
                             threads=threads,
                             evaluation_archive=args.output / "candidates",
+                            evaluation_workers=args.evaluation_workers,
                         )
             finally:
                 # Preserve completed epochs even if fitting or a later evaluation is interrupted.
@@ -108,10 +112,15 @@ def main():
             ):
                 try:
                     parent_validation = measured_evaluation(
-                        (str(initial), True, args.validation_seed)
+                        (str(initial), True, args.validation_seed, args.evaluation_workers)
                     )
                     validation = measured_evaluation(
-                        (str(trial_store.checkpoint), True, args.validation_seed)
+                        (
+                            str(trial_store.checkpoint),
+                            True,
+                            args.validation_seed,
+                            args.evaluation_workers,
+                        )
                     )
                     if eligible(
                         trial_store.state["evaluation"],

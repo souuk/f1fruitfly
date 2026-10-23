@@ -219,8 +219,9 @@ def test_resume_preserves_pending_vector_reset_seed_and_start_options(tmp_path):
             restored_workers.close()
 
 
+@pytest.mark.parametrize("evaluation_workers", [1, 2])
 def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch_ledger(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, evaluation_workers
 ):
     from flydriver import reinforcement
 
@@ -232,6 +233,7 @@ def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch
     )
 
     def cancelled(*args, **kwargs):
+        assert kwargs.get("workers", 1) == evaluation_workers
         raise InterruptedError("bounded lifecycle test")
 
     monkeypatch.setattr(reinforcement, "evaluate", cancelled)
@@ -253,7 +255,8 @@ def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch
         timesteps=8,
         config=config,
         best_store=store,
-        cpu_percent=1,
+        cpu_percent=1 if evaluation_workers == 1 else 50,
+        evaluation_workers=evaluation_workers,
     )
     assert result["status"] == "interrupted"
     assert result["timesteps"] == 2 and result["optimizer_epochs"] == 0
@@ -264,8 +267,18 @@ def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch
         resume=tmp_path / "run/latest.json",
         timesteps=8,
         best_store=store,
-        cpu_percent=1,
+        cpu_percent=1 if evaluation_workers == 1 else 50,
+        evaluation_workers=evaluation_workers,
     )
     assert result["status"] == "budget_complete" and result["timesteps"] == 10
     assert result["global_epochs_trained"] == before_epoch + 1
     assert store.state["checkpoint_sha256"] == before_digest
+    assert result["evaluation_workers"] == evaluation_workers
+
+
+@pytest.mark.parametrize("workers", [0, True, 1.5, 2])
+def test_ppo_rejects_evaluation_workers_outside_training_pool_before_writing(tmp_path, workers):
+    output = tmp_path / "run"
+    with pytest.raises(ValueError, match="Evaluation workers"):
+        train_ppo(timesteps=1, output=output, cpu_percent=1, evaluation_workers=workers)
+    assert not output.exists()

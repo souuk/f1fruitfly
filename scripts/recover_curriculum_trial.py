@@ -11,6 +11,7 @@ from pathlib import Path
 
 from flydriver.graph import load_graph
 from flydriver.learning import driving_score, load_demonstrations, write_report
+from flydriver.resources import training_thread_count
 from flydriver.track import SHANGHAI_TRACK_ID
 
 
@@ -43,7 +44,10 @@ def main():
     parser.add_argument("--seed", type=int, default=59)
     parser.add_argument("--collection-seed", type=int, default=20261202)
     parser.add_argument("--validation-seed", type=int, default=20261203)
+    parser.add_argument("--evaluation-workers", type=int, default=1)
     args = parser.parse_args()
+    if not 1 <= args.evaluation_workers <= training_thread_count():
+        raise ValueError("Evaluation workers must fit the default 75% CPU budget")
     if args.output.exists() or args.epochs < 1 or args.attempts < 2:
         raise ValueError("Choose a new output, positive epochs and at least two source attempts")
     source = json.loads(args.trial.read_text(encoding="utf-8"))
@@ -100,6 +104,8 @@ def main():
             str(args.seed),
             "--validation-seed",
             str(args.validation_seed),
+            "--evaluation-workers",
+            str(args.evaluation_workers),
         ],
     ]
     write_report(

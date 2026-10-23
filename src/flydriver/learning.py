@@ -186,7 +186,12 @@ def evaluate(
     teacher_plan: Path | None = None,
     track: Track | None = None,
     stop_requested=None,
+    workers: int = 1,
 ) -> dict:
+    if type(workers) is not int or workers < 1:
+        raise ValueError("Evaluation workers must be positive integers")
+    if teacher and workers != 1:
+        raise ValueError("Parallel evaluation currently supports learned controllers only")
     if teacher_plan is not None and (not teacher or teacher_config is not None):
         raise ValueError("A racing teacher plan requires --teacher and no cruise-speed override")
     track = require_shanghai(track)
@@ -217,15 +222,31 @@ def evaluate(
     started = time.perf_counter()
     starts = section_starts() if sections else full_lap_starts(runs)
     try:
-        results = []
-        for index, start in enumerate(starts):
-            result = rollout(
-                env,
-                policy,
-                start,
+        if workers > 1:
+            from flydriver.evaluation_workers import parallel_rollouts
+
+            measured = parallel_rollouts(
+                graph,
+                checkpoint,
+                starts,
+                workers=workers,
+                max_seconds=max_seconds,
                 seconds=15 if sections else None,
                 stop_requested=stop_requested,
             )
+        else:
+            measured = (
+                rollout(
+                    env,
+                    policy,
+                    start,
+                    seconds=15 if sections else None,
+                    stop_requested=stop_requested,
+                )
+                for start in starts
+            )
+        results = []
+        for index, result in enumerate(measured):
             results.append(result)
             print(
                 f"Evaluated run {index + 1}/{len(starts)}: "
@@ -245,6 +266,7 @@ def evaluate(
         "graph_id": graph.graph_id,
         "track_id": track_id(env.track),
         "observation_schema": OBSERVATION_SCHEMA,
+        "inference_workers": workers,
         "checkpoint_sha256": None
         if teacher
         else hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
@@ -500,6 +522,7 @@ def train_imitation(
     threads: int = 1,
     teacher_mix: float = 1.0,
     evaluation_archive: Path | None = None,
+    evaluation_workers: int = 1,
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
@@ -514,6 +537,8 @@ def train_imitation(
     from flydriver.resources import training_thread_count
 
     threads = training_thread_count(threads=threads)
+    if type(evaluation_workers) is not int or not 1 <= evaluation_workers <= threads:
+        raise ValueError("Evaluation workers must fit the requested training CPU pool")
     if output.resolve() == data.resolve() or output.suffix.lower() == ".json":
         raise ValueError("Checkpoint output must differ from the input data and JSON report")
     if best_policy_store is not None and (
@@ -621,6 +646,7 @@ def train_imitation(
         "selection_method": "development_laps" if driving_selection else "held_out_episode_loss",
         "mirror_augmentation": mirror_augmentation,
         "threads": threads,
+        "evaluation_workers": evaluation_workers,
         "teacher_mix": teacher_mix,
         "training_target": "teacher_actions" if teacher_mix == 1 else "frozen_initial_policy_blend",
     }
@@ -704,6 +730,7 @@ def train_imitation(
                     runs=10 if best_policy_store is not None else 3,
                     max_seconds=600 if best_policy_store is not None else 200,
                     track=track,
+                    **({"workers": evaluation_workers} if evaluation_workers > 1 else {}),
                 )
             finally:
                 # Driving inference is intentionally single-threaded; restore the
@@ -785,6 +812,7 @@ def train_imitation(
         "batch_size": batch_size,
         "learning_rate": learning_rate,
         "threads": threads,
+        "evaluation_workers": evaluation_workers,
         "teacher_mix": teacher_mix,
         "training_target": "teacher_actions" if teacher_mix == 1 else "frozen_initial_policy_blend",
         "initial_checkpoint_sha256": model.training_metadata["initial_checkpoint_sha256"],

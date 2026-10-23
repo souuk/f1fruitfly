@@ -406,8 +406,9 @@ def test_headless_training_reports_every_epoch(demonstrations, small_graph, tmp_
 
 
 @pytest.mark.parametrize("evaluation_fails", [False, True])
+@pytest.mark.parametrize("workers", [1, 2])
 def test_driving_checks_restore_the_requested_training_threads(
-    demonstrations, small_graph, tmp_path, monkeypatch, evaluation_fails
+    demonstrations, small_graph, tmp_path, monkeypatch, evaluation_fails, workers
 ):
     from flydriver import learning, resources
 
@@ -420,6 +421,7 @@ def test_driving_checks_restore_the_requested_training_threads(
         return forward(model, observations)
 
     def driving_check(*args, **kwargs):
+        assert kwargs.get("workers", 1) == workers
         torch.set_num_threads(1)
         if evaluation_fails:
             raise RuntimeError("Interrupted driving check")
@@ -443,6 +445,7 @@ def test_driving_checks_restore_the_requested_training_threads(
                     threads=2,
                     driving_selection=True,
                     evaluation_interval=1,
+                    evaluation_workers=workers,
                 )
         else:
             result = train_imitation(
@@ -453,8 +456,10 @@ def test_driving_checks_restore_the_requested_training_threads(
                 threads=2,
                 driving_selection=True,
                 evaluation_interval=1,
+                evaluation_workers=workers,
             )
             assert result["threads"] == 2
+            assert result["evaluation_workers"] == workers
             assert (
                 FlyController.load(tmp_path / "threads.pt", small_graph).training_metadata[
                     "threads"

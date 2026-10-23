@@ -130,6 +130,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     train.add_argument("--evaluation-interval", type=int, default=50)
     train.add_argument(
+        "--evaluation-workers",
+        type=int,
+        default=1,
+        help="Single-thread driving workers within the training CPU budget (default: 1)",
+    )
+    train.add_argument(
         "--evaluation-archive", type=Path, help="Retain every checked actor for offline diagnosis"
     )
     train.add_argument(
@@ -157,6 +163,12 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument("--teacher", action="store_true")
     evaluation.add_argument("--graph", type=Path)
     evaluation.add_argument("--runs", type=int, default=10)
+    evaluation.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="Neural rollout workers within the default 75% CPU budget (default: 1)",
+    )
     evaluation.add_argument("--sections", action="store_true")
     evaluation.add_argument("--max-seconds", type=float, default=600)
     evaluation.add_argument("--report", type=Path)
@@ -228,6 +240,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     ppo.add_argument("--cpu-percent", type=float, default=75)
     ppo.add_argument(
+        "--evaluation-workers",
+        type=int,
+        default=1,
+        help="Single-thread driving workers; may change on resume within the CPU budget",
+    )
+    ppo.add_argument(
         "--curriculum",
         choices=("sections", "recovery"),
         default=None,
@@ -265,6 +283,7 @@ def main(argv: list[str] | None = None) -> int:
                 output=args.output,
                 resume=args.resume,
                 cpu_percent=args.cpu_percent,
+                evaluation_workers=args.evaluation_workers,
                 config=PPOConfig(**fresh) if args.resume is None else None,
             )
             print(json.dumps(result, indent=2, allow_nan=False))
@@ -376,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
                     print(
                         f"CPU training pool: {training_threads}/{available_cpu_count()} "
                         "logical CPUs; "
-                        "driving checks use one thread",
+                        f"driving checks use {args.evaluation_workers} single-thread workers",
                         file=sys.stderr,
                     )
                     store = (
@@ -409,13 +428,18 @@ def main(argv: list[str] | None = None) -> int:
                             driving_selection=args.driving_selection,
                             evaluation_interval=args.evaluation_interval,
                             evaluation_archive=args.evaluation_archive,
+                            evaluation_workers=args.evaluation_workers,
                             mirror_augmentation=args.mirror_augmentation,
                             best_policy_store=best,
                             threads=training_threads,
                             teacher_mix=args.teacher_mix,
                         )
                 else:
+                    from flydriver.resources import training_thread_count
                     from flydriver.teacher import TeacherConfig
+
+                    if args.workers > training_thread_count():
+                        raise ValueError("Evaluation workers must fit the default 75% CPU budget")
 
                     result = evaluate(
                         graph,
@@ -425,6 +449,7 @@ def main(argv: list[str] | None = None) -> int:
                         sections=args.sections,
                         max_seconds=args.max_seconds,
                         teacher_plan=args.teacher_plan,
+                        workers=args.workers,
                         track=driving_track,
                         teacher_config=TeacherConfig(max_speed=args.target_speed_kmh / 3.6)
                         if args.target_speed_kmh is not None

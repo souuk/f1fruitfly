@@ -79,8 +79,12 @@ Training uses batch size 512, seed 7, and a default budget of 75% of available l
 threads. On a 16-thread CPU this selects 12 training threads. `--cpu-percent 50` leaves a larger
 share available for other work; `--threads 1` restores the original single-thread setting.
 The budget controls the training thread pool, rather than enforcing a constant CPU-use quota
-or reserving RAM/GPU memory. Actual CPU use depends on the workload. Driving checks deliberately
-use one thread, then restore the training pool; those checks remain part of elapsed training time.
+or reserving RAM/GPU memory. Actual CPU use depends on the workload. Each driving worker
+uses one inference thread; optimization restores its pool afterward. Those checks remain
+part of elapsed training time.
+Use `--evaluation-workers 4` to run independent neural starts in parallel within that pool;
+each worker uses one inference thread. The default is one worker. Standalone learned
+evaluation uses `--workers 4`; see [parallel checks](docs/checkpoints/parallel-driving-checks.md).
 Thread counts are recorded in training reports and saved candidate metadata. Different thread
 counts can produce slightly different floating-point reductions and learned weights.
 

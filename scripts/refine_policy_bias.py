@@ -77,11 +77,12 @@ def worker_setup():
 def measured_evaluation(job):
     path, held_out, *options = job
     seed = options[0] if options else 20261025
+    workers = options[1] if len(options) > 1 else 1
     path = Path(path)
     torch.set_num_threads(1)
     if not held_out:
         with redirect_stderr(io.StringIO()):
-            return evaluate(load_graph(), path, runs=10, max_seconds=600)
+            return evaluate(load_graph(), path, runs=10, max_seconds=600, workers=workers)
     env = DrivingEnv(track=Track.shanghai(), max_seconds=600)
     model = load_driving_controller(path, load_graph(), env.track)
 
@@ -90,7 +91,14 @@ def measured_evaluation(job):
         return model(torch.from_numpy(observation)).numpy()
 
     try:
-        results = [rollout(env, policy, start) for start in robustness_starts(seed)]
+        if workers > 1:
+            from flydriver.evaluation_workers import parallel_rollouts
+
+            results = parallel_rollouts(
+                load_graph(), path, robustness_starts(seed), workers=workers, max_seconds=600
+            )
+        else:
+            results = [rollout(env, policy, start) for start in robustness_starts(seed)]
     finally:
         env.close()
     lap_times = [r["lap_time_seconds"] for r in results if r["lap_complete"]]

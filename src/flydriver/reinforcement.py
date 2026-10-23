@@ -331,12 +331,15 @@ def train_ppo(
     resume=None,
     config=None,
     cpu_percent=75,
+    evaluation_workers=1,
     best_store=None,
     stop_requested=None,
 ):
     if type(timesteps) is not int or timesteps < 1:
         raise ValueError("PPO additional timesteps must be a positive integer")
     threads = training_thread_count(cpu_percent=cpu_percent)
+    if type(evaluation_workers) is not int or not 1 <= evaluation_workers <= threads:
+        raise ValueError("Evaluation workers must fit the requested training CPU pool")
     directory = state = None
     if resume is not None:
         if config is not None:
@@ -371,6 +374,7 @@ def train_ppo(
                 model = restore_session(directory, state, workers, threads)
                 progress = state["progress"]
                 progress["status"] = "running"
+                progress["evaluation_workers"] = evaluation_workers
             else:
                 initializer = load_driving_controller(
                     store.checkpoint, load_graph(), Track.shanghai()
@@ -411,6 +415,7 @@ def train_ppo(
                 progress = {
                     "track_id": SHANGHAI_TRACK_ID,
                     "stage": 0,
+                    "evaluation_workers": evaluation_workers,
                     "stage_success_streak": 0,
                     "rollout_updates": 0,
                     "evaluations": [],
@@ -491,6 +496,7 @@ def train_ppo(
                             runs=10,
                             max_seconds=600,
                             stop_requested=evaluation_stop,
+                            **({"workers": evaluation_workers} if evaluation_workers > 1 else {}),
                         )
                         sections = (
                             assess_recovery(

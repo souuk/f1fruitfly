@@ -105,11 +105,14 @@ def test_ppo_cli_routes_fresh_settings_and_restores_settings_on_resume(monkeypat
                 "128",
                 "--cpu-percent",
                 "50",
+                "--evaluation-workers",
+                "2",
             ]
         )
         == 0
     )
     assert calls[0]["timesteps"] == 4096 and calls[0]["cpu_percent"] == 50
+    assert calls[0]["evaluation_workers"] == 2
     assert calls[0]["config"].environments == 4
     assert calls[0]["config"].rollout_steps == 128
     assert calls[0]["config"].batch_size == 128
@@ -118,6 +121,7 @@ def test_ppo_cli_routes_fresh_settings_and_restores_settings_on_resume(monkeypat
     assert main(["train-ppo", "--resume", str(pointer), "--timesteps", "8192"]) == 0
     assert calls[1]["config"] is None and calls[1]["resume"] == pointer
     assert calls[1]["timesteps"] == 8192
+    assert calls[1]["evaluation_workers"] == 1
 
 
 @pytest.mark.parametrize("fresh_flag", ["--environments", "--rollout-steps", "--seed"])
