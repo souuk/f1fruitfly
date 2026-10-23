@@ -70,6 +70,29 @@ def test_training_without_arguments_uses_frozen_curriculum_and_best_saved_weight
     assert options["driving_selection"]
 
 
+@pytest.mark.parametrize(
+    "args,threads", [([], 12), (["--cpu-percent", "50"], 8), (["--threads", "4"], 4)]
+)
+def test_training_routes_cpu_budget_to_the_actual_training_pool(monkeypatch, args, threads):
+    from flydriver import learning, resources
+
+    calls = []
+    monkeypatch.setattr(resources, "available_cpu_count", lambda: 16)
+    monkeypatch.setattr(learning, "train_imitation", lambda *a, **kw: calls.append(kw) or {})
+    assert main(["train", *args]) == 0
+    assert calls[0]["threads"] == threads
+
+
+def test_cpu_budget_and_explicit_threads_are_mutually_exclusive():
+    with pytest.raises(SystemExit):
+        main(["train", "--cpu-percent", "75", "--threads", "12"])
+
+
+def test_invalid_cpu_budget_fails_before_starting_training(capsys):
+    assert main(["train", "--cpu-percent", "0"]) == 1
+    assert "CPU percent" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize("command", ["teacher", "fly"])
 def test_explicit_driver_commands_reach_the_correct_runner(monkeypatch, command):
     from flydriver import cli, racing, viewer

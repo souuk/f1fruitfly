@@ -483,6 +483,7 @@ def train_imitation(
     evaluation_interval: int = 50,
     mirror_augmentation: bool = False,
     best_policy_store: BestPolicyStore | None = None,
+    threads: int = 1,
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
@@ -490,6 +491,9 @@ def train_imitation(
         raise ValueError("Steering loss weight must be finite and positive")
     if type(evaluation_interval) is not int or evaluation_interval < 1:
         raise ValueError("Driving evaluation interval must be a positive integer")
+    from flydriver.resources import training_thread_count
+
+    threads = training_thread_count(threads=threads)
     if output.resolve() == data.resolve() or output.suffix.lower() == ".json":
         raise ValueError("Checkpoint output must differ from the input data and JSON report")
     if best_policy_store is not None and (
@@ -498,7 +502,7 @@ def train_imitation(
         or output.resolve().is_relative_to(best_policy_store.path.with_suffix("").resolve())
     ):
         raise ValueError("Training output must not overwrite the best-fly record or its snapshots")
-    torch.set_num_threads(1)
+    torch.set_num_threads(threads)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     track = require_shanghai(track)
@@ -584,6 +588,7 @@ def train_imitation(
         "initial_track_id": initial_track_id,
         "selection_method": "development_laps" if driving_selection else "held_out_episode_loss",
         "mirror_augmentation": mirror_augmentation,
+        "threads": threads,
     }
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -610,7 +615,7 @@ def train_imitation(
     print(
         f"Headless fly training: {len(train_indices):,} training samples, "
         f"{int(validation.sum()):,} validation samples, {epochs} epochs. "
-        f"Saving selected checkpoint to {output}",
+        f"{threads} CPU training threads. Saving selected checkpoint to {output}",
         file=sys.stderr,
         flush=True,
     )
@@ -658,13 +663,18 @@ def train_imitation(
         ):
             candidate_path = output.with_name(output.name + ".evaluation.pt")
             save_runtime_policy(candidate_path, epoch)
-            driving = evaluate(
-                graph,
-                candidate_path,
-                runs=10 if best_policy_store is not None else 3,
-                max_seconds=600 if best_policy_store is not None else 200,
-                track=track,
-            )
+            try:
+                driving = evaluate(
+                    graph,
+                    candidate_path,
+                    runs=10 if best_policy_store is not None else 3,
+                    max_seconds=600 if best_policy_store is not None else 200,
+                    track=track,
+                )
+            finally:
+                # Driving inference is intentionally single-threaded; restore the
+                # training pool even if evaluation fails or the run is interrupted.
+                torch.set_num_threads(threads)
             score = driving_score(driving)
             selection_history.append(
                 {
@@ -724,7 +734,7 @@ def train_imitation(
         "epochs": epochs,
         "batch_size": batch_size,
         "learning_rate": learning_rate,
-        "threads": 1,
+        "threads": threads,
         "initial_checkpoint_sha256": model.training_metadata["initial_checkpoint_sha256"],
         "initial_track_id": initial_track_id,
         "teacher_config": metadata.get("teacher_config"),

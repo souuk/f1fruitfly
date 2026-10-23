@@ -99,6 +99,14 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--seed", type=int, default=7)
     train.add_argument("--epochs", type=int, default=200)
     train.add_argument("--batch-size", type=int, default=512)
+    cpu = train.add_mutually_exclusive_group()
+    cpu.add_argument(
+        "--cpu-percent",
+        type=float,
+        default=75,
+        help="Training thread budget as a percentage of available logical CPUs (default: 75)",
+    )
+    cpu.add_argument("--threads", type=int, help="Explicit CPU training thread count")
     train.add_argument("--learning-rate", type=float, default=0.0007)
     train.add_argument("--steering-weight", type=float, default=64.0)
     train.add_argument(
@@ -294,7 +302,17 @@ def main(argv: list[str] | None = None) -> int:
                     )
                 elif args.command == "train":
                     from flydriver.best_policy import BestPolicyStore
+                    from flydriver.resources import available_cpu_count, training_thread_count
 
+                    training_threads = training_thread_count(
+                        cpu_percent=args.cpu_percent, threads=args.threads
+                    )
+                    print(
+                        f"CPU training pool: {training_threads}/{available_cpu_count()} "
+                        "logical CPUs; "
+                        "driving checks use one thread",
+                        file=sys.stderr,
+                    )
                     store = (
                         BestPolicyStore(graph) if graph.graph_id == load_graph().graph_id else None
                     )
@@ -326,6 +344,7 @@ def main(argv: list[str] | None = None) -> int:
                             evaluation_interval=args.evaluation_interval,
                             mirror_augmentation=args.mirror_augmentation,
                             best_policy_store=best,
+                            threads=training_threads,
                         )
                 else:
                     from flydriver.teacher import TeacherConfig

@@ -236,6 +236,68 @@ def test_headless_training_reports_every_epoch(demonstrations, small_graph, tmp_
     assert "train loss" in progress and "validation loss" in progress
 
 
+@pytest.mark.parametrize("evaluation_fails", [False, True])
+def test_driving_checks_restore_the_requested_training_threads(
+    demonstrations, small_graph, tmp_path, monkeypatch, evaluation_fails
+):
+    from flydriver import learning, resources
+
+    monkeypatch.setattr(resources, "available_cpu_count", lambda: 16)
+    seen = []
+    forward = FlyController.forward
+
+    def observe_threads(model, observations):
+        seen.append(torch.get_num_threads())
+        return forward(model, observations)
+
+    def driving_check(*args, **kwargs):
+        torch.set_num_threads(1)
+        if evaluation_fails:
+            raise RuntimeError("Interrupted driving check")
+        return {
+            "completion_rate": 0.0,
+            "median_valid_lap_time_seconds": None,
+            "mean_route_distance_reached_m": 100.0,
+        }
+
+    monkeypatch.setattr(FlyController, "forward", observe_threads)
+    monkeypatch.setattr(learning, "evaluate", driving_check)
+    original_threads = torch.get_num_threads()
+    try:
+        if evaluation_fails:
+            with pytest.raises(RuntimeError, match="Interrupted"):
+                train_imitation(
+                    demonstrations,
+                    tmp_path / "threads.pt",
+                    small_graph,
+                    epochs=2,
+                    threads=2,
+                    driving_selection=True,
+                    evaluation_interval=1,
+                )
+        else:
+            result = train_imitation(
+                demonstrations,
+                tmp_path / "threads.pt",
+                small_graph,
+                epochs=2,
+                threads=2,
+                driving_selection=True,
+                evaluation_interval=1,
+            )
+            assert result["threads"] == 2
+            assert (
+                FlyController.load(tmp_path / "threads.pt", small_graph).training_metadata[
+                    "threads"
+                ]
+                == 2
+            )
+        assert torch.get_num_threads() == 2
+        assert seen and set(seen) == {2}
+    finally:
+        torch.set_num_threads(original_threads)
+
+
 def test_reflection_augments_training_without_copying_held_out_episodes(
     demonstrations, small_graph, tmp_path
 ):
