@@ -20,7 +20,7 @@ from flydriver.learning import (
 )
 from flydriver.sensing import OBSERVATION_SCHEMA
 from flydriver.teacher import TeacherDriver
-from flydriver.track import Track
+from flydriver.track import SHANGHAI_TRACK_ID, Track
 
 
 @pytest.fixture
@@ -115,20 +115,19 @@ def test_evaluation_rejects_wrong_track(tmp_path, small_graph):
         evaluate(small_graph, path, runs=1)
 
 
-def test_known_legacy_policy_resolves_its_road_but_rejects_an_explicit_mismatch(
-    tmp_path, small_graph
-):
+@pytest.mark.parametrize("explicit_track", [False, True])
+def test_retired_track_policy_is_rejected(tmp_path, small_graph, explicit_track):
     model = FlyController(small_graph)
-    model.training_metadata["track_id"] = track_id(Track.shanghai(legacy=True))
-    path = tmp_path / "legacy.pt"
+    model.training_metadata["track_id"] = (
+        "8fc9f5b784db337fb02348b70b3e71dab293758db7e6018b0514471719780b1b"
+    )
+    path = tmp_path / "retired.pt"
     model.save(path)
-    _, resolved = load_policy_and_track(path, small_graph)
-    assert not resolved.variable_widths
-    with pytest.raises(ValueError, match="track"):
-        load_policy_and_track(path, small_graph, Track.shanghai())
+    with pytest.raises(ValueError, match="updated Shanghai"):
+        load_policy_and_track(path, small_graph, Track.shanghai() if explicit_track else None)
 
 
-def test_training_track_transfer_requires_an_explicit_option(demonstrations, tmp_path, small_graph):
+def test_training_rejects_an_initializer_from_another_track(demonstrations, tmp_path, small_graph):
     model = FlyController(small_graph)
     model.training_metadata["track_id"] = "different-training-track"
     source = tmp_path / "source.pt"
@@ -136,18 +135,26 @@ def test_training_track_transfer_requires_an_explicit_option(demonstrations, tmp
     output = tmp_path / "transfer.pt"
     with pytest.raises(ValueError, match="track"):
         train_imitation(demonstrations, output, small_graph, epochs=1, initial_checkpoint=source)
-    result = train_imitation(
-        demonstrations,
-        output,
-        small_graph,
-        epochs=1,
-        initial_checkpoint=source,
-        allow_track_transfer=True,
-    )
-    restored = FlyController.load(output, small_graph)
-    assert result["initial_track_id"] == "different-training-track"
-    assert result["track_transfer_allowed"]
-    assert restored.training_metadata["track_id"] == track_id(Track.shanghai())
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("operation", ["evaluate", "collect", "train", "rollout"])
+def test_driving_measurements_cannot_use_a_different_road(
+    operation, demonstrations, tmp_path, small_graph
+):
+    current = Track.shanghai()
+    other = Track(current.center * 1.01, half_widths=current.half_widths)
+    output = tmp_path / "output.npz"
+    with pytest.raises(ValueError, match="updated Shanghai"):
+        if operation == "evaluate":
+            evaluate(small_graph, None, teacher=True, track=other)
+        elif operation == "collect":
+            collect_demonstrations(output, small_graph, track=other)
+        elif operation == "train":
+            train_imitation(demonstrations, output, small_graph, epochs=1, track=other)
+        else:
+            rollout(DrivingEnv(track=other), lambda obs: [0, 0], {}, seconds=0.1)
+    assert not output.exists()
 
 
 def test_standing_still_cannot_pass_a_section():
@@ -157,6 +164,7 @@ def test_standing_still_cannot_pass_a_section():
     assert result["route_distance_reached_m"] == 0
     assert result["mean_speed_kmh"] == result["peak_speed_kmh"] == 0
     assert result["seconds_within_245_to_255_kmh"] == 0
+    assert result["track_id"] == SHANGHAI_TRACK_ID
 
 
 def test_driving_selection_keeps_completion_ahead_of_prediction_loss(
@@ -268,16 +276,23 @@ def test_high_speed_start_retains_the_sensor_contract():
     assert env.car.speed * 3.6 == pytest.approx(250)
 
 
-def test_bundled_imitation_checkpoint_completes_a_valid_lap():
+def test_bundled_fly_is_measured_on_updated_shanghai_without_teacher(monkeypatch):
     from flydriver.cli import DEFAULT_POLICY_PATH
     from flydriver.graph import load_graph
+    from flydriver.racing import RacingTeacher
 
-    result = evaluate(load_graph(), DEFAULT_POLICY_PATH, runs=1)
-    assert result["completion_rate"] == 1
-    assert result["runs"][0]["progress"] == 1
-    assert 100 < result["valid_lap_times_seconds"][0] < 200
-    assert result["peak_speed_kmh"] >= 245
-    assert result["mean_speed_kmh"] >= 120
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Teacher accessed during learned evaluation")
+
+    monkeypatch.setattr(TeacherDriver, "action", forbidden)
+    monkeypatch.setattr(RacingTeacher, "action", forbidden)
+    result = evaluate(load_graph(), DEFAULT_POLICY_PATH, runs=1, max_seconds=30)
+    assert result["track_id"] == SHANGHAI_TRACK_ID
+    assert result["driver"] == "learned_sensor_only"
+    assert all(run["track_id"] == SHANGHAI_TRACK_ID for run in result["runs"])
+    times = result["valid_lap_times_seconds"]
+    assert result["best_valid_lap_time_seconds"] == (min(times) if times else None)
+    assert result["runs"][0]["route_distance_reached_m"] > 0
 
 
 @pytest.mark.parametrize("payload", [{"metadata": "null"}, {"observations": np.zeros((2, 20))}])

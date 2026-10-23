@@ -621,7 +621,6 @@ def run_manual(
     probe=False,
     checkpoint: Path | None = None,
     teacher_plan: Path | None = None,
-    legacy_track=False,
 ):
     if frames is not None and frames < 1:
         raise ValueError("Frame limit must be positive")
@@ -631,7 +630,7 @@ def run_manual(
         raise ValueError("Choose teacher playback or a fly controller/probe")
     policy = None
     teacher = None
-    driving_track = Track.shanghai(legacy=legacy_track)
+    driving_track = Track.shanghai()
     if teacher_plan is not None:
         from flydriver.racing import RacingTeacher
 
@@ -639,9 +638,7 @@ def run_manual(
     if checkpoint is not None:
         from flydriver.learning import load_policy_and_track
 
-        policy, driving_track = load_policy_and_track(
-            checkpoint, load_graph(), driving_track if legacy_track else None
-        )
+        policy, driving_track = load_policy_and_track(checkpoint, load_graph(), driving_track)
     env = DrivingEnv(track=driving_track)
     observation, _ = env.reset()
     neural_probe = None

@@ -398,6 +398,7 @@ def optimize_teacher(
         )
     history, best_time = [], float("inf")
     report = {
+        "track_id": geometry_id(track),
         "objective": "minimum_valid_lap_time",
         "seed": seed,
         "speed_cap_kmh": None,

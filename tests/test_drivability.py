@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 from flydriver.environment import DrivingEnv
+from flydriver.learning import track_id
 from flydriver.vehicle import GRIP, WHEELBASE, steering_limit
 
 
@@ -33,5 +34,6 @@ def test_shanghai_can_be_completed_using_only_physical_actions(record_testsuite_
     assert 200 < info["lap_time"] < 600
     assert not truncated
     record_testsuite_property("shanghai_physical_lap_time_seconds", float(info["lap_time"]))
+    record_testsuite_property("shanghai_track_id", track_id(env.track))
     record_testsuite_property("shanghai_physical_lap_checkpoints", info["checkpoints_passed"])
     record_testsuite_property("shanghai_physical_lap_action_steps", _step_index + 1)

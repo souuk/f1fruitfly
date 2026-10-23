@@ -80,11 +80,6 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--output", type=Path, default=Path("artifacts/imitation.pt"))
     train.add_argument("--graph", type=Path)
     train.add_argument("--seed", type=int, default=7)
-    train.add_argument(
-        "--transfer-track",
-        action="store_true",
-        help="Explicitly transfer initializer weights from another track",
-    )
     train.add_argument("--epochs", type=int, default=200)
     train.add_argument("--batch-size", type=int, default=512)
     train.add_argument("--learning-rate", type=float, default=0.0007)
@@ -130,7 +125,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     watch = subparsers.add_parser("watch", help="Watch the racing teacher or a trained fly")
     watch_source = watch.add_mutually_exclusive_group()
-    watch_source.add_argument("--fly", action="store_true", help="Watch the bundled trained fly")
+    watch_source.add_argument(
+        "--fly", action="store_true", help="Watch the experimental Shanghai fly"
+    )
     watch_source.add_argument("--teacher", action="store_true", help="Watch the teacher (default)")
     watch_source.add_argument("--checkpoint", type=Path, help="Watch a particular trained fly")
     watch.add_argument("--teacher-plan", type=Path, help="Watch a particular racing teacher plan")
@@ -141,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     watch.add_argument("--screenshot", type=Path)
     teacher_view = subparsers.add_parser("teacher", help="Watch the optimized racing teacher")
     teacher_view.add_argument("--teacher-plan", type=Path)
-    fly_view = subparsers.add_parser("fly", help="Watch the best validated trained fly")
+    fly_view = subparsers.add_parser("fly", help="Watch the experimental updated-Shanghai fly")
     fly_view.add_argument("--checkpoint", type=Path, default=DEFAULT_POLICY_PATH)
     for command in (teacher_view, fly_view):
         command.add_argument("--width", type=int, default=1440)
@@ -164,10 +161,6 @@ def main(argv: list[str] | None = None) -> int:
         type=float,
         help="Constrain early line positioning to visible corners, up to 120 m",
     )
-    for command in (play, watch, teacher_view, fly_view, evaluation, collect, train):
-        command.add_argument(
-            "--legacy-track", action="store_true", help="Use the original schematic circuit"
-        )
     for name, help_text in (
         ("check-controller", "Run checkpoint-1 acceptance checks on synthetic sensor inputs"),
         ("benchmark", "Measure controller-only CPU inference and update throughput"),
@@ -208,7 +201,6 @@ def main(argv: list[str] | None = None) -> int:
                 headless=args.headless,
                 frames=args.frames,
                 screenshot=args.screenshot,
-                legacy_track=args.legacy_track,
                 **options,
             )
             return 0
@@ -242,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 from flydriver.track import Track
 
-                driving_track = Track.shanghai(legacy=args.legacy_track)
+                driving_track = Track.shanghai()
 
                 if args.command in ("collect-demos", "evaluate"):
                     from flydriver.racing import DEFAULT_RACING_PLAN
@@ -250,7 +242,6 @@ def main(argv: list[str] | None = None) -> int:
                     if (
                         args.teacher_plan is None
                         and args.target_speed_kmh is None
-                        and not args.legacy_track
                         and (args.command == "collect-demos" or args.teacher)
                         and DEFAULT_RACING_PLAN.is_file()
                     ):
@@ -295,7 +286,6 @@ def main(argv: list[str] | None = None) -> int:
                         learn_edge_gains=args.learn_edge_gains,
                         readout_hidden=args.readout_hidden,
                         track=driving_track,
-                        allow_track_transfer=args.transfer_track,
                         driving_selection=args.driving_selection,
                         evaluation_interval=args.evaluation_interval,
                         mirror_augmentation=args.mirror_augmentation,
@@ -311,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
                         sections=args.sections,
                         max_seconds=args.max_seconds,
                         teacher_plan=args.teacher_plan,
-                        track=driving_track if args.teacher or args.legacy_track else None,
+                        track=driving_track,
                         teacher_config=TeacherConfig(max_speed=args.target_speed_kmh / 3.6)
                         if args.target_speed_kmh is not None
                         else None,

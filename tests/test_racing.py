@@ -10,7 +10,7 @@ from flydriver.racing import (
     optimize_teacher,
     visible_line_offsets,
 )
-from flydriver.track import Track
+from flydriver.track import SHANGHAI_TRACK_ID, Track
 from flydriver.vehicle import MAX_SPEED, Car, drive_force, road_load, terminal_speed
 
 
@@ -120,6 +120,7 @@ def test_search_keeps_fastest_valid_lap_and_saves_interrupted_work(monkeypatch, 
     path = tmp_path / "teacher.npz"
     report = optimize_teacher(path, trials=0, line_iterations=1)
     assert report["best_lap_time_seconds"] == 135
+    assert report["track_id"] == SHANGHAI_TRACK_ID
     assert report["interrupted"]
     assert [trial["accepted"] for trial in report["trials"]] == [True, True, False, False]
     saved = RacingTeacher.load(path, Track.shanghai())

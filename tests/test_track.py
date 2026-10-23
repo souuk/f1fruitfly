@@ -30,10 +30,11 @@ def test_projection_and_wrap(square_track):
     np.testing.assert_allclose(square_track.sample(-8)[0], square_track.sample(792)[0])
 
 
-def test_shanghai_preserves_attributed_widths_and_separates_legacy_geometry():
+def test_shanghai_preserves_attributed_widths_and_identity():
     from pathlib import Path
 
     from flydriver.learning import track_id
+    from flydriver.track import SHANGHAI_TRACK_ID
 
     track = Track.shanghai()
     source = np.loadtxt(
@@ -43,11 +44,7 @@ def test_shanghai_preserves_attributed_widths_and_separates_legacy_geometry():
     assert track.variable_widths
     assert track.half_widths.sum(axis=1).min() == pytest.approx(10.033)
     assert track.width == pytest.approx(17.816)
-    legacy = Track.shanghai(legacy=True)
-    assert not legacy.variable_widths
-    assert legacy.width == 26
-    assert track_id(legacy) == "8fc9f5b784db337fb02348b70b3e71dab293758db7e6018b0514471719780b1b"
-    assert track_id(track) != track_id(legacy)
+    assert track_id(track) == SHANGHAI_TRACK_ID
 
 
 def test_track_identity_includes_all_local_widths():

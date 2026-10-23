@@ -16,6 +16,23 @@ def test_missing_graph_has_actionable_error(tmp_path, capsys):
     assert "flydriver:" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(
+    "command", ["play", "watch", "teacher", "fly", "evaluate", "collect-demos", "train"]
+)
+def test_retired_track_option_is_not_available(command, capsys):
+    with pytest.raises(SystemExit) as error:
+        main([command, "--legacy-track"])
+    assert error.value.code == 2
+    assert "unrecognized arguments" in capsys.readouterr().err
+
+
+def test_cross_track_training_option_is_not_available(capsys):
+    with pytest.raises(SystemExit) as error:
+        main(["train", "--transfer-track"])
+    assert error.value.code == 2
+    assert "unrecognized arguments" in capsys.readouterr().err
+
+
 def test_controller_checks_write_machine_readable_report(tmp_path, capsys):
     path = tmp_path / "acceptance.json"
     assert main(["check-controller", "--report", str(path)]) == 0

@@ -15,6 +15,7 @@ import numpy as np
 import torch
 
 from flydriver.environment import DrivingEnv
+from flydriver.learning import track_id
 from flydriver.probe import NeuralProbe
 from flydriver.track import Track
 from flydriver.viewer import RaceView
@@ -62,6 +63,7 @@ def benchmark(iterations=200):
             view.draw(env, neural=probe.observe(observation))
 
         return {
+            "track_id": track_id(track),
             "environment": {
                 "python": platform.python_version(),
                 "numpy": np.__version__,

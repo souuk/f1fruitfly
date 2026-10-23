@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import json
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -13,29 +13,19 @@ from flydriver.sensing import RAY_ANGLES as RAY_ANGLES
 from flydriver.sensing import RAY_RANGE as RAY_RANGE
 
 CHECKPOINT_COUNT = 32
+SHANGHAI_TRACK_ID = "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
 
 
 def cross(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
 
 
-def smooth_closed(points: np.ndarray, samples: int = 24) -> np.ndarray:
-    """Periodic centripetal Catmull-Rom interpolation without a SciPy dependency."""
-    segments = []
-    for index in range(len(points)):
-        p0, p1, p2, p3 = points[(np.arange(4) + index - 1) % len(points)]
-        t0 = 0.0
-        t1 = t0 + np.linalg.norm(p1 - p0) ** 0.5
-        t2 = t1 + np.linalg.norm(p2 - p1) ** 0.5
-        t3 = t2 + np.linalg.norm(p3 - p2) ** 0.5
-        t = np.linspace(t1, t2, samples, endpoint=False)[:, None]
-        a1 = (t1 - t) / (t1 - t0) * p0 + (t - t0) / (t1 - t0) * p1
-        a2 = (t2 - t) / (t2 - t1) * p1 + (t - t1) / (t2 - t1) * p2
-        a3 = (t3 - t) / (t3 - t2) * p2 + (t - t2) / (t3 - t2) * p3
-        b1 = (t2 - t) / (t2 - t0) * a1 + (t - t0) / (t2 - t0) * a2
-        b2 = (t3 - t) / (t3 - t1) * a2 + (t - t1) / (t3 - t1) * a3
-        segments.append((t2 - t) / (t2 - t1) * b1 + (t - t1) / (t2 - t1) * b2)
-    return np.concatenate(segments)
+def require_shanghai(track: Track | None = None) -> Track:
+    """Driving measurements and training use only the attributed Shanghai geometry."""
+    track = track if track is not None else Track.shanghai()
+    if hashlib.sha256(track.identity_bytes()).hexdigest() != SHANGHAI_TRACK_ID:
+        raise ValueError("Driving metrics require the updated Shanghai track")
+    return track
 
 
 class Track:
@@ -81,7 +71,7 @@ class Track:
         normals = np.column_stack((-vertex_tangent[:, 1], vertex_tangent[:, 0]))
         self.left = center + normals * self.half_widths[:, 1, None]
         self.right = center - normals * self.half_widths[:, 0, None]
-        # A buffered corridor resolves overlapping offsets at the diagram's tight hairpins.
+        # Synthetic constant-width test roads use a buffered corridor.
         if self.variable_widths:
             left, right = Polygon(self.left), Polygon(self.right)
             outer, inner = (
@@ -111,37 +101,15 @@ class Track:
         )
 
     @classmethod
-    def shanghai(cls, *, legacy: bool = False) -> Track:
-        if not legacy:
-            asset = Path(__file__).parent / "assets" / "shanghai-tum.csv"
-            source = np.loadtxt(asset, delimiter=",")
-            center = source[:, :2]
-            points = center - center.mean(axis=0)
-            # Source length is 5445.25 m. Uniformly calibrate the smoothed trace
-            # to the official 5451 m; retain source width measurements in meters.
-            points *= 5451 / np.linalg.norm(np.roll(points, -1, axis=0) - points, axis=1).sum()
-            return cls(points, name="Shanghai", half_widths=source[:, 2:])
-        asset = Path(__file__).parent / "assets" / "shanghai.json"
-        config = json.loads(asset.read_text(encoding="utf-8"))
-        points = np.asarray(config["control_points"], dtype=np.float64)
-        points[:, 1] *= -1
-        dense = smooth_closed(points)
-        dense -= dense.mean(axis=0)
-        delta = np.roll(dense, -1, axis=0) - dense
-        dense *= config["nominal_length_m"] / np.linalg.norm(delta, axis=1).sum()
-        # Uniform distance sampling keeps geometric work and route interpolation predictable.
-        distance = np.concatenate(
-            ([0.0], np.cumsum(np.linalg.norm(np.roll(dense, -1, axis=0) - dense, axis=1)))
-        )
-        samples = np.linspace(0, distance[-1], int(distance[-1] / 3), endpoint=False)
-        closed = np.vstack((dense, dense[0]))
-        center = np.column_stack([np.interp(samples, distance, closed[:, axis]) for axis in (0, 1)])
-        # Resampling cuts very small chords at corners; restore nominal distance exactly.
-        center *= (
-            config["nominal_length_m"]
-            / np.linalg.norm(np.roll(center, -1, axis=0) - center, axis=1).sum()
-        )
-        return cls(center, config["road_width_m"], config["name"])
+    def shanghai(cls) -> Track:
+        asset = Path(__file__).parent / "assets" / "shanghai-tum.csv"
+        source = np.loadtxt(asset, delimiter=",")
+        center = source[:, :2]
+        points = center - center.mean(axis=0)
+        # Source length is 5445.25 m. Calibrate to the official 5451 m;
+        # retain source width measurements in meters.
+        points *= 5451 / np.linalg.norm(np.roll(points, -1, axis=0) - points, axis=1).sum()
+        return cls(points, name="Shanghai", half_widths=source[:, 2:])
 
     def width_at(self, distance: float | np.ndarray) -> np.ndarray:
         """Right/left half widths in meters at a periodic centerline distance."""

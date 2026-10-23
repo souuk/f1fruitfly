@@ -18,7 +18,7 @@ from flydriver.environment import DrivingEnv
 from flydriver.graph import FlyGraph
 from flydriver.sensing import OBSERVATION_SCHEMA, OBSERVATION_SIZE, RAY_ANGLES
 from flydriver.teacher import TeacherConfig, TeacherDriver
-from flydriver.track import Track
+from flydriver.track import Track, require_shanghai
 from flydriver.vehicle import ACTION_HZ
 
 DATA_VERSION = 1
@@ -58,23 +58,23 @@ def section_starts() -> list[dict]:
 
 
 def load_driving_controller(path: Path, graph: FlyGraph, track: Track) -> FlyController:
+    require_shanghai(track)
     model = FlyController.load(path, graph).eval()
     if model.training_metadata.get("track_id") != track_id(track):
-        raise ValueError("Driving checkpoint requires matching training track metadata")
+        raise ValueError(
+            "Driving checkpoint requires matching updated Shanghai training track metadata"
+        )
     return model
 
 
 def load_policy_and_track(path: Path, graph: FlyGraph, track: Track | None = None):
-    """Resolve a known bundled road from model identity, or enforce an explicit road."""
-    model = FlyController.load(path, graph).eval()
-    candidates = [track] if track is not None else [Track.shanghai(), Track.shanghai(legacy=True)]
-    for candidate in candidates:
-        if model.training_metadata.get("track_id") == track_id(candidate):
-            return model, candidate
-    raise ValueError("Driving checkpoint requires matching training track metadata")
+    """Load a policy for the updated Shanghai circuit; never infer a different road."""
+    track = require_shanghai(track)
+    return load_driving_controller(path, graph, track), track
 
 
 def rollout(env: DrivingEnv, policy, start: dict, *, seconds: float | None = None) -> dict:
+    require_shanghai(env.track)
     observation, info = env.reset(options=start)
     distance = 0.0
     speed_integral = 0.0
@@ -95,6 +95,7 @@ def rollout(env: DrivingEnv, policy, start: dict, *, seconds: float | None = Non
         steps += 1
     complete = bool(info["lap_complete"] and info["lap_valid"])
     return {
+        "track_id": track_id(env.track),
         "start": start,
         "lap_complete": complete,
         "lap_time_seconds": info["lap_time"] if complete else None,
@@ -132,6 +133,7 @@ def evaluate(
 ) -> dict:
     if teacher_plan is not None and (not teacher or teacher_config is not None):
         raise ValueError("A racing teacher plan requires --teacher and no cruise-speed override")
+    track = require_shanghai(track)
     torch.set_num_threads(1)
     if not teacher:
         if teacher_config is not None:
@@ -200,6 +202,7 @@ def evaluate(
         "cruise_time_fraction": sum(run["seconds_within_245_to_255_kmh"] for run in results)
         / sum(run["simulation_seconds"] for run in results),
         "valid_lap_times_seconds": lap_times,
+        "best_valid_lap_time_seconds": min(lap_times) if lap_times else None,
         "median_valid_lap_time_seconds": float(np.median(lap_times)) if lap_times else None,
         "wall_seconds": time.perf_counter() - started,
     }
@@ -230,6 +233,7 @@ def collect_demonstrations(
         raise ValueError("Mixed demonstrations require a rollout checkpoint")
     if policy_laps and rollout_checkpoint is None:
         raise ValueError("Policy laps require a rollout checkpoint")
+    track = require_shanghai(track)
     rng = np.random.default_rng(seed)
     env = DrivingEnv(track=track)
     if teacher_plan is None:
@@ -356,6 +360,7 @@ def collect_demonstrations(
 
 
 def load_demonstrations(path: Path, graph: FlyGraph, track: Track | None = None):
+    track = require_shanghai(track)
     try:
         with np.load(path, allow_pickle=False) as data:
             metadata = json.loads(str(data["metadata"].item()))
@@ -371,7 +376,7 @@ def load_demonstrations(path: Path, graph: FlyGraph, track: Track | None = None)
     expected = {
         "data_version": DATA_VERSION,
         "graph_id": graph.graph_id,
-        "track_id": track_id(track or Track.shanghai()),
+        "track_id": track_id(track),
         "observation_schema": OBSERVATION_SCHEMA,
     }
     if any(metadata.get(key) != value for key, value in expected.items()):
@@ -423,7 +428,6 @@ def train_imitation(
     learn_edge_gains: bool = False,
     readout_hidden: int = 0,
     track: Track | None = None,
-    allow_track_transfer: bool = False,
     driving_selection: bool = False,
     evaluation_interval: int = 50,
     mirror_augmentation: bool = False,
@@ -439,7 +443,7 @@ def train_imitation(
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    track = track or Track.shanghai()
+    track = require_shanghai(track)
     obs, targets, episode_ids, metadata = load_demonstrations(data, graph, track)
     ids = rng.permutation(np.unique(episode_ids))
     validation_ids = ids[: max(1, len(ids) // 5)]
@@ -457,11 +461,7 @@ def train_imitation(
     scale = np.maximum(obs[~validation].std(axis=0), 0.02)
     x, y = torch.from_numpy((obs - mean) / scale), torch.from_numpy(targets)
     model = (
-        (
-            FlyController.load(initial_checkpoint, graph)
-            if allow_track_transfer
-            else load_driving_controller(initial_checkpoint, graph, track)
-        )
+        load_driving_controller(initial_checkpoint, graph, track)
         if initial_checkpoint is not None
         else FlyController(graph)
     )
@@ -517,7 +517,6 @@ def train_imitation(
         "teacher_config": metadata.get("teacher_config"),
         "teacher_plan_sha256": metadata.get("teacher_plan_sha256"),
         "initial_track_id": initial_track_id,
-        "track_transfer_allowed": allow_track_transfer,
         "selection_method": "development_laps" if driving_selection else "held_out_episode_loss",
         "mirror_augmentation": mirror_augmentation,
     }
@@ -640,7 +639,6 @@ def train_imitation(
         "threads": 1,
         "initial_checkpoint_sha256": model.training_metadata["initial_checkpoint_sha256"],
         "initial_track_id": initial_track_id,
-        "track_transfer_allowed": allow_track_transfer,
         "teacher_config": metadata.get("teacher_config"),
         "teacher_plan_sha256": metadata.get("teacher_plan_sha256"),
         "action_loss_weights": action_weights.tolist(),
