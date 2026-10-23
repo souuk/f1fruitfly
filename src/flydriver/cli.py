@@ -130,6 +130,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     train.add_argument("--evaluation-interval", type=int, default=50)
     train.add_argument(
+        "--evaluation-archive", type=Path, help="Retain every checked actor for offline diagnosis"
+    )
+    train.add_argument(
         "--mirror-augmentation",
         action="store_true",
         help="Reflect training sensors/actions; keep held-out episodes separate",
@@ -405,6 +408,7 @@ def main(argv: list[str] | None = None) -> int:
                             track=driving_track,
                             driving_selection=args.driving_selection,
                             evaluation_interval=args.evaluation_interval,
+                            evaluation_archive=args.evaluation_archive,
                             mirror_augmentation=args.mirror_augmentation,
                             best_policy_store=best,
                             threads=training_threads,

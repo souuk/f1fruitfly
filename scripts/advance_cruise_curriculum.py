@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 from time import perf_counter
 
 from flydriver.best_policy import BestPolicyStore
 from flydriver.graph import load_graph
 from flydriver.learning import collect_demonstrations, write_report
+from flydriver.racing import RacingTeacher
 from flydriver.teacher import TeacherConfig
-from flydriver.track import SHANGHAI_TRACK_ID
+from flydriver.track import SHANGHAI_TRACK_ID, Track
 
 
 def main():
@@ -22,8 +25,22 @@ def main():
     parser.add_argument("--speeds", nargs="+", type=float, default=[24, 36])
     parser.add_argument("--epochs", type=int, default=200)
     parser.add_argument("--seed", type=int, default=20261106)
+    parser.add_argument(
+        "--racing-plan",
+        type=Path,
+        help="Use an existing racing line with bounded offline speed targets",
+    )
     args = parser.parse_args()
-    configs = [TeacherConfig(max_speed=value) for value in args.speeds]
+    if args.racing_plan and any(value <= 0 for value in args.speeds):
+        raise ValueError("Racing curriculum stages require positive offline speed targets")
+    track = Track.shanghai() if args.racing_plan else None
+    base_teacher = RacingTeacher.load(args.racing_plan, track) if args.racing_plan else None
+    configs = [
+        replace(base_teacher.config, speed_cap_mps=value)
+        if base_teacher
+        else TeacherConfig(max_speed=value)
+        for value in args.speeds
+    ]
     if args.output.exists() or args.epochs < 1:
         raise ValueError("Choose a new output directory and positive epoch count")
     if args.speeds != sorted(set(args.speeds)):
@@ -32,25 +49,37 @@ def main():
     graph = load_graph()
     started = perf_counter()
     report = {"track_id": SHANGHAI_TRACK_ID, "method": "validated_cruise_curriculum", "stages": []}
-    for index, config in enumerate(configs):
+    for index, (speed, config) in enumerate(zip(args.speeds, configs, strict=True)):
         store = BestPolicyStore(graph)
         if store.state["evaluation"]["completion_rate"] != 1:
             report["stop_reason"] = (
                 "Current best must complete all ten canonical laps before increasing speed"
             )
             break
-        stage = args.output / f"{config.max_speed:g}mps"
+        stage = args.output / f"{speed:g}mps"
         stage.mkdir()
         initial = stage / "initialize.pt"
         initial.write_bytes(store.checkpoint.read_bytes())
         dataset = stage / "demonstrations.npz"
+        teacher_options = {"teacher_config": config}
+        if base_teacher:
+            plan = stage / "teacher.npz"
+            RacingTeacher(track, base_teacher.offsets, config, base_teacher.speed_gains).save(
+                plan,
+                {
+                    "curriculum_source_sha256": hashlib.sha256(
+                        args.racing_plan.read_bytes()
+                    ).hexdigest()
+                },
+            )
+            teacher_options = {"teacher_plan": plan}
         collection = collect_demonstrations(
             dataset,
             graph,
             laps=2,
             sections=128,
             seed=args.seed + index,
-            teacher_config=config,
+            **teacher_options,
         )
         write_report(stage / "collection.json", collection)
         trial_dir = stage / "training"
@@ -83,7 +112,8 @@ def main():
         trial = json.loads((trial_dir / "report.json").read_text(encoding="utf-8"))
         report["stages"].append(
             {
-                "max_speed_mps": config.max_speed,
+                "max_speed_mps": speed,
+                "teacher_kind": "racing_line" if base_teacher else "conservative_centerline",
                 "trial_report": str(trial_dir / "report.json"),
                 "promoted": trial["promoted"],
                 "global_best": trial["global_best"],

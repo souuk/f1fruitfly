@@ -1,0 +1,47 @@
+{
+  "data_version": 1,
+  "episodes": [
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 128.43049457736808,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.004015711220809973,
+        "lateral_offset": -0.42092853219953064
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 128.43056752629514,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.04496558663005404,
+        "lateral_offset": -0.3388109943774964
+      },
+      "valid": true
+    }
+  ],
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "laps": 2,
+  "observation_schema": "forward-road-rays-17-v2",
+  "policy_lap_seconds": 200,
+  "policy_laps": 0,
+  "policy_probability_on_sections": 0.0,
+  "rollout_checkpoint_sha256": null,
+  "samples": 7782,
+  "sections": 0,
+  "seed": 20261118,
+  "standing_starts": false,
+  "teacher_config": {
+    "brake_fraction": 0.95,
+    "grip_fraction": 0.98,
+    "line_blend": 1.0,
+    "lookahead_seconds": 0.33999999999999997,
+    "speed_cap_mps": 48,
+    "visibility_distance": 100.0
+  },
+  "teacher_plan_sha256": "4d72c4c407d02ee75dbf4af70b28a0dd63de728192694504001d7e9a7a0f5425",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "wall_seconds": 9.896494300002814
+}

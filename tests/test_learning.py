@@ -1,4 +1,6 @@
+import hashlib
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -63,6 +65,53 @@ def test_training_learns_and_preserves_graph_and_episode_split(
     train_imitation(demonstrations, second, small_graph, epochs=40, batch_size=32)
     for key, value in FlyController.load(second, small_graph).state_dict().items():
         torch.testing.assert_close(value, restored.state_dict()[key], rtol=0, atol=0)
+
+
+@pytest.mark.parametrize("corrupt_hash", [False, True])
+def test_archive_preserves_checked_rejected_candidates_and_requires_measured_bytes(
+    demonstrations, small_graph, tmp_path, monkeypatch, corrupt_hash
+):
+    from flydriver import learning
+
+    distances = iter((100, 50))
+
+    def measured(graph, path, **kwargs):
+        return {
+            "track_id": SHANGHAI_TRACK_ID,
+            "completion_rate": 0,
+            "mean_route_distance_reached_m": next(distances),
+            "median_valid_lap_time_seconds": None,
+            "checkpoint_sha256": "0" * 64
+            if corrupt_hash
+            else hashlib.sha256(path.read_bytes()).hexdigest(),
+        }
+
+    monkeypatch.setattr(learning, "evaluate", measured)
+    archive = tmp_path / "checked"
+    options = {
+        "epochs": 2,
+        "driving_selection": True,
+        "evaluation_interval": 1,
+        "evaluation_archive": archive,
+    }
+    if corrupt_hash:
+        with pytest.raises(ValueError, match="changed before archival"):
+            train_imitation(demonstrations, tmp_path / "policy.pt", small_graph, **options)
+        assert not list(archive.glob("*.pt"))
+    else:
+        report = train_imitation(demonstrations, tmp_path / "policy.pt", small_graph, **options)
+        assert report["selected_epoch"] == 1
+        assert len(list(archive.glob("*.pt"))) == 2
+        for row in report["driving_selection_history"]:
+            path = Path(row["checkpoint_path"])
+            assert (
+                hashlib.sha256(path.read_bytes()).hexdigest()
+                == row["evaluation"]["checkpoint_sha256"]
+            )
+            assert (
+                FlyController.load(path, small_graph).training_metadata["selected_epoch"]
+                == row["epoch"]
+            )
 
 
 @pytest.mark.parametrize("mix", [0.0, 0.2, 1.0])

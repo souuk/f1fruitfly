@@ -68,6 +68,7 @@ def main():
                         mirror_augmentation=args.mirror,
                         best_policy_store=trial_store,
                         threads=threads,
+                        evaluation_archive=args.output / "candidates",
                     )
             finally:
                 # Preserve completed epochs even if fitting or a later evaluation is interrupted.

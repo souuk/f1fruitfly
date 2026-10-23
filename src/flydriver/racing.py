@@ -17,6 +17,7 @@ from flydriver.track import Track, cross
 from flydriver.vehicle import (
     GRAVITY,
     MASS,
+    MAX_SPEED,
     WHEELBASE,
     Car,
     available_grip,
@@ -40,6 +41,7 @@ class RacingConfig:
     lookahead_seconds: float = 0.4
     line_blend: float = 1.0
     visibility_distance: float = 0.0
+    speed_cap_mps: float = 0.0
 
     def __post_init__(self):
         if not np.isfinite(list(asdict(self).values())).all() or not (
@@ -48,6 +50,7 @@ class RacingConfig:
             and 0.25 <= self.lookahead_seconds <= 1.0
             and 0 <= self.line_blend <= 1
             and 0 <= self.visibility_distance <= 120
+            and (self.speed_cap_mps == 0 or 7 <= self.speed_cap_mps <= MAX_SPEED)
             and (
                 not self.visibility_distance
                 or self.visibility_distance + 30 + self.lookahead_seconds * terminal_speed()
@@ -247,6 +250,10 @@ class RacingTeacher:
         )
         fraction = np.minimum(self.config.grip_fraction * gains, 0.98)
         limits = np.interp(fraction / np.maximum(abs(self.curvature), 1e-8), load, speeds)
+        if self.config.speed_cap_mps:
+            # Bound the offline target before propagating braking and acceleration.
+            # This never clamps the simulated car or a learned controller's actions.
+            limits = np.minimum(limits, self.config.speed_cap_mps)
         for _ in range(3):
             for i in range(len(limits) - 1, -1, -1):
                 v = limits[(i + 1) % len(limits)]
@@ -317,11 +324,18 @@ class RacingTeacher:
         if path.suffix.lower() != ".npz":
             raise ValueError("Racing teacher output must be an .npz plan")
         path.parent.mkdir(parents=True, exist_ok=True)
+        config = asdict(self.config)
+        if not self.config.speed_cap_mps:
+            del config["speed_cap_mps"]  # Preserve the original uncapped plan schemas.
         payload = {
-            "version": 2 if self.config.visibility_distance else 1,
+            "version": 3
+            if self.config.speed_cap_mps
+            else 2
+            if self.config.visibility_distance
+            else 1,
             "track_id": geometry_id(self.track),
-            "config": asdict(self.config),
-            "speed_cap_kmh": None,
+            "config": config,
+            "speed_cap_kmh": self.config.speed_cap_mps * 3.6 if self.config.speed_cap_mps else None,
             **(metadata or {}),
         }
         temporary = path.with_name(path.name + ".tmp")
@@ -339,11 +353,17 @@ class RacingTeacher:
         try:
             with np.load(path, allow_pickle=False) as data:
                 metadata = json.loads(str(data["metadata"].item()))
-                if metadata["version"] not in (1, 2) or metadata["track_id"] != geometry_id(track):
+                if metadata["version"] not in (1, 2, 3) or metadata["track_id"] != geometry_id(
+                    track
+                ):
                     raise ValueError("Racing teacher requires matching track metadata")
-                return cls(
-                    track, data["offsets"], RacingConfig(**metadata["config"]), data["speed_gains"]
-                )
+                config = RacingConfig(**metadata["config"])
+                if bool(config.speed_cap_mps) != (metadata["version"] == 3) or (
+                    config.speed_cap_mps
+                    and metadata.get("speed_cap_kmh") != config.speed_cap_mps * 3.6
+                ):
+                    raise ValueError("Racing teacher cap requires matching version and metadata")
+                return cls(track, data["offsets"], config, data["speed_gains"])
         except (KeyError, TypeError) as error:
             raise ValueError("Invalid racing teacher plan") from error
 
@@ -401,7 +421,7 @@ def optimize_teacher(
         "track_id": geometry_id(track),
         "objective": "minimum_valid_lap_time",
         "seed": seed,
-        "speed_cap_kmh": None,
+        "speed_cap_kmh": best.config.speed_cap_mps * 3.6 if best.config.speed_cap_mps else None,
         "line": line_report,
         "trials": history,
     }

@@ -1,3 +1,5 @@
+import json
+
 import numpy as np
 import pytest
 
@@ -74,6 +76,53 @@ def test_visible_line_centers_on_long_straights_and_round_trips(line, tmp_path):
     assert restored.config.visibility_distance == 100
 
 
+def test_capped_racing_plan_preserves_line_and_round_trips_its_braking_profile(line, tmp_path):
+    from dataclasses import replace
+
+    track, offsets, _ = line
+    original = RacingTeacher(track, offsets)
+    capped = RacingTeacher(track, offsets, replace(original.config, speed_cap_mps=48))
+    np.testing.assert_array_equal(capped.points, original.points)
+    assert capped.speed_profile.max() <= 48
+    assert capped.speed_profile.min() < 48
+    assert capped.target_speed(0, 70) <= 48
+    path = tmp_path / "capped.npz"
+    capped.save(path)
+    restored = RacingTeacher.load(path, track)
+    np.testing.assert_array_equal(restored.speed_profile, capped.speed_profile)
+    np.testing.assert_array_equal(restored.action(_car()), capped.action(_car()))
+    with np.load(path, allow_pickle=False) as data:
+        metadata = json.loads(str(data["metadata"].item()))
+        assert metadata["version"] == 3
+        assert metadata["speed_cap_kmh"] == 172.8
+    legacy = tmp_path / "legacy.npz"
+    original.save(legacy)
+    with np.load(legacy, allow_pickle=False) as data:
+        metadata = json.loads(str(data["metadata"].item()))
+        assert metadata["version"] == 1
+        assert "speed_cap_mps" not in metadata["config"]
+    np.testing.assert_array_equal(
+        RacingTeacher.load(legacy, track).speed_profile, original.speed_profile
+    )
+
+
+@pytest.mark.parametrize("corruption", ["version", "cap"])
+def test_capped_plan_rejects_a_mismatched_schema_or_reported_cap(line, tmp_path, corruption):
+    from dataclasses import replace
+
+    track, offsets, _ = line
+    path = tmp_path / "plan.npz"
+    RacingTeacher(track, offsets, replace(RacingConfig(), speed_cap_mps=48)).save(path)
+    with np.load(path, allow_pickle=False) as data:
+        arrays = {key: data[key].copy() for key in data.files}
+    metadata = json.loads(str(arrays["metadata"].item()))
+    metadata["version" if corruption == "version" else "speed_cap_kmh"] = 2
+    arrays["metadata"] = json.dumps(metadata)
+    np.savez_compressed(path, **arrays)
+    with pytest.raises(ValueError, match="cap"):
+        RacingTeacher.load(path, track)
+
+
 @pytest.mark.parametrize(
     "options",
     [
@@ -81,6 +130,10 @@ def test_visible_line_centers_on_long_straights_and_round_trips(line, tmp_path):
         {"brake_fraction": 0},
         {"lookahead_seconds": np.nan},
         {"line_blend": -1},
+        {"speed_cap_mps": -1},
+        {"speed_cap_mps": 6},
+        {"speed_cap_mps": np.nan},
+        {"speed_cap_mps": MAX_SPEED + 1},
     ],
 )
 def test_invalid_racing_settings(options):

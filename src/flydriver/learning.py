@@ -499,6 +499,7 @@ def train_imitation(
     best_policy_store: BestPolicyStore | None = None,
     threads: int = 1,
     teacher_mix: float = 1.0,
+    evaluation_archive: Path | None = None,
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
@@ -717,6 +718,22 @@ def train_imitation(
                     "evaluation": driving,
                 }
             )
+            if evaluation_archive is not None:
+                evaluation_archive.mkdir(parents=True, exist_ok=True)
+                archived = (
+                    evaluation_archive
+                    / f"epoch-{epoch_offset + epoch:08d}-{driving['checkpoint_sha256'][:12]}.pt"
+                )
+                raw = candidate_path.read_bytes()
+                if hashlib.sha256(raw).hexdigest() != driving["checkpoint_sha256"]:
+                    raise ValueError("Evaluated candidate changed before archival")
+                if archived.exists() and archived.read_bytes() != raw:
+                    raise ValueError("Candidate archive already contains different weights")
+                if not archived.exists():
+                    temporary = archived.with_suffix(".pt.tmp")
+                    temporary.write_bytes(raw)
+                    atomic_replace(temporary, archived)
+                selection_history[-1]["checkpoint_path"] = str(archived)
             if driving_selection and score > best_driving_score:
                 best_driving_score = score
                 selected_epoch, selected_loss = epoch, validation_loss
