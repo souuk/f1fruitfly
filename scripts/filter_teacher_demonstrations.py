@@ -21,6 +21,7 @@ def filter_teacher(source, output, graph):
         metadata.get("rollout_checkpoint_sha256", "missing") is not None
         or metadata.get("policy_laps") != 0
         or metadata.get("policy_probability_on_sections") != 0
+        or metadata.get("correction_collection") is not None
     ):
         raise ValueError(
             "Only teacher-driven collections can be filtered, not neural recovery labels"
