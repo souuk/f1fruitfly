@@ -7,6 +7,9 @@
 - The full unit suite needs both development and data extras (`uv sync --extra dev
   --extra data`); its small source-extraction test imports pandas even when full-source
   integration tests are excluded.
+- Validate with the CI entry point, `uv run --no-sync pytest -m "not integration"`.
+  Pytest explicitly adds the repository root for script imports. Keep `src` off this
+  test-only path so installed-wheel smoke checks still exercise the installed package.
 - Match the existing branch conventions: `feat/<short-description>`,
   `fix/<short-description>`, or `docs/<short-description>`. Create a new branch for each
   checkpoint or substantial new increment of progress; preserve completed branches.
