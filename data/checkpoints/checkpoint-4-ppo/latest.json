@@ -1,0 +1,14 @@
+{
+  "files": {
+    "actor.pt": "c0c0e285557f30f64fee33c484fccbf7e134df895ab2d5bacc71459f6bd7d70a",
+    "model.zip": "1326b1c6c8e9cfe8079bb099aaef0cf2e0b2a7fdf13b5e63cb1df6ca9a508eef",
+    "state.json": "b94962e50cc82cd100aad9ab259f53161d173c3d0278c4e7d6e04cbe13b2ae98"
+  },
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "observation_schema": "forward-road-rays-17-v2",
+  "snapshot": "snapshots/000000020480-f1c2d5701c",
+  "stable_baselines3": "2.9.0",
+  "torch": "2.14.1+cpu",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "version": 1
+}

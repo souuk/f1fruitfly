@@ -77,3 +77,91 @@ Implementation uses the installed SB3 PPO and policy interfaces, with reference 
 [custom policies](https://stable-baselines3.readthedocs.io/en/master/guide/custom_policy.html)
 and [Schulman et al. (2017)](https://arxiv.org/abs/1707.06347).
 No claim of complete Checkpoint 4 acceptance or guaranteed PPO convergence is made.
+
+## First local pilot and real resume
+
+Completed **20,480 environment decisions**, **20 rollout updates**, and **80 PPO
+optimization passes**. The first invocation stopped normally at 4,096 decisions; a second
+invocation restored all four spawned workers and continued to 20,480. Both runs used
+the default configuration above except `evaluation_updates=4`.
+
+The actor starts from the preserved epoch-225 weights, SHA-256
+`caadd0434ba1eae458c500ef208f3bbb97995d4eee38394514a719a650b21bee`.
+The best store's cumulative ledger advances from 4,110 to **4,190**. No candidate was
+promoted; `fly` still resolves epoch 225. The PPO trial's latest actor is deliberately
+separate from the persistent best, so resuming PPO continues its own optimizer trajectory.
+
+| PPO decisions | Unassisted ten-start mean distance | Assisted 180 m section success |
+|---|---:|---:|
+| Starting best, epoch 225 | **1,043.579 m** | Not separately measured |
+| 4,096 | 965.700 m | 25/32 |
+| 8,192 | 789.552 m | 25/32 |
+| 12,288 | 790.151 m | 25/32 |
+| 16,384 | 754.200 m | 25/32 |
+| 20,480 | 619.775 m | 25/32 |
+
+All **50 unassisted full-lap attempts ended off track**; no valid lap time exists. The
+assisted successes are section goals under temporary speed regulation, not completed
+laps and not proof that the unassisted controller improved. The first stage requires at
+least 26/32 successes twice in a row, so this pilot correctly stays at stage 0.
+This run establishes working reward-driven optimization and continuation; it does not
+satisfy Checkpoint 4's improvement/full-lap acceptance criteria. A longer run is an
+experiment, not an assurance of progress. PPO settings, exploration, reward balance and
+the initial curriculum still need measured tuning before calling this milestone complete.
+
+Evidence:
+[first invocation](checkpoint-4-first-run.json),
+[complete pilot and evaluations](checkpoint-4-training.json),
+[whole-loop measurements](checkpoint-4-benchmark.json).
+The final session is committed under `data/checkpoints/checkpoint-4-ppo/`, including
+`latest.json` and its complete model/optimizer, actor and state snapshot. Hash validation
+passes for this archived copy. The older per-update local snapshots remain under
+`artifacts/checkpoint-4-ppo/`; they are not required to use the archived final snapshot.
+
+Continue the local pilot:
+
+```powershell
+uv run --no-sync python -m flydriver train-ppo --resume artifacts/checkpoint-4-ppo/latest.json --timesteps 100000
+```
+
+On a checkout without the ignored local artifacts, resume the committed snapshot into
+a fresh local session directory:
+
+```powershell
+uv run --no-sync python -m flydriver train-ppo --resume data/checkpoints/checkpoint-4-ppo/latest.json --output artifacts/ppo-continuation --timesteps 100000
+```
+
+The archived local SB3/PyTorch runtime versions must match the installed runtime for
+resumption; use the lockfile. The portable `actor.pt` export can still be loaded using
+the ordinary FlyController architecture/graph checks.
+
+## CPU workload and verification
+
+The i5-12600KF Windows pilot used Python 3.11.9, NumPy 2.4.6, CPU PyTorch 2.14.1 and
+Stable-Baselines3 2.9.0. Four environment processes each use one PyTorch thread; coordinator
+inference and evaluations use one; PPO optimization uses 12 (75% of 16 available logical
+CPUs). Workers wait during optimization. This thread budget is not a fixed CPU-use quota.
+
+| Measured work | Elapsed |
+|---|---:|
+| Environment rollout + PPO optimization | 18.001 s |
+| Unassisted full laps + assisted curriculum assessments | 85.572 s |
+| Setup, worker startup, checkpoint I/O and other overhead | 10.507 s |
+| Both invocations, including actual stop/load/resume | **114.080 s** |
+
+That is about **1,138 decisions/s** during rollout/optimization and **180 decisions/s**
+over the complete measured pilot. These are single-run wall-clock measurements, not a
+controlled speedup comparison or a promise for longer/full-lap training. Evaluation cost
+dominates this deliberately frequent-check pilot. Increasing `--evaluation-updates` on a
+new session changes that tradeoff; resume retains its original configuration.
+
+All **333 tests pass**, with one full-source integration test deselected; Ruff lint,
+format and whitespace checks pass. Extra resume coverage includes pending vector reset
+seeds/options, preventing an otherwise hidden RNG rewind when curriculum phases change.
+The rebuilt noneditable package exposes `train-ppo` through `uv run --no-sync` and retains
+ordinary best-fly playback. Checkpoint tests use a workspace temporary directory because
+the Windows sandbox's redirected temp path rejects atomic replacements.
+
+New sessions also retain per-update PPO loss/KL/entropy diagnostics and recent episode
+returns in `training_history`. That logging was added after this initial pilot; its archived
+state preserves the actual recorded counters/evaluations rather than fabricating a history.
