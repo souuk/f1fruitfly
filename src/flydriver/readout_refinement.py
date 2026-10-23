@@ -83,6 +83,28 @@ def corrected_actor(parent, delta, metadata):
     return child
 
 
+@torch.inference_mode()
+def refine_pedal_readout(parent, observations, targets, *, mix, ridge):
+    """Fit only the final pedal row; preserve the entire steering function and core."""
+    x = readout_features(parent, observations)
+    head = parent.readout[-1] if isinstance(parent.readout, nn.Sequential) else parent.readout
+    weights = torch.cat((head.weight.double(), head.bias.double()[:, None]), dim=1)
+    logits = x @ weights.T
+    target_delta = mixed_logit_delta(logits, targets, mix)
+    target_delta[:, 0] = 0
+    delta = solve_readout_delta(x, target_delta, x[:1], anchor_weight=0, ridge=ridge)
+    delta[0] = 0
+    child = corrected_actor(parent, delta, {"teacher_mix": mix, "ridge": ridge})
+    child.training_metadata["method"] = "pedal_only_readout_ridge"
+    return child, {
+        "mix": mix,
+        "ridge": ridge,
+        "pedal_parameter_delta_norm": float(delta[1].norm()),
+        "initial_pedal_target_logit_mse": float(target_delta[:, 1].square().mean()),
+        "fitted_pedal_target_logit_mse": float((x @ delta[1] - target_delta[:, 1]).square().mean()),
+    }
+
+
 def blend_readout(parent, fitted, fraction):
     """Shrink a fitted correction without changing any neural-core tensor."""
     if not math.isfinite(fraction) or not 0 <= fraction <= 1:

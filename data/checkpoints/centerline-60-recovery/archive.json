@@ -1,0 +1,10 @@
+{
+  "archive_driver_sha256": "b833c72b88e39eef133c55c0e52f7438876183ca20b23cf066c4831c8af56c21",
+  "checkpoint_sha256": "c168dc7f27e26b524e084f1701719be4da288fc01766db0de7e7cc900f8fe075",
+  "epochs_trained": 8338,
+  "imitation_optimizer_resume_available": false,
+  "original_workspace_path": "artifacts\\centerline-60-recovery",
+  "selected_global_epoch": 8288,
+  "source_revision": "467d2bbbd9f9bdd8f833d0ae945c763b34544def",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

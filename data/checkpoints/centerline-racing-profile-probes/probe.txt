@@ -1,0 +1,47 @@
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from flydriver.graph import load_graph
+from flydriver.learning import evaluate, write_report
+from flydriver.racing import RacingConfig, RacingTeacher
+from flydriver.resources import training_thread_count
+from flydriver.track import SHANGHAI_TRACK_ID, Track
+
+
+def main():
+    root = Path(__file__).parent
+    output = root / "report.json"
+    if output.exists():
+        raise ValueError("Preserve previous probes")
+    report = {
+        "track_id": SHANGHAI_TRACK_ID,
+        "task": "single_lap_offline_centerline_racing_profile_probes",
+        "hypothesis": "Retain the centerline path while introducing the racing planner's acceleration and braking profile, then increase its corner grip target in bounded teacher-only probes.",
+        "neural_result": False,
+        "results": [],
+    }
+    track = Track.shanghai()
+    try:
+        for grip in (.6, .75, .85):
+            plan = root / f"centerline-grip-{grip:g}.npz"
+            if plan.exists():
+                raise ValueError("Preserve previous plans")
+            teacher = RacingTeacher(
+                track, np.zeros(len(track.center)),
+                RacingConfig(grip_fraction=grip, brake_fraction=.6,
+                             lookahead_seconds=.65, speed_cap_mps=60),
+            )
+            teacher.save(plan, {"purpose": "bounded_zero_offset_teacher_probe"})
+            result = evaluate(load_graph(), None, teacher=True, runs=1,
+                              teacher_plan=plan, max_seconds=600)
+            report["results"].append(result)
+            write_report(output, report)
+            print({"grip_fraction": grip, "completion_rate": result["completion_rate"], "median_valid_lap_time_seconds": result["median_valid_lap_time_seconds"]}, flush=True)
+    finally:
+        torch.set_num_threads(training_thread_count())
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,164 @@
+{
+  "hypothesis": "Retain the centerline path while introducing the racing planner's acceleration and braking profile, then increase its corner grip target in bounded teacher-only probes.",
+  "neural_result": false,
+  "results": [
+    {
+      "best_valid_lap_time_seconds": 138.28513933591597,
+      "checkpoint_sha256": null,
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "teacher",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 1,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000004,
+      "mean_speed_kmh": 140.8326811010497,
+      "median_valid_lap_time_seconds": 138.28513933591597,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 216.00000009360176,
+      "runs": [
+        {
+          "action_steps": 4187,
+          "lap_complete": true,
+          "lap_time_seconds": 138.28513933591597,
+          "mean_speed_kmh": 140.8326811010497,
+          "peak_speed_kmh": 216.00000009360176,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 139.55,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5459.565612075272
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": {
+        "brake_fraction": 0.6,
+        "grip_fraction": 0.6,
+        "line_blend": 1.0,
+        "lookahead_seconds": 0.65,
+        "speed_cap_mps": 60,
+        "visibility_distance": 0.0
+      },
+      "teacher_plan_sha256": "64ca780329b87661bfba81d63fc6ea7c3d3a597b9ec4e2d9293ee9047ed10e23",
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        138.28513933591597
+      ],
+      "wall_seconds": 11.172233399993274
+    },
+    {
+      "best_valid_lap_time_seconds": 129.0281339478191,
+      "checkpoint_sha256": null,
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "teacher",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 1,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000004,
+      "mean_speed_kmh": 150.90944888513798,
+      "median_valid_lap_time_seconds": 129.0281339478191,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 216.00000011320154,
+      "runs": [
+        {
+          "action_steps": 3909,
+          "lap_complete": true,
+          "lap_time_seconds": 129.0281339478191,
+          "mean_speed_kmh": 150.90944888513798,
+          "peak_speed_kmh": 216.00000011320154,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 130.29166666666666,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5462.110571633702
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": {
+        "brake_fraction": 0.6,
+        "grip_fraction": 0.75,
+        "line_blend": 1.0,
+        "lookahead_seconds": 0.65,
+        "speed_cap_mps": 60,
+        "visibility_distance": 0.0
+      },
+      "teacher_plan_sha256": "10bfabf6518082becddd47241a695ccb665cdbc61c3fc7946be03aac1038533f",
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        129.0281339478191
+      ],
+      "wall_seconds": 11.00332439999329
+    },
+    {
+      "best_valid_lap_time_seconds": 125.2423227378083,
+      "checkpoint_sha256": null,
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "teacher",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 1,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000004,
+      "mean_speed_kmh": 155.50748103393087,
+      "median_valid_lap_time_seconds": 125.2423227378083,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 216.00000012383657,
+      "runs": [
+        {
+          "action_steps": 3796,
+          "lap_complete": true,
+          "lap_time_seconds": 125.2423227378083,
+          "mean_speed_kmh": 155.50748103393087,
+          "peak_speed_kmh": 216.00000012383657,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 126.50833333333334,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5465.116024247635
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": {
+        "brake_fraction": 0.6,
+        "grip_fraction": 0.85,
+        "line_blend": 1.0,
+        "lookahead_seconds": 0.65,
+        "speed_cap_mps": 60,
+        "visibility_distance": 0.0
+      },
+      "teacher_plan_sha256": "bad5ee7f653038c69c5a7200f618bc6a83f4861852cffab71959278328402c99",
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        125.2423227378083
+      ],
+      "wall_seconds": 10.480501099998946
+    }
+  ],
+  "task": "single_lap_offline_centerline_racing_profile_probes",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

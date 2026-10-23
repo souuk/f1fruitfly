@@ -40,6 +40,9 @@ The [48 m/s centerline stage](docs/checkpoints/centerline-48mps.md) reaches
 It also passes 32 checkpoint-gate starts and 32 bounded disturbed continuations.
 The [direct 60 m/s step](docs/checkpoints/centerline-60mps.md) is rejected, preserving
 that actor while the completed epoch ledger reaches **8,238**.
+The [bounded failure recovery](docs/checkpoints/centerline-60-recovery.md) then
+selects epoch **8,288** at **152.535 seconds**, retaining **30/30** completed gate
+laps and advancing the completed ledger to **8,338**.
 Racing-teacher pace and sub-90-second neural laps remain outstanding; broader
 reliability and pace work continues in Checkpoint 5.
 

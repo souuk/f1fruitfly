@@ -1,0 +1,62 @@
+{
+  "base_sha256": "48c5b4e0b6e9a5ce41e61ae7d559b731b66067025309e1e5248b1b91fb6f5345",
+  "commands": [
+    [
+      "scripts/collect_failure_recoveries.py",
+      "--checkpoint",
+      "artifacts\\centerline-60-session\\trial\\candidates\\epoch-00008168-0519d3975c88.pt",
+      "--output",
+      "artifacts\\centerline-60-recovery\\corrections.npz",
+      "--attempts",
+      "4",
+      "--teacher-config",
+      "artifacts\\centerline-60-recovery\\teacher-config.json",
+      "--seed",
+      "20261220"
+    ],
+    [
+      "scripts/collect_teacher_corrections.py",
+      "--base",
+      "data\\checkpoints\\centerline-60-session\\accepted.npz",
+      "--corrections",
+      "artifacts\\centerline-60-recovery\\corrections.npz",
+      "--output",
+      "artifacts\\centerline-60-recovery\\demonstrations.npz"
+    ],
+    [
+      "scripts/train_curriculum_trial.py",
+      "--dataset",
+      "artifacts\\centerline-60-recovery\\demonstrations.npz",
+      "--output",
+      "artifacts\\centerline-60-recovery\\training",
+      "--epochs",
+      "100",
+      "--evaluation-interval",
+      "25",
+      "--initialize-from",
+      "artifacts\\centerline-60-session\\trial\\candidates\\epoch-00008168-0519d3975c88.pt",
+      "--learning-rate",
+      "0.0001",
+      "--seed",
+      "107",
+      "--validation-seed",
+      "20261221",
+      "--evaluation-workers",
+      "6"
+    ]
+  ],
+  "max_speed_mps": 60.0,
+  "source_actor": "artifacts\\centerline-60-session\\trial\\candidates\\epoch-00008168-0519d3975c88.pt",
+  "source_actor_sha256": "0519d3975c885f281135d1413dc45ff48cf20fa60913897c8107d18692c29e36",
+  "source_report": "data\\checkpoints\\centerline-60-session\\trial\\report.json",
+  "source_report_sha256": "d77df708c86816b871a5177eb72654ed63da94923de7d2654cb52e1e191c50d1",
+  "teacher_config": {
+    "braking_deceleration": 8.0,
+    "grip_fraction": 0.6,
+    "lookahead_seconds": 0.65,
+    "max_speed": 60.0,
+    "min_speed": 7.0
+  },
+  "teacher_plan_sha256": null,
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}
