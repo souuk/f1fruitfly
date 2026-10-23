@@ -72,6 +72,31 @@ keeps the completed epoch ledger. It refuses an already completed trial or a cha
 incumbent. It does not resume a partially fitted optimizer. Its report marks the
 restart and records only the new validation invocation's elapsed time.
 
+The completed recovery procedure can also run as one bounded experiment:
+
+```powershell
+uv run --no-sync python scripts/recover_curriculum_trial.py --trial artifacts/cruise-36-trial/report.json --base artifacts/cruise-36-data/demonstrations.npz --output artifacts/cruise-36-recovery
+```
+
+This requires a rejected conservative-cruise trial and its byte-identical base
+dataset. It chooses the best checked actor by measured driving score, verifies
+its retained hash, graph and track, then collects four independent attempts,
+merges accepted teacher labels and fits one separate 150-epoch trial. The teacher
+target comes from the original dataset. It retains source hashes, commands,
+datasets, step logs and both trial reports. A collection or fitting error stops
+the sequence; it never substitutes teacher rescue outcomes for neural scores.
+The isolated trial still requires canonical improvement and the additional-start
+gate before promotion. This command does not support racing-plan datasets or
+repeat indefinitely after rejection. For an interrupted final gate, use the
+validation-only restart on the recovery's `training/` folder.
+
+The bounded runner's regression checks cover selecting the strongest measured
+actor, rejecting changed weights and wrong-track or already-promoted reports,
+rejecting a mismatched base dataset before writing output, preserving the input
+trial, stopping after collection failure, and reporting the gated trial's accepted
+or rejected result. With the epoch-6,710 bundle, **414 tests pass**, one integration
+test is deselected, and Ruff lint/format and whitespace checks pass.
+
 The measured repeat's strongest failed actor is local epoch 100. Four independently
 sampled starts produce **26,163** teacher-labeled prefix/recovery examples, including
 **36/36 accepted teacher handoffs** passing the failed region. The follow-up model

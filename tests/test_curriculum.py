@@ -1,10 +1,121 @@
+import hashlib
 import json
 import runpy
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
+from flydriver.graph import load_graph
 from flydriver.track import SHANGHAI_TRACK_ID
 from scripts.collect_failure_recoveries import select_handoffs
+from scripts.recover_curriculum_trial import recovery_actor
+
+
+def rejected_trial(tmp_path):
+    rows = []
+    for name, distance in (("early", 1000), ("late", 4000)):
+        path = tmp_path / f"{name}.pt"
+        path.write_bytes(name.encode())
+        rows.append(
+            {
+                "checkpoint_path": str(path),
+                "evaluation": {
+                    "track_id": SHANGHAI_TRACK_ID,
+                    "graph_id": load_graph().graph_id,
+                    "driver": "learned_sensor_only",
+                    "checkpoint_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "completion_rate": 0,
+                    "median_valid_lap_time_seconds": None,
+                    "mean_route_distance_reached_m": distance,
+                },
+            }
+        )
+    return {
+        "track_id": SHANGHAI_TRACK_ID,
+        "promoted": False,
+        "training": {
+            "data_sha256": hashlib.sha256(b"base fixture").hexdigest(),
+            "driving_selection_history": rows,
+        },
+    }
+
+
+@pytest.mark.parametrize("corruption", ["hash", "track", "promoted"])
+def test_recovery_actor_rejects_unmatched_identity_or_already_promoted_trial(tmp_path, corruption):
+    report = rejected_trial(tmp_path)
+    assert recovery_actor(report).name == "late.pt"
+    if corruption == "hash":
+        (tmp_path / "late.pt").write_bytes(b"replaced after evaluation")
+    elif corruption == "track":
+        report["training"]["driving_selection_history"][-1]["evaluation"]["track_id"] = "wrong"
+    else:
+        report["promoted"] = True
+    with pytest.raises(ValueError, match="identity|rejected"):
+        recovery_actor(report)
+
+
+@pytest.mark.parametrize("outcome", ["accept", "reject", "collection_failure", "wrong_base"])
+def test_bounded_recovery_uses_measured_failed_actor_and_stops_on_errors(
+    tmp_path, monkeypatch, outcome
+):
+    main = runpy.run_path("scripts/recover_curriculum_trial.py")["main"]
+    namespace = main.__globals__
+    trial = tmp_path / "trial.json"
+    trial.write_text(json.dumps(rejected_trial(tmp_path)))
+    original = trial.read_bytes()
+    base = tmp_path / "base.npz"
+    base.write_bytes(b"base fixture")
+    if outcome == "wrong_base":
+        base.write_bytes(b"another curriculum")
+    output = tmp_path / "recovery"
+    monkeypatch.setattr(
+        "sys.argv", ["recover", "--trial", str(trial), "--base", str(base), "--output", str(output)]
+    )
+    monkeypatch.setitem(
+        namespace,
+        "load_demonstrations",
+        lambda *a: (None, None, None, {"teacher_config": {"max_speed": 36}}),
+    )
+    commands = []
+
+    def run(command, **kwargs):
+        commands.append(command)
+        if len(commands) == 1:
+            assert command[command.index("--checkpoint") + 1] == str(tmp_path / "late.pt")
+            assert command[command.index("--max-speed") + 1] == "36"
+            if outcome == "collection_failure":
+                raise subprocess.CalledProcessError(1, command)
+        if len(commands) == 3:
+            assert command[command.index("--initialize-from") + 1] == str(tmp_path / "late.pt")
+            training = Path(command[command.index("--output") + 1])
+            training.mkdir()
+            (training / "report.json").write_text(
+                json.dumps({"promoted": outcome == "accept", "global_best": {"saved": True}})
+            )
+
+    monkeypatch.setattr(namespace["subprocess"], "run", run)
+    if outcome == "wrong_base":
+        with pytest.raises(ValueError, match="base dataset"):
+            main()
+        assert not commands
+        assert not output.exists()
+    elif outcome == "collection_failure":
+        with pytest.raises(subprocess.CalledProcessError):
+            main()
+        assert len(commands) == 1
+        assert not (output / "report.json").exists()
+        assert (output / "source.json").exists()
+    else:
+        main()
+        result = json.loads((output / "report.json").read_text())
+        assert result["promoted"] == (outcome == "accept")
+        assert len(commands) == 3
+    assert trial.read_bytes() == original
+    assert base.read_bytes() == (
+        b"another curriculum" if outcome == "wrong_base" else b"base fixture"
+    )
 
 
 def test_failure_handoffs_precede_requested_lag_and_do_not_duplicate_states():
