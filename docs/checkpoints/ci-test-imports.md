@@ -23,3 +23,7 @@ integration test deselected, in **25.15 s** locally. Ruff lint/format and whites
 checks pass. The separate correction-archive asset guard was already repaired in the
 encoder investigation; it now executes rather than being hidden by collection failure.
 No dependency versions, neural weights, training state or workflow permissions change.
+
+GitHub verification: [run 39923400627](https://github.com/souuk/f1fruitfly/actions/runs/39923400627)
+passes on the hosted Windows runner, including locked dependencies, style, the full
+non-integration suite, wheel installation and every installed-package playback/evaluation check.
