@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "51eae7225cfdeeab1bac67fa025965ca6273c87009d80352c97a34d6487a4dcb",
+  "epochs_trained": 8339,
+  "imitation_optimizer_resume_available": false,
+  "original_workspace_path": "artifacts\\pedal-only-braking16",
+  "selected_global_epoch": 8339,
+  "source_driver_sha256": "94e12d15702c6b9d6e97d255091c0373c2d6892bc7f0b35d040ff0c9eace7344",
+  "source_revision": "2a131a21938a403cc6a6ac334c099a3e19045038",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

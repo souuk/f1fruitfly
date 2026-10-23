@@ -43,6 +43,8 @@ that actor while the completed epoch ledger reaches **8,238**.
 The [bounded failure recovery](docs/checkpoints/centerline-60-recovery.md) then
 selects epoch **8,288** at **152.535 seconds**, retaining **30/30** completed gate
 laps and advancing the completed ledger to **8,338**.
+The [pedal-only round](docs/checkpoints/pedal-only-braking16.md) improves that to
+**150.017 seconds** at epoch **8,339**, retaining all **30/30** publication-gate laps.
 Racing-teacher pace and sub-90-second neural laps remain outstanding; broader
 reliability and pace work continues in Checkpoint 5.
 

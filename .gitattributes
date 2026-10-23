@@ -12,3 +12,4 @@ data/checkpoints/centerline-48-session/*.txt text eol=lf
 data/checkpoints/centerline-60-session/*.txt text eol=lf
 data/checkpoints/centerline-60-recovery/*.txt text eol=lf
 data/checkpoints/centerline-racing-profile-probes/*.txt text eol=lf
+data/checkpoints/pedal-only-braking16/*.txt text eol=lf
