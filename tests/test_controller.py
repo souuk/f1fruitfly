@@ -97,6 +97,81 @@ def test_legacy_fixed_checkpoint_loads_without_connectivity_mode(small_graph, tm
     assert FlyController.load(path, small_graph).edge_log_gain is None
 
 
+def test_inference_connectivity_cache_preserves_actions_activity_and_gradients(small_graph):
+    model = FlyController(small_graph, learn_edge_gains=True, readout_hidden=16).eval()
+    inputs = torch.randn(8, 20)
+    expected, activity = model.forward_with_activity(inputs)
+    with torch.inference_mode():
+        for _ in range(2):
+            actual, cached_activity = model.forward_with_activity(inputs)
+            torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+            torch.testing.assert_close(cached_activity, activity, rtol=0, atol=0)
+    model(inputs).square().mean().backward()
+    assert model.edge_log_gain.grad.norm() > 0
+    assert model.encoder.weight.grad.norm() > 0
+
+
+def test_inference_connectivity_cache_reuses_matrix_and_tracks_mutations(small_graph, monkeypatch):
+    model = FlyController(small_graph, learn_edge_gains=True).eval()
+    inputs = torch.randn(20)
+    original = model.effective_adjacency
+    calls = []
+
+    def measured_matrix():
+        calls.append(True)
+        return original()
+
+    monkeypatch.setattr(model, "effective_adjacency", measured_matrix)
+    with torch.no_grad():
+        model(inputs)
+        model(inputs)
+        assert len(calls) == 1
+        model.edge_log_gain.copy_(torch.randn_like(model.edge_log_gain))
+        actual = model(inputs)
+        assert len(calls) == 2
+    torch.testing.assert_close(actual, model(inputs), rtol=0, atol=0)
+    with torch.no_grad():
+        model.adjacency.mul_(0.9)
+        actual = model(inputs)
+    torch.testing.assert_close(actual, model(inputs), rtol=0, atol=0)
+    model.train()
+    with torch.no_grad():
+        before = len(calls)
+        model(inputs)
+        model(inputs)
+        assert len(calls) == before + 2
+
+
+def test_inference_connectivity_cache_invalidates_on_load_and_dtype_change(small_graph):
+    model = FlyController(small_graph, learn_edge_gains=True).eval()
+    inputs = torch.randn(20)
+    with torch.inference_mode():
+        model(inputs)
+    other = FlyController(small_graph, learn_edge_gains=True)
+    with torch.no_grad():
+        other.edge_log_gain.copy_(torch.randn_like(other.edge_log_gain))
+    model.load_state_dict(other.state_dict())
+    with torch.inference_mode():
+        actual = model(inputs)
+    torch.testing.assert_close(actual, model(inputs), rtol=0, atol=0)
+    model.double()
+    with torch.inference_mode():
+        actual = model(inputs.double())
+    torch.testing.assert_close(actual, model(inputs.double()), rtol=0, atol=0)
+    assert not any("inference_connectivity" in key for key in model.state_dict())
+
+
+def test_controller_created_in_inference_mode_avoids_mutation_counter_cache(small_graph):
+    with torch.inference_mode():
+        model = FlyController(small_graph, learn_edge_gains=True).eval()
+        inputs = torch.randn(20)
+        first = model(inputs)
+        model.edge_log_gain.copy_(torch.randn_like(model.edge_log_gain))
+        second = model(inputs)
+        assert model._inference_connectivity is None
+        assert not torch.equal(first, second)
+
+
 @pytest.mark.parametrize("gains", [False, True])
 def test_nonlinear_readout_still_backpropagates_through_the_fly_graph(small_graph, tmp_path, gains):
     model = FlyController(small_graph, learn_edge_gains=gains, readout_hidden=16)

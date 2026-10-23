@@ -1,0 +1,75 @@
+{
+  "actions_bit_identical": true,
+  "checkpoint_sha256": "6d7b1899aa14e6e0385cea8c285f69d029f533f3611bbb86f0464006ada89faf",
+  "environment": {
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.15",
+    "threads": 1,
+    "torch": "2.14.1+cpu"
+  },
+  "full_laps": {
+    "cached": {
+      "result": {
+        "action_steps": 7808,
+        "lap_complete": true,
+        "lap_time_seconds": 258.9758509485107,
+        "mean_speed_kmh": 75.54021371858917,
+        "peak_speed_kmh": 88.7626560079159,
+        "progress": 1.0,
+        "route_distance_reached_m": 5451.000000000004,
+        "seconds_above_255_kmh": 0.0,
+        "seconds_within_245_to_255_kmh": 0.0,
+        "section_passed": true,
+        "section_survived": true,
+        "simulation_seconds": 260.2416666666667,
+        "start": {},
+        "termination_reason": "lap_complete",
+        "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+        "travel_distance_m": 5460.910296092356
+      },
+      "wall_seconds": 19.287237800002913
+    },
+    "uncached": {
+      "result": {
+        "action_steps": 7808,
+        "lap_complete": true,
+        "lap_time_seconds": 258.9758509485107,
+        "mean_speed_kmh": 75.54021371858917,
+        "peak_speed_kmh": 88.7626560079159,
+        "progress": 1.0,
+        "route_distance_reached_m": 5451.000000000004,
+        "seconds_above_255_kmh": 0.0,
+        "seconds_within_245_to_255_kmh": 0.0,
+        "section_passed": true,
+        "section_survived": true,
+        "simulation_seconds": 260.2416666666667,
+        "start": {},
+        "termination_reason": "lap_complete",
+        "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+        "travel_distance_m": 5460.910296092356
+      },
+      "wall_seconds": 21.252463299999363
+    }
+  },
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "iterations_per_round": 1000,
+  "limitations": "One uncached/cached full-lap pair, fixed initial start, sequential ordering; microbenchmarks alternate six rounds on the same recorded observations. No training-throughput or parallel scaling claim. Other local work may compete.",
+  "median_milliseconds_per_action": {
+    "cached": 0.2099720999976853,
+    "uncached": 0.5689979000017047
+  },
+  "milliseconds_per_action": {
+    "cached": [
+      0.2099720999976853,
+      0.2175474999967264,
+      0.2002487999998266
+    ],
+    "uncached": [
+      0.5689979000017047,
+      0.5543857000011485,
+      0.5739145999978064
+    ]
+  },
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

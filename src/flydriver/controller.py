@@ -53,6 +53,7 @@ class FlyController(nn.Module):
         self.register_parameter(
             "edge_log_gain", nn.Parameter(torch.zeros(len(rows))) if learn_edge_gains else None
         )
+        self._inference_connectivity = None
 
     def effective_adjacency(self) -> torch.Tensor:
         if self.edge_log_gain is None:
@@ -61,13 +62,29 @@ class FlyController(nn.Module):
         matrix[self.edge_rows, self.edge_columns] *= self.edge_log_gain.clamp(-2, 2).exp()
         return matrix / matrix.abs().sum(dim=1, keepdim=True).clamp_min(1e-12)
 
+    def _propagation_adjacency(self) -> torch.Tensor:
+        if self.edge_log_gain is None or self.training or torch.is_grad_enabled():
+            return self.effective_adjacency()
+        tensors = (self.adjacency, self.edge_log_gain, self.edge_rows, self.edge_columns)
+        # Inference tensors have no mutation counter. Keep their ordinary computation
+        # rather than assume they cannot be edited by an inference-mode caller.
+        if any(tensor.is_inference() for tensor in tensors):
+            return self.effective_adjacency()
+        signature = tuple(
+            (id(tensor), tensor._version, tensor.data_ptr(), tensor.device, tensor.dtype)
+            for tensor in tensors
+        )
+        if self._inference_connectivity is None or self._inference_connectivity[0] != signature:
+            self._inference_connectivity = (signature, self.effective_adjacency())
+        return self._inference_connectivity[1]
+
     def _propagate(self, observations: torch.Tensor, *, capture: bool = False):
         if observations.ndim < 1 or observations.shape[-1] != OBSERVATION_SIZE:
             raise ValueError(f"Expected observations with final dimension {OBSERVATION_SIZE}")
         if not torch.is_floating_point(observations) or not torch.isfinite(observations).all():
             raise ValueError("Observations must be finite floating-point values")
         activity = torch.tanh(self.encoder(observations))
-        adjacency = self.effective_adjacency()
+        adjacency = self._propagation_adjacency()
         history = []
         for _ in range(PROPAGATION_STEPS):
             activity = torch.tanh(nn.functional.linear(activity, adjacency))
