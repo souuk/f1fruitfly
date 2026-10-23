@@ -19,7 +19,8 @@ Routine technical decisions do not require another approval round. Changes to th
 
 Progress: **checkpoints 1–3 complete**. See [connectivity/controller results](docs/checkpoints/checkpoint-1.md),
 [Shanghai manual-driving results](docs/checkpoints/checkpoint-2.md), and
-[teacher/imitation results](docs/checkpoints/checkpoint-3.md). Checkpoint 4 has not started.
+[teacher/imitation results](docs/checkpoints/checkpoint-3.md). Checkpoint 4 is
+[in progress: resumable assisted PPO](docs/checkpoints/checkpoint-4.md).
 
 The [minimum-lap-time update](docs/checkpoints/minimum-lap-time.md) replaces the cruise target
 with measured racing-line/corner-speed experiments. After the user's explicit request, use

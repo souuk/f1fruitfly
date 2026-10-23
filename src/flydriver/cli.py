@@ -209,8 +209,48 @@ def main(argv: list[str] | None = None) -> int:
         if name == "benchmark":
             diagnostic.add_argument("--iterations", type=int, default=200)
 
+    ppo = subparsers.add_parser("train-ppo", help="Train/resume the fly with driving rewards")
+    ppo.add_argument(
+        "--timesteps", type=int, default=100_000, help="Additional environment decisions"
+    )
+    ppo.add_argument("--output", type=Path, help="Session directory (default artifacts/ppo)")
+    ppo.add_argument(
+        "--resume", type=Path, help="Resume a session's latest.json and saved settings"
+    )
+    ppo.add_argument("--cpu-percent", type=float, default=75)
+    for flag, kind in (
+        ("environments", int),
+        ("rollout-steps", int),
+        ("batch-size", int),
+        ("update-epochs", int),
+        ("learning-rate", float),
+        ("evaluation-updates", int),
+        ("seed", int),
+        ("checkpoint-seconds", float),
+    ):
+        ppo.add_argument("--" + flag, type=kind, default=None)
+
     args = parser.parse_args(argv)
     try:
+        if args.command == "train-ppo":
+            from flydriver.reinforcement import PPOConfig, train_ppo
+
+            fresh = {
+                key: getattr(args, key)
+                for key in PPOConfig.__dataclass_fields__
+                if key != "subprocess" and getattr(args, key) is not None
+            }
+            if args.resume is not None and fresh:
+                raise ValueError("Resume restores PPO settings; omit fresh training options")
+            result = train_ppo(
+                timesteps=args.timesteps,
+                output=args.output,
+                resume=args.resume,
+                cpu_percent=args.cpu_percent,
+                config=PPOConfig(**fresh) if args.resume is None else None,
+            )
+            print(json.dumps(result, indent=2, allow_nan=False))
+            return 0
         if args.command in ("play", "watch", "teacher", "fly"):
             from flydriver.viewer import run_manual
 

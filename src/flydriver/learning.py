@@ -124,7 +124,9 @@ def load_policy_and_track(path: Path, graph: FlyGraph, track: Track | None = Non
     return load_driving_controller(path, graph, track), track
 
 
-def rollout(env: DrivingEnv, policy, start: dict, *, seconds: float | None = None) -> dict:
+def rollout(
+    env: DrivingEnv, policy, start: dict, *, seconds: float | None = None, stop_requested=None
+) -> dict:
     require_shanghai(env.track)
     observation, info = env.reset(options=start)
     distance = 0.0
@@ -134,6 +136,8 @@ def rollout(env: DrivingEnv, policy, start: dict, *, seconds: float | None = Non
     overspeed_seconds = 0.0
     steps = 0
     while not env.done and (seconds is None or steps < round(seconds * ACTION_HZ)):
+        if stop_requested is not None and stop_requested():
+            raise InterruptedError("Driving evaluation cancelled; no partial score is valid")
         old_position = env.car.position
         old_speed, old_time = env.car.speed, env.simulation_time
         observation, _, _, _, info = env.step(policy(observation))
@@ -181,6 +185,7 @@ def evaluate(
     teacher_config: TeacherConfig | None = None,
     teacher_plan: Path | None = None,
     track: Track | None = None,
+    stop_requested=None,
 ) -> dict:
     if teacher_plan is not None and (not teacher or teacher_config is not None):
         raise ValueError("A racing teacher plan requires --teacher and no cruise-speed override")
@@ -214,7 +219,13 @@ def evaluate(
     try:
         results = []
         for index, start in enumerate(starts):
-            result = rollout(env, policy, start, seconds=15 if sections else None)
+            result = rollout(
+                env,
+                policy,
+                start,
+                seconds=15 if sections else None,
+                stop_requested=stop_requested,
+            )
             results.append(result)
             print(
                 f"Evaluated run {index + 1}/{len(starts)}: "
