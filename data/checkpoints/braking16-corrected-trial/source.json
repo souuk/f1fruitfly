@@ -1,0 +1,66 @@
+{
+  "commands": [
+    [
+      "scripts/collect_failure_recoveries.py",
+      "--checkpoint",
+      "artifacts\\braking16-corrected-trial\\failed-source.pt",
+      "--teacher-config",
+      "artifacts\\braking16-corrected-trial\\teacher-config.json",
+      "--output",
+      "artifacts\\braking16-corrected-trial\\corrections.npz",
+      "--attempts",
+      "4",
+      "--seed",
+      "20261226"
+    ],
+    [
+      "scripts/collect_teacher_corrections.py",
+      "--base",
+      "data\\checkpoints\\centerline-braking-16-preparation\\accepted.npz",
+      "--corrections",
+      "artifacts\\braking16-corrected-trial\\corrections.npz",
+      "--output",
+      "artifacts\\braking16-corrected-trial\\merged.npz"
+    ],
+    [
+      "scripts/train_curriculum_trial.py",
+      "--dataset",
+      "artifacts\\braking16-corrected-trial\\merged.npz",
+      "--output",
+      "artifacts\\braking16-corrected-trial\\trial",
+      "--initialize-from",
+      "artifacts\\braking16-corrected-trial\\initial.pt",
+      "--epochs",
+      "100",
+      "--evaluation-interval",
+      "10",
+      "--learning-rate",
+      "0.0001",
+      "--seed",
+      "113",
+      "--validation-seed",
+      "20261227",
+      "--evaluation-workers",
+      "6"
+    ]
+  ],
+  "data_sha256": "557a0602aaa402e4aa7d2ddd117bbac0cac72fd624a885e994d32d2c48609675",
+  "failed_source_checkpoint_sha256": "93aa404173d6af9b723666392e798d2ed8f47cfb21b6b7692971cd1a05a16a82",
+  "failed_source_fit": {
+    "fitted_pedal_target_logit_mse": 0.09911289573322588,
+    "initial_pedal_target_logit_mse": 0.11754724417427226,
+    "mix": 0.3,
+    "pedal_parameter_delta_norm": 0.47434855419189453,
+    "ridge": 0.01
+  },
+  "hypothesis": "Teacher corrections on the rejected high-mixture pedal actor's failure states may support coordinated steering/pedal adaptation toward later braking, initialized from the accepted full-lap actor.",
+  "initial_checkpoint_sha256": "51eae7225cfdeeab1bac67fa025965ca6273c87009d80352c97a34d6487a4dcb",
+  "teacher_config": {
+    "braking_deceleration": 16.0,
+    "grip_fraction": 0.6,
+    "lookahead_seconds": 0.65,
+    "max_speed": 60.0,
+    "min_speed": 7.0
+  },
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

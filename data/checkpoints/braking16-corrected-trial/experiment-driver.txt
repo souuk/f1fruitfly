@@ -1,0 +1,63 @@
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.graph import load_graph
+from flydriver.learning import load_demonstrations, write_report
+from flydriver.track import SHANGHAI_TRACK_ID
+
+
+def main():
+    root = Path("artifacts/braking16-corrected-trial")
+    if root.exists():
+        raise ValueError("Preserve previous trials")
+    started = time.perf_counter()
+    store = BestPolicyStore(load_graph())
+    prior = json.loads(Path("artifacts/pedal-only-braking16/report.json").read_text())
+    row = prior["candidates"][5]
+    assert row["canonical"]["completion_rate"] == 0
+    failed = Path(row["path"])
+    assert hashlib.sha256(failed.read_bytes()).hexdigest() == row["canonical"]["checkpoint_sha256"]
+    base = Path("data/checkpoints/centerline-braking-16-preparation/accepted.npz")
+    metadata = load_demonstrations(base, load_graph())[3]
+    root.mkdir()
+    (root / "initial.pt").write_bytes(store.checkpoint.read_bytes())
+    (root / "failed-source.pt").write_bytes(failed.read_bytes())
+    write_report(root / "initial.json", store.state)
+    write_report(root / "teacher-config.json", metadata["teacher_config"])
+    commands = [
+        ["scripts/collect_failure_recoveries.py", "--checkpoint", str(root / "failed-source.pt"),
+         "--teacher-config", str(root / "teacher-config.json"), "--output", str(root / "corrections.npz"),
+         "--attempts", "4", "--seed", "20261226"],
+        ["scripts/collect_teacher_corrections.py", "--base", str(base), "--corrections", str(root / "corrections.npz"),
+         "--output", str(root / "merged.npz")],
+        ["scripts/train_curriculum_trial.py", "--dataset", str(root / "merged.npz"), "--output", str(root / "trial"),
+         "--initialize-from", str(root / "initial.pt"), "--epochs", "100", "--evaluation-interval", "10",
+         "--learning-rate", "0.0001", "--seed", "113", "--validation-seed", "20261227", "--evaluation-workers", "6"],
+    ]
+    source = {
+        "track_id": SHANGHAI_TRACK_ID,
+        "hypothesis": "Teacher corrections on the rejected high-mixture pedal actor's failure states may support coordinated steering/pedal adaptation toward later braking, initialized from the accepted full-lap actor.",
+        "initial_checkpoint_sha256": store.state["checkpoint_sha256"],
+        "failed_source_checkpoint_sha256": row["canonical"]["checkpoint_sha256"],
+        "failed_source_fit": row["fit"],
+        "data_sha256": hashlib.sha256(base.read_bytes()).hexdigest(),
+        "teacher_config": metadata["teacher_config"], "commands": commands,
+    }
+    write_report(root / "source.json", source)
+    for index, command in enumerate(commands):
+        with (root / f"step-{index+1}.log").open("w", encoding="utf-8") as log:
+            subprocess.run([sys.executable, *command], stdout=log, stderr=subprocess.STDOUT, check=True)
+    report = json.loads((root / "trial/report.json").read_text())
+    report["pipeline_wall_seconds"] = time.perf_counter() - started
+    report["correction_source"] = source
+    write_report(root / "report.json", report)
+    print({"promoted": report["promoted"], "pipeline_wall_seconds": report["pipeline_wall_seconds"]}, flush=True)
+
+
+if __name__ == "__main__":
+    main()

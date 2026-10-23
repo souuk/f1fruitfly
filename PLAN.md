@@ -45,6 +45,12 @@ selects epoch **8,288** at **152.535 seconds**, retaining **30/30** completed ga
 laps and advancing the completed ledger to **8,338**.
 The [pedal-only round](docs/checkpoints/pedal-only-braking16.md) improves that to
 **150.017 seconds** at epoch **8,339**, retaining all **30/30** publication-gate laps.
+The [stronger-braking recovery trial](docs/checkpoints/braking16-corrected-trial.md)
+is rejected after 100 bounded epochs; its evidence and branch-cleanup inventory
+are retained. The best actor remains unchanged.
+The [saved PPO continuation](docs/checkpoints/final-pace-ppo.md) completes a bounded
+1,024-step invocation and preserves optimizer/RNG/worker state. The cumulative
+ledger is **8,443**, distinct from the selected actor's epoch **8,339**.
 Racing-teacher pace and sub-90-second neural laps remain outstanding; broader
 reliability and pace work continues in Checkpoint 5.
 

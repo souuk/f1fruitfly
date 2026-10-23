@@ -1,0 +1,7 @@
+{
+  "braking_deceleration": 16.0,
+  "grip_fraction": 0.6,
+  "lookahead_seconds": 0.65,
+  "max_speed": 60.0,
+  "min_speed": 7.0
+}

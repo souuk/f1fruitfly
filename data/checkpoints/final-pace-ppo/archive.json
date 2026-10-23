@@ -1,0 +1,12 @@
+{
+  "checkpoint_sha256": "51eae7225cfdeeab1bac67fa025965ca6273c87009d80352c97a34d6487a4dcb",
+  "epochs_trained": 8443,
+  "imitation_optimizer_resume_available": false,
+  "original_workspace_path": "artifacts\\final-pace-ppo",
+  "ppo_optimizer_resume_available": true,
+  "ppo_resume_manifest": "session/latest.json",
+  "selected_global_epoch": 8339,
+  "source_driver_sha256": "7e0ffe91f7773bdd194cbb0e20c45c77f11e1921c47dc15050264f835c23e591",
+  "source_revision": "4377a8708941d7d645ff23492dd11347d3c15c03",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

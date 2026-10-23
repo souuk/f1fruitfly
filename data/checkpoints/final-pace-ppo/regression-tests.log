@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.15, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\Users\xling\OneDrive\Desktop\resume_larp\f1fruitfly
+configfile: pyproject.toml
+testpaths: tests
+collected 467 items / 1 deselected / 466 selected
+
+tests\test_best_policy.py ......................                         [  4%]
+tests\test_brain.py .....................                                [  9%]
+tests\test_cli.py ...............................................        [ 19%]
+tests\test_controller.py ........................................        [ 27%]
+tests\test_current_assets.py ..                                          [ 28%]
+tests\test_curriculum.py .................                               [ 31%]
+tests\test_drivability.py .                                              [ 32%]
+tests\test_encoder_refinement.py ..............                          [ 35%]
+tests\test_environment.py ........                                       [ 36%]
+tests\test_evaluation_workers.py ........                                [ 38%]
+tests\test_graph.py .............                                        [ 41%]
+tests\test_laps.py ..........                                            [ 43%]
+tests\test_learning.py ................................................. [ 54%]
+..............                                                           [ 57%]
+tests\test_manual_inputs.py .........                                    [ 59%]
+tests\test_neural_telemetry.py .........................                 [ 64%]
+tests\test_pedal_refinement.py ..                                        [ 64%]
+tests\test_policy_refinement.py .......                                  [ 66%]
+tests\test_prepare.py .......                                            [ 67%]
+tests\test_racing.py ....................                                [ 72%]
+tests\test_readout_refinement.py .................                       [ 75%]
+tests\test_recovery_audit.py ......                                      [ 77%]
+tests\test_reinforcement.py .......................                      [ 81%]
+tests\test_resources.py ................                                 [ 85%]
+tests\test_rl_recovery.py ........                                       [ 87%]
+tests\test_sources.py ......                                             [ 88%]
+tests\test_storage.py ..                                                 [ 88%]
+tests\test_teacher.py ......                                             [ 90%]
+tests\test_teacher_corrections.py ....                                   [ 90%]
+tests\test_teacher_filter.py .......                                     [ 92%]
+tests\test_track.py ...........                                          [ 94%]
+tests\test_vehicle.py .............                                      [ 97%]
+tests\test_viewer.py ...........                                         [100%]
+
+================ 466 passed, 1 deselected in 91.45s (0:01:31) =================

@@ -1,0 +1,457 @@
+[
+  {
+    "ref": "refs/heads/docs/trained-fly-review",
+    "name": "docs/trained-fly-review",
+    "sha": "f25df69b080055e672ba50e8d684de9f5e1fd6de",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/24mps-full-laps",
+    "name": "feat/24mps-full-laps",
+    "sha": "bdf63504d8d145e4216dff0927ef63559b4c9d43",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/heads/feat/36mps-full-laps",
+    "name": "feat/36mps-full-laps",
+    "sha": "196d764571fad15ac58925a27f274967529fdb51",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/heads/feat/36mps-recovery",
+    "name": "feat/36mps-recovery",
+    "sha": "4c0b6885603be6ba415c74afdf20eb9814de92cd",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/48mps-centerline-laps",
+    "name": "feat/48mps-centerline-laps",
+    "sha": "d57d70c9e1b987b7b2c9eaf1e8b35c023ee7edc0",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/heads/feat/60mps-centerline-laps",
+    "name": "feat/60mps-centerline-laps",
+    "sha": "467d2bbbd9f9bdd8f833d0ae945c763b34544def",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/60mps-failure-recovery",
+    "name": "feat/60mps-failure-recovery",
+    "sha": "2a131a21938a403cc6a6ac334c099a3e19045038",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/accepted-teacher-data",
+    "name": "feat/accepted-teacher-data",
+    "sha": "2ef7e8cba992a11e91f558cf4aa95ddf65a1106e",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/braking-recovery-curriculum",
+    "name": "feat/braking-recovery-curriculum",
+    "sha": "4377a8708941d7d645ff23492dd11347d3c15c03",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/heads/feat/centerline-speed-curriculum",
+    "name": "feat/centerline-speed-curriculum",
+    "sha": "76c2668c7c0dc48898d9116d4bedc13ef2ea288e",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/curriculum-failure-recovery",
+    "name": "feat/curriculum-failure-recovery",
+    "sha": "112b9c6d540824c8a77dfcd8940439772f8edd09",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/driving-commands",
+    "name": "feat/driving-commands",
+    "sha": "3e751a04d25200a11a19ea79f27ac5f9e1d556ff",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/encoder-recovery",
+    "name": "feat/encoder-recovery",
+    "sha": "2d4c13b67b6c326bab7329a99a1ca0aeb487b113",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/faster-driving",
+    "name": "feat/faster-driving",
+    "sha": "2c291266e84a2b611d7eef28d5cbb2d8cca453ac",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/faster-full-laps",
+    "name": "feat/faster-full-laps",
+    "sha": "fe38ba213cff948fe0d79d5f9a669b605f5240a4",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/full-lap-checkpoint",
+    "name": "feat/full-lap-checkpoint",
+    "sha": "269f7e2d2207600027107709eadca1eb7559d2c5",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/heads/feat/full-lap-ppo-pilot",
+    "name": "feat/full-lap-ppo-pilot",
+    "sha": "e39f0dbe7c1e9c18d679e6ea98b3b5ed52f0058d",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/imitation-baseline",
+    "name": "feat/imitation-baseline",
+    "sha": "6f143e6946b83088331640e05ad9bdfd9ab0c798",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/inference-connectivity-cache",
+    "name": "feat/inference-connectivity-cache",
+    "sha": "7e1ce4bed0755f9466564b045aec3d58b95b6573",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/minimum-lap-time",
+    "name": "feat/minimum-lap-time",
+    "sha": "7fc03023d61cc7d7bb94d731a62cabe97ae15288",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/parallel-driving-checks",
+    "name": "feat/parallel-driving-checks",
+    "sha": "ef1bffc5f239728309c0a31b933c4c004da215b0",
+    "merged": false,
+    "prune": false
+  },
+  {
+    "ref": "refs/heads/feat/pedal-only-pace-refinement",
+    "name": "feat/pedal-only-pace-refinement",
+    "sha": "4377a8708941d7d645ff23492dd11347d3c15c03",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/heads/feat/racing-on-policy-labels",
+    "name": "feat/racing-on-policy-labels",
+    "sha": "c0771739afcda0241e6979697bcc852318f015c8",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/racing-recovery-labels",
+    "name": "feat/racing-recovery-labels",
+    "sha": "84ed55996f017d489709c82c94cbf7c9e6798273",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/racing-speed-curriculum",
+    "name": "feat/racing-speed-curriculum",
+    "sha": "77a382fde26d00f9c0a8e9e6176720e6ffc38c2d",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/racing-standing-curriculum",
+    "name": "feat/racing-standing-curriculum",
+    "sha": "34b848ab2376d0f3f7d17ebc221edf051b754770",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/slow-driving-curriculum",
+    "name": "feat/slow-driving-curriculum",
+    "sha": "7c9caa5859e032ae41ff0f3f8c67dab7ff515976",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/targeted-neural-corrections",
+    "name": "feat/targeted-neural-corrections",
+    "sha": "42abf15790dbaacec308cba662d2ddc9e744623b",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/feat/visible-racing-teacher",
+    "name": "feat/visible-racing-teacher",
+    "sha": "45b21f47e61f1c57c0b1bf7c847d07b2674ff30a",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/fix/ci-ppo-cpu-budget",
+    "name": "fix/ci-ppo-cpu-budget",
+    "sha": "84ed55996f017d489709c82c94cbf7c9e6798273",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/fix/ci-test-imports",
+    "name": "fix/ci-test-imports",
+    "sha": "5655fa35db37a5e587b1b14e908b76d0c8959692",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/heads/fix/runtime-audit",
+    "name": "fix/runtime-audit",
+    "sha": "b9fb049468549ebddcc2976535a53553f6cf2ab4",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/docs/ppo-failure-analysis",
+    "name": "docs/ppo-failure-analysis",
+    "sha": "8b9d3cb99b6b518d10dc0e104aa6eab200aea59e",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/24mps-full-laps",
+    "name": "feat/24mps-full-laps",
+    "sha": "bdf63504d8d145e4216dff0927ef63559b4c9d43",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/remotes/origin/feat/36mps-full-laps",
+    "name": "feat/36mps-full-laps",
+    "sha": "196d764571fad15ac58925a27f274967529fdb51",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/remotes/origin/feat/36mps-recovery",
+    "name": "feat/36mps-recovery",
+    "sha": "4c0b6885603be6ba415c74afdf20eb9814de92cd",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/48mps-centerline-laps",
+    "name": "feat/48mps-centerline-laps",
+    "sha": "d57d70c9e1b987b7b2c9eaf1e8b35c023ee7edc0",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/remotes/origin/feat/60mps-centerline-laps",
+    "name": "feat/60mps-centerline-laps",
+    "sha": "467d2bbbd9f9bdd8f833d0ae945c763b34544def",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/60mps-failure-recovery",
+    "name": "feat/60mps-failure-recovery",
+    "sha": "2a131a21938a403cc6a6ac334c099a3e19045038",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/accepted-teacher-data",
+    "name": "feat/accepted-teacher-data",
+    "sha": "2ef7e8cba992a11e91f558cf4aa95ddf65a1106e",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/centerline-speed-curriculum",
+    "name": "feat/centerline-speed-curriculum",
+    "sha": "76c2668c7c0dc48898d9116d4bedc13ef2ea288e",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/checkpoint-4-ppo",
+    "name": "feat/checkpoint-4-ppo",
+    "sha": "ee03eb7bd0526290394999d1ef820c852a8e87dd",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/conservative-policy-refinement",
+    "name": "feat/conservative-policy-refinement",
+    "sha": "443d8e14d784fa1015e23052ab3a509459e318ad",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/cpu-training-budget",
+    "name": "feat/cpu-training-budget",
+    "sha": "33f18c10a0025f7a667ce47b87a0f85b79a394a5",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/curriculum-failure-recovery",
+    "name": "feat/curriculum-failure-recovery",
+    "sha": "112b9c6d540824c8a77dfcd8940439772f8edd09",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/encoder-recovery",
+    "name": "feat/encoder-recovery",
+    "sha": "2d4c13b67b6c326bab7329a99a1ca0aeb487b113",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/faster-full-laps",
+    "name": "feat/faster-full-laps",
+    "sha": "fe38ba213cff948fe0d79d5f9a669b605f5240a4",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/full-lap-checkpoint",
+    "name": "feat/full-lap-checkpoint",
+    "sha": "269f7e2d2207600027107709eadca1eb7559d2c5",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/remotes/origin/feat/full-lap-ppo-pilot",
+    "name": "feat/full-lap-ppo-pilot",
+    "sha": "e39f0dbe7c1e9c18d679e6ea98b3b5ed52f0058d",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/gentle-teacher-finetuning",
+    "name": "feat/gentle-teacher-finetuning",
+    "sha": "9c655988e2c5f404f919013f8fecc5b22d04c602",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/inference-connectivity-cache",
+    "name": "feat/inference-connectivity-cache",
+    "sha": "7e1ce4bed0755f9466564b045aec3d58b95b6573",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/live-brain-map",
+    "name": "feat/live-brain-map",
+    "sha": "af8e523fc903bafb9ff9d7ec2bc6a8b7438e539d",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/parallel-driving-checks",
+    "name": "feat/parallel-driving-checks",
+    "sha": "ef1bffc5f239728309c0a31b933c4c004da215b0",
+    "merged": false,
+    "prune": false
+  },
+  {
+    "ref": "refs/remotes/origin/feat/pedal-only-pace-refinement",
+    "name": "feat/pedal-only-pace-refinement",
+    "sha": "4377a8708941d7d645ff23492dd11347d3c15c03",
+    "merged": true,
+    "prune": false
+  },
+  {
+    "ref": "refs/remotes/origin/feat/ppo-4254-checkpoint",
+    "name": "feat/ppo-4254-checkpoint",
+    "sha": "6ee5e8edc352e093e5ace731f33e2d5cfc8092e5",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/ppo-recovery-curriculum",
+    "name": "feat/ppo-recovery-curriculum",
+    "sha": "bccf1f0198ce1f7cf6e7600c4bceb1ede2858fda",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/racing-on-policy-labels",
+    "name": "feat/racing-on-policy-labels",
+    "sha": "c0771739afcda0241e6979697bcc852318f015c8",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/racing-recovery-labels",
+    "name": "feat/racing-recovery-labels",
+    "sha": "84ed55996f017d489709c82c94cbf7c9e6798273",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/racing-speed-curriculum",
+    "name": "feat/racing-speed-curriculum",
+    "sha": "77a382fde26d00f9c0a8e9e6176720e6ffc38c2d",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/racing-standing-curriculum",
+    "name": "feat/racing-standing-curriculum",
+    "sha": "34b848ab2376d0f3f7d17ebc221edf051b754770",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/slow-driving-curriculum",
+    "name": "feat/slow-driving-curriculum",
+    "sha": "7c9caa5859e032ae41ff0f3f8c67dab7ff515976",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/feat/targeted-neural-corrections",
+    "name": "feat/targeted-neural-corrections",
+    "sha": "42abf15790dbaacec308cba662d2ddc9e744623b",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/fix/ci-ppo-cpu-budget",
+    "name": "fix/ci-ppo-cpu-budget",
+    "sha": "84ed55996f017d489709c82c94cbf7c9e6798273",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/fix/ci-test-imports",
+    "name": "fix/ci-test-imports",
+    "sha": "5655fa35db37a5e587b1b14e908b76d0c8959692",
+    "merged": true,
+    "prune": true
+  },
+  {
+    "ref": "refs/remotes/origin/master",
+    "name": "master",
+    "sha": "4377a8708941d7d645ff23492dd11347d3c15c03",
+    "merged": true,
+    "prune": false
+  }
+]

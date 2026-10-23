@@ -1,0 +1,2922 @@
+{
+  "collection_method": "base_curriculum_plus_teacher_labeled_fly_states",
+  "correction_collection": {
+    "attempts": 4,
+    "checkpoint_sha256": "93aa404173d6af9b723666392e798d2ed8f47cfb21b6b7692971cd1a05a16a82",
+    "data_version": 1,
+    "episodes": [
+      {
+        "attempt": 0,
+        "kind": "teacher_labels_on_neural_states",
+        "neural_lap_complete": false,
+        "parent_distance_m": 4811.123748043403,
+        "samples": 1903,
+        "start": {
+          "heading_offset": 0.047587416633065024,
+          "lateral_offset": -0.36187449054560306
+        }
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.21131543075,
+        "handoff_seconds_before_failure": 3.3249999999999886,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.244667986194,
+        "handoff_seconds_before_failure": 3.3249999999999886,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.165785459278,
+        "handoff_seconds_before_failure": 3.3249999999999886,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.426648702009,
+        "handoff_seconds_before_failure": 6.324999999999989,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.426670721634,
+        "handoff_seconds_before_failure": 6.324999999999989,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.424587445039,
+        "handoff_seconds_before_failure": 6.324999999999989,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.145825608831,
+        "handoff_seconds_before_failure": 9.324999999999989,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.144771188234,
+        "handoff_seconds_before_failure": 9.324999999999989,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 0,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.144560612227,
+        "handoff_seconds_before_failure": 9.324999999999989,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "attempt": 1,
+        "kind": "teacher_labels_on_neural_states",
+        "neural_lap_complete": false,
+        "parent_distance_m": 4811.123748043403,
+        "samples": 1903,
+        "start": {
+          "heading_offset": 0.022786020515816324,
+          "lateral_offset": -1.3354525562485626
+        }
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.204031872711,
+        "handoff_seconds_before_failure": 3.3249999999999886,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.2373866474645,
+        "handoff_seconds_before_failure": 3.3249999999999886,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.15848096875,
+        "handoff_seconds_before_failure": 3.3249999999999886,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.422451308822,
+        "handoff_seconds_before_failure": 6.324999999999989,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.422473194742,
+        "handoff_seconds_before_failure": 6.324999999999989,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.4203894204065,
+        "handoff_seconds_before_failure": 6.324999999999989,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.140992167074,
+        "handoff_seconds_before_failure": 9.324999999999989,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.1399378354145,
+        "handoff_seconds_before_failure": 9.324999999999989,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 1,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.1397262373575,
+        "handoff_seconds_before_failure": 9.324999999999989,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "attempt": 2,
+        "kind": "teacher_labels_on_neural_states",
+        "neural_lap_complete": false,
+        "parent_distance_m": 4811.123748043403,
+        "samples": 1901,
+        "start": {
+          "heading_offset": -0.027084835720648126,
+          "lateral_offset": -0.4766539631199791
+        }
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.243233918201,
+        "handoff_seconds_before_failure": 3.2249999999999943,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.267705995751,
+        "handoff_seconds_before_failure": 3.2249999999999943,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.197760341106,
+        "handoff_seconds_before_failure": 3.2249999999999943,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 147,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.444897980979,
+        "handoff_seconds_before_failure": 6.224999999999994,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.444922242613,
+        "handoff_seconds_before_failure": 6.224999999999994,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.442811178729,
+        "handoff_seconds_before_failure": 6.224999999999994,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 192,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.166491415805,
+        "handoff_seconds_before_failure": 9.224999999999994,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.165461190784,
+        "handoff_seconds_before_failure": 9.224999999999994,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 2,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.165260579517,
+        "handoff_seconds_before_failure": 9.224999999999994,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.123748043403,
+        "recovery_target_distance_m": 5061.123748043403,
+        "samples": 237,
+        "termination_reason": ""
+      },
+      {
+        "attempt": 3,
+        "kind": "teacher_labels_on_neural_states",
+        "neural_lap_complete": false,
+        "parent_distance_m": 4811.006597768614,
+        "samples": 1897,
+        "start": {
+          "heading_offset": -0.027950031081606153,
+          "lateral_offset": 0.4646121934256877
+        }
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.37989931742,
+        "handoff_seconds_before_failure": 3.4000000000000057,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 155,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.3792039153905,
+        "handoff_seconds_before_failure": 3.4000000000000057,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 155,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.376080324511,
+        "handoff_seconds_before_failure": 3.4000000000000057,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 155,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.7149521867195,
+        "handoff_seconds_before_failure": 6.400000000000006,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 199,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.714482251395,
+        "handoff_seconds_before_failure": 6.400000000000006,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 199,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5061.713900372585,
+        "handoff_seconds_before_failure": 6.400000000000006,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 199,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.0745536365885,
+        "handoff_seconds_before_failure": 9.400000000000006,
+        "heading_perturbation_rad": 0,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 245,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.076757073348,
+        "handoff_seconds_before_failure": 9.400000000000006,
+        "heading_perturbation_rad": -0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": -0.25,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 245,
+        "termination_reason": ""
+      },
+      {
+        "accepted": true,
+        "assisted_prefix": true,
+        "attempt": 3,
+        "complete_after_handoff": false,
+        "final_distance_m": 5062.069415792965,
+        "handoff_seconds_before_failure": 9.400000000000006,
+        "heading_perturbation_rad": 0.01,
+        "kind": "offline_teacher_recovery",
+        "lateral_perturbation_m": 0.25,
+        "parent_distance_m": 4811.006597768614,
+        "recovery_target_distance_m": 5061.006597768614,
+        "samples": 245,
+        "termination_reason": ""
+      }
+    ],
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "method": "independent_policy_prefixes_and_filtered_teacher_recoveries",
+    "observation_schema": "forward-road-rays-17-v2",
+    "sample_hz": 15.0,
+    "samples": 14585,
+    "seed": 20261226,
+    "teacher_config": {
+      "braking_deceleration": 16.0,
+      "grip_fraction": 0.6,
+      "lookahead_seconds": 0.65,
+      "max_speed": 60.0,
+      "min_speed": 7.0
+    },
+    "teacher_plan_sha256": null,
+    "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+    "wall_seconds": 102.06356290000258
+  },
+  "data_version": 1,
+  "episodes": [
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 143.74661200301415,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.007888876016504773,
+        "lateral_offset": -0.02535480652437605
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 143.75132694466626,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.032995079304748334,
+        "lateral_offset": -1.3791497236292607
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.088536035769507,
+        "lateral_offset": -0.2775382013423924,
+        "speed": 0.0,
+        "start_gate": 0
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.03378201325458988,
+        "lateral_offset": 3.0494333215446474,
+        "speed": 54.677677799723334,
+        "start_gate": 1
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0045810170560594,
+        "lateral_offset": 2.8125382822298652,
+        "speed": 0.0,
+        "start_gate": 2
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13785110008860754,
+        "lateral_offset": 3.1057511950371666,
+        "speed": 24.08149957227831,
+        "start_gate": 3
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.06717591414703036,
+        "lateral_offset": -2.484016290741094,
+        "speed": 0.0,
+        "start_gate": 4
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14561288335476139,
+        "lateral_offset": 1.3466763495721024,
+        "speed": 19.932428353065802,
+        "start_gate": 5
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08530932897938776,
+        "lateral_offset": -1.6187630108483306,
+        "speed": 0.0,
+        "start_gate": 6
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.07477919884269946,
+        "lateral_offset": -3.485307226919918,
+        "speed": 47.97016107135431,
+        "start_gate": 7
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.02854925748534992,
+        "lateral_offset": 2.7708026133018624,
+        "speed": 0.0,
+        "start_gate": 8
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.08102019903894579,
+        "lateral_offset": 1.4261500737879285,
+        "speed": 32.558890887905825,
+        "start_gate": 9
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.09883629897968305,
+        "lateral_offset": 3.083771906763425,
+        "speed": 0.0,
+        "start_gate": 10
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.10624273079245852,
+        "lateral_offset": -0.08860703992972585,
+        "speed": 32.692956530331536,
+        "start_gate": 11
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08819830362276307,
+        "lateral_offset": 3.6734341320654567,
+        "speed": 0.0,
+        "start_gate": 12
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.11935695027458129,
+        "lateral_offset": -0.37495816471804755,
+        "speed": 37.58851047419966,
+        "start_gate": 13
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.02242688570711035,
+        "lateral_offset": 3.633627442295066,
+        "speed": 0.0,
+        "start_gate": 14
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.006625967383973086,
+        "lateral_offset": 1.6966306094014119,
+        "speed": 21.29000735023217,
+        "start_gate": 15
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.14433210131672855,
+        "lateral_offset": -2.5370343208160993,
+        "speed": 0.0,
+        "start_gate": 16
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.06201237684088762,
+        "lateral_offset": 2.0732367015689253,
+        "speed": 39.11020242601925,
+        "start_gate": 17
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.037819717268138806,
+        "lateral_offset": -3.7190083611980436,
+        "speed": 0.0,
+        "start_gate": 18
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13728727569079271,
+        "lateral_offset": -2.2531076723693513,
+        "speed": 14.618536019302493,
+        "start_gate": 19
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11117544669169704,
+        "lateral_offset": 2.991282053437997,
+        "speed": 0.0,
+        "start_gate": 20
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.05675879453393358,
+        "lateral_offset": -0.6223554927064132,
+        "speed": 34.713457141401314,
+        "start_gate": 21
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.04835860874249573,
+        "lateral_offset": -2.576183473639351,
+        "speed": 0.0,
+        "start_gate": 22
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08007516667210685,
+        "lateral_offset": -1.6435737247760729,
+        "speed": 38.73301230984583,
+        "start_gate": 23
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.09734031288117018,
+        "lateral_offset": -1.3570290087925807,
+        "speed": 0.0,
+        "start_gate": 24
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14089047457361056,
+        "lateral_offset": -0.002571612940703183,
+        "speed": 54.67757010909369,
+        "start_gate": 25
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1451908133555425,
+        "lateral_offset": -3.404361917505459,
+        "speed": 0.0,
+        "start_gate": 26
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.027521251242811365,
+        "lateral_offset": -2.3514551618020114,
+        "speed": 46.69612515558639,
+        "start_gate": 27
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.056801062565528235,
+        "lateral_offset": -3.7649785212594766,
+        "speed": 0.0,
+        "start_gate": 28
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.09433350659927783,
+        "lateral_offset": 3.0504962313613264,
+        "speed": 43.72600533733719,
+        "start_gate": 29
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.03321183438865288,
+        "lateral_offset": 0.5860188858408186,
+        "speed": 0.0,
+        "start_gate": 30
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.03815719559302158,
+        "lateral_offset": 3.4710281428100673,
+        "speed": 45.235442137623615,
+        "start_gate": 31
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.022537611527538998,
+        "lateral_offset": -2.463504667761571,
+        "speed": 44.96722683386578,
+        "start_gate": 0
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.02487822017590302,
+        "lateral_offset": -2.239224508620336,
+        "speed": 0.0,
+        "start_gate": 1
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.008551027325903682,
+        "lateral_offset": -2.4098241770435243,
+        "speed": 33.10256934090245,
+        "start_gate": 2
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.09065083173923788,
+        "lateral_offset": -1.1667169726678388,
+        "speed": 0.0,
+        "start_gate": 3
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08056904114387967,
+        "lateral_offset": 0.7113873551576333,
+        "speed": 31.279865630124092,
+        "start_gate": 4
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0580384145278931,
+        "lateral_offset": -3.8392842426322753,
+        "speed": 0.0,
+        "start_gate": 5
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13872580880259913,
+        "lateral_offset": -1.6956299971726025,
+        "speed": 19.1317423347426,
+        "start_gate": 6
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.13362620532456868,
+        "lateral_offset": -1.258735565447192,
+        "speed": 0.0,
+        "start_gate": 7
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.13900151947360265,
+        "lateral_offset": -2.072071174988932,
+        "speed": 20.9811580510712,
+        "start_gate": 8
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13949365141845096,
+        "lateral_offset": -2.1817683924154423,
+        "speed": 0.0,
+        "start_gate": 9
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.024881749965112387,
+        "lateral_offset": -0.7197057273594893,
+        "speed": 40.85343554757326,
+        "start_gate": 10
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.05442740161167231,
+        "lateral_offset": -2.805269970215977,
+        "speed": 0.0,
+        "start_gate": 11
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08330054679484974,
+        "lateral_offset": -1.9657819725739465,
+        "speed": 35.63127966691742,
+        "start_gate": 12
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.022413035996264347,
+        "lateral_offset": -3.4812761584030936,
+        "speed": 0.0,
+        "start_gate": 13
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14076723378600595,
+        "lateral_offset": 3.5363921707482344,
+        "speed": 18.535824277918852,
+        "start_gate": 14
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07619138444581978,
+        "lateral_offset": 0.615468371608741,
+        "speed": 0.0,
+        "start_gate": 15
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11596444560954347,
+        "lateral_offset": 1.275275876059938,
+        "speed": 49.4243420308268,
+        "start_gate": 16
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.054836988483277865,
+        "lateral_offset": -1.2072878654498655,
+        "speed": 0.0,
+        "start_gate": 17
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.003922517542739673,
+        "lateral_offset": 2.4597843478293795,
+        "speed": 44.23128534917601,
+        "start_gate": 18
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.02225398547324997,
+        "lateral_offset": 0.2874484829783466,
+        "speed": 0.0,
+        "start_gate": 19
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.008001722590985,
+        "lateral_offset": 1.835142027630984,
+        "speed": 24.20383099955689,
+        "start_gate": 20
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.052908649187730555,
+        "lateral_offset": -3.1220234426476656,
+        "speed": 0.0,
+        "start_gate": 21
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.10076942624964066,
+        "lateral_offset": -0.24797505494657468,
+        "speed": 52.76253410363061,
+        "start_gate": 22
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.003527984503298748,
+        "lateral_offset": 2.8372443203226307,
+        "speed": 0.0,
+        "start_gate": 23
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.03196192657199212,
+        "lateral_offset": 3.1496246245075197,
+        "speed": 35.9805013133376,
+        "start_gate": 24
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.09188213214258314,
+        "lateral_offset": -2.0771549325584973,
+        "speed": 0.0,
+        "start_gate": 25
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.056861336689556174,
+        "lateral_offset": 2.387900071248869,
+        "speed": 35.97455176419471,
+        "start_gate": 26
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.08019566974554994,
+        "lateral_offset": -2.477982615887404,
+        "speed": 0.0,
+        "start_gate": 27
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.004190202917970898,
+        "lateral_offset": 0.3182751825367758,
+        "speed": 30.751448621636534,
+        "start_gate": 28
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.12404343870969817,
+        "lateral_offset": 0.16224166585061095,
+        "speed": 0.0,
+        "start_gate": 29
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.04136069606159484,
+        "lateral_offset": -3.199686408377583,
+        "speed": 38.522198622501826,
+        "start_gate": 30
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.14400105498065013,
+        "lateral_offset": 0.9655428044084795,
+        "speed": 0.0,
+        "start_gate": 31
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.044368617296662916,
+        "lateral_offset": -3.27278013412287,
+        "speed": 0.0,
+        "start_gate": 0
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.04487462407088033,
+        "lateral_offset": 3.287585413813166,
+        "speed": 54.52075557802755,
+        "start_gate": 1
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.04806520474955245,
+        "lateral_offset": 1.3311266506163575,
+        "speed": 0.0,
+        "start_gate": 2
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.0834282393114949,
+        "lateral_offset": -3.5977345115552746,
+        "speed": 23.06725969198481,
+        "start_gate": 3
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0014067048665231952,
+        "lateral_offset": -2.546673871218113,
+        "speed": 0.0,
+        "start_gate": 4
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.14494387053321636,
+        "lateral_offset": 1.1740239643479828,
+        "speed": 16.883116188386147,
+        "start_gate": 5
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.06151002195761124,
+        "lateral_offset": -1.0564392671838778,
+        "speed": 0.0,
+        "start_gate": 6
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.017236301552686073,
+        "lateral_offset": -1.2609566383236928,
+        "speed": 46.29854677011548,
+        "start_gate": 7
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11196763162603604,
+        "lateral_offset": -1.5333333410797847,
+        "speed": 0.0,
+        "start_gate": 8
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.09542501323363377,
+        "lateral_offset": 0.30347497474324747,
+        "speed": 22.7608131499694,
+        "start_gate": 9
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.03400104829603123,
+        "lateral_offset": -1.5143368084648579,
+        "speed": 0.0,
+        "start_gate": 10
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.015209216771623624,
+        "lateral_offset": 0.761644068280849,
+        "speed": 40.90631092126972,
+        "start_gate": 11
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.09803824553765544,
+        "lateral_offset": -0.07640631794241415,
+        "speed": 0.0,
+        "start_gate": 12
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.050666467167509,
+        "lateral_offset": -0.5768131241664394,
+        "speed": 50.51750517427435,
+        "start_gate": 13
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1279434811039716,
+        "lateral_offset": 3.724800479427322,
+        "speed": 0.0,
+        "start_gate": 14
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.0035280670621758436,
+        "lateral_offset": 2.4115974737274692,
+        "speed": 15.988405038438392,
+        "start_gate": 15
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.06313619326611505,
+        "lateral_offset": 1.2477082266888084,
+        "speed": 0.0,
+        "start_gate": 16
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.045790748193599656,
+        "lateral_offset": 0.05162626618991073,
+        "speed": 34.02367708555954,
+        "start_gate": 17
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.0427099030510224,
+        "lateral_offset": 3.04023637530992,
+        "speed": 0.0,
+        "start_gate": 18
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.13452486773605296,
+        "lateral_offset": 3.126071240169699,
+        "speed": 11.086224783635044,
+        "start_gate": 19
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.04414939094312498,
+        "lateral_offset": -3.5564822626247388,
+        "speed": 0.0,
+        "start_gate": 20
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0874020923501145,
+        "lateral_offset": -0.6824451691172193,
+        "speed": 31.014146673584083,
+        "start_gate": 21
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.022468606992299495,
+        "lateral_offset": 1.3883419368992254,
+        "speed": 0.0,
+        "start_gate": 22
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.028235660616531655,
+        "lateral_offset": -2.280810786484042,
+        "speed": 55.60564302025011,
+        "start_gate": 23
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.11780925100577713,
+        "lateral_offset": -2.4360797460704573,
+        "speed": 0.0,
+        "start_gate": 24
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08816788462869149,
+        "lateral_offset": -0.4650109902398807,
+        "speed": 49.87803462973389,
+        "start_gate": 25
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.06429571888384993,
+        "lateral_offset": 1.8525880470213885,
+        "speed": 0.0,
+        "start_gate": 26
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.018308671951908384,
+        "lateral_offset": -3.4135077281609068,
+        "speed": 38.22815827827863,
+        "start_gate": 27
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.08731871657059626,
+        "lateral_offset": 3.4771128041666133,
+        "speed": 0.0,
+        "start_gate": 28
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1384262160821875,
+        "lateral_offset": 2.486995908490413,
+        "speed": 40.23185705733335,
+        "start_gate": 29
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.052397318576622776,
+        "lateral_offset": -2.8579454040170855,
+        "speed": 0.0,
+        "start_gate": 30
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.14089483775280817,
+        "lateral_offset": 3.5958841072867456,
+        "speed": 53.237303047787684,
+        "start_gate": 31
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.02908971991710546,
+        "lateral_offset": 2.092104987171762,
+        "speed": 48.566294097524114,
+        "start_gate": 0
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.10491209231959123,
+        "lateral_offset": 0.5799524003631111,
+        "speed": 0.0,
+        "start_gate": 1
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.04639293144224377,
+        "lateral_offset": 1.2299516946959423,
+        "speed": 41.84308135326596,
+        "start_gate": 2
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.05226097811890745,
+        "lateral_offset": -1.1210224946011742,
+        "speed": 0.0,
+        "start_gate": 3
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.018581479102822235,
+        "lateral_offset": -0.5295677141454043,
+        "speed": 18.64964337840753,
+        "start_gate": 4
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.026798123893317774,
+        "lateral_offset": -0.026695014372985604,
+        "speed": 0.0,
+        "start_gate": 5
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13637961268032064,
+        "lateral_offset": -2.603326323997228,
+        "speed": 20.446520090330694,
+        "start_gate": 6
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.01850062992686602,
+        "lateral_offset": 3.7580031206523765,
+        "speed": 0.0,
+        "start_gate": 7
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.012429273125360046,
+        "lateral_offset": 0.6886699710089825,
+        "speed": 28.169758226900633,
+        "start_gate": 8
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.11286471789527583,
+        "lateral_offset": -2.5230391926858173,
+        "speed": 0.0,
+        "start_gate": 9
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.009765206240005958,
+        "lateral_offset": -0.6823400731607441,
+        "speed": 42.273460249555114,
+        "start_gate": 10
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.14194184275387886,
+        "lateral_offset": 0.2611468202658793,
+        "speed": 0.0,
+        "start_gate": 11
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.014897691880163627,
+        "lateral_offset": -2.751238908465562,
+        "speed": 34.6664628523632,
+        "start_gate": 12
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.057018256333439474,
+        "lateral_offset": 1.0325091855768838,
+        "speed": 0.0,
+        "start_gate": 13
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.11121330484692307,
+        "lateral_offset": -2.5926812342846537,
+        "speed": 16.332380543979156,
+        "start_gate": 14
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.021601920612784042,
+        "lateral_offset": 1.294259612883038,
+        "speed": 0.0,
+        "start_gate": 15
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.13341276227400722,
+        "lateral_offset": -1.1270706929582763,
+        "speed": 35.141385964217676,
+        "start_gate": 16
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.07321714862443643,
+        "lateral_offset": 1.928855591697328,
+        "speed": 0.0,
+        "start_gate": 17
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.10297839245964366,
+        "lateral_offset": 3.3458066011694862,
+        "speed": 45.00688952894266,
+        "start_gate": 18
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1357282203112865,
+        "lateral_offset": 1.3163924258927047,
+        "speed": 0.0,
+        "start_gate": 19
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.00707348645801642,
+        "lateral_offset": -2.799895747799888,
+        "speed": 16.04958237375857,
+        "start_gate": 20
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.07301111687849735,
+        "lateral_offset": -1.5319050004467805,
+        "speed": 0.0,
+        "start_gate": 21
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.13384765556026693,
+        "lateral_offset": -3.4439747006226895,
+        "speed": 37.95308014453661,
+        "start_gate": 22
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.07395713137885679,
+        "lateral_offset": 0.41388067398647976,
+        "speed": 0.0,
+        "start_gate": 23
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.08530641490157179,
+        "lateral_offset": 2.5750080600909593,
+        "speed": 42.2837527468109,
+        "start_gate": 24
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.07878007537623768,
+        "lateral_offset": 2.1953700465683417,
+        "speed": 0.0,
+        "start_gate": 25
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.03254840162117456,
+        "lateral_offset": -2.144522397111552,
+        "speed": 31.40829089596692,
+        "start_gate": 26
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.08814361837889642,
+        "lateral_offset": -3.7321592206910443,
+        "speed": 0.0,
+        "start_gate": 27
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.054005724137956804,
+        "lateral_offset": -1.4200626000992944,
+        "speed": 23.87408893394002,
+        "start_gate": 28
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.03451165372261791,
+        "lateral_offset": 1.4494517396992013,
+        "speed": 0.0,
+        "start_gate": 29
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.1305213340791243,
+        "lateral_offset": 0.4643807445862116,
+        "speed": 36.32731716798658,
+        "start_gate": 30
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": false,
+      "lap_time_seconds": null,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.06070225645100326,
+        "lateral_offset": 3.8474977882545254,
+        "speed": 0.0,
+        "start_gate": 31
+      },
+      "valid": true
+    },
+    {
+      "attempt": 0,
+      "kind": "teacher_labels_on_neural_states",
+      "neural_lap_complete": false,
+      "parent_distance_m": 4811.123748043403,
+      "samples": 1903,
+      "start": {
+        "heading_offset": 0.047587416633065024,
+        "lateral_offset": -0.36187449054560306
+      }
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.21131543075,
+      "handoff_seconds_before_failure": 3.3249999999999886,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.244667986194,
+      "handoff_seconds_before_failure": 3.3249999999999886,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.165785459278,
+      "handoff_seconds_before_failure": 3.3249999999999886,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.426648702009,
+      "handoff_seconds_before_failure": 6.324999999999989,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.426670721634,
+      "handoff_seconds_before_failure": 6.324999999999989,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.424587445039,
+      "handoff_seconds_before_failure": 6.324999999999989,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.145825608831,
+      "handoff_seconds_before_failure": 9.324999999999989,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.144771188234,
+      "handoff_seconds_before_failure": 9.324999999999989,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 0,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.144560612227,
+      "handoff_seconds_before_failure": 9.324999999999989,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "attempt": 1,
+      "kind": "teacher_labels_on_neural_states",
+      "neural_lap_complete": false,
+      "parent_distance_m": 4811.123748043403,
+      "samples": 1903,
+      "start": {
+        "heading_offset": 0.022786020515816324,
+        "lateral_offset": -1.3354525562485626
+      }
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.204031872711,
+      "handoff_seconds_before_failure": 3.3249999999999886,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.2373866474645,
+      "handoff_seconds_before_failure": 3.3249999999999886,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.15848096875,
+      "handoff_seconds_before_failure": 3.3249999999999886,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.422451308822,
+      "handoff_seconds_before_failure": 6.324999999999989,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.422473194742,
+      "handoff_seconds_before_failure": 6.324999999999989,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.4203894204065,
+      "handoff_seconds_before_failure": 6.324999999999989,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.140992167074,
+      "handoff_seconds_before_failure": 9.324999999999989,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.1399378354145,
+      "handoff_seconds_before_failure": 9.324999999999989,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 1,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.1397262373575,
+      "handoff_seconds_before_failure": 9.324999999999989,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "attempt": 2,
+      "kind": "teacher_labels_on_neural_states",
+      "neural_lap_complete": false,
+      "parent_distance_m": 4811.123748043403,
+      "samples": 1901,
+      "start": {
+        "heading_offset": -0.027084835720648126,
+        "lateral_offset": -0.4766539631199791
+      }
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.243233918201,
+      "handoff_seconds_before_failure": 3.2249999999999943,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.267705995751,
+      "handoff_seconds_before_failure": 3.2249999999999943,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.197760341106,
+      "handoff_seconds_before_failure": 3.2249999999999943,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 147,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.444897980979,
+      "handoff_seconds_before_failure": 6.224999999999994,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.444922242613,
+      "handoff_seconds_before_failure": 6.224999999999994,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.442811178729,
+      "handoff_seconds_before_failure": 6.224999999999994,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 192,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.166491415805,
+      "handoff_seconds_before_failure": 9.224999999999994,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.165461190784,
+      "handoff_seconds_before_failure": 9.224999999999994,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 2,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.165260579517,
+      "handoff_seconds_before_failure": 9.224999999999994,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.123748043403,
+      "recovery_target_distance_m": 5061.123748043403,
+      "samples": 237,
+      "termination_reason": ""
+    },
+    {
+      "attempt": 3,
+      "kind": "teacher_labels_on_neural_states",
+      "neural_lap_complete": false,
+      "parent_distance_m": 4811.006597768614,
+      "samples": 1897,
+      "start": {
+        "heading_offset": -0.027950031081606153,
+        "lateral_offset": 0.4646121934256877
+      }
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.37989931742,
+      "handoff_seconds_before_failure": 3.4000000000000057,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 155,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.3792039153905,
+      "handoff_seconds_before_failure": 3.4000000000000057,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 155,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.376080324511,
+      "handoff_seconds_before_failure": 3.4000000000000057,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 155,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.7149521867195,
+      "handoff_seconds_before_failure": 6.400000000000006,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 199,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.714482251395,
+      "handoff_seconds_before_failure": 6.400000000000006,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 199,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5061.713900372585,
+      "handoff_seconds_before_failure": 6.400000000000006,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 199,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.0745536365885,
+      "handoff_seconds_before_failure": 9.400000000000006,
+      "heading_perturbation_rad": 0,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 245,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.076757073348,
+      "handoff_seconds_before_failure": 9.400000000000006,
+      "heading_perturbation_rad": -0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": -0.25,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 245,
+      "termination_reason": ""
+    },
+    {
+      "accepted": true,
+      "assisted_prefix": true,
+      "attempt": 3,
+      "complete_after_handoff": false,
+      "final_distance_m": 5062.069415792965,
+      "handoff_seconds_before_failure": 9.400000000000006,
+      "heading_perturbation_rad": 0.01,
+      "kind": "offline_teacher_recovery",
+      "lateral_perturbation_m": 0.25,
+      "parent_distance_m": 4811.006597768614,
+      "recovery_target_distance_m": 5061.006597768614,
+      "samples": 245,
+      "termination_reason": ""
+    }
+  ],
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "laps": 2,
+  "observation_schema": "forward-road-rays-17-v2",
+  "policy_lap_seconds": 200,
+  "policy_laps": 0,
+  "policy_probability_on_sections": 0.0,
+  "rejected_teacher_episodes": [],
+  "retained_source_episode_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "rollout_checkpoint_sha256": null,
+  "samples": 80887,
+  "sections": 128,
+  "seed": 20261222,
+  "source_dataset": {
+    "path": "artifacts\\centerline-braking-16-session\\raw.npz",
+    "sha256": "e37ef1fbd03827ce8d2d473cfbcd57af6224cefc8f934cb53e9faa855fff4c60"
+  },
+  "source_datasets": [
+    {
+      "path": "data\\checkpoints\\centerline-braking-16-preparation\\accepted.npz",
+      "sha256": "557a0602aaa402e4aa7d2ddd117bbac0cac72fd624a885e994d32d2c48609675"
+    },
+    {
+      "path": "artifacts\\braking16-corrected-trial\\corrections.npz",
+      "sha256": "519e9d154e06e6c88a4b2ef45ca7e513deb6161a29b3736d7658699bf504ba29"
+    }
+  ],
+  "source_samples": 66302,
+  "standing_starts": true,
+  "teacher_config": {
+    "braking_deceleration": 16.0,
+    "grip_fraction": 0.6,
+    "lookahead_seconds": 0.65,
+    "max_speed": 60.0,
+    "min_speed": 7.0
+  },
+  "teacher_plan_sha256": null,
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "wall_seconds": 138.3601439000049
+}

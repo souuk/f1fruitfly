@@ -1,0 +1,65 @@
+import argparse
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.graph import load_graph
+from flydriver.learning import write_report
+from flydriver.track import SHANGHAI_TRACK_ID
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--name", required=True)
+    parser.add_argument("--revision", required=True)
+    args = parser.parse_args()
+    report = json.loads((args.root / "report.json").read_text())
+    store = BestPolicyStore(load_graph())
+    assert report.get("status", "complete") == "complete"
+    assert report["global_best"] == store.state
+    if report["promoted"]:
+        if "trial_best" in report or "private_best" in report:
+            gate = report["validation"]
+        else:
+            row = next(row for row in report["candidates"] if row["canonical"]["checkpoint_sha256"] == store.state["checkpoint_sha256"])
+            gate = row["validation"]
+        assert gate["completion_rate"] == 1 and len(gate["runs"]) == 20
+        assert store.state["evaluation"]["completion_rate"] == 1
+        release = Path(f"data/checkpoints/centerline-lap-{store.state['selected_global_epoch']}")
+        if release.exists():
+            raise ValueError("Preserve existing releases")
+        release.mkdir()
+        raw = store.checkpoint.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == store.state["checkpoint_sha256"]
+        (release / "actor.pt").write_bytes(raw)
+        write_report(release / "best-fly.json", store.state)
+        Path("src/flydriver/assets/imitation.pt").write_bytes(raw)
+    destination = Path("data/checkpoints") / args.name
+    if destination.exists():
+        raise ValueError("Preserve previous experiments")
+    shutil.copytree(args.root, destination, ignore=shutil.ignore_patterns("*.py", "*.lock", "__pycache__"))
+    if args.root.with_suffix(".log").exists():
+        shutil.copyfile(args.root.with_suffix(".log"), destination / "console.log")
+    source = Path(__file__)
+    (destination / "archive-driver.txt").write_bytes(source.read_bytes())
+    write_report(destination / "archive.json", {
+        "track_id": SHANGHAI_TRACK_ID, "source_revision": args.revision,
+        "source_driver_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "original_workspace_path": str(args.root),
+        "selected_global_epoch": store.state["selected_global_epoch"],
+        "epochs_trained": store.state["epochs_trained"],
+        "checkpoint_sha256": store.state["checkpoint_sha256"],
+        "imitation_optimizer_resume_available": False,
+        "ppo_optimizer_resume_available": "private_best" in report,
+        "ppo_resume_manifest": "session/latest.json" if "private_best" in report else None,
+    })
+    write_report(Path("src/flydriver/assets/best-fly.json"), store.state)
+    write_report(Path("docs/checkpoints") / f"{args.name}.json", report)
+    print({"promoted": report["promoted"], "selected_global_epoch": store.state["selected_global_epoch"], "epochs_trained": store.state["epochs_trained"], "median": store.state["evaluation"]["median_valid_lap_time_seconds"], "checkpoint_sha256": store.state["checkpoint_sha256"], "wall_seconds": report["wall_seconds"]})
+
+
+if __name__ == "__main__":
+    main()

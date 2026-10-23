@@ -1,0 +1,112 @@
+"""Bounded PPO pilot with a private best and the same separate publication gate."""
+
+import argparse
+import hashlib
+import json
+import sys
+import time
+from copy import deepcopy
+from pathlib import Path
+from uuid import uuid4
+
+import torch
+
+sys.path.insert(0, str(Path.cwd() / "scripts"))
+from refine_policy_bias import eligible, measured_evaluation
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.graph import load_graph
+from flydriver.learning import driving_score, write_report
+from flydriver.reinforcement import PPOConfig, train_ppo
+from flydriver.resources import training_thread_count
+from flydriver.track import SHANGHAI_TRACK_ID
+
+
+class LedgerStore(BestPolicyStore):
+    def __init__(self, *args, ledger, **kwargs):
+        self.ledger = ledger
+        super().__init__(*args, **kwargs)
+
+    def record_epoch(self, epoch):
+        super().record_epoch(epoch)
+        self.ledger.record_epoch(max(epoch, self.ledger.state["epochs_trained"]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--timesteps", type=int, default=32768)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--resume", action="store_true")
+    mode.add_argument("--validate-only", action="store_true")
+    args = parser.parse_args()
+    root = args.output
+    if args.validate_only and (root / "report.json").exists():
+        raise ValueError("This invocation already has a completed report; resume training explicitly")
+    if not (args.resume or args.validate_only) and root.exists():
+        raise ValueError("Choose a new pilot directory")
+    threads = training_thread_count()
+    graph = load_graph()
+    actual = BestPolicyStore(graph)
+    started = time.perf_counter()
+    try:
+        with actual.training_session():
+            initial, manifest = root / "initial.pt", root / "initial.json"
+            if not (args.resume or args.validate_only):
+                root.mkdir(parents=True)
+                initial.write_bytes(actual.checkpoint.read_bytes())
+                write_report(manifest, deepcopy(actual.state))
+            private = LedgerStore(
+                graph, root / "best.json", bundled_checkpoint=initial,
+                bundled_state=manifest, ledger=actual,
+            )
+            with private.training_session():
+                private.record_epoch(max(private.state["epochs_trained"], actual.state["epochs_trained"]))
+            baseline, parent = deepcopy(actual.state), actual.checkpoint
+            try:
+                if args.validate_only:
+                    training = json.loads((root / "session/report.json").read_text(encoding="utf-8"))
+                    if training["status"] != "budget_complete":
+                        raise ValueError("Resume interrupted PPO training before a validation-only pass")
+                else:
+                    training = train_ppo(
+                        timesteps=args.timesteps, output=root / "session",
+                        resume=root / "session/latest.json" if args.resume else None,
+                        config=None if args.resume else PPOConfig(
+                            curriculum="recovery", assistance_steps=0, clearance_weight=2,
+                            anchor_weight=1, learning_rate=0.000003, evaluation_updates=16, seed=73,
+                        ),
+                        cpu_percent=75, evaluation_workers=threads, best_store=private,
+                    )
+            finally:
+                actual.record_epoch(max(actual.state["epochs_trained"], private.state["epochs_trained"]))
+            parent_validation = validation = None
+            promoted = False
+            if (
+                training["status"] == "budget_complete"
+                and driving_score(private.state["evaluation"]) > driving_score(baseline["evaluation"])
+            ):
+                parent_validation = measured_evaluation((str(parent), True, 20261229, threads))
+                validation = measured_evaluation((str(private.checkpoint), True, 20261229, threads))
+                if eligible(private.state["evaluation"], validation, baseline["evaluation"], parent_validation):
+                    promoted = actual.consider(
+                        private.checkpoint, private.state["evaluation"], private.state["selected_global_epoch"]
+                    )
+            report = {
+                "track_id": SHANGHAI_TRACK_ID, "method": "private_full_lap_ppo_pilot",
+                "initial_best": baseline, "training": training, "private_best": deepcopy(private.state),
+                "parent_validation": parent_validation, "validation": validation,
+                "promoted": promoted, "global_best": deepcopy(actual.state),
+                "wall_seconds": time.perf_counter() - started,
+                "configuration": json.loads((root / "session/report.json").read_text(encoding="utf-8"))["config"],
+                "source_driver_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "validation_seed": 20261229, "evaluation_workers": threads,
+            }
+            write_report(root / "invocations" / f"{training['timesteps']:012d}-{uuid4().hex[:8]}.json", report)
+            write_report(root / "report.json", report)
+    finally:
+        torch.set_num_threads(threads)
+
+
+if __name__ == "__main__":
+    main()
