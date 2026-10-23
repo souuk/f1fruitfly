@@ -17,6 +17,9 @@ refinement-round ledger to 5,859.
 The [sensor encoder investigation](encoder-recovery.md) rejects eighteen further
 encoder-only candidates and advances the ledger to 5,860 while preserving epoch 5,856.
 
+The [conservative curriculum](conservative-curriculum.md) adds a fresh low-speed
+teacher dataset and isolated, validation-gated trials before increasing cruise speed.
+
 ## Implementation contract
 
 - Use Stable-Baselines3 PPO on CPU, four spawned environment workers, one PyTorch thread

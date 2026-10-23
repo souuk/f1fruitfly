@@ -1,6 +1,8 @@
 import hashlib
 import json
+import runpy
 import statistics
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -134,6 +136,64 @@ def test_another_writer_is_rejected_and_interrupt_releases_lock(best_store):
         raise KeyboardInterrupt
     with other.training_session():
         assert other.state["epochs_trained"] == 501
+
+
+@pytest.mark.parametrize("outcome", ["accept", "reject", "interrupt", "validation_failure"])
+def test_isolated_curriculum_preserves_global_epochs_and_gates_promotion(
+    best_store, tmp_path, monkeypatch, outcome
+):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    main = runpy.run_path("scripts/train_curriculum_trial.py")["main"]
+    namespace = main.__globals__
+    original_hash = best_store.state["checkpoint_sha256"]
+    output = tmp_path / "trial"
+    monkeypatch.setattr("sys.argv", ["trial", "--dataset", "unused.npz", "--output", str(output)])
+
+    def store_factory(graph, *args, **kwargs):
+        return BestPolicyStore(graph, *args, **kwargs) if args or kwargs else best_store
+
+    def train(data, checkpoint, graph, **kwargs):
+        assert best_store.state["checkpoint_sha256"] == original_hash
+        trial = kwargs["best_policy_store"]
+        source = candidate(best_store, tmp_path)
+        trial.record_epoch(503)
+        trial.consider(source, measured(source, graph, 1500), 502)
+        assert best_store.state["checkpoint_sha256"] == original_hash
+        if outcome == "interrupt":
+            raise KeyboardInterrupt
+        return {}
+
+    def validation(job):
+        if outcome == "validation_failure":
+            raise RuntimeError("validation failed")
+        path = Path(job[0])
+        return measured(
+            path,
+            best_store.graph,
+            900 if path.name == "initial.pt" else 901 if outcome == "accept" else 899,
+        )
+
+    monkeypatch.setitem(namespace, "load_graph", lambda: best_store.graph)
+    monkeypatch.setitem(namespace, "BestPolicyStore", store_factory)
+    monkeypatch.setitem(namespace, "train_imitation", train)
+    monkeypatch.setitem(namespace, "measured_evaluation", validation)
+    monkeypatch.setitem(namespace, "training_thread_count", lambda **kwargs: 2)
+    restored_threads = []
+    monkeypatch.setattr("torch.set_num_threads", restored_threads.append)
+    if outcome == "interrupt":
+        with pytest.raises(KeyboardInterrupt):
+            main()
+    elif outcome == "validation_failure":
+        with pytest.raises(RuntimeError, match="validation failed"):
+            main()
+    else:
+        main()
+    reloaded = reopen(best_store)
+    assert reloaded.state["epochs_trained"] == 503
+    assert (reloaded.state["checkpoint_sha256"] != original_hash) == (outcome == "accept")
+    assert restored_threads[-1] == 2
+    with reloaded.training_session():
+        pass  # Both nested writer locks must be released, including on interruption.
 
 
 def test_a_better_bundled_release_is_used_without_rewinding_local_epochs(best_store):

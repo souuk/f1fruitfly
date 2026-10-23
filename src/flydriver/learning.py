@@ -282,6 +282,7 @@ def collect_demonstrations(
     policy_probability: float = 0.0,
     standing_starts: bool = False,
     policy_laps: int = 0,
+    policy_lap_seconds: float = 200,
     teacher_plan: Path | None = None,
     track: Track | None = None,
 ) -> dict:
@@ -289,6 +290,9 @@ def collect_demonstrations(
         raise ValueError("Choose a racing teacher plan or a cruise teacher configuration")
     if laps < 1 or sections < 0 or policy_laps < 0:
         raise ValueError("Collect at least one lap and a nonnegative number of sections")
+    if not np.isfinite(policy_lap_seconds) or not 0 < policy_lap_seconds <= 600:
+        raise ValueError("Policy lap collection duration must be finite and in (0, 600]")
+    policy_steps = max(1, round(policy_lap_seconds * ACTION_HZ))
     if not np.isfinite(policy_probability) or not 0 <= policy_probability <= 1:
         raise ValueError("Policy probability must be finite and in [0, 1]")
     if policy_probability and rollout_checkpoint is None:
@@ -350,9 +354,7 @@ def collect_demonstrations(
         for episode, start in enumerate(starts):
             obs, info = env.reset(options=start)
             policy_lap = episode >= laps + sections
-            limit = (
-                18_000 if episode < laps else (200 * ACTION_HZ if policy_lap else 15 * ACTION_HZ)
-            )
+            limit = 18_000 if episode < laps else policy_steps if policy_lap else 15 * ACTION_HZ
             for _ in range(limit):
                 action = teacher.action(env.car)
                 observations.append(obs)
@@ -403,6 +405,7 @@ def collect_demonstrations(
         "policy_probability_on_sections": policy_probability,
         "standing_starts": standing_starts,
         "policy_laps": policy_laps,
+        "policy_lap_seconds": policy_lap_seconds,
         "laps": laps,
         "sections": sections,
         "samples": len(observations),

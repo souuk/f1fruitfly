@@ -72,7 +72,13 @@ def main(argv: list[str] | None = None) -> int:
         "--policy-laps",
         type=int,
         default=0,
-        help="Teacher-label independent policy starts, up to 200 seconds each",
+        help="Teacher-label independent policy starts",
+    )
+    collect.add_argument(
+        "--policy-lap-seconds",
+        type=float,
+        default=200,
+        help="Policy collection duration per attempt (default 200; maximum 600)",
     )
     collect.add_argument(
         "--standing-starts",
@@ -355,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
                         policy_probability=args.policy_probability,
                         standing_starts=args.standing_starts,
                         policy_laps=args.policy_laps,
+                        policy_lap_seconds=args.policy_lap_seconds,
                     )
                 elif args.command == "train":
                     from flydriver.best_policy import BestPolicyStore

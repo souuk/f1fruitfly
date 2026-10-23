@@ -113,6 +113,73 @@ def test_invalid_teacher_mix_fails_before_training(demonstrations, small_graph, 
         train_imitation(demonstrations, tmp_path / "bad.pt", small_graph, teacher_mix=mix)
 
 
+@pytest.mark.parametrize("seconds", [0, -1, float("nan"), float("inf"), 601])
+def test_policy_collection_duration_rejects_invalid_limits(small_graph, tmp_path, seconds):
+    with pytest.raises(ValueError, match="collection duration"):
+        collect_demonstrations(tmp_path / "bad.npz", small_graph, policy_lap_seconds=seconds)
+
+
+@pytest.mark.parametrize("seconds,expected", [(0.001, 2), (200, 6001), (201, 6002)])
+def test_policy_collection_can_reach_states_after_200_seconds(
+    small_graph, tmp_path, monkeypatch, seconds, expected
+):
+    from flydriver import learning
+    from flydriver.teacher import TeacherConfig
+
+    class FakeEnv:
+        def __init__(self, track):
+            self.track = track
+            self.episode = -1
+            self.car = None
+
+        def reset(self, options):
+            self.episode += 1
+            self.steps = 0
+            return np.zeros(20, dtype=np.float32), {}
+
+        def step(self, action):
+            self.steps += 1
+            complete = self.episode == 0
+            done = complete or self.steps > 6000
+            info = {
+                "lap_complete": complete,
+                "lap_valid": True,
+                "termination_reason": "off_track" if done and not complete else None,
+                "lap_time": 1 if complete else None,
+            }
+            return np.zeros(20, dtype=np.float32), 0, done, False, info
+
+        def close(self):
+            pass
+
+    class FakeTeacher:
+        def __init__(self, track, config):
+            self.config = config
+
+        def action(self, car):
+            return np.zeros(2, dtype=np.float32)
+
+    monkeypatch.setattr(learning, "DrivingEnv", FakeEnv)
+    monkeypatch.setattr(learning, "TeacherDriver", FakeTeacher)
+    monkeypatch.setattr(
+        learning, "load_driving_controller", lambda *args: lambda obs: torch.zeros(2)
+    )
+    checkpoint = tmp_path / "parent.pt"
+    checkpoint.write_bytes(b"fixture")
+    result = collect_demonstrations(
+        tmp_path / "data.npz",
+        small_graph,
+        laps=1,
+        sections=0,
+        policy_laps=1,
+        policy_lap_seconds=seconds,
+        rollout_checkpoint=checkpoint,
+        teacher_config=TeacherConfig(max_speed=15),
+    )
+    assert result["samples"] == expected
+    assert result["policy_lap_seconds"] == seconds
+
+
 def test_teacher_blend_requires_an_existing_fly(demonstrations, small_graph, tmp_path):
     with pytest.raises(ValueError, match="initial checkpoint"):
         train_imitation(demonstrations, tmp_path / "bad.pt", small_graph, teacher_mix=0.2)
