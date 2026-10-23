@@ -99,3 +99,31 @@ curriculum for a separate 150-epoch trial at learning rate 0.00003, full teacher
 targets, seed 83 and additional-start seed 20261213. It still requires both driving
 gates before any promotion. The presence of complete source trajectories alone
 does not establish a faster fitted controller.
+
+## Completed incumbent-state fit: still rejected
+
+The merged 76,668-sample dataset also fails to produce a qualifying actor. All
+seven canonical checks complete **0/10 laps**; failed lap times remain unavailable.
+
+| Local epoch | Mean route distance |
+|---|---:|
+| 1 | 753.623 m |
+| 25 | 765.104 m |
+| 50 | 767.356 m |
+| 75 | 711.864 m |
+| 100 | 639.801 m |
+| 125 | 491.195 m |
+| 150 | 414.244 m |
+
+The isolated trial takes **246.234 seconds**, including fitting, canonical checks
+and I/O, on the same Windows eight-logical-CPU host with six optimization threads
+and at most six single-thread evaluation workers. No additional-start gate runs
+because no candidate improves the canonical score. The completed ledger advances
+from 7,560 to **7,710**; the selected epoch remains **7,035** with its validated
+179.339-second median. [Full rejected trial](racing-36-incumbent-rejected-trial.json).
+
+This result shows that adding these visited-state labels and lowering the learning
+rate was insufficient for this fit. It does not isolate a single cause or rule out
+other imitation configurations. The protected full-lap actor is retained for a
+separate, bounded PPO experiment with private candidate selection and the same
+canonical and additional-start publication checks.
