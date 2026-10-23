@@ -11,9 +11,26 @@ import numpy as np
 import pygame
 from shapely import clip_by_rect
 
+from flydriver.brain_view import BrainView
 from flydriver.environment import DrivingEnv
 from flydriver.graph import load_graph
 from flydriver.manual_inputs import KeyboardAssist
+from flydriver.palette import (
+    BLOSSOM,
+    BLUE,
+    GROUND,
+    INK,
+    MUTED,
+    PANEL,
+    RED,
+    ROAD,
+    ROAD_EDGE,
+    RULE,
+    SENSOR_LINE,
+    TRACE_COLORS,
+    TRACE_TEXT_COLORS,
+    WARNING,
+)
 from flydriver.telemetry import NeuralTelemetry
 from flydriver.track import CHECKPOINT_COUNT, RAY_ANGLES, Track
 from flydriver.vehicle import (
@@ -26,27 +43,24 @@ from flydriver.vehicle import (
     steering_limit,
 )
 
-GROUND = (255, 255, 255)
-PANEL = (255, 255, 255)
-ROAD = (202, 205, 208)
-ROAD_EDGE = (119, 125, 130)
-INK = (32, 32, 32)
-MUTED = (104, 104, 104)
-RULE = (215, 215, 215)
-BLUE = (0, 111, 166)
-BLOSSOM = (218, 103, 150)
-SENSOR_LINE = (90, 143, 173)
-WARNING = (145, 95, 16)
-RED = (184, 55, 69)
 MIN_SIZE = (1000, 700)
-TRACE_COLORS = (BLUE, BLOSSOM, (36, 135, 120), (145, 112, 185), (180, 127, 48), (85, 110, 139))
-TRACE_TEXT_COLORS = tuple(
-    tuple(round(channel * 0.78) for channel in color) for color in TRACE_COLORS
-)
 
 
 def signal_text(value):
     return f"{float(value):.3g}"
+
+
+def circuit_rotation(track):
+    """F1's Shanghai map has the long T13 -> T14 straight horizontal, heading left.
+
+    This is a camera transform only. Source geometry, sensors, checkpoints and saved
+    track identities continue using their original coordinate system.
+    """
+    begin, end = track.sample(np.array([4000, 4600]) / 5451 * track.length)[0]
+    direction = end - begin
+    angle = math.pi - math.atan2(direction[1], direction[0])
+    cosine, sine = math.cos(angle), math.sin(angle)
+    return np.array([[cosine, -sine], [sine, cosine]])
 
 
 def signal_limits(values, *, symmetric=False):
@@ -140,7 +154,12 @@ class RaceView:
         self.graph_id = graph.graph_id
         self.graph_edges = len(graph.pre)
         self.neuron_ids = graph.neuron_ids.copy()
+        self.brain = BrainView(graph)
         self.neural_activity = np.zeros(graph.node_count, dtype=np.float32)
+        self.neural_delta = np.zeros(graph.node_count, dtype=np.float32)
+        self.neural_contributions = self.neural_sensory = self.neural_messages = None
+        self.neural_baseline = None
+        self.neural_grid = pygame.Rect(0, 0, 0, 0)
         self.neural_history = deque(maxlen=360)
         self.round_history = deque(maxlen=360)
         self.neural_rounds = None
@@ -151,6 +170,7 @@ class RaceView:
         self.neural_reward = self.neural_loss = 0.0
         self.last_neural_key = None
         self.last_tick = -1
+        self.scene_track = None
         self.resize(width, height)
 
     def resize(self, width: int, height: int) -> None:
@@ -170,26 +190,56 @@ class RaceView:
             self.fonts[key] = load_font(key[0], bold=bold)
         self.surface.blit(self.fonts[key].render(str(message), True, color), (round(x), round(y)))
 
+    def fitted_text(self, message, x, y, width, size=12, color=INK):
+        """Fit labels to their pane, retaining a readable 12 px minimum."""
+        key = max(12, round(size * self.scale)), False
+        if key not in self.fonts:
+            self.fonts[key] = load_font(key[0])
+        font = self.fonts[key]
+        text = str(message)
+        if font.size(text)[0] > width:
+            while text and font.size(text + "…")[0] > width:
+                text = text[:-1]
+            text += "…"
+        self.surface.blit(font.render(text, True, color), (round(x), round(y)))
+
+    def handle(self, event):
+        self.brain.handle(event)
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if self.neural_grid.collidepoint(event.pos):
+                columns = math.ceil(math.sqrt(len(self.neuron_ids)))
+                cell = self.neural_grid.width / columns
+                index = int((event.pos[1] - self.neural_grid.top) / cell) * columns + int(
+                    (event.pos[0] - self.neural_grid.left) / cell
+                )
+                if index < len(self.neuron_ids):
+                    self.brain.selected = index
+
     def _scene(self, env, rect, *, overview=False, sensors=True):
         track, car = env.track, env.car
+        if self.scene_track is not track:
+            self.scene_track = track
+            self.scene_rotation = circuit_rotation(track)
+        rotation = self.scene_rotation
         old_clip = self.surface.get_clip()
         self.surface.set_clip(rect)
         pygame.draw.rect(self.surface, GROUND, rect)
         if overview:
-            extent = np.ptp(track.center, axis=0) + track.width * 2
-            zoom = min((rect.width - 80) / extent[0], (rect.height - 32) / extent[1])
-            origin = (track.center.min(axis=0) + track.center.max(axis=0)) / 2
+            rotated_center = track.center @ rotation.T
+            extent = np.ptp(rotated_center, axis=0) + track.width * 2
+            zoom = min((rect.width - 36) / extent[0], (rect.height - 24) / extent[1])
+            origin = (rotated_center.min(axis=0) + rotated_center.max(axis=0)) / 2 @ rotation
         else:
             span = 145 + car.speed * 1.5
             zoom = min(rect.width / span, rect.height / (span * 0.60))
             origin = car.position + np.array([math.cos(car.heading), math.sin(car.heading)]) * 28
 
         def screen(points):
-            return (np.asarray(points) - origin) * [zoom, -zoom] + np.array(rect.center)
+            return (np.asarray(points) - origin) @ rotation.T * [zoom, -zoom] + rect.center
 
         # Pygame scan-converts the full polygon even when most of it is outside its clip.
         # Clip fill geometry in world space first; retain original edges for road markings.
-        half_extent = np.array([rect.width, rect.height]) / (2 * zoom)
+        half_extent = np.abs(rotation).T @ (np.array([rect.width, rect.height]) / (2 * zoom))
         lower, upper = origin - half_extent, origin + half_extent
         visible = track.road if overview else clip_by_rect(track.road, *lower, *upper)
         polygons = [visible] if visible.geom_type == "Polygon" else getattr(visible, "geoms", [])
@@ -240,12 +290,12 @@ class RaceView:
             for index, distance in enumerate((track.length / 3, 2 * track.length / 3), 1):
                 point = screen(track.sample(distance)[0])
                 pygame.draw.circle(self.surface, RULE, point, max(7, round(9 * self.scale)))
-                self.text(f"S{index}", point[0] + 12, point[1] - 9, 13, MUTED)
+                self.text(f"S{index}", point[0] + 8, point[1] - 9, 12, MUTED)
             point = screen(car.position)
             pygame.draw.circle(self.surface, INK, point, 7)
             pygame.draw.circle(self.surface, BLOSSOM, point, 5)
             point = screen(start)
-            self.text("START / FINISH", point[0] + 10, point[1] + 6, 12, MUTED)
+            self.text("S / F", point[0] + 8, point[1] + 6, 12, MUTED)
         else:
             if sensors:
                 for angle, distance in zip(RAY_ANGLES, env.rays, strict=True):
@@ -299,16 +349,20 @@ class RaceView:
 
     def _update_neurons(self, env, neural, *, teacher=False):
         if neural is not None and (
-            neural.graph_id != self.graph_id or neural.activity.shape != self.neural_activity.shape
+            neural.graph_id != self.graph_id
+            or neural.activity.shape != self.neural_activity.shape
+            or (neural.edge_messages is not None and len(neural.edge_messages) != self.graph_edges)
         ):
             raise ValueError("Neural telemetry must match the viewer's graph and neuron order")
         mode = "teacher" if teacher else (neural.mode if neural is not None else "manual")
-        if mode != self.neural_mode or env.ticks < self.last_tick:
+        reset = mode != self.neural_mode or env.ticks < self.last_tick
+        if reset:
             self.neural_history.clear()
             self.round_history.clear()
             self.trace_indices = None
             self.last_neural_key = None
         self.neural_mode = mode
+        previous = self.neural_activity
         self.neural_activity = (
             neural.activity
             if neural is not None
@@ -321,10 +375,17 @@ class RaceView:
             neural.round_activity if neural is not None else np.zeros((3, len(self.neuron_ids)))
         )
         self.neural_readout = neural.readout if neural is not None else np.zeros(2)
+        self.neural_contributions = neural.readout_contributions if neural is not None else None
+        self.neural_baseline = neural.readout_baseline if neural is not None else None
+        self.neural_sensory = neural.sensory_drive if neural is not None else None
+        self.neural_messages = neural.edge_messages if neural is not None else None
         if teacher:
             self.neural_rounds = self.neural_readout = None
         key = env.ticks, mode, self.neural_updates
         if key != self.last_neural_key:
+            self.neural_delta = (
+                np.zeros_like(previous) if reset else self.neural_activity - previous
+            )
             self.neural_history.append(self.neural_activity.copy())
             self.round_history.append(
                 np.sqrt(np.mean(self.neural_rounds**2, axis=1))
@@ -432,10 +493,11 @@ class RaceView:
                     TRACE_TEXT_COLORS[index],
                 )
         _, bound = signal_limits(self.neural_activity, symmetric=True)
-        grid_size = min(144 * scale, width * 0.42)
+        grid_size = min(144 * scale, width * 0.34)
         columns = math.ceil(math.sqrt(count))
         cell = grid_size / columns
         top = 733 * scale
+        self.neural_grid = pygame.Rect(x, top, grid_size, grid_size)
         subtitle = f"All {count} / map scale ±{signal_text(bound)}"
         mouse = pygame.mouse.get_pos() if not self.headless else (-1, -1)
         neutral = np.array([238, 238, 238])
@@ -471,7 +533,31 @@ class RaceView:
             f"Loss     {signal_text(self.neural_loss)}",
         ]
         for index, row in enumerate(rows):
-            self.text(row, stat_x, (728 + index * 21.5) * scale, 12, MUTED)
+            self.fitted_text(
+                row, stat_x, (728 + index * 21.5) * scale, x + width * 0.72 - stat_x - 6, 12, MUTED
+            )
+        diagnostic_x = x + width * 0.72
+        diagnostics = [
+            "Active |a| > .05",
+            f"{np.count_nonzero(np.abs(self.neural_activity) > 0.05)} / {count}",
+            "Δ RMS / step",
+            signal_text(np.sqrt(np.mean(self.neural_delta**2))),
+            "At |a| > .95",
+            f"{np.count_nonzero(np.abs(self.neural_activity) > 0.95)} / {count}",
+            "Bias S / P",
+            "not supplied"
+            if self.neural_baseline is None
+            else (f"{self.neural_baseline[0]:+.2f} / {self.neural_baseline[1]:+.2f}"),
+        ]
+        for index, row in enumerate(diagnostics):
+            self.fitted_text(
+                row,
+                diagnostic_x,
+                (728 + index * 21.5) * scale,
+                right - diagnostic_x,
+                12,
+                INK if index % 2 else MUTED,
+            )
 
     def draw(
         self,
@@ -509,30 +595,35 @@ class RaceView:
             "R  reset    V  sensors    P  pause    ESC  quit", 24, split - 24 * scale, 13, MUTED
         )
         pygame.draw.line(self.surface, RULE, (0, split), (stage, split))
+        map_width = round(stage * 0.39)
         self._scene(
             env,
             pygame.Rect(
-                0, split + round(34 * scale), stage, self.height - split - round(90 * scale)
+                0, split + round(34 * scale), map_width, self.height - split - round(90 * scale)
             ),
             overview=True,
             sensors=False,
         )
         self.text("Circuit map", 24, split + 9 * scale, 16)
         remaining = env.track.length * (1 - env.tracker.progress)
-        self.text(
-            f"{env.track.length / 1000:.3f} km total   /   {remaining / 1000:.3f} km remaining",
+        self.fitted_text(
+            f"{env.track.length / 1000:.3f} km / {remaining / 1000:.3f} km left",
             24,
             self.height - 48 * scale,
+            map_width - 36,
             14,
         )
-        self.text(
+        self.fitted_text(
             f"{env.tracker.progress * 100:.1f}% complete   /   "
             f"{env.tracker.passed} / {CHECKPOINT_COUNT} checkpoints",
             24,
             self.height - 25 * scale,
+            map_width - 36,
             13,
             MUTED,
         )
+        pygame.draw.line(self.surface, RULE, (map_width, split), (map_width, self.height))
+        self.brain.draw(self, pygame.Rect(map_width, split, stage - map_width, self.height - split))
         pygame.draw.line(self.surface, RULE, (stage, 0), (stage, self.height))
 
         x, right = stage + 24, self.width - 24
@@ -668,6 +759,7 @@ def run_manual(
             if not headless:
                 for event in pygame.event.get():
                     controls.handle(event)
+                    view.handle(event)
                     if event.type == pygame.VIDEORESIZE:
                         view.resize(event.w, event.h)
             if controls.reset:
