@@ -223,7 +223,10 @@ def test_resume_preserves_pending_vector_reset_seed_and_start_options(tmp_path):
 def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch_ledger(
     tmp_path, monkeypatch, evaluation_workers
 ):
-    from flydriver import reinforcement
+    from flydriver import reinforcement, resources
+
+    # Evaluation is mocked here; make the lifecycle's CPU budget independent of the host.
+    monkeypatch.setattr(resources, "available_cpu_count", lambda: 4)
 
     # Keep this lifecycle test bounded; real full-lap evaluation is exercised by the run.
     monkeypatch.setattr(
@@ -281,4 +284,14 @@ def test_ppo_rejects_evaluation_workers_outside_training_pool_before_writing(tmp
     output = tmp_path / "run"
     with pytest.raises(ValueError, match="Evaluation workers"):
         train_ppo(timesteps=1, output=output, cpu_percent=1, evaluation_workers=workers)
+    assert not output.exists()
+
+
+def test_ppo_honors_half_share_on_two_available_cpus(tmp_path, monkeypatch):
+    from flydriver import resources
+
+    monkeypatch.setattr(resources, "available_cpu_count", lambda: 2)
+    output = tmp_path / "run"
+    with pytest.raises(ValueError, match="Evaluation workers"):
+        train_ppo(timesteps=1, output=output, cpu_percent=50, evaluation_workers=2)
     assert not output.exists()
