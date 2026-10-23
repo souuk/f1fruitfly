@@ -1,0 +1,83 @@
+"""Anchored ridge corrections of the final neural layer, preserving the fly dynamics."""
+
+from __future__ import annotations
+
+import math
+from copy import deepcopy
+
+import torch
+from torch import nn
+
+
+@torch.inference_mode()
+def readout_features(actor, observations):
+    observations = torch.as_tensor(observations, dtype=torch.float32)
+    activity, _ = actor._propagate(observations)
+    if isinstance(actor.readout, nn.Sequential):
+        activity = actor.readout[:-1](activity)
+    return torch.cat(
+        (activity.double(), torch.ones((len(activity), 1), dtype=torch.float64)), dim=1
+    )
+
+
+def mixed_logit_delta(parent_logits, teacher_actions, mix):
+    if not math.isfinite(mix) or not 0 <= mix <= 1:
+        raise ValueError("Teacher mix must be finite and in [0, 1]")
+    parent_logits = torch.as_tensor(parent_logits, dtype=torch.float64)
+    teacher_actions = torch.as_tensor(teacher_actions, dtype=torch.float64)
+    if (
+        parent_logits.shape != teacher_actions.shape
+        or parent_logits.ndim != 2
+        or parent_logits.shape[1] != 2
+        or not torch.isfinite(parent_logits).all()
+        or not torch.isfinite(teacher_actions).all()
+        or (abs(teacher_actions) > 1).any()
+    ):
+        raise ValueError("Readout targets require finite matching two-action arrays")
+    if not mix:
+        return torch.zeros_like(parent_logits)
+    parent_actions = parent_logits.tanh()
+    target = ((1 - mix) * parent_actions + mix * teacher_actions).clamp(-0.99999, 0.99999)
+    delta = target.atanh() - parent_logits
+    return torch.where(abs(teacher_actions - parent_actions) < 1e-5, 0.0, delta)
+
+
+def solve_readout_delta(features, targets, anchors, *, anchor_weight, ridge):
+    if (
+        not math.isfinite(anchor_weight)
+        or anchor_weight < 0
+        or not math.isfinite(ridge)
+        or ridge <= 0
+    ):
+        raise ValueError("Anchoring must be nonnegative and ridge must be finite and positive")
+    x, y, a = (torch.as_tensor(item, dtype=torch.float64) for item in (features, targets, anchors))
+    if (
+        x.ndim != 2
+        or a.ndim != 2
+        or y.shape != (len(x), 2)
+        or len(x) < 2
+        or len(a) < 1
+        or a.shape[1] != x.shape[1]
+        or not all(torch.isfinite(item).all() for item in (x, y, a))
+    ):
+        raise ValueError("Ridge correction requires finite compatible feature and target arrays")
+    gram = x.T @ x / len(x) + anchor_weight * (a.T @ a) / len(a)
+    gram += ridge * torch.eye(x.shape[1], dtype=torch.float64)
+    return torch.linalg.solve(gram, x.T @ y / len(x)).T
+
+
+def corrected_actor(parent, delta, metadata):
+    child = deepcopy(parent).eval()
+    head = child.readout[-1] if isinstance(child.readout, nn.Sequential) else child.readout
+    delta = torch.as_tensor(delta, dtype=head.weight.dtype)
+    if delta.shape != (2, head.in_features + 1) or not torch.isfinite(delta).all():
+        raise ValueError("Readout correction must match the final layer and be finite")
+    with torch.no_grad():
+        head.weight.add_(delta[:, :-1])
+        head.bias.add_(delta[:, -1])
+    child.training_metadata = {
+        **parent.training_metadata,
+        **metadata,
+        "method": "anchored_teacher_readout_ridge",
+    }
+    return child
