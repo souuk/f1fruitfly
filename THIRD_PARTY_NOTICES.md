@@ -23,6 +23,27 @@ experiments. The distributed raw source CSV files are unchanged.
 
 ## Biological data and upstream model
 
+### Spatial annotations
+
+`flywire783-atlas.json` contains a derived subset of the FlyWire 783 annotation table
+from [flyconnectome/flywire_annotations](https://github.com/flyconnectome/flywire_annotations),
+revision `a83b2776d60d5764cef36b927f5f9679c16c47a2`,
+`supplemental_files/Supplemental_file1_neuron_annotations.tsv`.
+Credit: Philipp Schlegel and collaborators, *Whole-brain annotation and multi-connectome
+cell typing of Drosophila*, Nature (2024), https://doi.org/10.1038/s41586-024-07686-5,
+with subsequent annotation updates documented by the upstream repository.
+
+The extraction preserves cell IDs, cell types, predicted transmitter labels and physical
+locations for the controller's 256 neurons. Source 4 x 4 x 40 nm voxel coordinates are
+converted to micrometers. There are 251 soma locations and five anchor fallbacks. The
+additional 2,200 sampled real somata provide static anatomical context; they are not
+simulated neurons. Straight connection lines illustrate graph edges, not reconstructed
+axon/dendrite morphology. `scripts/prepare_brain_atlas.py` records the pinned source,
+checks its SHA-256 and reproduces the bundled extraction offline. The graph identity and
+controller weights are unchanged by these display annotations.
+
+### Connectivity
+
 Connectivity and neuron identities are taken from the public FlyWire version 783 files
 distributed with Philip Shiu and Nico Spiller's Drosophila brain model:
 

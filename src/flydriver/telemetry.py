@@ -7,6 +7,8 @@ from numbers import Integral
 
 import numpy as np
 
+from flydriver.sensing import OBSERVATION_SIZE
+
 
 @dataclass(frozen=True)
 class NeuralTelemetry:
@@ -25,6 +27,10 @@ class NeuralTelemetry:
     loss: float = 0.0
     round_activity: np.ndarray | None = None
     readout: np.ndarray | None = None
+    readout_contributions: np.ndarray | None = None
+    readout_baseline: np.ndarray | None = None
+    sensory_drive: np.ndarray | None = None
+    edge_messages: np.ndarray | None = None
 
     def __post_init__(self):
         values = np.array(self.activity, dtype=np.float32, copy=True)
@@ -59,3 +65,30 @@ class NeuralTelemetry:
                 raise ValueError("Final propagation round must equal displayed activity")
             captured.setflags(write=False)
             object.__setattr__(self, name, captured)
+        if (self.readout_contributions is None) != (self.readout_baseline is None):
+            raise ValueError("Readout contributions require their baseline")
+        for name, shape in (
+            ("readout_contributions", (len(values), 2)),
+            ("readout_baseline", (2,)),
+            ("sensory_drive", (len(values), OBSERVATION_SIZE)),
+            ("edge_messages", None),
+        ):
+            source = getattr(self, name)
+            if source is None:
+                continue
+            captured = np.array(source, dtype=np.float32, copy=True)
+            wrong_shape = (
+                captured.shape != shape
+                if shape is not None
+                else captured.ndim != 1 or not captured.size
+            )
+            if not np.isfinite(captured).all() or wrong_shape:
+                raise ValueError(f"{name} requires finite values with the expected shape")
+            captured.setflags(write=False)
+            object.__setattr__(self, name, captured)
+        if self.readout_contributions is not None:
+            reconstructed = np.tanh(self.readout_baseline + self.readout_contributions.sum(axis=0))
+            if self.readout is None or not np.allclose(
+                reconstructed, self.readout, rtol=2e-5, atol=2e-5
+            ):
+                raise ValueError("Readout contributions and baseline must reconstruct the command")
