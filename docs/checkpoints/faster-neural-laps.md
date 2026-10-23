@@ -1,5 +1,8 @@
 # Faster full laps after collecting the actor's own failure states
 
+Historical milestone: the [subsequent 36 m/s recovery checkpoint](faster-neural-laps-36mps.md)
+supersedes this bundled default while preserving its portable archive.
+
 The bundled fly now completes **10/10 canonical laps and 20/20 additional starts**
 at a canonical median of **258.975 seconds**, fastest **258.942 seconds**. This
 reduces the previous 379.465-second median by **31.75%**, preserving completion

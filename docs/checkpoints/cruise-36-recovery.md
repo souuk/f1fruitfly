@@ -1,5 +1,9 @@
 # The first 36 m/s speed trial is rejected
 
+Follow-up: [failure-state recovery succeeds](faster-neural-laps-36mps.md), producing
+the next validated full-lap checkpoint. The rejected initial stage below remains
+the source of its retained actor and corrective data.
+
 Increasing the conservative target from 24 to 36 m/s does not immediately produce
 a faster reliable fly. All fifty canonical candidate attempts fail before the
 finish. The default remains the [epoch-6,710 full-lap model](faster-neural-laps.md),

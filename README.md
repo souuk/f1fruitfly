@@ -10,7 +10,7 @@ PPO trainer supports further reinforcement-learning experiments.
 All driving modes use the updated TUM Shanghai circuit. `watch` shows the racing teacher,
 with an explicit teacher label and inactive fly panel. `watch --fly` runs the best saved
 corrected-track controller with real neural activity. The bundled conservative fly completes
-validated full laps; see [driving results and limits](docs/checkpoints/faster-neural-laps.md).
+validated full laps; see [driving results and limits](docs/checkpoints/faster-neural-laps-36mps.md).
 Historical circuit models and playback options have been removed.
 
 ## Run it

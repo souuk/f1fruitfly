@@ -7,7 +7,7 @@ Update: [epoch 4,254 and subsequent completed sessions](ppo-4254-checkpoint.md) 
 the first unassisted mean-distance improvement and the then-bundled best. The
 initial pilot results below describe the earlier epoch-225 starting point.
 
-Latest bundled best: [epoch 6,710 after 24 m/s failure-state recovery](faster-neural-laps.md).
+Latest bundled best: [epoch 7,035 after 36 m/s failure-state recovery](faster-neural-laps-36mps.md).
 It completes all ten canonical and twenty additional starts. PPO improvement over this
 new full-lap baseline has not yet been demonstrated.
 
