@@ -355,7 +355,9 @@ class RaceView:
         ):
             raise ValueError("Neural telemetry must match the viewer's graph and neuron order")
         mode = "teacher" if teacher else (neural.mode if neural is not None else "manual")
-        reset = mode != self.neural_mode or env.ticks < self.last_tick
+        reset = mode != self.neural_mode or (
+            self.last_neural_key is not None and env.ticks < self.last_neural_key[0]
+        )
         if reset:
             self.neural_history.clear()
             self.round_history.clear()

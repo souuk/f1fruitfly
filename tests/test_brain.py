@@ -173,3 +173,29 @@ def test_runner_records_every_decision_when_multiple_actions_share_a_frame(monke
     viewer.run_manual(headless=True, frames=3, checkpoint=Path("src/flydriver/assets/imitation.pt"))
     assert histories == [2, 4, 6]
     np.testing.assert_array_equal(deltas[-1], samples[-1].activity - samples[-2].activity)
+
+
+def test_reset_keeps_multiple_neural_decisions_before_the_first_new_frame():
+    env = DrivingEnv()
+    probe = NeuralProbe()
+    view = RaceView(headless=True)
+    observation, _ = env.reset()
+    for _ in range(20):
+        observation, *_ = env.step([0, 1])
+    view.draw(env, neural=probe.observe(observation))
+    old_rendered_tick = view.last_tick
+    env.reset()
+    samples = []
+    for _ in range(2):
+        observation, *_ = env.step([0, 1])
+        sample = probe.observe(observation)
+        samples.append(sample)
+        view._update_neurons(env, sample)
+    assert env.ticks < old_rendered_tick  # Render state intentionally lags ingestion.
+    assert len(view.neural_history) == 2
+    np.testing.assert_array_equal(view.neural_delta, samples[-1].activity - samples[-2].activity)
+    view.draw(env, neural=samples[-1])
+    assert len(view.neural_history) == 2
+    np.testing.assert_array_equal(view.neural_delta, samples[-1].activity - samples[-2].activity)
+    view.close()
+    env.close()
