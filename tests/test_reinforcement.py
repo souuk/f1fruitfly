@@ -196,6 +196,27 @@ def test_cancelled_evaluation_cannot_produce_a_partial_valid_score():
         env.close()
 
 
+def test_resume_preserves_pending_vector_reset_seed_and_start_options(tmp_path):
+    config, workers, model, _ = make_test_model()
+    restored_workers = None
+    try:
+        model.learn(8)
+        workers.seed(137)
+        workers.set_options({"start_gate": 4, "speed": 7.0})
+        progress = {"track_id": SHANGHAI_TRACK_ID, "global_epochs_trained": 4111, "stage": 0}
+        pointer = save_session(tmp_path, model, workers, config, progress)
+        expected = workers.reset()
+        directory, state = read_session(pointer)
+        restored_workers = make_workers(config)
+        restore_session(directory, state, restored_workers, 1)
+        np.testing.assert_array_equal(restored_workers.reset(), expected)
+        assert restored_workers.env_method("snapshot") == workers.env_method("snapshot")
+    finally:
+        workers.close()
+        if restored_workers is not None:
+            restored_workers.close()
+
+
 def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch_ledger(
     tmp_path, monkeypatch
 ):

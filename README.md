@@ -97,6 +97,29 @@ also needs `--initialize-from`. Held-out loss always measures the original teach
 and best-checkpoint selection still requires an actual unassisted driving improvement.
 The teacher is never called during `fly` or learned evaluation.
 
+Checkpoint 4 adds a separate headless PPO trainer that learns from on-track progress:
+
+```powershell
+uv run --no-sync python -m flydriver train-ppo --timesteps 100000 --output artifacts/ppo
+uv run --no-sync python -m flydriver train-ppo --resume artifacts/ppo/latest.json --timesteps 100000
+```
+
+It starts from the best saved fly, with four environment processes and one CPU thread per
+worker. Optimization uses the requested CPU budget (`--cpu-percent 75` by default).
+Training begins on short sections with temporary speed regulation, then advances as section
+checks succeed. Full-lap evaluation always uses the unassisted fly. Only a driving improvement
+replaces the persistent best used by `fly`; training reward alone cannot promote a model.
+PPO's decision count and optimization passes are reported separately from imitation epochs.
+
+Ctrl+C saves weights, optimizer, curriculum, environment states and random state. Keep the
+entire session directory: `latest.json` points to complete snapshots under `snapshots/`.
+Resume restores its saved settings, so pass additional timesteps and optionally a CPU budget;
+use a new output directory to start a different configuration. A partial rollout at interruption
+is discarded before collecting fresh experience. Snapshot `actor.pt` files work with
+`fly --checkpoint`; resuming training requires the full session. This milestone is in progress;
+the first PPO trial is not a validated full-lap driver. See
+[Checkpoint 4 results and training details](docs/checkpoints/checkpoint-4.md).
+
 Best-checkpoint selection ranks
 completed-lap fraction first, then faster median valid lap time; when no lap completes,
 it ranks mean route distance. Ties keep the incumbent. Held-out prediction loss is reported

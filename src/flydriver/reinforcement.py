@@ -122,6 +122,8 @@ def save_session(root, model, workers, config, progress):
         "workers": workers.env_method("snapshot"),
         "last_obs": model._last_obs.tolist(),
         "episode_starts": model._last_episode_starts.tolist(),
+        "vec_seeds": workers._seeds,
+        "vec_options": workers._options,
         "actor_metadata": model.policy.actor.training_metadata,
     }
     write_report(directory / "state.json", {"track_id": SHANGHAI_TRACK_ID, **state})
@@ -184,6 +186,10 @@ def restore_session(directory, state, workers, threads):
         raise ValueError("PPO restored worker observations do not match the saved actor inputs")
     model._last_obs = restored_obs
     model._last_episode_starts = np.asarray(state["episode_starts"], dtype=bool)
+    # Loading SB3 seeds the VecEnv again. Restore pending explicit reset requests too,
+    # so a later curriculum transition does not unexpectedly rewind worker randomness.
+    workers._seeds = state.get("vec_seeds", [None] * workers.num_envs)
+    workers._options = state.get("vec_options", [{} for _ in range(workers.num_envs)])
     model.policy.actor.training_metadata = state["actor_metadata"]
     restore_random_state(state["rng"])
     torch.set_num_threads(threads)
@@ -350,6 +356,25 @@ def train_ppo(
                     progress["rollout_updates"] += 1
                     delta = model._n_updates - before_epochs
                     store.record_epoch(store.state["epochs_trained"] + delta)
+                    progress.setdefault("training_history", []).append(
+                        {
+                            "timesteps": model.num_timesteps,
+                            "stage": progress["stage"],
+                            "optimizer_epochs": model._n_updates,
+                            "metrics": {
+                                key: float(value)
+                                for key, value in model.logger.name_to_value.items()
+                                if key.startswith("train/")
+                                and np.ndim(value) == 0
+                                and np.isfinite(value)
+                            },
+                            "mean_recent_episode_return": (
+                                float(np.mean([item["r"] for item in model.ep_info_buffer]))
+                                if model.ep_info_buffer
+                                else None
+                            ),
+                        }
+                    )
                 progress["global_epochs_trained"] = store.state["epochs_trained"]
                 if (
                     not callback.paused
