@@ -6,3 +6,4 @@
 *.npz binary
 src/flydriver/assets/shanghai-tum*.csv text eol=lf
 src/flydriver/assets/licenses/*.txt text eol=lf
+data/checkpoints/full-lap-ppo-pilot/experiment-driver.txt text eol=lf
