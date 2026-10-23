@@ -4,11 +4,15 @@ Status: **in progress**. This starts the planned reinforcement-learning mileston
 completion still requires measured improvement and an unassisted full lap.
 
 Update: [epoch 4,254 and subsequent completed sessions](ppo-4254-checkpoint.md) records
-the first unassisted mean-distance improvement and the currently bundled best. The
+the first unassisted mean-distance improvement and the then-bundled best. The
 initial pilot results below describe the earlier epoch-225 starting point.
 
 Latest bundled best: [epoch 5,856 after conservative readout refinement](policy-refinement.md).
 The improvement does not yet include an unassisted full lap.
+
+The [targeted recovery follow-up](targeted-recovery.md) records early teacher handoffs
+and 72 rejected readout candidates. It preserves epoch 5,856 and advances the completed
+refinement-round ledger to 5,859.
 
 ## Implementation contract
 
