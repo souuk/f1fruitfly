@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from flydriver.controller import FlyController
+from flydriver.encoder_refinement import load_corrections
 from flydriver.graph import load_graph
 from flydriver.learning import load_demonstrations, write_report
 from flydriver.track import SHANGHAI_TRACK_ID
@@ -21,7 +22,10 @@ def test_all_shipped_policies_and_curricula_use_updated_shanghai():
             path
         )
     for path in (ROOT / "data/demonstrations").glob("*.npz"):
-        assert load_demonstrations(path, graph)[3]["track_id"] == SHANGHAI_TRACK_ID, path
+        with np.load(path, allow_pickle=False) as data:
+            correction = {"targets", "anchors"}.issubset(data.files)
+        loader = load_corrections if correction else load_demonstrations
+        assert loader(path, graph)[3]["track_id"] == SHANGHAI_TRACK_ID, path
     for path in ASSETS.glob("*teacher.npz"):
         with np.load(path, allow_pickle=False) as data:
             assert json.loads(str(data["metadata"].item()))["track_id"] == SHANGHAI_TRACK_ID, path

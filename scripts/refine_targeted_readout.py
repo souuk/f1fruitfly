@@ -16,6 +16,7 @@ import torch
 from refine_policy_bias import eligible, measured_evaluation, worker_setup
 
 from flydriver.best_policy import BestPolicyStore
+from flydriver.encoder_refinement import load_corrections, refine_encoder
 from flydriver.environment import DrivingEnv
 from flydriver.graph import load_graph
 from flydriver.learning import (
@@ -129,7 +130,17 @@ def prefix_anchors(parent, baseline):
     return np.asarray(observations)
 
 
-def generate_candidates(parent, obs, targets, anchors, *, nonlinear, blend_reports=()):
+def generate_candidates(
+    parent, obs, targets, anchors, *, nonlinear, encoder=False, blend_reports=()
+):
+    if encoder:
+        for mix in (0.1, 0.3, 1.0):
+            for anchor_weight in (1.0, 10.0):
+                for candidate, metrics in refine_encoder(
+                    parent, obs, targets, anchors, mix=mix, anchor_weight=anchor_weight
+                ):
+                    yield candidate, {"mix": mix, "anchor_weight": anchor_weight, **metrics}
+        return
     if blend_reports:
         for source, report in blend_reports:
             promising = sorted(
@@ -217,7 +228,10 @@ def main():
         "--nonlinear", action="store_true", help="Refine the existing hidden readout"
     )
     parser.add_argument("--blend-report", type=Path, action="append", default=[])
+    parser.add_argument("--encoder", action="store_true", help="Refine only the sensor encoder")
     args = parser.parse_args()
+    if args.encoder and (args.nonlinear or args.blend_report):
+        raise ValueError("Choose encoder, nonlinear readout or readout blending")
     if args.blend_report and (args.nonlinear or args.dataset):
         raise ValueError("Blending existing candidates is separate from fitting new corrections")
     threads = training_thread_count(cpu_percent=args.cpu_percent)
@@ -226,7 +240,9 @@ def main():
     args.output.mkdir(parents=True)
     report = {
         "track_id": SHANGHAI_TRACK_ID,
-        "method": "anchored_readout_blend"
+        "method": "anchored_sensor_encoder_refinement"
+        if args.encoder
+        else "anchored_readout_blend"
         if args.blend_report
         else "anchored_hidden_readout_distillation"
         if args.nonlinear
@@ -258,22 +274,14 @@ def main():
                 metadata = {"source_reports": [str(p) for p in args.blend_report]}
                 obs, targets, anchors = np.empty((0, 20)), np.empty((0, 2)), np.empty((0, 20))
             elif args.dataset:
-                with np.load(args.dataset, allow_pickle=False) as data:
-                    obs, targets, anchors = (
-                        data[k].copy() for k in ("observations", "targets", "anchors")
-                    )
-                    metadata = json.loads(str(data["metadata"].item()))
-                if (
-                    metadata["parent_sha256"] != baseline["checkpoint_sha256"]
-                    or metadata["track_id"] != SHANGHAI_TRACK_ID
-                    or metadata["graph_id"] != parent.graph_id
-                ):
-                    raise ValueError("Correction data must match its parent best, track and graph")
+                obs, targets, anchors, metadata = load_corrections(
+                    args.dataset, load_graph(), parent_sha256=baseline["checkpoint_sha256"]
+                )
             else:
                 obs, targets, anchors, metadata = collect_corrections(
                     parent, baseline, Path("data/demonstrations/visible-recovery.npz")
                 )
-            if args.nonlinear:
+            if args.nonlinear or args.encoder:
                 extra = prefix_anchors(parent, baseline)
                 anchors = np.concatenate((anchors, extra))
                 metadata["extra_canonical_prefix_anchors"] = len(extra)
@@ -288,7 +296,13 @@ def main():
             epoch = store.state["epochs_trained"] + 1
             paths, configs = [], []
             for candidate, config in generate_candidates(
-                parent, obs, targets, anchors, nonlinear=args.nonlinear, blend_reports=blend_reports
+                parent,
+                obs,
+                targets,
+                anchors,
+                nonlinear=args.nonlinear,
+                encoder=args.encoder,
+                blend_reports=blend_reports,
             ):
                 config.update(
                     selected_global_epoch=epoch,

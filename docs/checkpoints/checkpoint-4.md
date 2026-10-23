@@ -14,6 +14,9 @@ The [targeted recovery follow-up](targeted-recovery.md) records early teacher ha
 and 72 rejected readout candidates. It preserves epoch 5,856 and advances the completed
 refinement-round ledger to 5,859.
 
+The [sensor encoder investigation](encoder-recovery.md) rejects eighteen further
+encoder-only candidates and advances the ledger to 5,860 while preserving epoch 5,856.
+
 ## Implementation contract
 
 - Use Stable-Baselines3 PPO on CPU, four spawned environment workers, one PyTorch thread
