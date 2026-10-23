@@ -1,0 +1,15 @@
+{
+  "continuation": "Completed bounded fit. Initialize a fresh optimizer from actor.pt; the earlier PPO snapshot remains available separately.",
+  "epochs_trained": 7988,
+  "experiment_sources_sha256": {
+    "archive_session.txt": "3be1b006e06d94fad6ad9f4ba97a3bfb32b785e690938775aaa277ffc6ea39e4",
+    "collect_42.txt": "01d3330b683403aa1306494b6509f9e4b5fb298e45e29c8fe6126f52b93340be",
+    "confirm_baseline.txt": "1f4214f3be5237e9e29680f6243d6d5591dbdc142b51f2bff1dc04616611b590"
+  },
+  "imitation_optimizer_resume_available": false,
+  "original_workspace_path": "C:\\Users\\xling\\OneDrive\\Desktop\\resume_larp\\f1fruitfly\\artifacts\\centerline-speed-session",
+  "selected_checkpoint_sha256": "1e850f11a49848f0c3dcecb3ab0e256be3ab039db6165e214f1760c13660575a",
+  "selected_global_epoch": 7988,
+  "source_revision": "e39f0dbe7c1e9c18d679e6ea98b3b5ed52f0058d",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

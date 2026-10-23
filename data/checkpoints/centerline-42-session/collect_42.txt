@@ -1,0 +1,83 @@
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd() / "scripts"))
+
+import numpy as np
+import torch
+from filter_teacher_demonstrations import filter_teacher
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.environment import DrivingEnv
+from flydriver.graph import load_graph
+from flydriver.learning import collect_demonstrations, load_driving_controller, write_report
+from flydriver.resources import training_thread_count
+from flydriver.teacher import TeacherConfig, TeacherDriver
+from flydriver.track import SHANGHAI_TRACK_ID, Track
+
+
+@torch.inference_mode()
+def diagnose(store):
+    graph, track = load_graph(), Track.shanghai()
+    actor = load_driving_controller(store.checkpoint, graph, track)
+    teacher = TeacherDriver(track, TeacherConfig(max_speed=42))
+    env = DrivingEnv(track=track)
+    rows = []
+    observation, _ = env.reset()
+    try:
+        while not env.done:
+            action = actor(torch.from_numpy(observation)).numpy()
+            target = teacher.action(env.car)
+            rows.append([
+                env.tracker.high_water * track.length, env.car.speed,
+                teacher.target_speed(float(track.project(env.car.position)[0]), env.car.speed),
+                *action, *target, float((abs(actor.encoder(torch.from_numpy(observation)).tanh()) > 0.99).float().mean()),
+            ])
+            observation, _, _, _, _ = env.step(action)
+    finally:
+        env.close()
+    a = np.asarray(rows)
+    summary = {
+        "track_id": SHANGHAI_TRACK_ID,
+        "checkpoint_sha256": store.state["checkpoint_sha256"],
+        "steps": len(a), "valid": env.tracker.complete and env.tracker.valid,
+        "lap_time_seconds": env.tracker.lap_time,
+        "steering_saturation_fraction": float((abs(a[:, 3]) > 0.99).mean()),
+        "pedal_saturation_fraction": float((abs(a[:, 4]) > 0.99).mean()),
+        "encoder_saturation_fraction": float(a[:, 7].mean()),
+        "teacher_42_action_mae": abs(a[:, 3:5] - a[:, 5:7]).mean(axis=0).tolist(),
+        "fraction_speed_more_than_3mps_below_42_target": float((a[:, 2] - a[:, 1] > 3).mean()),
+        "speed_quantiles_mps": np.quantile(a[:, 1], [0, .1, .5, .9, 1]).tolist(),
+        "trace_columns": ["route_m", "speed_mps", "teacher_42_target_mps", "steering", "pedal", "teacher_42_steering", "teacher_42_pedal", "encoder_saturation_fraction"],
+    }
+    np.savez_compressed(Path(__file__).with_name("baseline-trace.npz"), trace=a)
+    write_report(Path(__file__).with_name("pace-audit.json"), summary)
+    print(summary, flush=True)
+
+
+def main():
+    root = Path(__file__).parent
+    baseline = json.loads((root / "baseline.json").read_text())
+    assert baseline["canonical"]["completion_rate"] == baseline["additional"]["completion_rate"] == 1
+    store = BestPolicyStore(load_graph())
+    assert store.state["checkpoint_sha256"] == baseline["manifest"]["checkpoint_sha256"]
+    torch.set_num_threads(1)
+    try:
+        diagnose(store)
+        raw, accepted = root / "centerline-42-raw.npz", root / "centerline-42.npz"
+        if raw.exists() or accepted.exists():
+            raise ValueError("Preserve previous collections")
+        result = collect_demonstrations(
+            raw, load_graph(), laps=2, sections=128, standing_starts=True,
+            teacher_config=TeacherConfig(max_speed=42), seed=20261214,
+        )
+        write_report(root / "collection.json", result)
+        filtered = filter_teacher(raw, accepted, load_graph())
+        print({"accepted_samples": filtered["samples"], "episodes": len(filtered["episodes"])}, flush=True)
+    finally:
+        torch.set_num_threads(training_thread_count())
+
+
+if __name__ == "__main__":
+    main()

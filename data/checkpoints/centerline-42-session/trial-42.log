@@ -1,0 +1,232 @@
+Headless fly training: 56,044 training samples, 11,700 validation samples, 150 epochs. 6 CPU training threads. Saving selected checkpoint to artifacts\centerline-speed-session\trial-42\candidate.pt
+Evaluated run 1/10: 1581.9 m, off_track
+Evaluated run 2/10: 1581.9 m, off_track
+Evaluated run 3/10: 1582.0 m, off_track
+Evaluated run 4/10: 1582.0 m, off_track
+Evaluated run 5/10: 1581.8 m, off_track
+Evaluated run 6/10: 1582.0 m, off_track
+Evaluated run 7/10: 1581.7 m, off_track
+Evaluated run 8/10: 1581.7 m, off_track
+Evaluated run 9/10: 1581.7 m, off_track
+Evaluated run 10/10: 1582.0 m, off_track
+Driving selection epoch 1: score=(0.0, 1581.859254160114), selected=0
+Epoch 1/150: train loss 0.091925, validation loss 0.083936, selected epoch 0, elapsed 13.9s
+Epoch 2/150: train loss 0.048802, validation loss 0.061654, selected epoch 0, elapsed 14.6s
+Epoch 3/150: train loss 0.039410, validation loss 0.052319, selected epoch 0, elapsed 15.3s
+Epoch 4/150: train loss 0.034729, validation loss 0.047825, selected epoch 0, elapsed 16.0s
+Epoch 5/150: train loss 0.031818, validation loss 0.044215, selected epoch 0, elapsed 16.7s
+Epoch 6/150: train loss 0.029849, validation loss 0.041260, selected epoch 0, elapsed 17.4s
+Epoch 7/150: train loss 0.028327, validation loss 0.039483, selected epoch 0, elapsed 18.1s
+Epoch 8/150: train loss 0.027173, validation loss 0.038268, selected epoch 0, elapsed 18.8s
+Epoch 9/150: train loss 0.026228, validation loss 0.036792, selected epoch 0, elapsed 19.5s
+Epoch 10/150: train loss 0.025505, validation loss 0.036172, selected epoch 0, elapsed 20.2s
+Epoch 11/150: train loss 0.024791, validation loss 0.035092, selected epoch 0, elapsed 21.0s
+Epoch 12/150: train loss 0.024173, validation loss 0.034380, selected epoch 0, elapsed 21.8s
+Epoch 13/150: train loss 0.023672, validation loss 0.033757, selected epoch 0, elapsed 22.6s
+Epoch 14/150: train loss 0.023242, validation loss 0.032927, selected epoch 0, elapsed 23.3s
+Epoch 15/150: train loss 0.022810, validation loss 0.032686, selected epoch 0, elapsed 24.0s
+Epoch 16/150: train loss 0.022420, validation loss 0.031933, selected epoch 0, elapsed 24.7s
+Epoch 17/150: train loss 0.022044, validation loss 0.031455, selected epoch 0, elapsed 25.4s
+Epoch 18/150: train loss 0.021740, validation loss 0.030938, selected epoch 0, elapsed 26.1s
+Epoch 19/150: train loss 0.021416, validation loss 0.030715, selected epoch 0, elapsed 26.8s
+Epoch 20/150: train loss 0.021165, validation loss 0.030794, selected epoch 0, elapsed 27.5s
+Epoch 21/150: train loss 0.020886, validation loss 0.030257, selected epoch 0, elapsed 28.2s
+Epoch 22/150: train loss 0.020632, validation loss 0.029656, selected epoch 0, elapsed 29.0s
+Epoch 23/150: train loss 0.020367, validation loss 0.029712, selected epoch 0, elapsed 29.7s
+Epoch 24/150: train loss 0.020151, validation loss 0.029059, selected epoch 0, elapsed 30.4s
+Evaluated run 1/10: 836.5 m, off_track
+Evaluated run 2/10: 836.2 m, off_track
+Evaluated run 3/10: 836.2 m, off_track
+Evaluated run 4/10: 836.2 m, off_track
+Evaluated run 5/10: 836.1 m, off_track
+Evaluated run 6/10: 836.2 m, off_track
+Evaluated run 7/10: 836.1 m, off_track
+Evaluated run 8/10: 836.5 m, off_track
+Evaluated run 9/10: 835.7 m, off_track
+Evaluated run 10/10: 836.5 m, off_track
+Driving selection epoch 25: score=(0.0, 836.2239317702399), selected=0
+Epoch 25/150: train loss 0.019974, validation loss 0.028970, selected epoch 0, elapsed 43.2s
+Epoch 26/150: train loss 0.019726, validation loss 0.028629, selected epoch 0, elapsed 43.9s
+Epoch 27/150: train loss 0.019558, validation loss 0.028736, selected epoch 0, elapsed 44.5s
+Epoch 28/150: train loss 0.019375, validation loss 0.028148, selected epoch 0, elapsed 45.2s
+Epoch 29/150: train loss 0.019152, validation loss 0.028465, selected epoch 0, elapsed 46.0s
+Epoch 30/150: train loss 0.019038, validation loss 0.027932, selected epoch 0, elapsed 46.7s
+Epoch 31/150: train loss 0.018802, validation loss 0.027441, selected epoch 0, elapsed 47.5s
+Epoch 32/150: train loss 0.018640, validation loss 0.027386, selected epoch 0, elapsed 48.1s
+Epoch 33/150: train loss 0.018523, validation loss 0.027176, selected epoch 0, elapsed 48.8s
+Epoch 34/150: train loss 0.018393, validation loss 0.026816, selected epoch 0, elapsed 49.6s
+Epoch 35/150: train loss 0.018232, validation loss 0.026892, selected epoch 0, elapsed 50.3s
+Epoch 36/150: train loss 0.018100, validation loss 0.026737, selected epoch 0, elapsed 51.0s
+Epoch 37/150: train loss 0.017977, validation loss 0.026638, selected epoch 0, elapsed 51.6s
+Epoch 38/150: train loss 0.017852, validation loss 0.026576, selected epoch 0, elapsed 52.3s
+Epoch 39/150: train loss 0.017729, validation loss 0.026293, selected epoch 0, elapsed 53.0s
+Epoch 40/150: train loss 0.017604, validation loss 0.026061, selected epoch 0, elapsed 53.8s
+Epoch 41/150: train loss 0.017484, validation loss 0.026058, selected epoch 0, elapsed 54.5s
+Epoch 42/150: train loss 0.017374, validation loss 0.025808, selected epoch 0, elapsed 55.4s
+Epoch 43/150: train loss 0.017239, validation loss 0.025719, selected epoch 0, elapsed 56.2s
+Epoch 44/150: train loss 0.017163, validation loss 0.025546, selected epoch 0, elapsed 56.8s
+Epoch 45/150: train loss 0.017070, validation loss 0.025538, selected epoch 0, elapsed 57.8s
+Epoch 46/150: train loss 0.016956, validation loss 0.025461, selected epoch 0, elapsed 58.5s
+Epoch 47/150: train loss 0.016883, validation loss 0.025308, selected epoch 0, elapsed 59.2s
+Epoch 48/150: train loss 0.016769, validation loss 0.025244, selected epoch 0, elapsed 59.9s
+Epoch 49/150: train loss 0.016675, validation loss 0.025072, selected epoch 0, elapsed 60.6s
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+Saved new best fly at global epoch 7888: score=(1.0, -167.10366275120253)
+Driving selection epoch 50: score=(1.0, -167.10366275120253), selected=50
+Epoch 50/150: train loss 0.016568, validation loss 0.024905, selected epoch 50, elapsed 89.4s
+Epoch 51/150: train loss 0.016532, validation loss 0.024848, selected epoch 50, elapsed 90.3s
+Epoch 52/150: train loss 0.016421, validation loss 0.024953, selected epoch 50, elapsed 91.2s
+Epoch 53/150: train loss 0.016351, validation loss 0.024796, selected epoch 50, elapsed 92.1s
+Epoch 54/150: train loss 0.016262, validation loss 0.024638, selected epoch 50, elapsed 93.9s
+Epoch 55/150: train loss 0.016153, validation loss 0.024510, selected epoch 50, elapsed 95.6s
+Epoch 56/150: train loss 0.016117, validation loss 0.024374, selected epoch 50, elapsed 97.4s
+Epoch 57/150: train loss 0.016016, validation loss 0.024272, selected epoch 50, elapsed 99.2s
+Epoch 58/150: train loss 0.015967, validation loss 0.024166, selected epoch 50, elapsed 101.0s
+Epoch 59/150: train loss 0.015898, validation loss 0.024120, selected epoch 50, elapsed 102.8s
+Epoch 60/150: train loss 0.015815, validation loss 0.023965, selected epoch 50, elapsed 104.7s
+Epoch 61/150: train loss 0.015765, validation loss 0.024024, selected epoch 50, elapsed 106.6s
+Epoch 62/150: train loss 0.015687, validation loss 0.023890, selected epoch 50, elapsed 108.5s
+Epoch 63/150: train loss 0.015639, validation loss 0.023879, selected epoch 50, elapsed 110.3s
+Epoch 64/150: train loss 0.015573, validation loss 0.023782, selected epoch 50, elapsed 112.1s
+Epoch 65/150: train loss 0.015525, validation loss 0.023765, selected epoch 50, elapsed 114.0s
+Epoch 66/150: train loss 0.015439, validation loss 0.023657, selected epoch 50, elapsed 115.8s
+Epoch 67/150: train loss 0.015382, validation loss 0.023611, selected epoch 50, elapsed 117.7s
+Epoch 68/150: train loss 0.015321, validation loss 0.023566, selected epoch 50, elapsed 119.5s
+Epoch 69/150: train loss 0.015273, validation loss 0.023448, selected epoch 50, elapsed 121.3s
+Epoch 70/150: train loss 0.015220, validation loss 0.023391, selected epoch 50, elapsed 123.1s
+Epoch 71/150: train loss 0.015177, validation loss 0.023340, selected epoch 50, elapsed 125.1s
+Epoch 72/150: train loss 0.015125, validation loss 0.023359, selected epoch 50, elapsed 127.0s
+Epoch 73/150: train loss 0.015074, validation loss 0.023341, selected epoch 50, elapsed 128.8s
+Epoch 74/150: train loss 0.015019, validation loss 0.023317, selected epoch 50, elapsed 130.5s
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+Saved new best fly at global epoch 7913: score=(1.0, -166.3466667769692)
+Driving selection epoch 75: score=(1.0, -166.3466667769692), selected=75
+Epoch 75/150: train loss 0.014959, validation loss 0.023237, selected epoch 75, elapsed 181.9s
+Epoch 76/150: train loss 0.014927, validation loss 0.023089, selected epoch 75, elapsed 183.6s
+Epoch 77/150: train loss 0.014884, validation loss 0.023149, selected epoch 75, elapsed 185.3s
+Epoch 78/150: train loss 0.014837, validation loss 0.023133, selected epoch 75, elapsed 187.0s
+Epoch 79/150: train loss 0.014803, validation loss 0.023198, selected epoch 75, elapsed 188.8s
+Epoch 80/150: train loss 0.014768, validation loss 0.022949, selected epoch 75, elapsed 190.5s
+Epoch 81/150: train loss 0.014719, validation loss 0.023063, selected epoch 75, elapsed 192.2s
+Epoch 82/150: train loss 0.014700, validation loss 0.022951, selected epoch 75, elapsed 194.0s
+Epoch 83/150: train loss 0.014641, validation loss 0.022898, selected epoch 75, elapsed 195.7s
+Epoch 84/150: train loss 0.014602, validation loss 0.022862, selected epoch 75, elapsed 197.5s
+Epoch 85/150: train loss 0.014554, validation loss 0.022823, selected epoch 75, elapsed 199.2s
+Epoch 86/150: train loss 0.014522, validation loss 0.022638, selected epoch 75, elapsed 201.0s
+Epoch 87/150: train loss 0.014486, validation loss 0.022808, selected epoch 75, elapsed 202.8s
+Epoch 88/150: train loss 0.014467, validation loss 0.022642, selected epoch 75, elapsed 204.6s
+Epoch 89/150: train loss 0.014435, validation loss 0.022673, selected epoch 75, elapsed 206.4s
+Epoch 90/150: train loss 0.014404, validation loss 0.023032, selected epoch 75, elapsed 208.1s
+Epoch 91/150: train loss 0.014367, validation loss 0.022686, selected epoch 75, elapsed 209.9s
+Epoch 92/150: train loss 0.014328, validation loss 0.022583, selected epoch 75, elapsed 211.7s
+Epoch 93/150: train loss 0.014297, validation loss 0.022610, selected epoch 75, elapsed 213.5s
+Epoch 94/150: train loss 0.014269, validation loss 0.022711, selected epoch 75, elapsed 215.3s
+Epoch 95/150: train loss 0.014244, validation loss 0.022526, selected epoch 75, elapsed 217.0s
+Epoch 96/150: train loss 0.014225, validation loss 0.022546, selected epoch 75, elapsed 218.8s
+Epoch 97/150: train loss 0.014204, validation loss 0.022482, selected epoch 75, elapsed 220.6s
+Epoch 98/150: train loss 0.014175, validation loss 0.022459, selected epoch 75, elapsed 222.4s
+Epoch 99/150: train loss 0.014142, validation loss 0.022408, selected epoch 75, elapsed 224.2s
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+Driving selection epoch 100: score=(1.0, -167.14096944690635), selected=75
+Epoch 100/150: train loss 0.014099, validation loss 0.022347, selected epoch 75, elapsed 278.2s
+Epoch 101/150: train loss 0.014107, validation loss 0.022345, selected epoch 75, elapsed 280.0s
+Epoch 102/150: train loss 0.014077, validation loss 0.022326, selected epoch 75, elapsed 281.6s
+Epoch 103/150: train loss 0.014043, validation loss 0.022267, selected epoch 75, elapsed 282.6s
+Epoch 104/150: train loss 0.014020, validation loss 0.022221, selected epoch 75, elapsed 283.3s
+Epoch 105/150: train loss 0.013994, validation loss 0.022333, selected epoch 75, elapsed 284.2s
+Epoch 106/150: train loss 0.013972, validation loss 0.022266, selected epoch 75, elapsed 284.9s
+Epoch 107/150: train loss 0.013971, validation loss 0.022234, selected epoch 75, elapsed 285.9s
+Epoch 108/150: train loss 0.013940, validation loss 0.022258, selected epoch 75, elapsed 286.6s
+Epoch 109/150: train loss 0.013927, validation loss 0.022128, selected epoch 75, elapsed 287.3s
+Epoch 110/150: train loss 0.013898, validation loss 0.022214, selected epoch 75, elapsed 288.6s
+Epoch 111/150: train loss 0.013881, validation loss 0.022259, selected epoch 75, elapsed 289.4s
+Epoch 112/150: train loss 0.013864, validation loss 0.022072, selected epoch 75, elapsed 290.3s
+Epoch 113/150: train loss 0.013852, validation loss 0.022108, selected epoch 75, elapsed 291.6s
+Epoch 114/150: train loss 0.013838, validation loss 0.022090, selected epoch 75, elapsed 292.5s
+Epoch 115/150: train loss 0.013822, validation loss 0.022053, selected epoch 75, elapsed 293.3s
+Epoch 116/150: train loss 0.013799, validation loss 0.022173, selected epoch 75, elapsed 294.2s
+Epoch 117/150: train loss 0.013797, validation loss 0.022140, selected epoch 75, elapsed 294.9s
+Epoch 118/150: train loss 0.013768, validation loss 0.022181, selected epoch 75, elapsed 295.6s
+Epoch 119/150: train loss 0.013752, validation loss 0.022105, selected epoch 75, elapsed 296.5s
+Epoch 120/150: train loss 0.013753, validation loss 0.021994, selected epoch 75, elapsed 297.1s
+Epoch 121/150: train loss 0.013731, validation loss 0.022084, selected epoch 75, elapsed 297.7s
+Epoch 122/150: train loss 0.013725, validation loss 0.022012, selected epoch 75, elapsed 298.6s
+Epoch 123/150: train loss 0.013699, validation loss 0.022013, selected epoch 75, elapsed 299.5s
+Epoch 124/150: train loss 0.013691, validation loss 0.022043, selected epoch 75, elapsed 300.2s
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+Driving selection epoch 125: score=(1.0, -167.56331234812444), selected=75
+Epoch 125/150: train loss 0.013685, validation loss 0.021944, selected epoch 75, elapsed 335.9s
+Epoch 126/150: train loss 0.013672, validation loss 0.021893, selected epoch 75, elapsed 336.6s
+Epoch 127/150: train loss 0.013660, validation loss 0.021990, selected epoch 75, elapsed 337.4s
+Epoch 128/150: train loss 0.013651, validation loss 0.021986, selected epoch 75, elapsed 338.2s
+Epoch 129/150: train loss 0.013636, validation loss 0.021967, selected epoch 75, elapsed 338.9s
+Epoch 130/150: train loss 0.013623, validation loss 0.021964, selected epoch 75, elapsed 339.6s
+Epoch 131/150: train loss 0.013622, validation loss 0.021930, selected epoch 75, elapsed 340.3s
+Epoch 132/150: train loss 0.013605, validation loss 0.021960, selected epoch 75, elapsed 341.1s
+Epoch 133/150: train loss 0.013597, validation loss 0.021995, selected epoch 75, elapsed 341.8s
+Epoch 134/150: train loss 0.013585, validation loss 0.021918, selected epoch 75, elapsed 342.5s
+Epoch 135/150: train loss 0.013583, validation loss 0.021950, selected epoch 75, elapsed 343.4s
+Epoch 136/150: train loss 0.013567, validation loss 0.021912, selected epoch 75, elapsed 344.1s
+Epoch 137/150: train loss 0.013563, validation loss 0.021827, selected epoch 75, elapsed 344.8s
+Epoch 138/150: train loss 0.013557, validation loss 0.021882, selected epoch 75, elapsed 345.6s
+Epoch 139/150: train loss 0.013550, validation loss 0.021854, selected epoch 75, elapsed 346.5s
+Epoch 140/150: train loss 0.013534, validation loss 0.021872, selected epoch 75, elapsed 347.1s
+Epoch 141/150: train loss 0.013532, validation loss 0.021822, selected epoch 75, elapsed 347.8s
+Epoch 142/150: train loss 0.013525, validation loss 0.021842, selected epoch 75, elapsed 348.5s
+Epoch 143/150: train loss 0.013521, validation loss 0.021855, selected epoch 75, elapsed 349.2s
+Epoch 144/150: train loss 0.013515, validation loss 0.021828, selected epoch 75, elapsed 349.9s
+Epoch 145/150: train loss 0.013502, validation loss 0.021830, selected epoch 75, elapsed 350.6s
+Epoch 146/150: train loss 0.013496, validation loss 0.021818, selected epoch 75, elapsed 351.3s
+Epoch 147/150: train loss 0.013486, validation loss 0.021855, selected epoch 75, elapsed 352.1s
+Epoch 148/150: train loss 0.013482, validation loss 0.021823, selected epoch 75, elapsed 352.7s
+Epoch 149/150: train loss 0.013474, validation loss 0.021769, selected epoch 75, elapsed 353.4s
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+Saved new best fly at global epoch 7988: score=(1.0, -166.0659159662775)
+Driving selection epoch 150: score=(1.0, -166.0659159662775), selected=150
+Epoch 150/150: train loss 0.013472, validation loss 0.021827, selected epoch 150, elapsed 378.2s
+{'promoted': True, 'score': (1.0, -166.0659159662775), 'wall_seconds': 472.4541620999953}

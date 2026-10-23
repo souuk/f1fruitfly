@@ -1,0 +1,40 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.cwd() / "scripts"))
+
+import torch
+from refine_policy_bias import measured_evaluation
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.graph import load_graph
+from flydriver.learning import write_report
+from flydriver.resources import available_cpu_count, training_thread_count
+from flydriver.track import SHANGHAI_TRACK_ID
+
+
+def main():
+    threads = training_thread_count()
+    store = BestPolicyStore(load_graph())
+    try:
+        canonical = measured_evaluation((str(store.checkpoint), False, 20261211, threads))
+        additional = measured_evaluation((str(store.checkpoint), True, 20261211, threads))
+        report = {
+            "track_id": SHANGHAI_TRACK_ID,
+            "checkpoint": str(store.checkpoint),
+            "manifest": store.state,
+            "available_cpus": available_cpu_count(),
+            "cpu_threads": threads,
+            "canonical": canonical,
+            "additional": additional,
+        }
+        write_report(Path(__file__).with_name("baseline.json"), report)
+        print({name: {k: report[name][k] for k in (
+            "completion_rate", "median_valid_lap_time_seconds"
+        )} for name in ("canonical", "additional")}, flush=True)
+    finally:
+        torch.set_num_threads(threads)
+
+
+if __name__ == "__main__":
+    main()

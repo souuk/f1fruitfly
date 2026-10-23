@@ -33,8 +33,10 @@ prose remains documentation. The [recovered speed curriculum's epoch 7,035](docs
 now completes ten canonical and twenty additional unassisted full laps on the updated road,
 improving the canonical median from 379.465 through 258.975 to 179.339 seconds.
 The subsequent PPO pilot reduces that median to **179.269 seconds**, retaining
-30/30 completed validation laps. Racing-teacher pace and sub-90-second neural
-laps remain outstanding; broader reliability and pace work continues in Checkpoint 5.
+30/30 completed validation laps. The [centerline speed curriculum](docs/checkpoints/centerline-speed-curriculum.md)
+then reaches **166.066 seconds** at epoch **7,988**, again completing all 30 gate laps.
+Racing-teacher pace and sub-90-second neural laps remain outstanding; broader
+reliability and pace work continues in Checkpoint 5.
 
 ### 1. Establish the project and real-connectivity pipeline
 

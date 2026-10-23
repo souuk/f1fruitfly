@@ -1,0 +1,32 @@
+{
+  "checkpoint_sha256": "239f1df1a2f894ee02e841ec761dc26de23d89cc17a88812bba1a7f53d3f0225",
+  "encoder_saturation_fraction": 0.4673825240029542,
+  "fraction_speed_more_than_3mps_below_42_target": 0.5781019202363368,
+  "lap_time_seconds": 179.26923684188986,
+  "pedal_saturation_fraction": 0.03969719350073855,
+  "speed_quantiles_mps": [
+    0.0,
+    17.40199587303049,
+    34.55046460069295,
+    36.086398173099475,
+    36.57350952838297
+  ],
+  "steering_saturation_fraction": 0.0066469719350073855,
+  "steps": 5416,
+  "teacher_42_action_mae": [
+    0.023075989109082533,
+    0.5901785772320889
+  ],
+  "trace_columns": [
+    "route_m",
+    "speed_mps",
+    "teacher_42_target_mps",
+    "steering",
+    "pedal",
+    "teacher_42_steering",
+    "teacher_42_pedal",
+    "encoder_saturation_fraction"
+  ],
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "valid": true
+}
