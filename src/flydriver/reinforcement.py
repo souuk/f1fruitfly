@@ -127,6 +127,10 @@ def save_session(root, model, workers, config, progress):
         "actor_metadata": model.policy.actor.training_metadata,
     }
     write_report(directory / "state.json", {"track_id": SHANGHAI_TRACK_ID, **state})
+    # Hash a portable byte representation: Git text normalization must not invalidate
+    # a Windows checkpoint when it is checked out on a different machine.
+    state_path = directory / "state.json"
+    state_path.write_bytes(state_path.read_bytes().replace(b"\r\n", b"\n"))
     manifest = {
         "version": 1,
         "track_id": SHANGHAI_TRACK_ID,

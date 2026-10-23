@@ -162,6 +162,8 @@ def test_resume_reproduces_an_uninterrupted_next_update_including_optimizer_and_
         model.learn(8)
         progress = {"track_id": SHANGHAI_TRACK_ID, "global_epochs_trained": 4111, "stage": 0}
         pointer = save_session(tmp_path, model, workers, config, progress)
+        archived = tmp_path / json.loads(pointer.read_text())["snapshot"] / "state.json"
+        assert b"\r\n" not in archived.read_bytes()
         model.learn(8, reset_num_timesteps=False)
         expected = {key: value.clone() for key, value in model.policy.state_dict().items()}
         expected_workers = workers.env_method("snapshot")
