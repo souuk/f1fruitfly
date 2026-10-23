@@ -149,12 +149,16 @@ def test_isolated_curriculum_preserves_global_epochs_and_gates_promotion(
     namespace = main.__globals__
     original_hash = best_store.state["checkpoint_sha256"]
     output = tmp_path / "trial"
-    monkeypatch.setattr("sys.argv", ["trial", "--dataset", "unused.npz", "--output", str(output)])
+    monkeypatch.setattr(
+        "sys.argv",
+        ["trial", "--dataset", "unused.npz", "--output", str(output), "--teacher-mix", "0.5"],
+    )
 
     def store_factory(graph, *args, **kwargs):
         return BestPolicyStore(graph, *args, **kwargs) if args or kwargs else best_store
 
     def train(data, checkpoint, graph, **kwargs):
+        assert kwargs["teacher_mix"] == 0.5
         assert best_store.state["checkpoint_sha256"] == original_hash
         trial = kwargs["best_policy_store"]
         source = candidate(best_store, tmp_path)

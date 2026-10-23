@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--evaluation-interval", type=int, default=50)
     parser.add_argument("--evaluation-workers", type=int, default=1)
     parser.add_argument("--learning-rate", type=float, default=0.003)
+    parser.add_argument("--teacher-mix", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--validation-seed", type=int, default=20261103)
     parser.add_argument("--cpu-percent", type=float, default=75)
@@ -98,6 +99,7 @@ def main():
                             threads=threads,
                             evaluation_archive=args.output / "candidates",
                             evaluation_workers=args.evaluation_workers,
+                            teacher_mix=args.teacher_mix,
                         )
             finally:
                 # Preserve completed epochs even if fitting or a later evaluation is interrupted.
