@@ -7,6 +7,9 @@ Update: [epoch 4,254 and subsequent completed sessions](ppo-4254-checkpoint.md) 
 the first unassisted mean-distance improvement and the currently bundled best. The
 initial pilot results below describe the earlier epoch-225 starting point.
 
+Latest bundled best: [epoch 5,856 after conservative readout refinement](policy-refinement.md).
+The improvement does not yet include an unassisted full lap.
+
 ## Implementation contract
 
 - Use Stable-Baselines3 PPO on CPU, four spawned environment workers, one PyTorch thread

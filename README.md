@@ -132,6 +132,18 @@ is discarded before collecting fresh experience. Snapshot `actor.pt` files work 
 the first PPO trial is not a validated full-lap driver. See
 [Checkpoint 4 results and training details](docs/checkpoints/checkpoint-4.md).
 
+For a bounded refinement of the current best's neural output biases, with the usual
+driving comparison plus an additional perturbed-start acceptance check:
+
+```powershell
+uv run --no-sync python scripts/refine_policy_bias.py --output artifacts/bias-refinement-new --workers 4
+```
+
+This tests twenty small candidates from the same starting model, preserves all other
+neural weights, and only promotes an improvement passing both checks. Choose a new
+output directory each time. Refinement rounds, candidate counts and PPO optimizer
+passes are distinct workloads; see [refinement measurements](docs/checkpoints/policy-refinement.md).
+
 Best-checkpoint selection ranks
 completed-lap fraction first, then faster median valid lap time; when no lap completes,
 it ranks mean route distance. Ties keep the incumbent. Held-out prediction loss is reported

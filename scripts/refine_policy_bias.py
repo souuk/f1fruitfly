@@ -120,6 +120,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--cpu-percent", type=float, default=75)
+    parser.add_argument("--audit-checkpoint", action="append", help="NAME=PATH for audit-only mode")
+    parser.add_argument("--audit-seed", type=int, default=20261026)
     args = parser.parse_args()
     threads = training_thread_count(cpu_percent=args.cpu_percent)
     if not 1 <= args.workers <= threads:
@@ -128,6 +130,38 @@ def main():
         raise ValueError("Choose a new refinement output directory")
     args.output.mkdir(parents=True)
     started = time.perf_counter()
+    if args.audit_checkpoint:
+        try:
+            named = [item.split("=", 1) for item in args.audit_checkpoint]
+            with ProcessPoolExecutor(
+                max_workers=args.workers,
+                initializer=worker_setup,
+                mp_context=multiprocessing.get_context("spawn"),
+            ) as pool:
+                measured = list(
+                    pool.map(
+                        measured_evaluation, [(path, True, args.audit_seed) for _, path in named]
+                    )
+                )
+            write_report(
+                args.output / "report.json",
+                {
+                    "track_id": SHANGHAI_TRACK_ID,
+                    "task": "post_selection_audit",
+                    "seed": args.audit_seed,
+                    "models": dict(zip((name for name, _ in named), measured, strict=True)),
+                    "wall_seconds": time.perf_counter() - started,
+                },
+            )
+            print(
+                {
+                    name: result["mean_route_distance_reached_m"]
+                    for (name, _), result in zip(named, measured, strict=True)
+                }
+            )
+            return
+        finally:
+            torch.set_num_threads(threads)
     store = BestPolicyStore(load_graph())
     report = {
         "track_id": SHANGHAI_TRACK_ID,
