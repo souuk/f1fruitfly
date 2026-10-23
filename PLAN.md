@@ -149,6 +149,9 @@ If learning stalls, return to checkpoint 3 or 4. Presentation work must not subs
 - Keep evaluation free of teacher intervention and temporary training assistance.
 - Record only updated-Shanghai driving metrics, with explicit track identity. Keep teacher
   results distinct from neural results, and report failed-attempt lap times as unavailable.
+- Keep the best independently evaluated fly across training sessions. Default playback,
+  evaluation and continued training resolve that checkpoint automatically; later regressions
+  cannot replace it. Preserve cumulative epoch numbering and compare on ten fixed full-lap starts.
 - Treat full laps as the final evaluation task even when training begins from intermediate track sections.
 
 ## Assumptions and boundaries

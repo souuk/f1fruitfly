@@ -61,7 +61,9 @@ and machine-readable history are removed; historical documentation remains. The 
 experiments with line shape, corner grip, braking and acceleration feasibility. Speed follows
 power, drag and available tire force; the old numerical speed clamp is removed. Frozen teacher
 plans feed new demonstrations. The fly's sensor-only outputs stay unfiltered; the teacher is
-absent from live learned driving. The bundled fly is an experimental corrected-track candidate
-that has not completed a valid lap. Record the updated track identity with all driving results,
+absent from live learned driving. Default fly playback uses the strongest saved checkpoint;
+training automatically promotes driving improvements and keeps the incumbent through later
+regressions. The bundled starting best is epoch 225, still without a completed valid lap.
+Record the updated track identity with all driving results,
 distinguish teacher from neural records, and leave lap times unavailable for failed attempts.
 Display actual simulation state and measured telemetry; playback has zero training metrics.

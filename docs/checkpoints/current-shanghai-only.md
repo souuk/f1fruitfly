@@ -1,5 +1,8 @@
 # Updated Shanghai only
 
+Historical cleanup baseline. The subsequent [best-fly update](best-fly-playback.md) seeds
+default playback with the improved epoch-225 checkpoint and selects later improvements automatically.
+
 The updated TUM GPS/satellite Shanghai circuit is now the only supported driving road.
 Its 5,451 m calibrated centerline and asymmetric widths have identity
 `c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb`.
@@ -16,7 +19,7 @@ Fresh evaluations use the normal ten fixed starts, 120 Hz physics, 30 Hz actions
 | Bundled experimental recovery fly | 0/10 | Unavailable | Unavailable | 307.259 km/h |
 
 Evidence: [teacher evaluation](current-teacher-evaluation.json) and
-[fly evaluation](current-fly-evaluation.json). The fly's mean route distance reached is
+[recovery baseline evaluation](recovery-baseline-evaluation.json). The fly's mean route distance reached is
 573.964 m; its speed describes unsuccessful partial attempts, not completed-lap pace.
 These are simulation regression measurements, not unseen-track or real-F1 benchmarks.
 

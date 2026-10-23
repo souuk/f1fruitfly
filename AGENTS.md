@@ -20,3 +20,9 @@
   Do not restore schematic-track code, assets, models, datasets, or machine-readable history.
   Historical prose and reference images may remain as documentation; old branches preserve
   the executable artifacts. Generic controller/vehicle calibration is separate from lap pace.
+- Keep `fly`, `watch --fly`, default learned evaluation, and default training initialization
+  on the persistent best saved neural checkpoint. Compare candidates against the incumbent
+  on the same ten fixed starts and 600-second limit. Rank completion first, then median valid
+  lap time, or mean distance when none complete; retain the incumbent on ties/regression.
+  Preserve the global epoch ledger across sessions. Publishing new bundled weights requires
+  updating `assets/best-fly.json` with the matching hash, evaluation and global epoch counts.

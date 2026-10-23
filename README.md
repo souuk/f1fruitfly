@@ -8,8 +8,8 @@ The Shanghai road uses GPS-based centerline data and varying widths. Reinforceme
 comes next.
 
 All driving modes use the updated TUM Shanghai circuit. `watch` shows the racing teacher,
-with an explicit teacher label and inactive fly panel. `watch --fly` runs the bundled
-experimental corrected-track candidate with real neural activity. This candidate has not
+with an explicit teacher label and inactive fly panel. `watch --fly` runs the best saved
+corrected-track candidate with real neural activity. This candidate has not
 completed a validated lap. Historical circuit models and playback options have been removed.
 
 ## Run it
@@ -27,16 +27,26 @@ uv run --no-sync python -m flydriver fly
 Dependencies use CPU PyTorch wheels. The extracted fly graph ships with the package, so driving
 and controller diagnostics need no data download after installation.
 `play` lets you drive. `teacher` runs the optimized teacher live on corrected Shanghai;
-its fly panel is inactive. `fly` runs the experimental updated-Shanghai checkpoint with actual
+its fly panel is inactive. `fly` loads the best saved updated-Shanghai checkpoint with actual
 neuron activity and direct action outputs. It is a fresh live attempt, not a recorded best
 lap. R resets the attempt, P pauses, V toggles rays, and Esc quits.
 
-`train` opens no window. It fine-tunes using the frozen corrected-track curriculum and prints sample
-counts, training/validation loss and the selected epoch to PowerShell every epoch. Run it
-from this project folder. Selected candidates save to `artifacts/imitation.pt`; training
-does not overwrite the bundled experimental fly. Stop with Ctrl+C to keep the last saved
-candidate. Use `fly --checkpoint artifacts/imitation.pt` to inspect it, including failures.
-The current curriculum has not yet yielded a validated complete corrected-track lap.
+`train` opens no window. By default it fine-tunes the best saved fly on the frozen corrected-track
+curriculum and prints training/validation loss and checkpoint selection. Run it from this project
+folder. New candidates are compared with the existing best over the same ten fixed starts.
+An improvement becomes the default for the next `fly` launch immediately; later regressions
+keep the earlier winner. Stop with Ctrl+C to retain the best checkpoint already saved.
+
+The bundled starting best is epoch 225 from the 500-epoch experiment. Training sessions share
+a cumulative epoch counter: the next 500 epochs are numbered 501–1000, so an improved candidate
+at 871 will be shown as epoch 871. Starting another training run keeps that counter even if
+its best weights came from an earlier epoch. Each invocation starts a fresh optimizer and
+learning-rate schedule. The current fly has not completed a validated full lap.
+
+`artifacts/imitation.pt` holds this run's selected output. The persistent winner, evaluation
+and epoch counter live in `artifacts/best-fly.json` and `artifacts/best-fly/`; keep those files
+between sessions. An open viewer keeps its loaded weights; relaunch `fly` to load a newly
+saved winner. The terminal identifies the checkpoint's global epoch when playback starts.
 
 `watch` remains compatible and shows the teacher by default; `watch --fly` selects the fly.
 Use `teacher --teacher-plan path/to/plan.npz` for a custom teacher, or
@@ -48,17 +58,23 @@ Evaluate or continue experimental training locally:
 uv run --no-sync python -m flydriver evaluate --report artifacts/evaluation.json
 uv run --no-sync python -m flydriver evaluate --sections --report artifacts/sections.json
 uv run --no-sync python -m flydriver evaluate --teacher --report artifacts/teacher.json
-uv run --no-sync python -m flydriver train --data data/demonstrations/visible-racing.npz --initialize-from data/checkpoints/visible-initializer.pt --readout-hidden 128 --steering-weight 64 --epochs 200 --learning-rate 0.0007 --driving-selection --evaluation-interval 25 --mirror-augmentation --output artifacts/imitation.pt
-uv run --no-sync python -m flydriver watch --checkpoint artifacts/imitation.pt
+uv run --no-sync python -m flydriver train --epochs 500 --evaluation-interval 25
+uv run --no-sync python -m flydriver fly
 ```
 
 The repository includes demonstrations, an accepted racing teacher, and a frozen initializer.
 The corrected-track training command is experimental: its candidates have not completed a
-validated full lap. The bundled default fly is the frozen corrected-track recovery initializer,
-provided for inspection and continued training rather than as a successful driver.
-Training uses batch size 512, seed 7, and one CPU thread. With `--driving-selection`, it saves
-the best unassisted development-lap completion rate, then lap time, while reporting held-out
-episode loss. Initializers, demonstrations, evaluation and playback must match the updated
+validated full lap. The bundled default is the epoch-225 candidate, provided for inspection
+and continued training rather than as a successful driver.
+Training uses batch size 512, seed 7, and one CPU thread. Best-checkpoint selection ranks
+completed-lap fraction first, then faster median valid lap time; when no lap completes,
+it ranks mean route distance. Ties keep the incumbent. Held-out prediction loss is reported
+separately. Candidates are checked at epoch 1, the evaluation interval, and the final epoch.
+`--output` can choose an experiment file without changing where the persistent winner is stored.
+Even `--no-driving-selection` only changes the experiment output's loss-based selection;
+the default fly still requires measured driving improvement. `--initialize-from` overrides
+the starting weights; explicit `--data` starts from scratch unless an initializer is provided.
+Initializers, demonstrations, evaluation and playback must match the updated
 Shanghai geometry; cross-track transfer is unavailable.
 `--mirror-augmentation` adds physically reflected training observations/actions while keeping
 held-out episodes separate. It changes training data only.
@@ -81,7 +97,7 @@ Full-lap evaluation uses ten fixed starts with small position and heading variat
 evaluation uses eight fixed 15-second approaches and reports survival separately from reaching
 75 m. Completion, distance, valid lap times, and failure reasons are recorded even when driving
 fails. Driving reports include the updated track identity and the best valid completed-lap
-time, which is null when no lap completes. See the [current Shanghai measurements](docs/checkpoints/current-shanghai-only.md)
+time, which is null when no lap completes. See the [best-fly playback update](docs/checkpoints/best-fly-playback.md)
 for provenance, training details, results, and the limits of real-F1 comparisons.
 
 | Key | Action |

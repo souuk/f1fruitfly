@@ -136,6 +136,26 @@ def test_another_writer_is_rejected_and_interrupt_releases_lock(best_store):
         assert other.state["epochs_trained"] == 501
 
 
+def test_a_better_bundled_release_is_used_without_rewinding_local_epochs(best_store):
+    with best_store.training_session():
+        best_store.record_epoch(1500)
+    upgraded = FlyController(best_store.graph)
+    upgraded.training_metadata["track_id"] = SHANGHAI_TRACK_ID
+    upgraded.save(best_store.bundled_checkpoint)
+    state = json.loads(best_store.bundled_state.read_text())
+    state.update(
+        checkpoint_sha256=digest(best_store.bundled_checkpoint),
+        selected_global_epoch=871,
+        epochs_trained=1000,
+        evaluation=measured(best_store.bundled_checkpoint, best_store.graph, 1800),
+    )
+    best_store.bundled_state.write_text(json.dumps(state), encoding="utf-8")
+    restored = reopen(best_store)
+    assert restored.state["selected_global_epoch"] == 871
+    assert restored.state["epochs_trained"] == 1500
+    assert restored.checkpoint == best_store.bundled_checkpoint
+
+
 @pytest.mark.parametrize("change", ["hash", "track", "protocol", "aggregate", "starts"])
 def test_incompatible_or_corrupt_records_fail_instead_of_selecting_a_different_model(
     best_store, change
@@ -212,6 +232,25 @@ def test_continued_training_keeps_incumbent_when_all_epochs_regress(
     assert result["selected_global_epoch"] == 225
     assert result["global_epochs_trained"] == 502
     assert all(call["runs"] == 10 and call["max_seconds"] == 600 for call in calls)
+
+
+@pytest.mark.parametrize("target", ["bundled", "manifest_sidecar", "snapshot"])
+def test_training_outputs_cannot_overwrite_the_best_store(best_store, tiny_demos, target):
+    with best_store.training_session():
+        output = {
+            "bundled": best_store.bundled_checkpoint,
+            "manifest_sidecar": best_store.path.with_suffix(".pt"),
+            "snapshot": best_store.checkpoint,
+        }[target]
+        with pytest.raises(ValueError, match="best-fly record"):
+            train_imitation(
+                tiny_demos,
+                output,
+                best_store.graph,
+                epochs=1,
+                initial_checkpoint=best_store.checkpoint,
+                best_policy_store=best_store,
+            )
 
 
 def test_training_promotes_an_improvement_and_future_sessions_continue_the_counter(

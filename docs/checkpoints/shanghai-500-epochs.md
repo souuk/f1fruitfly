@@ -1,5 +1,8 @@
 # Shanghai: another 500 epochs
 
+The subsequent [best-fly playback update](best-fly-playback.md) makes this experiment's
+epoch-225 candidate the automatic default and preserves future improvements across sessions.
+
 Completed all **500 additional epochs** on the updated 5,451 m TUM Shanghai circuit, identity
 `c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb`.
 The best selected candidate travels farther, but still completes **0/10 valid laps**.
