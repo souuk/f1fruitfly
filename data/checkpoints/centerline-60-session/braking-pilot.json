@@ -1,0 +1,160 @@
+{
+  "hypothesis": "Stronger offline braking targets may improve the conservative teacher's pace and shorten its anticipatory braking distance at 60 m/s without changing the path or vehicle physics.",
+  "results": [
+    {
+      "best_valid_lap_time_seconds": 152.66281751663186,
+      "checkpoint_sha256": null,
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "teacher",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 1,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000004,
+      "mean_speed_kmh": 127.72073345751359,
+      "median_valid_lap_time_seconds": 152.66281751663186,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 216.00000007034967,
+      "runs": [
+        {
+          "action_steps": 4618,
+          "lap_complete": true,
+          "lap_time_seconds": 152.66281751663186,
+          "mean_speed_kmh": 127.72073345751359,
+          "peak_speed_kmh": 216.00000007034967,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 153.925,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5461.273794409829
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": {
+        "braking_deceleration": 8,
+        "grip_fraction": 0.6,
+        "lookahead_seconds": 0.65,
+        "max_speed": 60,
+        "min_speed": 7.0
+      },
+      "teacher_plan_sha256": null,
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        152.66281751663186
+      ],
+      "wall_seconds": 14.15847749999375
+    },
+    {
+      "best_valid_lap_time_seconds": 146.93676430098753,
+      "checkpoint_sha256": null,
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "teacher",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 1,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000004,
+      "mean_speed_kmh": 132.6504053862076,
+      "median_valid_lap_time_seconds": 146.93676430098753,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 216.00000007060078,
+      "runs": [
+        {
+          "action_steps": 4446,
+          "lap_complete": true,
+          "lap_time_seconds": 146.93676430098753,
+          "mean_speed_kmh": 132.6504053862076,
+          "peak_speed_kmh": 216.00000007060078,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 148.2,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5461.099811278357
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": {
+        "braking_deceleration": 12,
+        "grip_fraction": 0.6,
+        "lookahead_seconds": 0.65,
+        "max_speed": 60,
+        "min_speed": 7.0
+      },
+      "teacher_plan_sha256": null,
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        146.93676430098753
+      ],
+      "wall_seconds": 12.283588199992664
+    },
+    {
+      "best_valid_lap_time_seconds": 143.74661694082812,
+      "checkpoint_sha256": null,
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "teacher",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 1,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000004,
+      "mean_speed_kmh": 135.56941550546875,
+      "median_valid_lap_time_seconds": 143.74661694082812,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 216.00000007039927,
+      "runs": [
+        {
+          "action_steps": 4351,
+          "lap_complete": true,
+          "lap_time_seconds": 143.74661694082812,
+          "mean_speed_kmh": 135.56941550546875,
+          "peak_speed_kmh": 216.00000007039927,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 145.01666666666668,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5461.385968529091
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": {
+        "braking_deceleration": 16,
+        "grip_fraction": 0.6,
+        "lookahead_seconds": 0.65,
+        "max_speed": 60,
+        "min_speed": 7.0
+      },
+      "teacher_plan_sha256": null,
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        143.74661694082812
+      ],
+      "wall_seconds": 10.570304599998053
+    }
+  ],
+  "scope": "Three single default-start teacher laps; not neural driving or a reliability gate.",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

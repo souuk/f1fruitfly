@@ -41,20 +41,31 @@ def select_handoffs(states, failure_time, seconds=(3, 6, 9)):
 
 
 @torch.inference_mode()
-def collect(checkpoint, output, *, attempts=4, max_speed=None, seed=20261104, teacher_plan=None):
+def collect(
+    checkpoint,
+    output,
+    *,
+    attempts=4,
+    max_speed=None,
+    seed=20261104,
+    teacher_plan=None,
+    teacher_config=None,
+):
     if output.exists() or output.with_suffix(".json").exists():
         raise ValueError("Choose a new recovery output path")
     if type(attempts) is not int or attempts < 2:
         raise ValueError("Collect at least two independent policy attempts")
-    if teacher_plan is not None and max_speed is not None:
-        raise ValueError("Choose one teacher: a cruise target or a racing plan")
+    if sum(value is not None for value in (teacher_plan, max_speed, teacher_config)) > 1:
+        raise ValueError("Choose one teacher: a cruise target, full configuration or racing plan")
+    if teacher_config is not None and not isinstance(teacher_config, TeacherConfig):
+        raise ValueError("Recovery teacher configuration must be a validated TeacherConfig")
     graph, track = load_graph(), Track.shanghai()
     parent_digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
     actor = load_driving_controller(checkpoint, graph, track)
     plan_digest = hashlib.sha256(teacher_plan.read_bytes()).hexdigest() if teacher_plan else None
     if teacher_plan is None:
         teacher = TeacherDriver(
-            track, TeacherConfig(max_speed=15 if max_speed is None else max_speed)
+            track, teacher_config or TeacherConfig(max_speed=15 if max_speed is None else max_speed)
         )
     else:
         from flydriver.racing import RacingTeacher
@@ -201,6 +212,11 @@ if __name__ == "__main__":
         "--max-speed", type=float, help="Teacher target in m/s (default 15)"
     )
     teacher_source.add_argument("--teacher-plan", type=Path, help="Matching racing-teacher plan")
+    teacher_source.add_argument(
+        "--teacher-config",
+        type=Path,
+        help="JSON file with the full centerline teacher configuration",
+    )
     parser.add_argument("--seed", type=int, default=20261104)
     args = parser.parse_args()
     result = collect(
@@ -210,5 +226,8 @@ if __name__ == "__main__":
         max_speed=args.max_speed,
         seed=args.seed,
         teacher_plan=args.teacher_plan,
+        teacher_config=TeacherConfig(**json.loads(args.teacher_config.read_text(encoding="utf-8")))
+        if args.teacher_config is not None
+        else None,
     )
     print({"samples": result["samples"], "wall_seconds": result["wall_seconds"]})

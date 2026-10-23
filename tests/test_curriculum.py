@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import pytest
 
 from flydriver.graph import load_graph
+from flydriver.teacher import TeacherConfig
 from flydriver.track import SHANGHAI_TRACK_ID
 from scripts.collect_failure_recoveries import collect, select_handoffs
 from scripts.recover_curriculum_trial import recovery_actor
@@ -85,7 +86,9 @@ def test_bounded_recovery_uses_measured_failed_actor_and_stops_on_errors(
     arguments = ["recover", "--trial", str(trial), "--base", str(base), "--output", str(output)]
     plan = tmp_path / "teacher.npz"
     plan.write_bytes(b"fixture racing plan")
-    metadata = {"teacher_config": {"max_speed": 36}}
+    metadata = {
+        "teacher_config": {"max_speed": 36, "braking_deceleration": 12, "lookahead_seconds": 0.7}
+    }
     if outcome in ("racing", "wrong_plan", "missing_plan"):
         metadata = {
             "teacher_config": {"speed_cap_mps": 48},
@@ -111,7 +114,12 @@ def test_bounded_recovery_uses_measured_failed_actor_and_stops_on_errors(
                 assert command[command.index("--teacher-plan") + 1] == str(plan)
                 assert "--max-speed" not in command
             else:
-                assert command[command.index("--max-speed") + 1] == "36"
+                config = json.loads(
+                    Path(command[command.index("--teacher-config") + 1]).read_text()
+                )
+                assert config["max_speed"] == 36
+                assert config["braking_deceleration"] == 12
+                assert config["lookahead_seconds"] == 0.7
             if outcome == "collection_failure":
                 raise subprocess.CalledProcessError(1, command)
         if len(commands) == 3:
@@ -149,6 +157,26 @@ def test_racing_recovery_cannot_also_override_cruise_speed(tmp_path):
     output = tmp_path / "corrections.npz"
     with pytest.raises(ValueError, match="Choose one teacher"):
         collect(tmp_path / "absent.pt", output, max_speed=36, teacher_plan=tmp_path / "absent.npz")
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("other", [{"max_speed": 36}, {"teacher_plan": Path("absent.npz")}])
+def test_full_recovery_configuration_cannot_be_mixed_with_another_teacher(tmp_path, other):
+    output = tmp_path / "corrections.npz"
+    with pytest.raises(ValueError, match="Choose one teacher"):
+        collect(
+            tmp_path / "absent.pt",
+            output,
+            teacher_config=TeacherConfig(max_speed=36, braking_deceleration=16),
+            **other,
+        )
+    assert not output.exists()
+
+
+def test_recovery_api_requires_a_validated_teacher_configuration(tmp_path):
+    output = tmp_path / "corrections.npz"
+    with pytest.raises(ValueError, match="validated TeacherConfig"):
+        collect(tmp_path / "absent.pt", output, teacher_config={"max_speed": -1})
     assert not output.exists()
 
 

@@ -7,11 +7,13 @@ import hashlib
 import json
 import subprocess
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 from flydriver.graph import load_graph
 from flydriver.learning import driving_score, load_demonstrations, write_report
 from flydriver.resources import training_thread_count
+from flydriver.teacher import TeacherConfig
 from flydriver.track import SHANGHAI_TRACK_ID
 
 
@@ -61,10 +63,12 @@ def main():
     metadata = load_demonstrations(args.base, load_graph())[3]
     plan_digest = metadata.get("teacher_plan_sha256")
     max_speed = metadata["teacher_config"].get("max_speed")
+    cruise_config = None
     if plan_digest is None:
         if args.teacher_plan is not None:
             raise ValueError("A cruise dataset cannot use a racing teacher plan")
-        teacher_options = ["--max-speed", str(max_speed)]
+        cruise_config = TeacherConfig(**metadata["teacher_config"])
+        teacher_options = ["--teacher-config", str(args.output / "teacher-config.json")]
     else:
         if (
             args.teacher_plan is None
@@ -73,6 +77,8 @@ def main():
             raise ValueError("Recovery requires the dataset's matching teacher plan")
         teacher_options = ["--teacher-plan", str(args.teacher_plan)]
     args.output.mkdir(parents=True)
+    if cruise_config is not None:
+        write_report(args.output / "teacher-config.json", asdict(cruise_config))
     raw = args.output / "corrections.npz"
     merged = args.output / "demonstrations.npz"
     training = args.output / "training"

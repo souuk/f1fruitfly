@@ -1,0 +1,6 @@
+Evaluated run 1/1: 5451.0 m, lap_complete
+{'braking_deceleration': 8, 'completion_rate': 1.0, 'median_valid_lap_time_seconds': 152.66281751663186}
+Evaluated run 1/1: 5451.0 m, lap_complete
+{'braking_deceleration': 12, 'completion_rate': 1.0, 'median_valid_lap_time_seconds': 146.93676430098753}
+Evaluated run 1/1: 5451.0 m, lap_complete
+{'braking_deceleration': 16, 'completion_rate': 1.0, 'median_valid_lap_time_seconds': 143.74661694082812}

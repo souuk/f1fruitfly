@@ -55,6 +55,57 @@ def test_teacher_speed_cannot_override_learned_evaluation(capsys):
     assert "cannot be applied to learned evaluation" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["evaluate", "--target-speed-kmh", "216"],
+        ["evaluate", "--teacher"],
+        ["collect-demos"],
+        ["collect-demos", "--target-speed-kmh", "216", "--teacher-plan", "racing.npz"],
+    ],
+)
+def test_braking_target_cannot_change_neural_or_racing_teacher_driving(args, capsys):
+    assert main([*args, "--braking-deceleration", "16"]) == 1
+    assert "requires a centerline teacher" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "nan", "inf"])
+def test_braking_target_rejects_invalid_values_before_writing_dataset(value, tmp_path, capsys):
+    path = tmp_path / "invalid.npz"
+    assert (
+        main(
+            [
+                "collect-demos",
+                "--target-speed-kmh",
+                "216",
+                "--braking-deceleration",
+                value,
+                "--output",
+                str(path),
+            ]
+        )
+        == 1
+    )
+    assert not path.exists()
+    assert "finite and positive" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("command", ["collect-demos", "evaluate"])
+def test_explicit_braking_target_is_offline_teacher_configuration(monkeypatch, command):
+    from flydriver import learning
+
+    calls = []
+    target = "collect_demonstrations" if command == "collect-demos" else "evaluate"
+    monkeypatch.setattr(learning, target, lambda *args, **kwargs: calls.append(kwargs) or {})
+    args = [command, "--target-speed-kmh", "216", "--braking-deceleration", "16"]
+    if command == "evaluate":
+        args.append("--teacher")
+    assert main(args) == 0
+    assert calls[0]["teacher_plan"] is None
+    assert calls[0]["teacher_config"].braking_deceleration == 16
+    assert calls[0]["teacher_config"].max_speed == 60
+
+
 def test_training_without_arguments_uses_frozen_curriculum_and_best_saved_weights(monkeypatch):
     from flydriver import cli, learning
 

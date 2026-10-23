@@ -1,0 +1,30 @@
+{
+  "epochs_trained": 8238,
+  "experiment_sources_sha256": {
+    "archive_session.txt": "87e70088b8e29d59a3ef723cd2c32e83deeeb48ea0f9317985e30b4c3753c3aa",
+    "braking_pilot.txt": "63fd1ca97f30c2ba1e4a0bd086815c90a0a622054f5c4786016dd9fcee3c05ad"
+  },
+  "imitation_optimizer_resume_available": false,
+  "original_workspace_path": "C:\\Users\\xling\\OneDrive\\Desktop\\resume_larp\\f1fruitfly\\artifacts\\centerline-60-session",
+  "promoted": false,
+  "protocol": {
+    "additional_start_seed": 20261219,
+    "collection_seed": 20261218,
+    "cpu_percent": 75,
+    "epochs": 100,
+    "evaluation_interval": 10,
+    "evaluation_workers": 6,
+    "hypothesis": "A smaller learning rate and earlier driving checks can capture centerline speed adaptation before the closed-loop regression seen after epoch 25 of the 48 m/s trial.",
+    "learning_rate": 3e-05,
+    "parent_checkpoint_sha256": "7c660622c549f32554190bf332f012c8956076488c375a2323b29be26f19a00a",
+    "stopping_rule": "Finish the fixed budget, retain every evaluated candidate and publish only through both existing completion-first gates. Do not extend an unsuccessful fit.",
+    "teacher_target_mps": 60,
+    "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+    "training_seed": 101
+  },
+  "retained_checkpoint_sha256": "7c660622c549f32554190bf332f012c8956076488c375a2323b29be26f19a00a",
+  "selected_global_epoch": 8013,
+  "source_revision": "d57d70c9e1b987b7b2c9eaf1e8b35c023ee7edc0",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "training_command": "python scripts/train_curriculum_trial.py --dataset artifacts/centerline-60-session/accepted.npz --output artifacts/centerline-60-session/trial --epochs 100 --evaluation-interval 10 --learning-rate 0.00003 --initialize-from data/checkpoints/centerline-lap-8013/actor.pt --seed 101 --validation-seed 20261219 --evaluation-workers 6"
+}

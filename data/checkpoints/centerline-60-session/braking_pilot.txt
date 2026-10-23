@@ -1,0 +1,36 @@
+from pathlib import Path
+
+import torch
+
+from flydriver.graph import load_graph
+from flydriver.learning import evaluate, write_report
+from flydriver.resources import training_thread_count
+from flydriver.teacher import TeacherConfig
+from flydriver.track import SHANGHAI_TRACK_ID
+
+
+def main():
+    output = Path(__file__).with_name("braking-pilot.json")
+    if output.exists():
+        raise ValueError("Preserve the previous pilot")
+    report = {
+        "track_id": SHANGHAI_TRACK_ID,
+        "hypothesis": "Stronger offline braking targets may improve the conservative teacher's pace and shorten its anticipatory braking distance at 60 m/s without changing the path or vehicle physics.",
+        "scope": "Three single default-start teacher laps; not neural driving or a reliability gate.",
+        "results": [],
+    }
+    try:
+        for deceleration in (8, 12, 16):
+            result = evaluate(
+                load_graph(), None, teacher=True, runs=1, max_seconds=600,
+                teacher_config=TeacherConfig(max_speed=60, braking_deceleration=deceleration),
+            )
+            report["results"].append(result)
+            write_report(output, report)
+            print({"braking_deceleration": deceleration, "completion_rate": result["completion_rate"], "median_valid_lap_time_seconds": result["median_valid_lap_time_seconds"]}, flush=True)
+    finally:
+        torch.set_num_threads(training_thread_count())
+
+
+if __name__ == "__main__":
+    main()

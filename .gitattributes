@@ -9,3 +9,4 @@ src/flydriver/assets/licenses/*.txt text eol=lf
 data/checkpoints/full-lap-ppo-pilot/experiment-driver.txt text eol=lf
 data/checkpoints/centerline-42-session/*.txt text eol=lf
 data/checkpoints/centerline-48-session/*.txt text eol=lf
+data/checkpoints/centerline-60-session/*.txt text eol=lf

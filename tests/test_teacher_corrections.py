@@ -50,3 +50,42 @@ def test_reusing_corrections_preserves_labels_and_separates_episode_ids(
     with pytest.raises(ValueError, match="preserved"):
         collect(args)
     np.testing.assert_array_equal(load_demonstrations(args.output, small_graph)[2], episodes)
+
+
+@pytest.mark.parametrize("changed", ["braking", "speed", "plan"])
+def test_mismatched_teacher_labels_are_rejected_without_mutating_sources(
+    tmp_path, small_graph, monkeypatch, changed
+):
+    collect = runpy.run_path("scripts/collect_teacher_corrections.py")["collect"]
+    monkeypatch.setitem(collect.__globals__, "load_graph", lambda: small_graph)
+    paths = [tmp_path / "base.npz", tmp_path / "corrections.npz"]
+    for index, path in enumerate(paths):
+        metadata = {
+            "data_version": DATA_VERSION,
+            "graph_id": small_graph.graph_id,
+            "track_id": SHANGHAI_TRACK_ID,
+            "observation_schema": OBSERVATION_SCHEMA,
+            "teacher_config": {"max_speed": 60, "braking_deceleration": 8},
+            "teacher_plan_sha256": None,
+            "episodes": [{}, {}],
+        }
+        if index:
+            if changed == "braking":
+                metadata["teacher_config"]["braking_deceleration"] = 16
+            elif changed == "speed":
+                metadata["teacher_config"]["max_speed"] = 48
+            else:
+                metadata["teacher_plan_sha256"] = "different-plan"
+        np.savez(
+            path,
+            observations=np.zeros((4, 20), dtype=np.float32),
+            actions=np.zeros((4, 2), dtype=np.float32),
+            episodes=np.array([0, 0, 1, 1]),
+            metadata=json.dumps(metadata),
+        )
+    original = [path.read_bytes() for path in paths]
+    output = tmp_path / "combined.npz"
+    with pytest.raises(ValueError, match="matching teacher"):
+        collect(SimpleNamespace(base=paths[0], corrections=paths[1], output=output))
+    assert not output.exists()
+    assert original == [path.read_bytes() for path in paths]

@@ -11,6 +11,7 @@ import numpy as np
 
 from flydriver.graph import load_graph
 from flydriver.learning import collect_demonstrations, load_demonstrations, write_report
+from flydriver.teacher import TeacherConfig
 
 
 def collect(args):
@@ -22,6 +23,16 @@ def collect(args):
     if args.corrections is None:
         if args.rollout_checkpoint is None:
             raise ValueError("Collecting corrections requires --rollout-checkpoint")
+        plan_digest = metadata.get("teacher_plan_sha256")
+        if plan_digest is not None:
+            plan = args.teacher_plan or Path("src/flydriver/assets/imitation-teacher.npz")
+            if hashlib.sha256(plan.read_bytes()).hexdigest() != plan_digest:
+                raise ValueError("Corrections require the base dataset's matching teacher plan")
+            teacher_options = {"teacher_plan": plan}
+        else:
+            if args.teacher_plan is not None:
+                raise ValueError("A centerline curriculum cannot use a racing teacher plan")
+            teacher_options = {"teacher_config": TeacherConfig(**metadata["teacher_config"])}
         collect_demonstrations(
             raw_path,
             graph,
@@ -32,9 +43,14 @@ def collect(args):
             policy_probability=0.5,
             standing_starts=True,
             policy_laps=args.policy_laps,
-            teacher_plan=args.teacher_plan,
+            **teacher_options,
         )
     new_obs, new_actions, new_episodes, correction_metadata = load_demonstrations(raw_path, graph)
+    if any(
+        metadata.get(key) != correction_metadata.get(key)
+        for key in ("teacher_config", "teacher_plan_sha256")
+    ):
+        raise ValueError("Correction datasets require matching teacher configuration and plan")
     _, base_ids = np.unique(base_episodes, return_inverse=True)
     _, new_ids = np.unique(new_episodes, return_inverse=True)
     metadata = {
@@ -71,7 +87,9 @@ if __name__ == "__main__":
     parser.add_argument("--rollout-checkpoint", type=Path)
     parser.add_argument("--corrections", type=Path, help="Reuse saved corrections without driving")
     parser.add_argument(
-        "--teacher-plan", type=Path, default=Path("src/flydriver/assets/imitation-teacher.npz")
+        "--teacher-plan",
+        type=Path,
+        help="Matching racing teacher; defaults to the bundled imitation plan",
     )
     parser.add_argument("--seed", type=int, default=20261023)
     parser.add_argument("--sections", type=int, default=32)

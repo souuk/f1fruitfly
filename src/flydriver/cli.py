@@ -91,6 +91,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Teacher cruise target; brakes for corners",
     )
+    collect.add_argument(
+        "--braking-deceleration",
+        type=float,
+        help="Offline centerline teacher target in m/s^2; requires --target-speed-kmh",
+    )
     train = subparsers.add_parser("train", help="Train the sensor-only imitation baseline")
     train.add_argument(
         "--data", type=Path, help="Demonstrations; defaults to the racing curriculum"
@@ -175,6 +180,11 @@ def main(argv: list[str] | None = None) -> int:
     evaluation.add_argument("--teacher-plan", type=Path)
     evaluation.add_argument(
         "--target-speed-kmh", type=float, help="Cruise target for --teacher only"
+    )
+    evaluation.add_argument(
+        "--braking-deceleration",
+        type=float,
+        help="Teacher braking target (m/s^2); requires --teacher and --target-speed-kmh",
     )
     watch = subparsers.add_parser("watch", help="Watch the racing teacher or a trained fly")
     watch_source = watch.add_mutually_exclusive_group()
@@ -352,6 +362,15 @@ def main(argv: list[str] | None = None) -> int:
                 if args.command in ("collect-demos", "evaluate"):
                     from flydriver.racing import DEFAULT_RACING_PLAN
 
+                    if args.braking_deceleration is not None and (
+                        args.target_speed_kmh is None
+                        or args.teacher_plan is not None
+                        or (args.command == "evaluate" and not args.teacher)
+                    ):
+                        raise ValueError(
+                            "--braking-deceleration requires a centerline teacher with "
+                            "--target-speed-kmh, without --teacher-plan"
+                        )
                     if (
                         args.teacher_plan is None
                         and args.target_speed_kmh is None
@@ -373,7 +392,12 @@ def main(argv: list[str] | None = None) -> int:
                             max_speed=(
                                 86.4 if args.target_speed_kmh is None else args.target_speed_kmh
                             )
-                            / 3.6
+                            / 3.6,
+                            **(
+                                {"braking_deceleration": args.braking_deceleration}
+                                if args.braking_deceleration is not None
+                                else {}
+                            ),
                         )
                         if args.teacher_plan is None or args.target_speed_kmh is not None
                         else None,
@@ -451,7 +475,14 @@ def main(argv: list[str] | None = None) -> int:
                         teacher_plan=args.teacher_plan,
                         workers=args.workers,
                         track=driving_track,
-                        teacher_config=TeacherConfig(max_speed=args.target_speed_kmh / 3.6)
+                        teacher_config=TeacherConfig(
+                            max_speed=args.target_speed_kmh / 3.6,
+                            **(
+                                {"braking_deceleration": args.braking_deceleration}
+                                if args.braking_deceleration is not None
+                                else {}
+                            ),
+                        )
                         if args.target_speed_kmh is not None
                         else None,
                     )
