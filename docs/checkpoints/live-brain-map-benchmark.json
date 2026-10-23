@@ -1,0 +1,36 @@
+{
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "checkpoint_sha256": "caadd0434ba1eae458c500ef208f3bbb97995d4eee38394514a719a650b21bee",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cpu",
+  "torch_threads": 1,
+  "iterations": 100,
+  "warmups_per_workload": 20,
+  "window": [
+    1440,
+    900
+  ],
+  "history_samples": 360,
+  "results": {
+    "policy_inference_with_rounds": {
+      "median_ms": 0.3166999958921224,
+      "p95_ms": 0.6912099983310326
+    },
+    "policy_with_decision_diagnostics": {
+      "median_ms": 0.8698000019649044,
+      "p95_ms": 1.6786200030765028
+    },
+    "offscreen_full_dashboard": {
+      "median_ms": 12.090650001482572,
+      "p95_ms": 17.175709992443444
+    },
+    "offscreen_brain_only": {
+      "median_ms": 6.957499994314276,
+      "p95_ms": 9.920709993457422
+    }
+  },
+  "limitations": "CPU wall-clock microbenchmark after 360 actual bundled-policy decisions; frozen real observation, current snapshot, and history for all measurements. No display presentation, event handling, vsync, or live FPS claim. Both inference workloads use identical weights, observation, single-thread PyTorch and capture propagation rounds. No training or checkpoint promotion."
+}

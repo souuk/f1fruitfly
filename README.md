@@ -31,6 +31,17 @@ its fly panel is inactive. `fly` loads the best saved updated-Shanghai checkpoin
 neuron activity and direct action outputs. It is a fresh live attempt, not a recorded best
 lap. R resets the attempt, P pauses, V toggles rays, and Esc quits.
 
+The circuit map sits at lower left; both track views use F1's Shanghai orientation.
+Beside it, a live 3D map shows the controller's 256 neurons at actual FlyWire positions.
+Blue/pink encode signed activity; changing activity produces rings. Gray reference somata
+provide anatomical context. Drag to orbit, scroll over the brain to zoom, click a neuron
+or heatmap cell to inspect it, and press B to reset the brain view. The inspector shows its
+cell label, predicted transmitter, weighted sensor input, and steering/pedal readout terms.
+These terms describe the controller's computation; other neurons and the displayed baseline
+also contribute to the final command. The sidebar adds active-neuron count, activity-change
+RMS, and saturation. This visualizes the selected controller subset; reference cells have
+no simulated activity and straight links illustrate connectivity rather than neuron morphology.
+
 `train` opens no window. By default it fine-tunes the best saved fly on the frozen corrected-track
 curriculum and prints training/validation loss and checkpoint selection. Run it from this project
 folder. New candidates are compared with the existing best over the same ten fixed starts.
