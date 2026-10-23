@@ -82,6 +82,45 @@ def test_gentle_teacher_mix_routes_to_training_without_changing_inference(monkey
     assert calls[0]["initial_checkpoint"] == calls[0]["best_policy_store"].checkpoint
 
 
+def test_ppo_cli_routes_fresh_settings_and_restores_settings_on_resume(monkeypatch, tmp_path):
+    from flydriver import reinforcement
+
+    calls = []
+    monkeypatch.setattr(reinforcement, "train_ppo", lambda **kw: calls.append(kw) or {})
+    assert (
+        main(
+            [
+                "train-ppo",
+                "--timesteps",
+                "4096",
+                "--environments",
+                "4",
+                "--rollout-steps",
+                "128",
+                "--batch-size",
+                "128",
+                "--cpu-percent",
+                "50",
+            ]
+        )
+        == 0
+    )
+    assert calls[0]["timesteps"] == 4096 and calls[0]["cpu_percent"] == 50
+    assert calls[0]["config"].environments == 4
+    assert calls[0]["config"].rollout_steps == 128
+    assert calls[0]["config"].batch_size == 128
+    pointer = tmp_path / "latest.json"
+    assert main(["train-ppo", "--resume", str(pointer), "--timesteps", "8192"]) == 0
+    assert calls[1]["config"] is None and calls[1]["resume"] == pointer
+    assert calls[1]["timesteps"] == 8192
+
+
+@pytest.mark.parametrize("fresh_flag", ["--environments", "--rollout-steps", "--seed"])
+def test_ppo_resume_cannot_silently_override_saved_training_settings(fresh_flag, capsys):
+    assert main(["train-ppo", "--resume", "saved/latest.json", fresh_flag, "4"]) == 1
+    assert "Resume restores PPO settings" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize(
     "args,threads", [([], 12), (["--cpu-percent", "50"], 8), (["--threads", "4"], 4)]
 )
