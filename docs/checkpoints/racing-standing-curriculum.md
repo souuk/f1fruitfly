@@ -67,3 +67,35 @@ finishing an interrupted validation without repeating fitting. The underlying
 teacher-blend loss and frozen-reference behavior retain their existing regression
 coverage. Ruff lint/format and whitespace checks pass. This preparation does not
 claim that the new neural trial has completed or improved the incumbent.
+
+## Completed standing-start trial: still rejected
+
+The 200-epoch mixed-target fit does not replace the incumbent. All five checked
+actors leave the road around the first corner, after progressing farther than
+the stalled first racing trial:
+
+| Local epoch | Completed canonical laps | Mean route distance |
+|---|---:|---:|
+| 1 | 0/10 | 751.169 m |
+| 50 | 0/10 | 762.063 m |
+| 100 | 0/10 | 763.538 m |
+| 150 | 0/10 | 763.986 m |
+| 200 | 0/10 | 764.223 m |
+
+All failed attempts have unavailable lap times. The trial takes **201.044 seconds**
+including fitting and canonical checks, with no additional-start gate because
+there is no canonical improvement. The completed ledger advances from 7,360 to
+**7,560**, selected weights remain epoch 7,035, and its validated 179.339-second
+median remains the default. [Full rejected trial](racing-36-standing-rejected-trial.json).
+The broader launch coverage and smaller target step do not establish full-circuit
+control of the optimized line; their separate causal effects are not isolated.
+
+A following data-coverage experiment records racing-teacher labels along four
+independent complete trajectories of the protected epoch-7,035 actor. It produces
+**10,840 samples** on the incumbent's own visited states, using the matching 36 m/s
+racing plan, seed 20261212. These are teacher labels on neural states, with no
+teacher actions executed in those source laps. They are merged with the standing
+curriculum for a separate 150-epoch trial at learning rate 0.00003, full teacher
+targets, seed 83 and additional-start seed 20261213. It still requires both driving
+gates before any promotion. The presence of complete source trajectories alone
+does not establish a faster fitted controller.
