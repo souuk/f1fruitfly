@@ -86,6 +86,17 @@ use one thread, then restore the training pool; those checks remain part of elap
 Thread counts are recorded in training reports and saved candidate metadata. Different thread
 counts can produce slightly different floating-point reductions and learned weights.
 
+For gentle teacher fine-tuning, `--teacher-mix 0.2` trains toward action targets consisting
+of 80% frozen starting-fly outputs and 20% teacher labels. The reference stays fixed for
+that invocation; it does not follow the model as it trains. This is a training target,
+not a guarantee that every learned action changes by only 20%. Combine it with a lower
+learning rate, for example `--learning-rate 0.00001`. Default training still uses full
+teacher targets (`--teacher-mix 1`). Mixtures below 1 need saved starting weights:
+the default curriculum automatically initializes from the best fly; an explicit `--data`
+also needs `--initialize-from`. Held-out loss always measures the original teacher labels,
+and best-checkpoint selection still requires an actual unassisted driving improvement.
+The teacher is never called during `fly` or learned evaluation.
+
 Best-checkpoint selection ranks
 completed-lap fraction first, then faster median valid lap time; when no lap completes,
 it ranks mean route distance. Ties keep the incumbent. Held-out prediction loss is reported

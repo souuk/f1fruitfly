@@ -16,22 +16,25 @@ from flydriver.learning import collect_demonstrations, load_demonstrations, writ
 def collect(args):
     graph = load_graph()
     base_obs, base_actions, base_episodes, metadata = load_demonstrations(args.base, graph)
-    raw_path = args.output.with_name(args.output.stem + "-corrections.npz")
-    if args.output.exists() or raw_path.exists():
+    raw_path = args.corrections or args.output.with_name(args.output.stem + "-corrections.npz")
+    if args.output.exists() or (args.corrections is None and raw_path.exists()):
         raise ValueError("Choose a new output path; existing curricula are preserved")
-    correction_metadata = collect_demonstrations(
-        raw_path,
-        graph,
-        seed=args.seed,
-        laps=1,
-        sections=args.sections,
-        rollout_checkpoint=args.rollout_checkpoint,
-        policy_probability=0.5,
-        standing_starts=True,
-        policy_laps=args.policy_laps,
-        teacher_plan=args.teacher_plan,
-    )
-    new_obs, new_actions, new_episodes, _ = load_demonstrations(raw_path, graph)
+    if args.corrections is None:
+        if args.rollout_checkpoint is None:
+            raise ValueError("Collecting corrections requires --rollout-checkpoint")
+        collect_demonstrations(
+            raw_path,
+            graph,
+            seed=args.seed,
+            laps=1,
+            sections=args.sections,
+            rollout_checkpoint=args.rollout_checkpoint,
+            policy_probability=0.5,
+            standing_starts=True,
+            policy_laps=args.policy_laps,
+            teacher_plan=args.teacher_plan,
+        )
+    new_obs, new_actions, new_episodes, correction_metadata = load_demonstrations(raw_path, graph)
     _, base_ids = np.unique(base_episodes, return_inverse=True)
     _, new_ids = np.unique(new_episodes, return_inverse=True)
     metadata = {
@@ -45,6 +48,7 @@ def collect(args):
         "correction_collection": correction_metadata,
         "episodes": metadata.get("episodes", []) + correction_metadata["episodes"],
     }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("wb") as stream:
         np.savez_compressed(
             stream,
@@ -64,7 +68,8 @@ if __name__ == "__main__":
         "--base", type=Path, default=Path("data/demonstrations/visible-recovery.npz")
     )
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--rollout-checkpoint", type=Path, required=True)
+    parser.add_argument("--rollout-checkpoint", type=Path)
+    parser.add_argument("--corrections", type=Path, help="Reuse saved corrections without driving")
     parser.add_argument(
         "--teacher-plan", type=Path, default=Path("src/flydriver/assets/imitation-teacher.npz")
     )
