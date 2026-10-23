@@ -38,6 +38,10 @@ Checkpoint 4 remains **in progress**: improvement is demonstrated, but a full un
 lap is still required. The repeated stage-0 plateau and unrestricted driving regressions
 justify investigating failures before another unchanged long training run.
 
+[Measured failure investigation](ppo-failure-analysis.md) confirms centimetre-scale
+clearance, sensitivity to small state changes, and braking/path regression in newer
+candidates, while separating these observations from proposed curriculum changes.
+
 ## Saved sessions
 
 Three complete, hash-checked snapshots are committed:
