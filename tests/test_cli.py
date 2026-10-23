@@ -66,7 +66,11 @@ def test_training_without_arguments_uses_frozen_curriculum_and_best_saved_weight
     args, options = calls[0]
     assert args[0] == cli.DEFAULT_TRAINING_DATA
     assert options["initial_checkpoint"] == options["best_policy_store"].checkpoint
-    assert options["best_policy_store"].state["selected_global_epoch"] == 5856
+    bundled = json.loads(cli.DEFAULT_POLICY_PATH.with_name("best-fly.json").read_text())
+    assert (
+        options["best_policy_store"].state["selected_global_epoch"]
+        == bundled["selected_global_epoch"]
+    )
     assert options["driving_selection"]
     assert options["teacher_mix"] == 1
 

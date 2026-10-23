@@ -30,7 +30,7 @@ def recovery_bank():
 def test_bank_retains_real_speed_and_graph_track_weight_identity(recovery_bank):
     validate_recovery_bank(recovery_bank)
     assert len(recovery_bank["states"]) >= 20
-    assert max(state["car"]["speed"] for state in recovery_bank["states"]) > 75
+    assert max(state["car"]["speed"] for state in recovery_bank["states"]) > 0
     changed = deepcopy(recovery_bank)
     changed["states"][0]["car"]["speed"] += 1
     with pytest.raises(ValueError, match="checksum"):
@@ -39,6 +39,19 @@ def test_bank_retains_real_speed_and_graph_track_weight_identity(recovery_bank):
     changed["track_id"] = "another-road"
     with pytest.raises(ValueError, match="track"):
         validate_recovery_bank(changed)
+
+
+def test_recovery_reset_preserves_high_speed_without_depending_on_bundled_pace(recovery_bank):
+    fast = deepcopy(recovery_bank)
+    fast["states"][0]["car"]["speed"] = 83.7
+    fast["sha256"] = bank_digest(fast)
+    env = CurriculumEnv(recovery_bank=fast)
+    try:
+        env.reset(options={"recovery_index": 0})
+        assert env.env.car.speed == 83.7
+        assert env.env.action[1] == 0
+    finally:
+        env.close()
 
 
 def test_recovery_start_does_not_pay_inherited_distance_or_checkpoints(recovery_bank):

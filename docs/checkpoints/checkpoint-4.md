@@ -7,8 +7,9 @@ Update: [epoch 4,254 and subsequent completed sessions](ppo-4254-checkpoint.md) 
 the first unassisted mean-distance improvement and the then-bundled best. The
 initial pilot results below describe the earlier epoch-225 starting point.
 
-Latest bundled best: [epoch 5,856 after conservative readout refinement](policy-refinement.md).
-The improvement does not yet include an unassisted full lap.
+Latest bundled best: [epoch 6,260 after conservative full-circuit imitation](first-neural-laps.md).
+It completes all ten canonical and twenty additional starts. PPO improvement over this
+new full-lap baseline has not yet been demonstrated.
 
 The [targeted recovery follow-up](targeted-recovery.md) records early teacher handoffs
 and 72 rejected readout candidates. It preserves epoch 5,856 and advances the completed

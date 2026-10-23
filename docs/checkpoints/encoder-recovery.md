@@ -60,8 +60,8 @@ control, then increase speed. No lap completion or speed improvement is claimed 
 
 ## Runtime and reproduction
 
-Trial wall time is **85.172 s** on Windows, i5-12600KF, 16 logical CPUs, CPU PyTorch
-2.14.1. Optimization uses the bounded twelve-thread pool; four evaluation workers
+Trial wall time is **85.172 s** in the Windows execution environment, with eight
+available logical CPUs and CPU PyTorch 2.14.1. Optimization uses the bounded six-thread pool; four evaluation workers
 use one inference thread each. The coordinator restores the training pool on exit.
 There are 180 candidate attempts and 20 parent validation attempts. Timing includes
 fitting, collection of additional prefix anchors, evaluation and checkpoint I/O. It

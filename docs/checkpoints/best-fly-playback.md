@@ -1,7 +1,10 @@
 # Automatic best-fly playback
 
-`uv run --no-sync python -m flydriver fly` now starts a fresh live attempt using the strongest
-saved neural checkpoint. The bundled starting best is **global epoch 225** from the completed
+For the current bundled model and validated laps, see the [full-lap checkpoint](first-neural-laps.md).
+The measurements below record the original automatic-playback implementation.
+
+`uv run --no-sync python -m flydriver fly` starts a fresh live attempt using the strongest
+saved neural checkpoint. At this update's introduction, the bundled starting best was **global epoch 225** from the completed
 500-epoch experiment, SHA-256
 `caadd0434ba1eae458c500ef208f3bbb97995d4eee38394514a719a650b21bee`.
 Its weights and driving behavior are unchanged: ten starts average 1,043.579 m, with no valid

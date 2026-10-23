@@ -4,20 +4,21 @@ A Python driving simulation that connects real fruit-fly brain wiring to artific
 sensors and controls on a simplified Shanghai circuit. Drive manually, watch the racing
 teacher, or select the bundled imitation-trained fly. The teacher searches for faster valid
 laps using racing lines and grip-aware corner speeds, with straight speed determined by power and drag.
-The Shanghai road uses GPS-based centerline data and varying widths. Reinforcement learning
-comes next.
+The Shanghai road uses GPS-based centerline data and varying widths. A separate resumable
+PPO trainer supports further reinforcement-learning experiments.
 
 All driving modes use the updated TUM Shanghai circuit. `watch` shows the racing teacher,
 with an explicit teacher label and inactive fly panel. `watch --fly` runs the best saved
-corrected-track candidate with real neural activity. This candidate has not
-completed a validated lap. Historical circuit models and playback options have been removed.
+corrected-track controller with real neural activity. The bundled conservative fly completes
+validated full laps; see [driving results and limits](docs/checkpoints/first-neural-laps.md).
+Historical circuit models and playback options have been removed.
 
 ## Run it
 
 Install Python 3.11 and [uv](https://docs.astral.sh/uv/), then open a terminal in this folder:
 
 ```powershell
-uv sync --locked --no-editable
+uv sync --locked
 uv run --no-sync python -m flydriver play
 uv run --no-sync python -m flydriver teacher
 uv run --no-sync python -m flydriver train
@@ -48,11 +49,9 @@ folder. New candidates are compared with the existing best over the same ten fix
 An improvement becomes the default for the next `fly` launch immediately; later regressions
 keep the earlier winner. Stop with Ctrl+C to retain the best checkpoint already saved.
 
-The bundled starting best is epoch 225 from the 500-epoch experiment. Training sessions share
-a cumulative epoch counter: the next 500 epochs are numbered 501–1000, so an improved candidate
-at 871 will be shown as epoch 871. Starting another training run keeps that counter even if
-its best weights came from an earlier epoch. Each invocation starts a fresh optimizer and
-learning-rate schedule. The current fly has not completed a validated full lap.
+Training sessions share a cumulative global epoch counter stored with the best fly.
+Starting another training run keeps that counter even if its best weights came from an earlier
+epoch. Each imitation invocation starts a fresh optimizer and learning-rate schedule.
 
 `artifacts/imitation.pt` holds this run's selected output. The persistent winner, evaluation
 and epoch counter live in `artifacts/best-fly.json` and `artifacts/best-fly/`; keep those files
@@ -74,9 +73,8 @@ uv run --no-sync python -m flydriver fly
 ```
 
 The repository includes demonstrations, an accepted racing teacher, and a frozen initializer.
-The corrected-track training command is experimental: its candidates have not completed a
-validated full lap. The bundled default is the epoch-225 candidate, provided for inspection
-and continued training rather than as a successful driver.
+Further training is experimental. The bundled default provides a conservative full-lap
+baseline; new candidates must improve its measured driving score before replacing it.
 Training uses batch size 512, seed 7, and a default budget of 75% of available logical CPU
 threads. On a 16-thread CPU this selects 12 training threads. `--cpu-percent 50` leaves a larger
 share available for other work; `--threads 1` restores the original single-thread setting.

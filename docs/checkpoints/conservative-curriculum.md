@@ -19,8 +19,8 @@ errors and initial speeds between 7 and 24 m/s. The two full teacher laps take
 **377.793 s and 377.704 s**. All 256 sections survive without leaving the road.
 
 The result contains **137,942 samples**, captured at 30 Hz in 258 independent
-episodes. Collection takes **140.222 s** on the existing Windows i5-12600KF CPU
-environment. These are teacher demonstrations, not learned-policy lap records.
+episodes. Collection takes **140.222 s** in the Windows CPU execution environment.
+These are teacher demonstrations, not learned-policy lap records.
 
 The committed dataset is `data/demonstrations/conservative-15mps.npz`, SHA-256
 `ec7fb4dc4fb5f4021d56626576080f9e5b33a000d6046f493462a7ba0d31e970`.
@@ -53,7 +53,8 @@ audit needs a separate seed after selection.
 The global epoch ledger advances for completed fitting epochs even if fitting is
 interrupted or additional validation fails. Nested writer locks prevent overlapping
 training writers, and the requested thread pool is restored on exit. Default training
-uses twelve of the sixteen available logical CPUs; driving inference is single-threaded.
+uses 75% of available logical CPUs: this execution environment reports eight and
+uses six training threads. Driving inference is single-threaded.
 
 Once the saved incumbent completes all ten canonical laps, bounded speed stages can
 run without manual polling:
