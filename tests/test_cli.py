@@ -66,7 +66,7 @@ def test_training_without_arguments_uses_frozen_curriculum_and_best_saved_weight
     args, options = calls[0]
     assert args[0] == cli.DEFAULT_TRAINING_DATA
     assert options["initial_checkpoint"] == options["best_policy_store"].checkpoint
-    assert options["best_policy_store"].state["selected_global_epoch"] == 225
+    assert options["best_policy_store"].state["selected_global_epoch"] == 4254
     assert options["driving_selection"]
     assert options["teacher_mix"] == 1
 

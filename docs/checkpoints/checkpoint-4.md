@@ -3,6 +3,10 @@
 Status: **in progress**. This starts the planned reinforcement-learning milestone;
 completion still requires measured improvement and an unassisted full lap.
 
+Update: [epoch 4,254 and subsequent completed sessions](ppo-4254-checkpoint.md) records
+the first unassisted mean-distance improvement and the currently bundled best. The
+initial pilot results below describe the earlier epoch-225 starting point.
+
 ## Implementation contract
 
 - Use Stable-Baselines3 PPO on CPU, four spawned environment workers, one PyTorch thread
