@@ -1,0 +1,162 @@
+import hashlib
+import json
+import os
+import platform
+import shutil
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+sys.path.append(str(Path("artifacts/plot-deps").resolve()))
+os.environ["MPLCONFIGDIR"] = str(Path("artifacts/matplotlib-cache").resolve())
+import matplotlib
+
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.environment import DrivingEnv
+from flydriver.graph import load_graph
+from flydriver.learning import load_driving_controller, write_report
+from flydriver.racing import DEFAULT_RACING_PLAN, RacingTeacher
+from flydriver.resources import available_cpu_count, training_thread_count
+from flydriver.track import SHANGHAI_TRACK_ID, Track
+
+
+def main():
+    root = Path("data/checkpoints/racing-profile-refinement-2026-10-23")
+    if root.exists():
+        raise ValueError("Keep archived evidence immutable")
+    root.mkdir(parents=True)
+    runs = [
+        "racing-profile-pedal", "racing-profile-small-pedal", "racing-profile-on-policy",
+        "aggressive-racing-line-trial", "aggressive-on-policy-pedal",
+        "straight-acceleration-pedal", "racing-profile-fresh-audit",
+    ]
+    summary = {"track_id": SHANGHAI_TRACK_ID, "rounds": []}
+    for name in runs:
+        source = Path("artifacts") / name
+        shutil.copytree(source, root / name)
+        log = source.with_suffix(".log")
+        if log.exists():
+            shutil.copyfile(log, root / f"{name}.log")
+        if name == "racing-profile-fresh-audit":
+            summary["fresh_audit"] = json.loads((source / "report.json").read_text())
+            continue
+        trial = source / "trial/report.json"
+        if not trial.exists():
+            trial = source / "report.json"
+        result = json.loads(trial.read_text())
+        summary["rounds"].append({
+            "name": name, "archive": str(root / name),
+            "promoted": result["promoted"], "wall_seconds": result["wall_seconds"],
+            "selected_global_epoch": result["global_best"]["selected_global_epoch"],
+            "epochs_trained": result["global_best"]["epochs_trained"],
+            "canonical_median_seconds": result["global_best"]["evaluation"]["median_valid_lap_time_seconds"],
+            "probes": [
+                {"fit": row["fit"], "evaluation": row["canonical"]}
+                for row in result.get("candidates", [])
+            ],
+        })
+    graph = load_graph()
+    store = BestPolicyStore(graph)
+    (root / "accepted.pt").write_bytes(store.checkpoint.read_bytes())
+    write_report(root / "best-fly.json", store.state)
+    assert hashlib.sha256((root / "accepted.pt").read_bytes()).hexdigest() == store.state["checkpoint_sha256"]
+    original = load_driving_controller(root / "racing-profile-pedal/trial/initial.pt", graph, Track.shanghai())
+    selected = load_driving_controller(root / "accepted.pt", graph, Track.shanghai())
+    for key, value in original.state_dict().items():
+        target = selected.state_dict()[key]
+        if key in ("readout.2.weight", "readout.2.bias"):
+            assert torch.equal(value[0], target[0])
+        else:
+            assert torch.equal(value, target), key
+    summary["steering_and_neural_core_exactly_preserved"] = True
+    summary["selected"] = store.state
+    summary["environment"] = {
+        "platform": platform.platform(), "python": platform.python_version(),
+        "torch": torch.__version__, "numpy": np.__version__,
+        "available_logical_cpus": available_cpu_count(), "training_threads": training_thread_count(),
+        "driving_workers": 8,
+    }
+    (Path("src/flydriver/assets") / "imitation.pt").write_bytes(store.checkpoint.read_bytes())
+    write_report(Path("src/flydriver/assets/best-fly.json"), store.state)
+    shutil.copyfile("artifacts/racing-profile-full-tests.log", root / "regression-tests.log")
+    shutil.copyfile(__file__, root / "archive-and-profile-driver.txt")
+    snapshot = root / "final-source"
+    snapshot.mkdir()
+    for relative in ["scripts/refine_racing_profile.py", "scripts/refine_pedal_readout.py", "src/flydriver/readout_refinement.py"]:
+        shutil.copyfile(relative, snapshot / (Path(relative).stem + ".txt"))
+    profiles = {}
+    torch.set_num_threads(1)
+    started = time.perf_counter()
+    try:
+        for name, checkpoint in [
+            ("Session parent", root / "racing-profile-pedal/trial/initial.pt"),
+            ("Selected fly", root / "accepted.pt"),
+            ("Racing teacher", None),
+        ]:
+            env = DrivingEnv(track=Track.shanghai(), max_seconds=600)
+            model = load_driving_controller(checkpoint, graph, env.track) if checkpoint else None
+            teacher = RacingTeacher.load(DEFAULT_RACING_PLAN, env.track) if not checkpoint else None
+            obs, info = env.reset()
+            rows = []
+            try:
+                with torch.inference_mode():
+                    while not env.done:
+                        action = model(torch.from_numpy(obs)).numpy() if model else teacher.action(env.car)
+                        rows.append([env.ticks / 120, env.tracker.high_water * env.track.length,
+                                     env.car.speed * 3.6, *action])
+                        obs, _, _, _, info = env.step(action)
+                assert info["lap_complete"] and info["lap_valid"], info
+                values = np.asarray(rows)
+                np.savez_compressed(root / f"profile-{name.lower().replace(' ', '-')}.npz", values=values)
+                profiles[name] = {
+                    "track_id": SHANGHAI_TRACK_ID,
+                    "driver": "teacher" if teacher else "learned_sensor_only",
+                    "lap_time_seconds": info["lap_time"],
+                    "peak_speed_kmh": float(values[:, 2].max()),
+                    "seconds_to_100_kmh_from_reset": next((float(r[0]) for r in rows if r[2] >= 100), None),
+                    "seconds_to_200_kmh_from_reset": next((float(r[0]) for r in rows if r[2] >= 200), None),
+                    "fraction_decisions_full_throttle": float((values[:, 4] >= .95).mean()),
+                    "columns": ["seconds_from_reset", "route_distance_m", "speed_kmh", "steering", "pedal"],
+                    "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest() if checkpoint else None,
+                }
+                profiles[name]["values"] = values
+            finally:
+                env.close()
+        fig, axes = plt.subplots(2, 1, figsize=(12, 7), sharex=True, gridspec_kw={"height_ratios": [2, 1]})
+        colors = {"Session parent": "#9ca3af", "Selected fly": "#2563eb", "Racing teacher": "#db2777"}
+        for name, profile in profiles.items():
+            values = profile.pop("values")
+            axes[0].plot(values[:, 1], values[:, 2], label=f"{name}: {profile['lap_time_seconds']:.3f} s", color=colors[name], lw=1.3)
+            if name != "Session parent":
+                axes[1].plot(values[:, 1], values[:, 4], color=colors[name], lw=.9)
+        axes[0].set_ylabel("Speed (km/h)")
+        axes[0].legend(loc="upper right")
+        axes[0].set_title("Updated Shanghai: one valid unassisted attempt per driver")
+        axes[1].set_ylabel("Throttle (+) / brake (-)")
+        axes[1].set_xlabel("Route distance from start (m)")
+        axes[1].set_ylim(-1.1, 1.1)
+        for ax in axes:
+            ax.grid(alpha=.2)
+        fig.tight_layout()
+        fig.savefig("docs/checkpoints/racing-profile-speed.png", dpi=160)
+        plt.close(fig)
+    finally:
+        torch.set_num_threads(training_thread_count())
+    summary["single_attempt_profiles"] = profiles
+    summary["profile_wall_seconds"] = time.perf_counter() - started
+    write_report(Path("docs/checkpoints/racing-profile-refinement.json"), summary)
+    inventory = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted(root.rglob("*")) if p.is_file()}
+    write_report(root / "archive-inventory.json", {"track_id": SHANGHAI_TRACK_ID, "sha256": inventory})
+    print({"selected": store.state["selected_global_epoch"], "ledger": store.state["epochs_trained"],
+           "profiles": profiles, "archive_files": len(inventory)}, flush=True)
+
+
+if __name__ == "__main__":
+    main()

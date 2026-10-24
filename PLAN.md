@@ -51,6 +51,10 @@ are retained. The best actor remains unchanged.
 The [saved PPO continuation](docs/checkpoints/final-pace-ppo.md) completes a bounded
 1,024-step invocation and preserves optimizer/RNG/worker state. The cumulative
 ledger is **8,443**, distinct from the selected actor's epoch **8,339**.
+The [racing-profile refinements](docs/checkpoints/racing-profile-refinement.md)
+then reach **149.350 seconds** at epoch **8,446**, retaining all 30 selection laps
+and completing 20 additional fresh-audit laps. Larger throttle and coordinated
+racing-line trials are rejected; the completed ledger reaches **8,548**.
 Racing-teacher pace and sub-90-second neural laps remain outstanding; broader
 reliability and pace work continues in Checkpoint 5.
 

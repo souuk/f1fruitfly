@@ -84,25 +84,42 @@ def corrected_actor(parent, delta, metadata):
 
 
 @torch.inference_mode()
-def refine_pedal_readout(parent, observations, targets, *, mix, ridge):
+def refine_pedal_readout(parent, observations, targets, *, mix, ridge, objective="logits"):
     """Fit only the final pedal row; preserve the entire steering function and core."""
     x = readout_features(parent, observations)
     head = parent.readout[-1] if isinstance(parent.readout, nn.Sequential) else parent.readout
     weights = torch.cat((head.weight.double(), head.bias.double()[:, None]), dim=1)
     logits = x @ weights.T
     target_delta = mixed_logit_delta(logits, targets, mix)
+    if objective not in ("logits", "actions"):
+        raise ValueError("Pedal fitting objective must be logits or actions")
+    design = x
+    if objective == "actions":
+        # Linearize the *action* error at the parent instead of asking a saturated
+        # tanh output to cover an arbitrarily large inverse-tanh logit distance.
+        # This is a local proposal; autonomous driving still decides acceptance.
+        actions = logits.tanh()
+        target_delta = mix * (torch.as_tensor(targets, dtype=torch.float64) - actions)
+        design = x * (1 - actions[:, 1].square())[:, None]
     target_delta[:, 0] = 0
-    delta = solve_readout_delta(x, target_delta, x[:1], anchor_weight=0, ridge=ridge)
+    delta = solve_readout_delta(design, target_delta, design[:1], anchor_weight=0, ridge=ridge)
     delta[0] = 0
-    child = corrected_actor(parent, delta, {"teacher_mix": mix, "ridge": ridge})
+    child = corrected_actor(
+        parent, delta, {"teacher_mix": mix, "ridge": ridge, "fit_objective": objective}
+    )
     child.training_metadata["method"] = "pedal_only_readout_ridge"
-    return child, {
+    metrics = {
         "mix": mix,
         "ridge": ridge,
+        "objective": objective,
         "pedal_parameter_delta_norm": float(delta[1].norm()),
-        "initial_pedal_target_logit_mse": float(target_delta[:, 1].square().mean()),
-        "fitted_pedal_target_logit_mse": float((x @ delta[1] - target_delta[:, 1]).square().mean()),
+        "initial_target_mse": float(target_delta[:, 1].square().mean()),
+        "linearized_target_mse": float((design @ delta[1] - target_delta[:, 1]).square().mean()),
     }
+    if objective == "logits":
+        metrics["initial_pedal_target_logit_mse"] = metrics["initial_target_mse"]
+        metrics["fitted_pedal_target_logit_mse"] = metrics["linearized_target_mse"]
+    return child, metrics
 
 
 def blend_readout(parent, fitted, fraction):

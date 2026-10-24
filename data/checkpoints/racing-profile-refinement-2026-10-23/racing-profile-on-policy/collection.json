@@ -1,0 +1,67 @@
+{
+  "data_version": 1,
+  "episodes": [
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 138.28450565205742,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.046225840044624614,
+        "lateral_offset": 1.46127935177371
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 138.28430727156777,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.005686628096529908,
+        "lateral_offset": -1.3983968219706069
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 150.01260705292867,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0358114353050617,
+        "lateral_offset": -0.3501413644357294
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 149.97904760112556,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.014542956051074772,
+        "lateral_offset": -0.8171465520510776
+      },
+      "valid": true
+    }
+  ],
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "laps": 2,
+  "observation_schema": "forward-road-rays-17-v2",
+  "policy_lap_seconds": 600,
+  "policy_laps": 2,
+  "policy_probability_on_sections": 0.0,
+  "rollout_checkpoint_sha256": "cbe72e27b36522dbe38c774f64ef6f4250c4477d0f0b911c8cf207f9860a0940",
+  "samples": 17451,
+  "sections": 0,
+  "seed": 20261027,
+  "standing_starts": true,
+  "teacher_config": {
+    "brake_fraction": 0.6,
+    "grip_fraction": 0.6,
+    "line_blend": 1.0,
+    "lookahead_seconds": 0.65,
+    "speed_cap_mps": 60,
+    "visibility_distance": 0.0
+  },
+  "teacher_plan_sha256": "8d56e8725f26d776bc8a18bb8337fc7b6ab2f52a4f473eea57f5fb8af971a165",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "wall_seconds": 19.895697399999335
+}
