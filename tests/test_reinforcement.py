@@ -37,6 +37,9 @@ from flydriver.track import SHANGHAI_TRACK_ID
         {"evaluation_updates": 0},
         {"seed": -1},
         {"checkpoint_seconds": 301},
+        {"initial_stage": -1},
+        {"initial_stage": 4},
+        {"initial_stage": True},
     ],
 )
 def test_invalid_ppo_settings_fail_before_workers_start(options):
@@ -220,8 +223,9 @@ def test_resume_preserves_pending_vector_reset_seed_and_start_options(tmp_path):
 
 
 @pytest.mark.parametrize("evaluation_workers", [1, 2])
+@pytest.mark.parametrize("initial_stage", [0, 3])
 def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch_ledger(
-    tmp_path, monkeypatch, evaluation_workers
+    tmp_path, monkeypatch, evaluation_workers, initial_stage
 ):
     from flydriver import reinforcement, resources
 
@@ -241,7 +245,12 @@ def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch
 
     monkeypatch.setattr(reinforcement, "evaluate", cancelled)
     config = PPOConfig(
-        environments=1, rollout_steps=8, batch_size=8, update_epochs=1, subprocess=False
+        environments=1,
+        rollout_steps=8,
+        batch_size=8,
+        update_epochs=1,
+        subprocess=False,
+        initial_stage=initial_stage,
     )
     store = BestPolicyStore(load_graph(), tmp_path / "best.json")
     before_epoch, before_digest = store.state["epochs_trained"], store.state["checkpoint_sha256"]
@@ -265,6 +274,10 @@ def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch
     assert result["timesteps"] == 2 and result["optimizer_epochs"] == 0
     assert result["discarded_partial_rollouts"] == 1
     assert result["global_epochs_trained"] == before_epoch
+    assert result["stage"] == initial_stage
+    _, saved = read_session(tmp_path / "run/latest.json")
+    assert saved["config"]["initial_stage"] == initial_stage
+    assert saved["workers"][0]["stage"] == initial_stage
     monkeypatch.setattr(SaveBoundary, "_on_step", original)
     result = train_ppo(
         resume=tmp_path / "run/latest.json",
@@ -277,6 +290,7 @@ def test_cooperative_interrupt_saves_and_resumes_without_resetting_best_or_epoch
     assert result["global_epochs_trained"] == before_epoch + 1
     assert store.state["checkpoint_sha256"] == before_digest
     assert result["evaluation_workers"] == evaluation_workers
+    assert result["stage"] == initial_stage
 
 
 @pytest.mark.parametrize("workers", [0, True, 1.5, 2])
@@ -295,3 +309,44 @@ def test_ppo_honors_half_share_on_two_available_cpus(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="Evaluation workers"):
         train_ppo(timesteps=1, output=output, cpu_percent=50, evaluation_workers=2)
     assert not output.exists()
+
+
+def test_final_stage_uses_full_lap_gate_without_a_second_curriculum_assessment(
+    tmp_path, monkeypatch
+):
+    import hashlib
+
+    from flydriver import reinforcement
+
+    store = BestPolicyStore(load_graph(), tmp_path / "best.json")
+
+    def evaluate_candidate(graph, checkpoint, **kwargs):
+        result = deepcopy(store.state["evaluation"])
+        result["checkpoint_sha256"] = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+        return result
+
+    def unexpected_assessment(*args, **kwargs):
+        pytest.fail("The final-stage full-lap gate already measures curriculum completion")
+
+    monkeypatch.setattr(reinforcement, "evaluate", evaluate_candidate)
+    monkeypatch.setattr(reinforcement, "assess_sections", unexpected_assessment)
+    monkeypatch.setattr(reinforcement, "assess_recovery", unexpected_assessment)
+    result = train_ppo(
+        output=tmp_path / "full-laps",
+        timesteps=8,
+        best_store=store,
+        cpu_percent=1,
+        config=PPOConfig(
+            environments=1,
+            rollout_steps=8,
+            batch_size=8,
+            update_epochs=1,
+            subprocess=False,
+            initial_stage=3,
+        ),
+    )
+    assert result["status"] == "budget_complete"
+    gate = result["evaluations"][0]
+    assert gate["training_sections"]["task"] == "canonical_full_laps_reused"
+    assert gate["training_sections"]["runs"] == gate["full_laps_unassisted"]["runs"]
+    assert gate["training_sections"]["section_success_rate"] == 1

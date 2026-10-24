@@ -1,0 +1,289 @@
+PPO 67584 steps / 33 updates / stage 3 / best epoch 8580
+PPO 69632 steps / 34 updates / stage 3 / best epoch 8580
+PPO 71680 steps / 35 updates / stage 3 / best epoch 8580
+PPO 73728 steps / 36 updates / stage 3 / best epoch 8580
+PPO 75776 steps / 37 updates / stage 3 / best epoch 8580
+PPO 77824 steps / 38 updates / stage 3 / best epoch 8580
+PPO 79872 steps / 39 updates / stage 3 / best epoch 8580
+Evaluated run 1/10: 5188.1 m, off_track
+Evaluated run 2/10: 5188.2 m, off_track
+Evaluated run 3/10: 5188.1 m, off_track
+Evaluated run 4/10: 5188.2 m, off_track
+Evaluated run 5/10: 5188.2 m, off_track
+Evaluated run 6/10: 5188.2 m, off_track
+Evaluated run 7/10: 5188.2 m, off_track
+Evaluated run 8/10: 5188.2 m, off_track
+Evaluated run 9/10: 5187.0 m, off_track
+Evaluated run 10/10: 5188.2 m, off_track
+PPO 81920 steps / 40 updates / stage 3 / best epoch 8580
+PPO 83968 steps / 41 updates / stage 3 / best epoch 8580
+PPO 86016 steps / 42 updates / stage 3 / best epoch 8580
+PPO 88064 steps / 43 updates / stage 3 / best epoch 8580
+PPO 90112 steps / 44 updates / stage 3 / best epoch 8580
+PPO 92160 steps / 45 updates / stage 3 / best epoch 8580
+PPO 94208 steps / 46 updates / stage 3 / best epoch 8580
+PPO 96256 steps / 47 updates / stage 3 / best epoch 8580
+Evaluated run 1/10: 5185.5 m, off_track
+Evaluated run 2/10: 5185.5 m, off_track
+Evaluated run 3/10: 5185.5 m, off_track
+Evaluated run 4/10: 5185.5 m, off_track
+Evaluated run 5/10: 5185.5 m, off_track
+Evaluated run 6/10: 5185.5 m, off_track
+Evaluated run 7/10: 5185.5 m, off_track
+Evaluated run 8/10: 5185.5 m, off_track
+Evaluated run 9/10: 5185.5 m, off_track
+Evaluated run 10/10: 5185.5 m, off_track
+PPO 98304 steps / 48 updates / stage 3 / best epoch 8580
+PPO 100352 steps / 49 updates / stage 3 / best epoch 8580
+PPO 102400 steps / 50 updates / stage 3 / best epoch 8580
+PPO 104448 steps / 51 updates / stage 3 / best epoch 8580
+PPO 106496 steps / 52 updates / stage 3 / best epoch 8580
+PPO 108544 steps / 53 updates / stage 3 / best epoch 8580
+PPO 110592 steps / 54 updates / stage 3 / best epoch 8580
+PPO 112640 steps / 55 updates / stage 3 / best epoch 8580
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 114688 steps / 56 updates / stage 3 / best epoch 9072
+PPO 116736 steps / 57 updates / stage 3 / best epoch 9072
+PPO 118784 steps / 58 updates / stage 3 / best epoch 9072
+PPO 120832 steps / 59 updates / stage 3 / best epoch 9072
+PPO 122880 steps / 60 updates / stage 3 / best epoch 9072
+PPO 124928 steps / 61 updates / stage 3 / best epoch 9072
+PPO 126976 steps / 62 updates / stage 3 / best epoch 9072
+PPO 129024 steps / 63 updates / stage 3 / best epoch 9072
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 131072 steps / 64 updates / stage 3 / best epoch 9072
+PPO 133120 steps / 65 updates / stage 3 / best epoch 9072
+PPO 135168 steps / 66 updates / stage 3 / best epoch 9072
+PPO 137216 steps / 67 updates / stage 3 / best epoch 9072
+PPO 139264 steps / 68 updates / stage 3 / best epoch 9072
+PPO 141312 steps / 69 updates / stage 3 / best epoch 9072
+PPO 143360 steps / 70 updates / stage 3 / best epoch 9072
+PPO 145408 steps / 71 updates / stage 3 / best epoch 9072
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 147456 steps / 72 updates / stage 3 / best epoch 9072
+PPO 149504 steps / 73 updates / stage 3 / best epoch 9072
+PPO 151552 steps / 74 updates / stage 3 / best epoch 9072
+PPO 153600 steps / 75 updates / stage 3 / best epoch 9072
+PPO 155648 steps / 76 updates / stage 3 / best epoch 9072
+PPO 157696 steps / 77 updates / stage 3 / best epoch 9072
+PPO 159744 steps / 78 updates / stage 3 / best epoch 9072
+PPO 161792 steps / 79 updates / stage 3 / best epoch 9072
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 163840 steps / 80 updates / stage 3 / best epoch 9072
+PPO 165888 steps / 81 updates / stage 3 / best epoch 9072
+PPO 167936 steps / 82 updates / stage 3 / best epoch 9072
+PPO 169984 steps / 83 updates / stage 3 / best epoch 9072
+PPO 172032 steps / 84 updates / stage 3 / best epoch 9072
+PPO 174080 steps / 85 updates / stage 3 / best epoch 9072
+PPO 176128 steps / 86 updates / stage 3 / best epoch 9072
+PPO 178176 steps / 87 updates / stage 3 / best epoch 9072
+Evaluated run 1/10: 5185.9 m, off_track
+Evaluated run 2/10: 5186.1 m, off_track
+Evaluated run 3/10: 5186.1 m, off_track
+Evaluated run 4/10: 5186.1 m, off_track
+Evaluated run 5/10: 5185.9 m, off_track
+Evaluated run 6/10: 5186.1 m, off_track
+Evaluated run 7/10: 5185.9 m, off_track
+Evaluated run 8/10: 5185.9 m, off_track
+Evaluated run 9/10: 5186.2 m, off_track
+Evaluated run 10/10: 5186.2 m, off_track
+PPO 180224 steps / 88 updates / stage 3 / best epoch 9072
+PPO 182272 steps / 89 updates / stage 3 / best epoch 9072
+PPO 184320 steps / 90 updates / stage 3 / best epoch 9072
+PPO 186368 steps / 91 updates / stage 3 / best epoch 9072
+PPO 188416 steps / 92 updates / stage 3 / best epoch 9072
+PPO 190464 steps / 93 updates / stage 3 / best epoch 9072
+PPO 192512 steps / 94 updates / stage 3 / best epoch 9072
+PPO 194560 steps / 95 updates / stage 3 / best epoch 9072
+Evaluated run 1/10: 5185.5 m, off_track
+Evaluated run 2/10: 5185.5 m, off_track
+Evaluated run 3/10: 5185.5 m, off_track
+Evaluated run 4/10: 5185.5 m, off_track
+Evaluated run 5/10: 5185.5 m, off_track
+Evaluated run 6/10: 5185.5 m, off_track
+Evaluated run 7/10: 5185.5 m, off_track
+Evaluated run 8/10: 5185.5 m, off_track
+Evaluated run 9/10: 5185.5 m, off_track
+Evaluated run 10/10: 5185.5 m, off_track
+PPO 196608 steps / 96 updates / stage 3 / best epoch 9072
+PPO 198656 steps / 97 updates / stage 3 / best epoch 9072
+PPO 200704 steps / 98 updates / stage 3 / best epoch 9072
+PPO 202752 steps / 99 updates / stage 3 / best epoch 9072
+PPO 204800 steps / 100 updates / stage 3 / best epoch 9072
+PPO 206848 steps / 101 updates / stage 3 / best epoch 9072
+PPO 208896 steps / 102 updates / stage 3 / best epoch 9072
+PPO 210944 steps / 103 updates / stage 3 / best epoch 9072
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 212992 steps / 104 updates / stage 3 / best epoch 9072
+PPO 215040 steps / 105 updates / stage 3 / best epoch 9072
+PPO 217088 steps / 106 updates / stage 3 / best epoch 9072
+PPO 219136 steps / 107 updates / stage 3 / best epoch 9072
+PPO 221184 steps / 108 updates / stage 3 / best epoch 9072
+PPO 223232 steps / 109 updates / stage 3 / best epoch 9072
+PPO 225280 steps / 110 updates / stage 3 / best epoch 9072
+PPO 227328 steps / 111 updates / stage 3 / best epoch 9072
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 229376 steps / 112 updates / stage 3 / best epoch 9296
+PPO 231424 steps / 113 updates / stage 3 / best epoch 9296
+PPO 233472 steps / 114 updates / stage 3 / best epoch 9296
+PPO 235520 steps / 115 updates / stage 3 / best epoch 9296
+PPO 237568 steps / 116 updates / stage 3 / best epoch 9296
+PPO 239616 steps / 117 updates / stage 3 / best epoch 9296
+PPO 241664 steps / 118 updates / stage 3 / best epoch 9296
+PPO 243712 steps / 119 updates / stage 3 / best epoch 9296
+Evaluated run 1/10: 5185.8 m, off_track
+Evaluated run 2/10: 5185.8 m, off_track
+Evaluated run 3/10: 5185.8 m, off_track
+Evaluated run 4/10: 5185.9 m, off_track
+Evaluated run 5/10: 5185.9 m, off_track
+Evaluated run 6/10: 5185.8 m, off_track
+Evaluated run 7/10: 5185.8 m, off_track
+Evaluated run 8/10: 5185.8 m, off_track
+Evaluated run 9/10: 5185.9 m, off_track
+Evaluated run 10/10: 5185.9 m, off_track
+PPO 245760 steps / 120 updates / stage 3 / best epoch 9296
+PPO 247808 steps / 121 updates / stage 3 / best epoch 9296
+PPO 249856 steps / 122 updates / stage 3 / best epoch 9296
+PPO 251904 steps / 123 updates / stage 3 / best epoch 9296
+PPO 253952 steps / 124 updates / stage 3 / best epoch 9296
+PPO 256000 steps / 125 updates / stage 3 / best epoch 9296
+PPO 258048 steps / 126 updates / stage 3 / best epoch 9296
+PPO 260096 steps / 127 updates / stage 3 / best epoch 9296
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 262144 steps / 128 updates / stage 3 / best epoch 9360
+PPO 264192 steps / 129 updates / stage 3 / best epoch 9360
+PPO 266240 steps / 130 updates / stage 3 / best epoch 9360
+PPO 268288 steps / 131 updates / stage 3 / best epoch 9360
+PPO 270336 steps / 132 updates / stage 3 / best epoch 9360
+PPO 272384 steps / 133 updates / stage 3 / best epoch 9360
+PPO 274432 steps / 134 updates / stage 3 / best epoch 9360
+PPO 276480 steps / 135 updates / stage 3 / best epoch 9360
+Evaluated run 1/10: 5186.4 m, off_track
+Evaluated run 2/10: 5186.4 m, off_track
+Evaluated run 3/10: 5186.4 m, off_track
+Evaluated run 4/10: 5186.4 m, off_track
+Evaluated run 5/10: 5186.4 m, off_track
+Evaluated run 6/10: 5186.4 m, off_track
+Evaluated run 7/10: 5186.4 m, off_track
+Evaluated run 8/10: 5186.4 m, off_track
+Evaluated run 9/10: 5186.4 m, off_track
+Evaluated run 10/10: 5186.4 m, off_track
+PPO 278528 steps / 136 updates / stage 3 / best epoch 9360
+PPO 280576 steps / 137 updates / stage 3 / best epoch 9360
+PPO 282624 steps / 138 updates / stage 3 / best epoch 9360
+PPO 284672 steps / 139 updates / stage 3 / best epoch 9360
+PPO 286720 steps / 140 updates / stage 3 / best epoch 9360
+PPO 288768 steps / 141 updates / stage 3 / best epoch 9360
+PPO 290816 steps / 142 updates / stage 3 / best epoch 9360
+PPO 292864 steps / 143 updates / stage 3 / best epoch 9360
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 294912 steps / 144 updates / stage 3 / best epoch 9360
+PPO 296960 steps / 145 updates / stage 3 / best epoch 9360
+PPO 299008 steps / 146 updates / stage 3 / best epoch 9360
+PPO 301056 steps / 147 updates / stage 3 / best epoch 9360
+PPO 303104 steps / 148 updates / stage 3 / best epoch 9360
+PPO 305152 steps / 149 updates / stage 3 / best epoch 9360
+PPO 307200 steps / 150 updates / stage 3 / best epoch 9360
+PPO 309248 steps / 151 updates / stage 3 / best epoch 9360
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 311296 steps / 152 updates / stage 3 / best epoch 9360
+PPO 313344 steps / 153 updates / stage 3 / best epoch 9360
+PPO 315392 steps / 154 updates / stage 3 / best epoch 9360
+PPO 317440 steps / 155 updates / stage 3 / best epoch 9360
+PPO 319488 steps / 156 updates / stage 3 / best epoch 9360
+PPO 321536 steps / 157 updates / stage 3 / best epoch 9360
+PPO 323584 steps / 158 updates / stage 3 / best epoch 9360
+PPO 325632 steps / 159 updates / stage 3 / best epoch 9360
+Evaluated run 1/10: 5451.0 m, lap_complete
+Evaluated run 2/10: 5451.0 m, lap_complete
+Evaluated run 3/10: 5451.0 m, lap_complete
+Evaluated run 4/10: 5451.0 m, lap_complete
+Evaluated run 5/10: 5451.0 m, lap_complete
+Evaluated run 6/10: 5451.0 m, lap_complete
+Evaluated run 7/10: 5451.0 m, lap_complete
+Evaluated run 8/10: 5451.0 m, lap_complete
+Evaluated run 9/10: 5451.0 m, lap_complete
+Evaluated run 10/10: 5451.0 m, lap_complete
+PPO 327680 steps / 160 updates / stage 3 / best epoch 9360
+{'promoted': True, 'wall_seconds': 641.8249481999992}

@@ -158,6 +158,8 @@ def test_ppo_cli_routes_fresh_settings_and_restores_settings_on_resume(monkeypat
                 "50",
                 "--evaluation-workers",
                 "2",
+                "--initial-stage",
+                "3",
             ]
         )
         == 0
@@ -168,6 +170,7 @@ def test_ppo_cli_routes_fresh_settings_and_restores_settings_on_resume(monkeypat
     assert calls[0]["config"].rollout_steps == 128
     assert calls[0]["config"].batch_size == 128
     assert calls[0]["config"].curriculum == "sections"
+    assert calls[0]["config"].initial_stage == 3
     pointer = tmp_path / "latest.json"
     assert main(["train-ppo", "--resume", str(pointer), "--timesteps", "8192"]) == 0
     assert calls[1]["config"] is None and calls[1]["resume"] == pointer
@@ -175,7 +178,9 @@ def test_ppo_cli_routes_fresh_settings_and_restores_settings_on_resume(monkeypat
     assert calls[1]["evaluation_workers"] == 1
 
 
-@pytest.mark.parametrize("fresh_flag", ["--environments", "--rollout-steps", "--seed"])
+@pytest.mark.parametrize(
+    "fresh_flag", ["--environments", "--rollout-steps", "--seed", "--initial-stage"]
+)
 def test_ppo_resume_cannot_silently_override_saved_training_settings(fresh_flag, capsys):
     assert main(["train-ppo", "--resume", "saved/latest.json", fresh_flag, "4"]) == 1
     assert "Resume restores PPO settings" in capsys.readouterr().err

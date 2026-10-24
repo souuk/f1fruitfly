@@ -47,6 +47,7 @@ class PPOConfig:
     assistance_steps: int = 20000
     clearance_weight: float = 0.0
     anchor_weight: float = 0.0
+    initial_stage: int = 0
 
     def __post_init__(self):
         for name in (
@@ -78,6 +79,8 @@ class PPOConfig:
             raise ValueError("PPO anchor weight must be finite and nonnegative")
         if self.anchor_weight and self.curriculum != "recovery":
             raise ValueError("PPO action anchoring requires the recovery reference bank")
+        if type(self.initial_stage) is not int or not 0 <= self.initial_stage < len(LESSONS):
+            raise ValueError("PPO initial stage must be an integer from 0 to 3")
 
 
 def random_state():
@@ -99,7 +102,8 @@ def restore_random_state(state):
     torch.random.set_rng_state(torch.tensor(state["torch"], dtype=torch.uint8))
 
 
-def make_workers(config, stage=0, recovery_bank=None):
+def make_workers(config, stage=None, recovery_bank=None):
+    stage = config.initial_stage if stage is None else stage
     if config.curriculum == "recovery":
         if recovery_bank is None:
             raise ValueError("Recovery PPO requires its portable starting-state bank")
@@ -369,7 +373,9 @@ def train_ppo(
                     store.state["evaluation"],
                     lambda: stop[0] or (stop_requested and stop_requested()),
                 )
-            workers = make_workers(config, state["progress"]["stage"] if state else 0, bank)
+            workers = make_workers(
+                config, state["progress"]["stage"] if state else config.initial_stage, bank
+            )
             if state:
                 model = restore_session(directory, state, workers, threads)
                 progress = state["progress"]
@@ -414,7 +420,7 @@ def train_ppo(
                 model._last_episode_starts = np.ones(config.environments, dtype=bool)
                 progress = {
                     "track_id": SHANGHAI_TRACK_ID,
-                    "stage": 0,
+                    "stage": config.initial_stage,
                     "evaluation_workers": evaluation_workers,
                     "stage_success_streak": 0,
                     "rollout_updates": 0,
@@ -498,15 +504,26 @@ def train_ppo(
                             stop_requested=evaluation_stop,
                             **({"workers": evaluation_workers} if evaluation_workers > 1 else {}),
                         )
-                        sections = (
-                            assess_recovery(
+                        if progress["stage"] == len(LESSONS) - 1:
+                            # Final-stage training is already unassisted full laps.
+                            # There is no later curriculum stage to unlock, so reuse
+                            # the canonical gate rather than run 32 serial continuations.
+                            sections = {
+                                "track_id": SHANGHAI_TRACK_ID,
+                                "stage": progress["stage"],
+                                "task": "canonical_full_laps_reused",
+                                "training_assistance": {"braking": 0, "speed_limit_mps": 0},
+                                "section_success_rate": evaluation["completion_rate"],
+                                "runs": evaluation["runs"],
+                            }
+                        elif bank:
+                            sections = assess_recovery(
                                 model.policy.actor.eval(), bank, progress["stage"], evaluation_stop
                             )
-                            if bank
-                            else assess_sections(
+                        else:
+                            sections = assess_sections(
                                 model.policy.actor.eval(), progress["stage"], evaluation_stop
                             )
-                        )
                         promoted = store.consider(
                             candidate, evaluation, store.state["epochs_trained"]
                         )

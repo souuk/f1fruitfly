@@ -112,6 +112,11 @@ uv run --no-sync python -m flydriver train-ppo --resume artifacts/ppo/latest.jso
 It starts from the best saved fly, with four environment processes and one CPU thread per
 worker. Optimization uses the requested CPU budget (`--cpu-percent 75` by default).
 The default curriculum uses short circuit sections with temporary speed regulation.
+For an already reliable full-lap driver, `--initial-stage 3` starts directly on
+unassisted full laps; the default remains stage 0 for initial learning. Resuming
+restores the saved stage and configuration. At the final stage, the canonical
+full-lap check also measures curriculum completion; earlier stages retain their
+separate section/recovery checks.
 `--curriculum recovery` selects experimental practice mixing sections with slightly
 perturbed, real-speed states collected from the best fly's strongest attempt. Recovery
 attempts use the actor's pedal without assistance; section braking assistance fades to zero

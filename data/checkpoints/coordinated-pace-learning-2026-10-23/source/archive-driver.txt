@@ -1,0 +1,114 @@
+import hashlib
+import json
+import platform
+import shutil
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.graph import load_graph
+from flydriver.learning import write_report
+from flydriver.reinforcement import read_session
+from flydriver.resources import available_cpu_count, training_thread_count
+from flydriver.track import SHANGHAI_TRACK_ID
+
+
+def main():
+    root = Path("data/checkpoints/coordinated-pace-learning-2026-10-23")
+    if root.exists():
+        raise ValueError("Keep previous evidence immutable")
+    root.mkdir(parents=True)
+    ppo = Path("artifacts/unassisted-full-lap-ppo")
+    destination = root / ppo.name
+    destination.mkdir()
+    for path in ppo.iterdir():
+        if path.name == "session":
+            continue
+        if path.is_dir():
+            shutil.copytree(path, destination / path.name)
+        else:
+            shutil.copyfile(path, destination / path.name)
+    session = ppo / "session"
+    target = destination / "session"
+    target.mkdir()
+    for path in session.iterdir():
+        if path.is_file():
+            shutil.copyfile(path, target / path.name)
+    # Preserve all evaluated actors and reports, but only the latest complete
+    # optimizer/RNG/worker snapshot. Intermediate automatic snapshots remain local.
+    pointer = json.loads((session / "latest.json").read_text())
+    shutil.copytree(session / pointer["snapshot"], target / pointer["snapshot"])
+    _, state = read_session(target / "latest.json")
+    assert state["config"]["initial_stage"] == 3
+    assert state["progress"]["timesteps"] == 327680
+    inventory = []
+    for path in sorted(session.rglob("*")):
+        if path.is_file():
+            inventory.append({
+                "path": str(path.relative_to(session)),
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "retained_in_archive": (target / path.relative_to(session)).is_file(),
+            })
+    write_report(destination / "source-snapshot-inventory.json", {
+        "track_id": SHANGHAI_TRACK_ID,
+        "retention": "All evaluated actors plus latest resumable optimizer/RNG/worker snapshot",
+        "files": inventory,
+    })
+    for name in ["coordinated-racing-line-recovery", "coordinated-pace-fresh-audit"]:
+        shutil.copytree(Path("artifacts") / name, root / name)
+    for name in [
+        "unassisted-full-lap-ppo.log", "unassisted-full-lap-ppo-continuation.log",
+        "coordinated-racing-line-recovery.log", "coordinated-pace-fresh-audit.log",
+        "coordinated-pace-full-tests.log", "test-full-lap-ppo-gate.log",
+    ]:
+        shutil.copyfile(Path("artifacts") / name, root / name)
+    source = root / "source"
+    source.mkdir()
+    for relative in [
+        "scripts/train_pace_ppo.py", "scripts/recover_curriculum_trial.py",
+        "scripts/collect_failure_recoveries.py", "scripts/train_curriculum_trial.py",
+        "src/flydriver/reinforcement.py", "src/flydriver/rl_environment.py",
+        "src/flydriver/rl_policy.py",
+    ]:
+        shutil.copyfile(relative, source / (Path(relative).stem + ".txt"))
+    shutil.copyfile(__file__, source / "archive-driver.txt")
+    store = BestPolicyStore(load_graph())
+    (root / "accepted.pt").write_bytes(store.checkpoint.read_bytes())
+    write_report(root / "best-fly.json", store.state)
+    first, continuation = sorted((destination / "invocations").glob("*.json"))
+    summary = {
+        "track_id": SHANGHAI_TRACK_ID,
+        "selected": store.state,
+        "first_ppo_invocation": json.loads(first.read_text()),
+        "continued_ppo_invocation": json.loads(continuation.read_text()),
+        "rejected_racing_line_recovery": json.loads((root / "coordinated-racing-line-recovery/training/report.json").read_text()),
+        "correction_collection": json.loads((root / "coordinated-racing-line-recovery/corrections.json").read_text()),
+        "fresh_audit": json.loads((root / "coordinated-pace-fresh-audit/report.json").read_text()),
+        "environment": {
+            "platform": platform.platform(), "python": platform.python_version(),
+            "torch": torch.__version__, "numpy": np.__version__,
+            "available_logical_cpus": available_cpu_count(),
+            "training_threads": training_thread_count(), "inference_workers": 8,
+            "audit_workers": 2,
+        },
+        "regression_tests": {"passed": 476, "integration_deselected": 1, "wall_seconds": 44.31},
+        "latest_session_validation": "read_session passed after archival",
+    }
+    write_report(Path("docs/checkpoints/coordinated-pace-learning.json"), summary)
+    write_report(root / "archive-inventory.json", {
+        "track_id": SHANGHAI_TRACK_ID,
+        "sha256": {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in sorted(root.rglob("*")) if p.is_file()},
+    })
+    prior = Path("data/checkpoints/racing-profile-refinement-2026-10-23")
+    existing = json.loads((prior / "archive-inventory.json").read_text())["sha256"]
+    assert all(hashlib.sha256((prior / name).read_bytes()).hexdigest() == digest for name, digest in existing.items())
+    print({"archive_mb": sum(p.stat().st_size for p in root.rglob("*") if p.is_file()) / 1e6,
+           "selected": store.state["selected_global_epoch"], "ledger": store.state["epochs_trained"],
+           "preserved_prior_inventory": len(existing)})
+
+
+if __name__ == "__main__":
+    main()

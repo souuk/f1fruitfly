@@ -55,6 +55,10 @@ The [racing-profile refinements](docs/checkpoints/racing-profile-refinement.md)
 then reach **149.350 seconds** at epoch **8,446**, retaining all 30 selection laps
 and completing 20 additional fresh-audit laps. Larger throttle and coordinated
 racing-line trials are rejected; the completed ledger reaches **8,548**.
+The [unassisted full-lap PPO continuation](docs/checkpoints/coordinated-pace-learning.md)
+reaches **149.180 seconds** at selected epoch **9,360**, passing all 30 selection
+laps and 20 fresh-audit laps. A 300-epoch racing-line recovery is rejected;
+the cumulative completed ledger reaches **9,488**.
 Racing-teacher pace and sub-90-second neural laps remain outstanding; broader
 reliability and pace work continues in Checkpoint 5.
 

@@ -273,6 +273,7 @@ def main(argv: list[str] | None = None) -> int:
         ("assistance-steps", int),
         ("clearance-weight", float),
         ("anchor-weight", float),
+        ("initial-stage", int),
     ):
         ppo.add_argument("--" + flag, type=kind, default=None)
 
