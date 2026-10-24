@@ -1,0 +1,3525 @@
+{
+  "collection_method": "base_curriculum_plus_teacher_labeled_fly_states",
+  "correction_collection": {
+    "continuations": [
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 0.0,
+        "source_group": 0,
+        "source_state_index": 0,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 0.0,
+        "source_group": 0,
+        "source_state_index": 0,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 0.0,
+        "source_group": 0,
+        "source_state_index": 0,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 100.29961931187896,
+        "source_group": 0,
+        "source_state_index": 1,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 100.29961931187896,
+        "source_group": 0,
+        "source_state_index": 1,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 100.29961931187896,
+        "source_group": 0,
+        "source_state_index": 1,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 201.94154814706215,
+        "source_group": 0,
+        "source_state_index": 2,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 201.94154814706215,
+        "source_group": 0,
+        "source_state_index": 2,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 201.94154814706215,
+        "source_group": 0,
+        "source_state_index": 2,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 300.0751975164018,
+        "source_group": 0,
+        "source_state_index": 3,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 300.0751975164018,
+        "source_group": 0,
+        "source_state_index": 3,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 300.0751975164018,
+        "source_group": 0,
+        "source_state_index": 3,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 401.81363940436506,
+        "source_group": 0,
+        "source_state_index": 4,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 401.81363940436506,
+        "source_group": 0,
+        "source_state_index": 4,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 41,
+        "source_distance_m": 401.81363940436506,
+        "source_group": 0,
+        "source_state_index": 4,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 501.7407274231797,
+        "source_group": 0,
+        "source_state_index": 5,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 501.7407274231797,
+        "source_group": 0,
+        "source_state_index": 5,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 501.7407274231797,
+        "source_group": 0,
+        "source_state_index": 5,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 600.262524754821,
+        "source_group": 0,
+        "source_state_index": 6,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 600.262524754821,
+        "source_group": 0,
+        "source_state_index": 6,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 600.262524754821,
+        "source_group": 0,
+        "source_state_index": 6,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 700.747780110549,
+        "source_group": 0,
+        "source_state_index": 7,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 700.747780110549,
+        "source_group": 0,
+        "source_state_index": 7,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 700.747780110549,
+        "source_group": 0,
+        "source_state_index": 7,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 800.4789422981665,
+        "source_group": 0,
+        "source_state_index": 8,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 800.4789422981665,
+        "source_group": 0,
+        "source_state_index": 8,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 800.4789422981665,
+        "source_group": 0,
+        "source_state_index": 8,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 900.7577760138524,
+        "source_group": 0,
+        "source_state_index": 9,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 900.7577760138524,
+        "source_group": 0,
+        "source_state_index": 9,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 900.7577760138524,
+        "source_group": 0,
+        "source_state_index": 9,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1001.0751875526788,
+        "source_group": 0,
+        "source_state_index": 10,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1001.0751875526788,
+        "source_group": 0,
+        "source_state_index": 10,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1001.0751875526788,
+        "source_group": 0,
+        "source_state_index": 10,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1100.4118394203153,
+        "source_group": 0,
+        "source_state_index": 11,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1100.4118394203153,
+        "source_group": 0,
+        "source_state_index": 11,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1100.4118394203153,
+        "source_group": 0,
+        "source_state_index": 11,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1200.098954271523,
+        "source_group": 0,
+        "source_state_index": 12,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1200.098954271523,
+        "source_group": 0,
+        "source_state_index": 12,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1200.098954271523,
+        "source_group": 0,
+        "source_state_index": 12,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1301.1687807130133,
+        "source_group": 0,
+        "source_state_index": 13,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1301.1687807130133,
+        "source_group": 0,
+        "source_state_index": 13,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1301.1687807130133,
+        "source_group": 0,
+        "source_state_index": 13,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1401.7809706356713,
+        "source_group": 0,
+        "source_state_index": 14,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1401.7809706356713,
+        "source_group": 0,
+        "source_state_index": 14,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1401.7809706356713,
+        "source_group": 0,
+        "source_state_index": 14,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1500.4850451398668,
+        "source_group": 0,
+        "source_state_index": 15,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1500.4850451398668,
+        "source_group": 0,
+        "source_state_index": 15,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1500.4850451398668,
+        "source_group": 0,
+        "source_state_index": 15,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1600.1668749929056,
+        "source_group": 0,
+        "source_state_index": 16,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1600.1668749929056,
+        "source_group": 0,
+        "source_state_index": 16,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1600.1668749929056,
+        "source_group": 0,
+        "source_state_index": 16,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1701.4365659445953,
+        "source_group": 0,
+        "source_state_index": 17,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1701.4365659445953,
+        "source_group": 0,
+        "source_state_index": 17,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1701.4365659445953,
+        "source_group": 0,
+        "source_state_index": 17,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1801.05505591222,
+        "source_group": 0,
+        "source_state_index": 18,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1801.05505591222,
+        "source_group": 0,
+        "source_state_index": 18,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1801.05505591222,
+        "source_group": 0,
+        "source_state_index": 18,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1900.0765455726694,
+        "source_group": 0,
+        "source_state_index": 19,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1900.0765455726694,
+        "source_group": 0,
+        "source_state_index": 19,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1900.0765455726694,
+        "source_group": 0,
+        "source_state_index": 19,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 36,
+        "source_distance_m": 2002.1165836515233,
+        "source_group": 0,
+        "source_state_index": 20,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 36,
+        "source_distance_m": 2002.1165836515233,
+        "source_group": 0,
+        "source_state_index": 20,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 34,
+        "source_distance_m": 2002.1165836515233,
+        "source_group": 0,
+        "source_state_index": 20,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2102.4176377027097,
+        "source_group": 0,
+        "source_state_index": 21,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2102.4176377027097,
+        "source_group": 0,
+        "source_state_index": 21,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2102.4176377027097,
+        "source_group": 0,
+        "source_state_index": 21,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2200.9990356911776,
+        "source_group": 0,
+        "source_state_index": 22,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2200.9990356911776,
+        "source_group": 0,
+        "source_state_index": 22,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 41,
+        "source_distance_m": 2200.9990356911776,
+        "source_group": 0,
+        "source_state_index": 22,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2300.391023033752,
+        "source_group": 0,
+        "source_state_index": 23,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2300.391023033752,
+        "source_group": 0,
+        "source_state_index": 23,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2300.391023033752,
+        "source_group": 0,
+        "source_state_index": 23,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2401.2358924108953,
+        "source_group": 0,
+        "source_state_index": 24,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2401.2358924108953,
+        "source_group": 0,
+        "source_state_index": 24,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2401.2358924108953,
+        "source_group": 0,
+        "source_state_index": 24,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2501.2257387317036,
+        "source_group": 0,
+        "source_state_index": 25,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2501.2257387317036,
+        "source_group": 0,
+        "source_state_index": 25,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2501.2257387317036,
+        "source_group": 0,
+        "source_state_index": 25,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2600.2142548343963,
+        "source_group": 0,
+        "source_state_index": 26,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2600.2142548343963,
+        "source_group": 0,
+        "source_state_index": 26,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2600.2142548343963,
+        "source_group": 0,
+        "source_state_index": 26,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2700.420702212047,
+        "source_group": 0,
+        "source_state_index": 27,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 41,
+        "source_distance_m": 2700.420702212047,
+        "source_group": 0,
+        "source_state_index": 27,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2700.420702212047,
+        "source_group": 0,
+        "source_state_index": 27,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2802.1522117238674,
+        "source_group": 0,
+        "source_state_index": 28,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2802.1522117238674,
+        "source_group": 0,
+        "source_state_index": 28,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2802.1522117238674,
+        "source_group": 0,
+        "source_state_index": 28,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2902.023026992526,
+        "source_group": 0,
+        "source_state_index": 29,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2902.023026992526,
+        "source_group": 0,
+        "source_state_index": 29,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2902.023026992526,
+        "source_group": 0,
+        "source_state_index": 29,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3000.7287744972846,
+        "source_group": 0,
+        "source_state_index": 30,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3000.7287744972846,
+        "source_group": 0,
+        "source_state_index": 30,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3000.7287744972846,
+        "source_group": 0,
+        "source_state_index": 30,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3100.7667852329278,
+        "source_group": 0,
+        "source_state_index": 31,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3100.7667852329278,
+        "source_group": 0,
+        "source_state_index": 31,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3100.7667852329278,
+        "source_group": 0,
+        "source_state_index": 31,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3200.2803955688655,
+        "source_group": 0,
+        "source_state_index": 32,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3200.2803955688655,
+        "source_group": 0,
+        "source_state_index": 32,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3200.2803955688655,
+        "source_group": 0,
+        "source_state_index": 32,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3301.056495047151,
+        "source_group": 0,
+        "source_state_index": 33,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3301.056495047151,
+        "source_group": 0,
+        "source_state_index": 33,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3301.056495047151,
+        "source_group": 0,
+        "source_state_index": 33,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3401.945448332769,
+        "source_group": 0,
+        "source_state_index": 34,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3401.945448332769,
+        "source_group": 0,
+        "source_state_index": 34,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3401.945448332769,
+        "source_group": 0,
+        "source_state_index": 34,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3500.51583567245,
+        "source_group": 0,
+        "source_state_index": 35,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3500.51583567245,
+        "source_group": 0,
+        "source_state_index": 35,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3500.51583567245,
+        "source_group": 0,
+        "source_state_index": 35,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3600.093537634033,
+        "source_group": 0,
+        "source_state_index": 36,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3600.093537634033,
+        "source_group": 0,
+        "source_state_index": 36,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3600.093537634033,
+        "source_group": 0,
+        "source_state_index": 36,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3701.4394989224734,
+        "source_group": 0,
+        "source_state_index": 37,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3701.4394989224734,
+        "source_group": 0,
+        "source_state_index": 37,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3701.4394989224734,
+        "source_group": 0,
+        "source_state_index": 37,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3801.3542018604053,
+        "source_group": 0,
+        "source_state_index": 38,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3801.3542018604053,
+        "source_group": 0,
+        "source_state_index": 38,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3801.3542018604053,
+        "source_group": 0,
+        "source_state_index": 38,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3902.7497294427094,
+        "source_group": 0,
+        "source_state_index": 39,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3902.7497294427094,
+        "source_group": 0,
+        "source_state_index": 39,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3902.7497294427094,
+        "source_group": 0,
+        "source_state_index": 39,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4001.2616077234784,
+        "source_group": 0,
+        "source_state_index": 40,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4001.2616077234784,
+        "source_group": 0,
+        "source_state_index": 40,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4001.2616077234784,
+        "source_group": 0,
+        "source_state_index": 40,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4101.780732742508,
+        "source_group": 0,
+        "source_state_index": 41,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4101.780732742508,
+        "source_group": 0,
+        "source_state_index": 41,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4101.780732742508,
+        "source_group": 0,
+        "source_state_index": 41,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4200.814175929298,
+        "source_group": 0,
+        "source_state_index": 42,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4200.814175929298,
+        "source_group": 0,
+        "source_state_index": 42,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4200.814175929298,
+        "source_group": 0,
+        "source_state_index": 42,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4301.1462391873765,
+        "source_group": 0,
+        "source_state_index": 43,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4301.1462391873765,
+        "source_group": 0,
+        "source_state_index": 43,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4301.1462391873765,
+        "source_group": 0,
+        "source_state_index": 43,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4402.110182898327,
+        "source_group": 0,
+        "source_state_index": 44,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4402.110182898327,
+        "source_group": 0,
+        "source_state_index": 44,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4402.110182898327,
+        "source_group": 0,
+        "source_state_index": 44,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4500.675297394426,
+        "source_group": 0,
+        "source_state_index": 45,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4500.675297394426,
+        "source_group": 0,
+        "source_state_index": 45,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4500.675297394426,
+        "source_group": 0,
+        "source_state_index": 45,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4602.9320942515415,
+        "source_group": 0,
+        "source_state_index": 46,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4602.9320942515415,
+        "source_group": 0,
+        "source_state_index": 46,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4602.9320942515415,
+        "source_group": 0,
+        "source_state_index": 46,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4700.448652603149,
+        "source_group": 0,
+        "source_state_index": 47,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4700.448652603149,
+        "source_group": 0,
+        "source_state_index": 47,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4700.448652603149,
+        "source_group": 0,
+        "source_state_index": 47,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4800.085104155403,
+        "source_group": 0,
+        "source_state_index": 48,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4800.085104155403,
+        "source_group": 0,
+        "source_state_index": 48,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4800.085104155403,
+        "source_group": 0,
+        "source_state_index": 48,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4900.808366556319,
+        "source_group": 0,
+        "source_state_index": 49,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4900.808366556319,
+        "source_group": 0,
+        "source_state_index": 49,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4900.808366556319,
+        "source_group": 0,
+        "source_state_index": 49,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 5001.141870245359,
+        "source_group": 0,
+        "source_state_index": 50,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 5001.141870245359,
+        "source_group": 0,
+        "source_state_index": 50,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 5001.141870245359,
+        "source_group": 0,
+        "source_state_index": 50,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 5101.194560756446,
+        "source_group": 0,
+        "source_state_index": 51,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 36,
+        "source_distance_m": 5101.194560756446,
+        "source_group": 0,
+        "source_state_index": 51,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 5101.194560756446,
+        "source_group": 0,
+        "source_state_index": 51,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 5200.168757214259,
+        "source_group": 0,
+        "source_state_index": 52,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 5200.168757214259,
+        "source_group": 0,
+        "source_state_index": 52,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 5200.168757214259,
+        "source_group": 0,
+        "source_state_index": 52,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 5300.840469408217,
+        "source_group": 0,
+        "source_state_index": 53,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 5300.840469408217,
+        "source_group": 0,
+        "source_state_index": 53,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 5300.840469408217,
+        "source_group": 0,
+        "source_state_index": 53,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 21,
+        "source_distance_m": 5400.792448559746,
+        "source_group": 0,
+        "source_state_index": 54,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 21,
+        "source_distance_m": 5400.792448559746,
+        "source_group": 0,
+        "source_state_index": 54,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 21,
+        "source_distance_m": 5400.792448559746,
+        "source_group": 0,
+        "source_state_index": 54,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 0.0,
+        "source_group": 1,
+        "source_state_index": 0,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 0.0,
+        "source_group": 1,
+        "source_state_index": 0,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 0.0,
+        "source_group": 1,
+        "source_state_index": 0,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 100.37491757622665,
+        "source_group": 1,
+        "source_state_index": 1,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 100.37491757622665,
+        "source_group": 1,
+        "source_state_index": 1,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 100.37491757622665,
+        "source_group": 1,
+        "source_state_index": 1,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 202.01684219644176,
+        "source_group": 1,
+        "source_state_index": 2,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 202.01684219644176,
+        "source_group": 1,
+        "source_state_index": 2,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 202.01684219644176,
+        "source_group": 1,
+        "source_state_index": 2,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 300.15050332304304,
+        "source_group": 1,
+        "source_state_index": 3,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 300.15050332304304,
+        "source_group": 1,
+        "source_state_index": 3,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 300.15050332304304,
+        "source_group": 1,
+        "source_state_index": 3,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 401.88894809727486,
+        "source_group": 1,
+        "source_state_index": 4,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 401.88894809727486,
+        "source_group": 1,
+        "source_state_index": 4,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 40,
+        "source_distance_m": 401.88894809727486,
+        "source_group": 1,
+        "source_state_index": 4,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 501.8050527645409,
+        "source_group": 1,
+        "source_state_index": 5,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 501.8050527645409,
+        "source_group": 1,
+        "source_state_index": 5,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 501.8050527645409,
+        "source_group": 1,
+        "source_state_index": 5,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 600.3027065898768,
+        "source_group": 1,
+        "source_state_index": 6,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 600.3027065898768,
+        "source_group": 1,
+        "source_state_index": 6,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 600.3027065898768,
+        "source_group": 1,
+        "source_state_index": 6,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 700.7810635195225,
+        "source_group": 1,
+        "source_state_index": 7,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 700.7810635195225,
+        "source_group": 1,
+        "source_state_index": 7,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 700.7810635195225,
+        "source_group": 1,
+        "source_state_index": 7,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 800.5015191856913,
+        "source_group": 1,
+        "source_state_index": 8,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 800.5015191856913,
+        "source_group": 1,
+        "source_state_index": 8,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 800.5015191856913,
+        "source_group": 1,
+        "source_state_index": 8,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 900.7862154873294,
+        "source_group": 1,
+        "source_state_index": 9,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 900.7862154873294,
+        "source_group": 1,
+        "source_state_index": 9,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 900.7862154873294,
+        "source_group": 1,
+        "source_state_index": 9,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1001.1108723723324,
+        "source_group": 1,
+        "source_state_index": 10,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1001.1108723723324,
+        "source_group": 1,
+        "source_state_index": 10,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1001.1108723723324,
+        "source_group": 1,
+        "source_state_index": 10,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1100.4623475886162,
+        "source_group": 1,
+        "source_state_index": 11,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1100.4623475886162,
+        "source_group": 1,
+        "source_state_index": 11,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1100.4623475886162,
+        "source_group": 1,
+        "source_state_index": 11,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1200.1564317702155,
+        "source_group": 1,
+        "source_state_index": 12,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1200.1564317702155,
+        "source_group": 1,
+        "source_state_index": 12,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1200.1564317702155,
+        "source_group": 1,
+        "source_state_index": 12,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1301.2306371652996,
+        "source_group": 1,
+        "source_state_index": 13,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1301.2306371652996,
+        "source_group": 1,
+        "source_state_index": 13,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1301.2306371652996,
+        "source_group": 1,
+        "source_state_index": 13,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1401.8455778179566,
+        "source_group": 1,
+        "source_state_index": 14,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1401.8455778179566,
+        "source_group": 1,
+        "source_state_index": 14,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1401.8455778179566,
+        "source_group": 1,
+        "source_state_index": 14,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1500.5291162694068,
+        "source_group": 1,
+        "source_state_index": 15,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1500.5291162694068,
+        "source_group": 1,
+        "source_state_index": 15,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1500.5291162694068,
+        "source_group": 1,
+        "source_state_index": 15,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1600.1834669201555,
+        "source_group": 1,
+        "source_state_index": 16,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1600.1834669201555,
+        "source_group": 1,
+        "source_state_index": 16,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1600.1834669201555,
+        "source_group": 1,
+        "source_state_index": 16,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1701.3609875623654,
+        "source_group": 1,
+        "source_state_index": 17,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1701.3609875623654,
+        "source_group": 1,
+        "source_state_index": 17,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1701.3609875623654,
+        "source_group": 1,
+        "source_state_index": 17,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1800.9093749685946,
+        "source_group": 1,
+        "source_state_index": 18,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 1800.9093749685946,
+        "source_group": 1,
+        "source_state_index": 18,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1800.9093749685946,
+        "source_group": 1,
+        "source_state_index": 18,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 1902.4432176753817,
+        "source_group": 1,
+        "source_state_index": 19,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 44,
+        "source_distance_m": 1902.4432176753817,
+        "source_group": 1,
+        "source_state_index": 19,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 1902.4432176753817,
+        "source_group": 1,
+        "source_state_index": 19,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 36,
+        "source_distance_m": 2001.9187748582742,
+        "source_group": 1,
+        "source_state_index": 20,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 36,
+        "source_distance_m": 2001.9187748582742,
+        "source_group": 1,
+        "source_state_index": 20,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 34,
+        "source_distance_m": 2001.9187748582742,
+        "source_group": 1,
+        "source_state_index": 20,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2102.1801032516155,
+        "source_group": 1,
+        "source_state_index": 21,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2102.1801032516155,
+        "source_group": 1,
+        "source_state_index": 21,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2102.1801032516155,
+        "source_group": 1,
+        "source_state_index": 21,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2200.7425971939347,
+        "source_group": 1,
+        "source_state_index": 22,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2200.7425971939347,
+        "source_group": 1,
+        "source_state_index": 22,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2200.7425971939347,
+        "source_group": 1,
+        "source_state_index": 22,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2300.2019903698897,
+        "source_group": 1,
+        "source_state_index": 23,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2300.2019903698897,
+        "source_group": 1,
+        "source_state_index": 23,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2300.2019903698897,
+        "source_group": 1,
+        "source_state_index": 23,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2401.0632636795,
+        "source_group": 1,
+        "source_state_index": 24,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2401.0632636795,
+        "source_group": 1,
+        "source_state_index": 24,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2401.0632636795,
+        "source_group": 1,
+        "source_state_index": 24,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2501.0704002812954,
+        "source_group": 1,
+        "source_state_index": 25,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2501.0704002812954,
+        "source_group": 1,
+        "source_state_index": 25,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2501.0704002812954,
+        "source_group": 1,
+        "source_state_index": 25,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2600.0880770722556,
+        "source_group": 1,
+        "source_state_index": 26,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2600.0880770722556,
+        "source_group": 1,
+        "source_state_index": 26,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2600.0880770722556,
+        "source_group": 1,
+        "source_state_index": 26,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2700.213383782831,
+        "source_group": 1,
+        "source_state_index": 27,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 41,
+        "source_distance_m": 2700.213383782831,
+        "source_group": 1,
+        "source_state_index": 27,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2700.213383782831,
+        "source_group": 1,
+        "source_state_index": 27,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2801.8029977180154,
+        "source_group": 1,
+        "source_state_index": 28,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2801.8029977180154,
+        "source_group": 1,
+        "source_state_index": 28,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2801.8029977180154,
+        "source_group": 1,
+        "source_state_index": 28,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 2901.614713199698,
+        "source_group": 1,
+        "source_state_index": 29,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 2901.614713199698,
+        "source_group": 1,
+        "source_state_index": 29,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 2901.614713199698,
+        "source_group": 1,
+        "source_state_index": 29,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3000.2786659771973,
+        "source_group": 1,
+        "source_state_index": 30,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3000.2786659771973,
+        "source_group": 1,
+        "source_state_index": 30,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3000.2786659771973,
+        "source_group": 1,
+        "source_state_index": 30,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3100.5821293453405,
+        "source_group": 1,
+        "source_state_index": 31,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3100.5821293453405,
+        "source_group": 1,
+        "source_state_index": 31,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3100.5821293453405,
+        "source_group": 1,
+        "source_state_index": 31,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3200.1409272947885,
+        "source_group": 1,
+        "source_state_index": 32,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3200.1409272947885,
+        "source_group": 1,
+        "source_state_index": 32,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3200.1409272947885,
+        "source_group": 1,
+        "source_state_index": 32,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3300.8714976891397,
+        "source_group": 1,
+        "source_state_index": 33,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3300.8714976891397,
+        "source_group": 1,
+        "source_state_index": 33,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3300.8714976891397,
+        "source_group": 1,
+        "source_state_index": 33,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3401.7922201445995,
+        "source_group": 1,
+        "source_state_index": 34,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3401.7922201445995,
+        "source_group": 1,
+        "source_state_index": 34,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3401.7922201445995,
+        "source_group": 1,
+        "source_state_index": 34,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3500.1876636911284,
+        "source_group": 1,
+        "source_state_index": 35,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3500.1876636911284,
+        "source_group": 1,
+        "source_state_index": 35,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3500.1876636911284,
+        "source_group": 1,
+        "source_state_index": 35,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3602.4144909003694,
+        "source_group": 1,
+        "source_state_index": 36,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3602.4144909003694,
+        "source_group": 1,
+        "source_state_index": 36,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3602.4144909003694,
+        "source_group": 1,
+        "source_state_index": 36,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3701.307802161757,
+        "source_group": 1,
+        "source_state_index": 37,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3701.307802161757,
+        "source_group": 1,
+        "source_state_index": 37,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3701.307802161757,
+        "source_group": 1,
+        "source_state_index": 37,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3801.22298471396,
+        "source_group": 1,
+        "source_state_index": 38,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3801.22298471396,
+        "source_group": 1,
+        "source_state_index": 38,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3801.22298471396,
+        "source_group": 1,
+        "source_state_index": 38,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 3902.618859039441,
+        "source_group": 1,
+        "source_state_index": 39,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 3902.618859039441,
+        "source_group": 1,
+        "source_state_index": 39,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 3902.618859039441,
+        "source_group": 1,
+        "source_state_index": 39,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4001.130981310251,
+        "source_group": 1,
+        "source_state_index": 40,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4001.130981310251,
+        "source_group": 1,
+        "source_state_index": 40,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4001.130981310251,
+        "source_group": 1,
+        "source_state_index": 40,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4101.650297087201,
+        "source_group": 1,
+        "source_state_index": 41,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4101.650297087201,
+        "source_group": 1,
+        "source_state_index": 41,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4101.650297087201,
+        "source_group": 1,
+        "source_state_index": 41,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4200.683876397015,
+        "source_group": 1,
+        "source_state_index": 42,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4200.683876397015,
+        "source_group": 1,
+        "source_state_index": 42,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4200.683876397015,
+        "source_group": 1,
+        "source_state_index": 42,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4301.016101949247,
+        "source_group": 1,
+        "source_state_index": 43,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4301.016101949247,
+        "source_group": 1,
+        "source_state_index": 43,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4301.016101949247,
+        "source_group": 1,
+        "source_state_index": 43,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4401.980066531997,
+        "source_group": 1,
+        "source_state_index": 44,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4401.980066531997,
+        "source_group": 1,
+        "source_state_index": 44,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4401.980066531997,
+        "source_group": 1,
+        "source_state_index": 44,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4500.545239925295,
+        "source_group": 1,
+        "source_state_index": 45,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4500.545239925295,
+        "source_group": 1,
+        "source_state_index": 45,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4500.545239925295,
+        "source_group": 1,
+        "source_state_index": 45,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4602.802084660162,
+        "source_group": 1,
+        "source_state_index": 46,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4602.802084660162,
+        "source_group": 1,
+        "source_state_index": 46,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4602.802084660162,
+        "source_group": 1,
+        "source_state_index": 46,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4700.364714712904,
+        "source_group": 1,
+        "source_state_index": 47,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4700.364714712904,
+        "source_group": 1,
+        "source_state_index": 47,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4700.364714712904,
+        "source_group": 1,
+        "source_state_index": 47,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4800.071892319686,
+        "source_group": 1,
+        "source_state_index": 48,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4800.071892319686,
+        "source_group": 1,
+        "source_state_index": 48,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4800.071892319686,
+        "source_group": 1,
+        "source_state_index": 48,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 4900.768250115678,
+        "source_group": 1,
+        "source_state_index": 49,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 4900.768250115678,
+        "source_group": 1,
+        "source_state_index": 49,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 4900.768250115678,
+        "source_group": 1,
+        "source_state_index": 49,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 5001.011692951393,
+        "source_group": 1,
+        "source_state_index": 50,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 5001.011692951393,
+        "source_group": 1,
+        "source_state_index": 50,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 5001.011692951393,
+        "source_group": 1,
+        "source_state_index": 50,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 5101.071372111724,
+        "source_group": 1,
+        "source_state_index": 51,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 36,
+        "source_distance_m": 5101.071372111724,
+        "source_group": 1,
+        "source_state_index": 51,
+        "teacher_prefix": true,
+        "termination_reason": "off_track"
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 5101.071372111724,
+        "source_group": 1,
+        "source_state_index": 51,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 5200.104404686899,
+        "source_group": 1,
+        "source_state_index": 52,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 5200.104404686899,
+        "source_group": 1,
+        "source_state_index": 52,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 5200.104404686899,
+        "source_group": 1,
+        "source_state_index": 52,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 45,
+        "source_distance_m": 5300.720336655654,
+        "source_group": 1,
+        "source_state_index": 53,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 45,
+        "source_distance_m": 5300.720336655654,
+        "source_group": 1,
+        "source_state_index": 53,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 45,
+        "source_distance_m": 5300.720336655654,
+        "source_group": 1,
+        "source_state_index": 53,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0,
+        "lateral_perturbation_m": 0,
+        "samples": 21,
+        "source_distance_m": 5400.650020531819,
+        "source_group": 1,
+        "source_state_index": 54,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": -0.004,
+        "lateral_perturbation_m": -0.1,
+        "samples": 21,
+        "source_distance_m": 5400.650020531819,
+        "source_group": 1,
+        "source_state_index": 54,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      },
+      {
+        "heading_perturbation_rad": 0.004,
+        "lateral_perturbation_m": 0.1,
+        "samples": 21,
+        "source_distance_m": 5400.650020531819,
+        "source_group": 1,
+        "source_state_index": 54,
+        "teacher_prefix": true,
+        "termination_reason": ""
+      }
+    ],
+    "data_version": 1,
+    "episodes": [
+      {
+        "samples": 7303,
+        "source_group": 0,
+        "source_states": 55,
+        "source_teacher_lap_complete": true
+      },
+      {
+        "samples": 7305,
+        "source_group": 1,
+        "source_states": 55,
+        "source_teacher_lap_complete": true
+      }
+    ],
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "grouping": "All related continuations from one teacher lap share an episode ID",
+    "laps": 0,
+    "method": "teacher_state_initialized_short_neural_continuations",
+    "observation_schema": "forward-road-rays-17-v2",
+    "practice_seconds": 1.5,
+    "rollout_checkpoint_sha256": "1c58aea497749ff3b8a19388db933bb26d9a8596c9356223f396c117ca2a763c",
+    "samples": 14608,
+    "sections": 330,
+    "seed": 20261214,
+    "source_groups": [
+      {
+        "samples": 7303,
+        "source_group": 0,
+        "source_states": 55,
+        "source_teacher_lap_complete": true
+      },
+      {
+        "samples": 7305,
+        "source_group": 1,
+        "source_states": 55,
+        "source_teacher_lap_complete": true
+      }
+    ],
+    "spacing_m": 100,
+    "teacher_config": {
+      "brake_fraction": 0.95,
+      "grip_fraction": 0.98,
+      "line_blend": 1.0,
+      "lookahead_seconds": 0.33999999999999997,
+      "speed_cap_mps": 0.0,
+      "visibility_distance": 0.0
+    },
+    "teacher_plan_sha256": "e20e8ce4d1d5df78899f474713e02c1d59505c6a8e512209a6c01554b5fbb31d",
+    "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+    "wall_seconds": 30.12541809999675
+  },
+  "data_version": 1,
+  "episodes": [
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46312004335633,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0476862102929874,
+        "lateral_offset": 1.1942516207267126
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47317481821752,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.01817384103243093,
+        "lateral_offset": -0.10296031425475283
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47321867516752,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.011617909104450097,
+        "lateral_offset": -0.009833988554313944
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47446080234363,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.006495332062041767,
+        "lateral_offset": -0.3941170874880744
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.4653885907743,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.00667396545650787,
+        "lateral_offset": 1.0488091991218242
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46252840454385,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.02057269891742028,
+        "lateral_offset": 1.4283869215770162
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46618971600441,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.016233564882268722,
+        "lateral_offset": 0.9491710176828332
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46943493374131,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.004498562068664627,
+        "lateral_offset": 0.16989854565682627
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.4722089352923,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.04866542554947289,
+        "lateral_offset": -0.07545866810961366
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47246526188333,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.030128000041052885,
+        "lateral_offset": 0.06298956763695651
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46681012941826,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.004551839691278779,
+        "lateral_offset": 0.7934530384063718
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47788800578435,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.01640297181559354,
+        "lateral_offset": -0.9980398030190677
+      },
+      "valid": true
+    },
+    {
+      "samples": 7303,
+      "source_group": 0,
+      "source_states": 55,
+      "source_teacher_lap_complete": true
+    },
+    {
+      "samples": 7305,
+      "source_group": 1,
+      "source_states": 55,
+      "source_teacher_lap_complete": true
+    }
+  ],
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "laps": 12,
+  "observation_schema": "forward-road-rays-17-v2",
+  "policy_lap_seconds": 200,
+  "policy_laps": 0,
+  "policy_probability_on_sections": 0.0,
+  "rollout_checkpoint_sha256": null,
+  "samples": 51244,
+  "sections": 0,
+  "seed": 20261126,
+  "source_datasets": [
+    {
+      "path": "artifacts\\fresh-racing-lap-comparison\\teacher-laps.npz",
+      "sha256": "3306b462b24167f098adf4ec50208b3ebf50cbeeea73e791c6226856e96a8442"
+    },
+    {
+      "path": "artifacts\\all-corner-racing-practice-v2\\round-1\\practice.npz",
+      "sha256": "6f4d750d286ed09c84ac163e6bd5ad5f45fe55f46ff2d0c6841f6ac30704707b"
+    }
+  ],
+  "standing_starts": false,
+  "teacher_config": {
+    "brake_fraction": 0.95,
+    "grip_fraction": 0.98,
+    "line_blend": 1.0,
+    "lookahead_seconds": 0.33999999999999997,
+    "speed_cap_mps": 0.0,
+    "visibility_distance": 0.0
+  },
+  "teacher_plan_sha256": "e20e8ce4d1d5df78899f474713e02c1d59505c6a8e512209a6c01554b5fbb31d",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "wall_seconds": 40.074520199999824
+}

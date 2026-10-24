@@ -234,6 +234,39 @@ def test_teacher_blend_requires_an_existing_fly(demonstrations, small_graph, tmp
         train_imitation(demonstrations, tmp_path / "bad.pt", small_graph, teacher_mix=0.2)
 
 
+def test_logit_loss_supplies_a_gradient_for_saturated_wrong_actions(
+    demonstrations, small_graph, tmp_path, monkeypatch
+):
+    parent = FlyController(small_graph)
+    with torch.no_grad():
+        parent.readout.weight.zero_()
+        parent.readout.bias.fill_(8)
+    parent.training_metadata["track_id"] = SHANGHAI_TRACK_ID
+    source = tmp_path / "saturated.pt"
+    parent.save(source)
+    gradients = []
+
+    def capture(optimizer, *args, **kwargs):
+        gradients.append(float(optimizer.param_groups[0]["params"][-1].grad.abs().max()))
+
+    monkeypatch.setattr(torch.optim.Adam, "step", capture)
+    peaks = []
+    for space in ("actions", "logits"):
+        gradients.clear()
+        result = train_imitation(
+            demonstrations,
+            tmp_path / f"{space}.pt",
+            small_graph,
+            initial_checkpoint=source,
+            epochs=1,
+            batch_size=32,
+            loss_space=space,
+        )
+        assert result["training_loss_space"] == space
+        peaks.append(max(gradients))
+    assert peaks[1] > 1000 * peaks[0]
+
+
 @pytest.mark.parametrize("change", ["schema", "track", "nan", "actions", "episode", "shape"])
 def test_demonstration_validation(demonstrations, small_graph, change):
     with np.load(demonstrations) as data:

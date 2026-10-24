@@ -1,0 +1,7 @@
+{
+  "error": "Command '['C:\\\\Users\\\\souwu\\\\OneDrive\\\\Desktop\\\\projects\\\\resume_larp\\\\f1fruitfly\\\\.venv\\\\Scripts\\\\python.exe', 'scripts/collect_racing_state_practice.py', '--checkpoint', 'artifacts\\\\fresh-racing-lap-comparison\\\\actions\\\\candidates\\\\epoch-00012888-1c58aea49774.pt', '--teacher-plan', 'src\\\\flydriver\\\\assets\\\\racing-teacher.npz', '--output', 'artifacts\\\\all-corner-racing-practice\\\\round-1\\\\practice.npz', '--seed', '20261214']' returned non-zero exit status 1.",
+  "rounds": [],
+  "status": "failed",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "wall_seconds": 5.914410400000634
+}

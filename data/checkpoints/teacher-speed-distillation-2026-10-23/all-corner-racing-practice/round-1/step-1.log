@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\souwu\OneDrive\Desktop\projects\resume_larp\f1fruitfly\scripts\collect_racing_state_practice.py", line 150, in <module>
+    main()
+  File "C:\Users\souwu\OneDrive\Desktop\projects\resume_larp\f1fruitfly\scripts\collect_racing_state_practice.py", line 146, in main
+    collect_practice(args.checkpoint, args.teacher_plan, args.output, seed=args.seed)
+  File "C:\Users\souwu\OneDrive\Desktop\projects\resume_larp\f1fruitfly\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\souwu\OneDrive\Desktop\projects\resume_larp\f1fruitfly\scripts\collect_racing_state_practice.py", line 86, in collect_practice
+    "source_distance_m": state["distance_m"],
+                         ~~~~~^^^^^^^^^^^^^^
+KeyError: 'distance_m'

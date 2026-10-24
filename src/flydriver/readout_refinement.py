@@ -160,6 +160,53 @@ def blend_readout(parent, fitted, fraction):
     return child
 
 
+@torch.inference_mode()
+def refine_bounded_readout(parent, observations, targets, *, logit_limits, ridge):
+    """Fit teacher directions with a measured per-output trust bound on source states.
+
+    The bound applies to the recorded observations, not all possible future states.
+    Compiling the corrections into ordinary weights adds no runtime action filter.
+    """
+    limits = torch.as_tensor(logit_limits, dtype=torch.float64)
+    if limits.shape != (2,) or not torch.isfinite(limits).all() or (limits < 0).any():
+        raise ValueError("Trust limits require two finite nonnegative logit changes")
+    x = readout_features(parent, observations)
+    head = parent.readout[-1] if isinstance(parent.readout, nn.Sequential) else parent.readout
+    weights = torch.cat((head.weight.double(), head.bias.double()[:, None]), dim=1)
+    logits = x @ weights.T
+    # Validate targets through the same action/shape checks as ordinary refinement.
+    desired = mixed_logit_delta(logits, targets, 1).clamp(-limits, limits)
+    delta = solve_readout_delta(x, desired, x[:1], anchor_weight=0, ridge=ridge)
+    measured = (x @ delta.T).abs().amax(0)
+    shrink = torch.minimum(torch.ones(2, dtype=torch.float64), limits / measured.clamp_min(1e-30))
+    delta *= shrink[:, None]
+    # Ensure exact preservation for a disabled row, including float32 conversion.
+    delta[limits == 0] = 0
+    child = corrected_actor(
+        parent,
+        delta,
+        {
+            "method": "bounded_teacher_readout_ridge",
+            "source_logit_limits": limits.tolist(),
+            "ridge": ridge,
+        },
+    )
+    child.training_metadata["method"] = "bounded_teacher_readout_ridge"
+    # Recompute the bound after compiling to the checkpoint's float32 weights.
+    child_head = child.readout[-1] if isinstance(child.readout, nn.Sequential) else child.readout
+    saved_weights = torch.cat(
+        (child_head.weight.double(), child_head.bias.double()[:, None]), dim=1
+    )
+    actual = x @ (saved_weights - weights).T
+    return child, {
+        "logit_limits": limits.tolist(),
+        "ridge": ridge,
+        "source_max_abs_logit_change": actual.abs().amax(0).tolist(),
+        "source_action_mae": ((logits + actual).tanh() - logits.tanh()).abs().mean(0).tolist(),
+        "parameter_delta_norm": delta.norm(dim=1).tolist(),
+    }
+
+
 def refine_hidden_readout(
     parent,
     activity,
@@ -246,3 +293,119 @@ def refine_hidden_readout(
             }
             results.append((candidate, metrics))
     return results
+
+
+def distill_readout(
+    parent,
+    observations,
+    targets,
+    episodes,
+    *,
+    snapshots=(1, 25, 100, 200),
+    learning_rate=0.001,
+    batch_size=512,
+    steering_weight=64.0,
+    seed=149,
+    on_epoch=None,
+):
+    """Fit the existing nonlinear readout on cached fly activity with logit targets.
+
+    Standardization is folded back into the same first readout layer when saving.
+    The graph, input encoder and inference architecture never change. Whole source
+    episodes are held out; driving gates must independently decide publication.
+    """
+    import numpy as np
+
+    if (
+        not parent.readout_hidden
+        or not snapshots
+        or tuple(sorted(set(snapshots))) != tuple(snapshots)
+        or any(type(value) is not int or value < 1 for value in snapshots)
+        or not math.isfinite(learning_rate)
+        or learning_rate <= 0
+        or type(batch_size) is not int
+        or batch_size < 1
+        or not math.isfinite(steering_weight)
+        or steering_weight <= 0
+    ):
+        raise ValueError("Invalid nonlinear readout distillation schedule")
+    obs = torch.as_tensor(observations, dtype=torch.float32)
+    actions = torch.as_tensor(targets, dtype=torch.float32)
+    ids = np.asarray(episodes)
+    if (
+        obs.ndim != 2
+        or obs.shape[1] != parent.encoder.in_features
+        or actions.shape != (len(obs), 2)
+        or ids.shape != (len(obs),)
+        or ids.dtype.kind not in "iu"
+        or len(np.unique(ids)) < 2
+        or not torch.isfinite(obs).all()
+        or not torch.isfinite(actions).all()
+        or (actions.abs() > 1).any()
+    ):
+        raise ValueError("Distillation needs finite sensors/actions and independent episode IDs")
+    rng = np.random.default_rng(seed)
+    shuffled_ids = rng.permutation(np.unique(ids))
+    validation_ids = shuffled_ids[: max(1, len(shuffled_ids) // 5)]
+    validation = torch.from_numpy(np.isin(ids, validation_ids))
+    train = torch.where(~validation)[0]
+    with torch.no_grad():
+        activity = torch.cat([parent._propagate(part)[0] for part in obs.split(4096)])
+        mean = activity[train].mean(0)
+        scale = activity[train].std(0, unbiased=False).clamp_min(0.005)
+        x = (activity - mean) / scale
+        expected = actions.clamp(-0.999, 0.999).atanh()
+        readout = deepcopy(parent.readout).train()
+        readout[0].bias.add_(readout[0].weight @ mean)
+        readout[0].weight.mul_(scale)
+    optimizer = torch.optim.Adam(readout.parameters(), lr=learning_rate)
+    weights = torch.tensor([steering_weight, 1.0])
+    generator = torch.Generator().manual_seed(seed)
+    for epoch in range(1, snapshots[-1] + 1):
+        total = 0.0
+        permutation = train[torch.randperm(len(train), generator=generator)]
+        for indices in permutation.split(batch_size):
+            prediction = readout(x[indices])
+            loss = ((prediction - expected[indices]).square() * weights).mean()
+            if not torch.isfinite(loss):
+                raise ValueError("Non-finite readout distillation loss")
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            nn.utils.clip_grad_norm_(readout.parameters(), 5.0, error_if_nonfinite=True)
+            optimizer.step()
+            total += float(loss.detach()) * len(indices)
+        if on_epoch is not None:
+            on_epoch(epoch)
+        if epoch not in snapshots:
+            continue
+        with torch.no_grad():
+            predicted = readout(x[validation])
+            fit = {
+                "epoch": epoch,
+                "train_logit_weighted_mse": total / len(train),
+                "validation_logit_weighted_mse": float(
+                    ((predicted - expected[validation]).square() * weights).mean()
+                ),
+                "validation_action_mse": (predicted.tanh() - actions[validation])
+                .square()
+                .mean(0)
+                .tolist(),
+                "validation_episode_ids": validation_ids.tolist(),
+                "train_samples": len(train),
+                "validation_samples": int(validation.sum()),
+                "target_action_clip": 0.999,
+                "steering_weight": steering_weight,
+            }
+            candidate = deepcopy(parent).eval()
+            candidate.readout.load_state_dict(readout.state_dict())
+            candidate.readout[0].weight.div_(scale)
+            candidate.readout[0].bias.sub_(candidate.readout[0].weight @ mean)
+            candidate.training_metadata = {
+                **parent.training_metadata,
+                "method": "cached_fly_activity_logit_distillation",
+                "learning_rate": learning_rate,
+                "batch_size": batch_size,
+                "epoch_unit": "dataset_pass_on_cached_fly_activity",
+                "readout_fit": fit,
+            }
+        yield candidate, fit

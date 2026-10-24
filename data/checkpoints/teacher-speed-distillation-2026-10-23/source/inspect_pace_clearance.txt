@@ -1,0 +1,61 @@
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+from shapely.geometry import Polygon
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.environment import DrivingEnv
+from flydriver.graph import load_graph
+from flydriver.learning import load_driving_controller, write_report
+from flydriver.rl_recovery import capture_driving_state
+from flydriver.track import SHANGHAI_TRACK_ID, Track
+
+
+def main():
+    graph = load_graph()
+    torch.set_num_threads(1)
+    source = json.loads(Path("artifacts/trusted-racing-readout/report.json").read_text())
+    paths = {"protected": BestPolicyStore(graph).checkpoint,
+             "faster": Path(source["candidates"][1]["path"])}
+    report = {"track_id": SHANGHAI_TRACK_ID, "drivers": {}}
+    for name, path in paths.items():
+        env = DrivingEnv(track=Track.shanghai(), max_seconds=600)
+        model = load_driving_controller(path, graph, env.track)
+        obs, info = env.reset()
+        rows, marks = [], {}
+        with torch.inference_mode():
+            while not env.done:
+                route = env.tracker.high_water * env.track.length
+                footprint = Polygon(env.car.corners())
+                margin = env.track.road.boundary.distance(footprint) if env.track.road.covers(footprint) else -1
+                action = model(torch.from_numpy(obs)).numpy()
+                rows.append([route, env.car.speed * 3.6, margin, *action])
+                for mark in (2900, 3000, 3050, 3100, 4750, 4900, 5000, 5100, 5150):
+                    if route >= mark and mark not in marks:
+                        marks[mark] = capture_driving_state(env)
+                obs, _, _, _, info = env.step(action)
+        values = np.asarray(rows)
+        report["drivers"][name] = {
+            "checkpoint": str(path), "lap_complete": bool(info["lap_complete"]),
+            "lap_time_seconds": info["lap_time"] if info["lap_complete"] else None,
+            "termination_reason": info["termination_reason"],
+            "distance_m": env.tracker.high_water * env.track.length,
+            "minimum_clearance_m": float(values[:, 2].min()),
+            "worst_position_m": float(values[values[:, 2].argmin(), 0]),
+            "section_min_clearance": [
+                {"from_m": start, "minimum_clearance_m": float(values[(values[:,0]>=start)&(values[:,0]<start+250),2].min())}
+                for start in range(0, 5500, 250) if ((values[:,0]>=start)&(values[:,0]<start+250)).any()
+            ],
+            "states": marks,
+        }
+        np.savez_compressed(f"artifacts/pace-clearance-{name}.npz", values=values)
+        env.close()
+    write_report(Path("artifacts/pace-clearance.json"), report)
+    print({name: {key: value for key,value in row.items() if key not in ("states", "section_min_clearance")}
+           for name,row in report["drivers"].items()})
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,3976 @@
+{
+  "global_best": {
+    "checkpoint_sha256": "04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9",
+    "epochs_trained": 13188,
+    "evaluation": {
+      "best_valid_lap_time_seconds": 149.17834979209644,
+      "checkpoint_sha256": "04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9",
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "learned_sensor_only",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 8,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000003,
+      "mean_speed_kmh": 130.7075623206641,
+      "median_valid_lap_time_seconds": 149.17962549170852,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 224.0625332502756,
+      "runs": [
+        {
+          "action_steps": 4515,
+          "lap_complete": true,
+          "lap_time_seconds": 149.21354871801773,
+          "mean_speed_kmh": 130.68419548425047,
+          "peak_speed_kmh": 224.06251239315847,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.48333333333332,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.043596015885
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17955213177413,
+          "mean_speed_kmh": 130.7133271826292,
+          "peak_speed_kmh": 224.06251952344803,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.049781650388011994,
+            "lateral_offset": -1.0718798652734505
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.051037185283
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17965799012362,
+          "mean_speed_kmh": 130.71324013826353,
+          "peak_speed_kmh": 224.06252468430432,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.024004874336334515,
+            "lateral_offset": -1.007109422684075
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.04738818644
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.1796186382191,
+          "mean_speed_kmh": 130.71325824889811,
+          "peak_speed_kmh": 224.0625182930381,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.02236321076493645,
+            "lateral_offset": -1.0724447247381632
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.0481452489785
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17963234519797,
+          "mean_speed_kmh": 130.7131711493414,
+          "peak_speed_kmh": 224.06251466326003,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.00413896768190937,
+            "lateral_offset": 0.7377463120544929
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.044501806436
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.179574280708,
+          "mean_speed_kmh": 130.7133051586109,
+          "peak_speed_kmh": 224.0625126698184,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.015028953984139885,
+            "lateral_offset": -1.0298798779863438
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.0501092401655
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17864662759274,
+          "mean_speed_kmh": 130.7132506863266,
+          "peak_speed_kmh": 224.06252024545324,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.04347441918842039,
+            "lateral_offset": 0.850299998140462
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.047817915758
+        },
+        {
+          "action_steps": 4515,
+          "lap_complete": true,
+          "lap_time_seconds": 149.21226020618775,
+          "mean_speed_kmh": 130.6842817094179,
+          "peak_speed_kmh": 224.0625171806688,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.48333333333332,
+          "start": {
+            "heading_offset": 0.024214002349949415,
+            "lateral_offset": -0.6772085351513457
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.047190526296
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17834979209644,
+          "mean_speed_kmh": 130.7144827236609,
+          "peak_speed_kmh": 224.06252973318408,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": 0.012685709136980708,
+            "lateral_offset": 1.471253722207194
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.099367551842
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17977917521569,
+          "mean_speed_kmh": 130.71311072524185,
+          "peak_speed_kmh": 224.0625332502756,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": 0.042920246447743685,
+            "lateral_offset": -0.3289571358340302
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.041996790778
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": null,
+      "teacher_plan_sha256": null,
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        149.21354871801773,
+        149.17955213177413,
+        149.17965799012362,
+        149.1796186382191,
+        149.17963234519797,
+        149.179574280708,
+        149.17864662759274,
+        149.21226020618775,
+        149.17834979209644,
+        149.17977917521569
+      ],
+      "wall_seconds": 21.939904700000625
+    },
+    "evaluation_protocol": {
+      "max_seconds": 600,
+      "runs": 10,
+      "start_seed": 20261022,
+      "version": 1
+    },
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "selected_global_epoch": 9360,
+    "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+    "version": 1
+  },
+  "initial_best": {
+    "checkpoint_sha256": "04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9",
+    "epochs_trained": 12688,
+    "evaluation": {
+      "best_valid_lap_time_seconds": 149.17834979209644,
+      "checkpoint_sha256": "04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9",
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "learned_sensor_only",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 8,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000003,
+      "mean_speed_kmh": 130.7075623206641,
+      "median_valid_lap_time_seconds": 149.17962549170852,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 224.0625332502756,
+      "runs": [
+        {
+          "action_steps": 4515,
+          "lap_complete": true,
+          "lap_time_seconds": 149.21354871801773,
+          "mean_speed_kmh": 130.68419548425047,
+          "peak_speed_kmh": 224.06251239315847,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.48333333333332,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.043596015885
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17955213177413,
+          "mean_speed_kmh": 130.7133271826292,
+          "peak_speed_kmh": 224.06251952344803,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.049781650388011994,
+            "lateral_offset": -1.0718798652734505
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.051037185283
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17965799012362,
+          "mean_speed_kmh": 130.71324013826353,
+          "peak_speed_kmh": 224.06252468430432,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.024004874336334515,
+            "lateral_offset": -1.007109422684075
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.04738818644
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.1796186382191,
+          "mean_speed_kmh": 130.71325824889811,
+          "peak_speed_kmh": 224.0625182930381,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.02236321076493645,
+            "lateral_offset": -1.0724447247381632
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.0481452489785
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17963234519797,
+          "mean_speed_kmh": 130.7131711493414,
+          "peak_speed_kmh": 224.06251466326003,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.00413896768190937,
+            "lateral_offset": 0.7377463120544929
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.044501806436
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.179574280708,
+          "mean_speed_kmh": 130.7133051586109,
+          "peak_speed_kmh": 224.0625126698184,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.015028953984139885,
+            "lateral_offset": -1.0298798779863438
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.0501092401655
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17864662759274,
+          "mean_speed_kmh": 130.7132506863266,
+          "peak_speed_kmh": 224.06252024545324,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.04347441918842039,
+            "lateral_offset": 0.850299998140462
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.047817915758
+        },
+        {
+          "action_steps": 4515,
+          "lap_complete": true,
+          "lap_time_seconds": 149.21226020618775,
+          "mean_speed_kmh": 130.6842817094179,
+          "peak_speed_kmh": 224.0625171806688,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.48333333333332,
+          "start": {
+            "heading_offset": 0.024214002349949415,
+            "lateral_offset": -0.6772085351513457
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.047190526296
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17834979209644,
+          "mean_speed_kmh": 130.7144827236609,
+          "peak_speed_kmh": 224.06252973318408,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": 0.012685709136980708,
+            "lateral_offset": 1.471253722207194
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.099367551842
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17977917521569,
+          "mean_speed_kmh": 130.71311072524185,
+          "peak_speed_kmh": 224.0625332502756,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": 0.042920246447743685,
+            "lateral_offset": -0.3289571358340302
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.041996790778
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": null,
+      "teacher_plan_sha256": null,
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        149.21354871801773,
+        149.17955213177413,
+        149.17965799012362,
+        149.1796186382191,
+        149.17963234519797,
+        149.179574280708,
+        149.17864662759274,
+        149.21226020618775,
+        149.17834979209644,
+        149.17977917521569
+      ],
+      "wall_seconds": 21.939904700000625
+    },
+    "evaluation_protocol": {
+      "max_seconds": 600,
+      "runs": 10,
+      "start_seed": 20261022,
+      "version": 1
+    },
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "selected_global_epoch": 9360,
+    "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+    "version": 1
+  },
+  "method": "isolated_curriculum_trial",
+  "parent_validation": null,
+  "promoted": false,
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "training": {
+    "action_loss_weights": [
+      64.0,
+      1.0
+    ],
+    "batch_size": 512,
+    "best_epoch": 481,
+    "best_saved_checkpoint": "artifacts\\fresh-racing-lap-comparison\\actions\\best\\04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9.pt",
+    "best_saved_global_epoch": 9360,
+    "best_validation_weighted_mse": 0.015594950877130032,
+    "checkpoint_sha256": "9b5a3e8fe65d1bb01796e191735f3412d6eccc5e62ea292a4d1cab074639b46b",
+    "connectivity_mode": "positive_edge_gains",
+    "data_sha256": "3306b462b24167f098adf4ec50208b3ebf50cbeeea73e791c6226856e96a8442",
+    "driving_evaluation_max_seconds": 600,
+    "driving_evaluation_runs": 10,
+    "driving_selection_history": [
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012689-003479c18286.pt",
+        "epoch": 1,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "003479c18286213a3bfcf01825a648735901fccc15f61ffda29eaea7a9f2760e",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.0,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 155.81977245176319,
+          "mean_speed_kmh": 57.6174214281413,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 192.8751961996916,
+          "runs": [
+            {
+              "action_steps": 311,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 61.4996968195882,
+              "peak_speed_kmh": 148.2662660907116,
+              "progress": 0.03035576725187993,
+              "route_distance_reached_m": 165.4692872899976,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.358333333333333,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 177.13598269300795
+            },
+            {
+              "action_steps": 308,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 40.92086040798886,
+              "peak_speed_kmh": 108.97487201362735,
+              "progress": 0.019363701580505918,
+              "route_distance_reached_m": 105.55153731533782,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.266666666666667,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 116.83532271836879
+            },
+            {
+              "action_steps": 295,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 52.03155552329925,
+              "peak_speed_kmh": 125.1525202878765,
+              "progress": 0.02395798368410574,
+              "route_distance_reached_m": 130.59496906206047,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.808333333333334,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 141.9158156100087
+            },
+            {
+              "action_steps": 276,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 48.161155069019394,
+              "peak_speed_kmh": 111.80833090547772,
+              "progress": 0.020541580270614503,
+              "route_distance_reached_m": 111.97215405511973,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.2,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 123.21691985462357
+            },
+            {
+              "action_steps": 326,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 65.12267274920102,
+              "peak_speed_kmh": 159.36607247452196,
+              "progress": 0.03379483889405528,
+              "route_distance_reached_m": 184.21566681149545,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.85,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 196.46820931526545
+            },
+            {
+              "action_steps": 288,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 53.073953606107885,
+              "peak_speed_kmh": 124.86006850296158,
+              "progress": 0.023871509441834752,
+              "route_distance_reached_m": 130.12359796744133,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.583333333333334,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 141.438430229207
+            },
+            {
+              "action_steps": 351,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 56.88312929549249,
+              "peak_speed_kmh": 151.56085182398573,
+              "progress": 0.03178547195864027,
+              "route_distance_reached_m": 173.26260764654822,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 11.7,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 185.05615257341654
+            },
+            {
+              "action_steps": 304,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 61.160872534408064,
+              "peak_speed_kmh": 146.81242481010224,
+              "progress": 0.029508455731494795,
+              "route_distance_reached_m": 160.85059219237823,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.133333333333333,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 172.33631975705669
+            },
+            {
+              "action_steps": 353,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 76.18743183152685,
+              "peak_speed_kmh": 192.8751961996916,
+              "progress": 0.04329602295201459,
+              "route_distance_reached_m": 236.00662111143168,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 11.766666666666667,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 249.25474442066533
+            },
+            {
+              "action_steps": 304,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 61.13288644478103,
+              "peak_speed_kmh": 143.06407349726416,
+              "progress": 0.029380057065826665,
+              "route_distance_reached_m": 160.15069106582126,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.108333333333333,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 171.829397429733
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.85936330000186
+        },
+        "global_epoch": 12689,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          155.81977245176319
+        ],
+        "validation_weighted_mse": 0.500518798828125
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012738-9b74e9854daa.pt",
+        "epoch": 50,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "9b74e9854daac3611531ca3901f6a72a8d7f83f9e1a02eff364b8c9a718c694a",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.0,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 44.91669176755065,
+          "mean_speed_kmh": 57.521471577891575,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 201.25875904597657,
+          "runs": [
+            {
+              "action_steps": 91,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 56.01512249744563,
+              "peak_speed_kmh": 117.23182797269222,
+              "progress": 0.00707647865095777,
+              "route_distance_reached_m": 38.57388512637083,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.033333333333333,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 47.333852607647856
+            },
+            {
+              "action_steps": 94,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 58.329282307316674,
+              "peak_speed_kmh": 123.60982898509435,
+              "progress": 0.007709364135285966,
+              "route_distance_reached_m": 42.02374390144383,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.1166666666666667,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 50.641281270232476
+            },
+            {
+              "action_steps": 96,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 59.93629962424849,
+              "peak_speed_kmh": 127.01715665993711,
+              "progress": 0.008189492305643179,
+              "route_distance_reached_m": 44.640922558061,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.191666666666667,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 53.28519343936067
+            },
+            {
+              "action_steps": 94,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 58.694376979045636,
+              "peak_speed_kmh": 123.9870413916991,
+              "progress": 0.00781390883709567,
+              "route_distance_reached_m": 42.593617071008524,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.1333333333333333,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 51.22957882364102
+            },
+            {
+              "action_steps": 102,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 60.158010503794195,
+              "peak_speed_kmh": 124.98306012359625,
+              "progress": 0.008752270818376602,
+              "route_distance_reached_m": 47.70862823097089,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.3916666666666666,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 56.82207268138606
+            },
+            {
+              "action_steps": 94,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 58.68905145776727,
+              "peak_speed_kmh": 123.90503727201693,
+              "progress": 0.007811150843873355,
+              "route_distance_reached_m": 42.57858324995369,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.1333333333333333,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 51.22486809150388
+            },
+            {
+              "action_steps": 98,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 57.98153071012355,
+              "peak_speed_kmh": 119.47994489528797,
+              "progress": 0.008012365043587287,
+              "route_distance_reached_m": 43.675401852594334,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.2666666666666666,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 52.751770817511975
+            },
+            {
+              "action_steps": 58,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 34.534801411316515,
+              "peak_speed_kmh": 70.5054321819626,
+              "progress": 0.0017631416281371575,
+              "route_distance_reached_m": 9.610885014975652,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 1.9083333333333334,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 18.388287985100646
+            },
+            {
+              "action_steps": 156,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 96.20318408306055,
+              "peak_speed_kmh": 201.25875904597657,
+              "progress": 0.02350483798610525,
+              "route_distance_reached_m": 128.1248718622598,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 5.175,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 138.52755113252692
+            },
+            {
+              "action_steps": 58,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 34.67305620479722,
+              "peak_speed_kmh": 69.55815793240026,
+              "progress": 0.0017678185301537293,
+              "route_distance_reached_m": 9.636378807867985,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 1.9166666666666667,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 18.54034038315829
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.502535899999202
+        },
+        "global_epoch": 12738,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          44.91669176755065
+        ],
+        "validation_weighted_mse": 0.07138805091381073
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012788-a79cfe99f788.pt",
+        "epoch": 100,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "a79cfe99f7886e23cf4e685f35457baf6ce91792e50e176af3bddc325a0c22f1",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.03223806571605703,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 95.49242924369028,
+          "mean_speed_kmh": 73.13745264340255,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 278.38277543394145,
+          "runs": [
+            {
+              "action_steps": 80,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 48.93531934550646,
+              "peak_speed_kmh": 97.2521894240178,
+              "progress": 0.005062549361571177,
+              "route_distance_reached_m": 27.595956569924503,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 2.6666666666666665,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 36.36103383080304
+            },
+            {
+              "action_steps": 98,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 59.10595400060605,
+              "peak_speed_kmh": 106.69970930529587,
+              "progress": 0.008251829197748724,
+              "route_distance_reached_m": 44.98072095692832,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.25,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 53.48290832406946
+            },
+            {
+              "action_steps": 98,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 59.71217173468558,
+              "peak_speed_kmh": 108.46389272187747,
+              "progress": 0.008398285991325749,
+              "route_distance_reached_m": 45.779056938716685,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.2666666666666666,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 54.30872029617556
+            },
+            {
+              "action_steps": 98,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 59.77655116854613,
+              "peak_speed_kmh": 108.8358473234109,
+              "progress": 0.008409589687149185,
+              "route_distance_reached_m": 45.84067338465024,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.2666666666666666,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 54.36757514391493
+            },
+            {
+              "action_steps": 312,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 179.98326009973385,
+              "peak_speed_kmh": 278.38277543394145,
+              "progress": 0.09322736177001724,
+              "route_distance_reached_m": 508.1823490083643,
+              "seconds_above_255_kmh": 2.5666666666666673,
+              "seconds_within_245_to_255_kmh": 1.2999999999999998,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.4,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 520.2568658197786
+            },
+            {
+              "action_steps": 98,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 59.68171442328477,
+              "peak_speed_kmh": 111.15290776876635,
+              "progress": 0.00834093587736799,
+              "route_distance_reached_m": 45.466441467532945,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.25,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 54.0079181143061
+            },
+            {
+              "action_steps": 107,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 65.55969302613897,
+              "peak_speed_kmh": 119.9687664717016,
+              "progress": 0.010246297473221224,
+              "route_distance_reached_m": 55.85256752652893,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.55,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 64.7859790332073
+            },
+            {
+              "action_steps": 73,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 44.51530876215627,
+              "peak_speed_kmh": 92.37672824095837,
+              "progress": 0.003911636447270922,
+              "route_distance_reached_m": 21.32233027407381,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 2.4166666666666665,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 29.989851655217553
+            },
+            {
+              "action_steps": 136,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 85.32020837075731,
+              "peak_speed_kmh": 188.7151013891767,
+              "progress": 0.017819075328014623,
+              "route_distance_reached_m": 97.13177961300778,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 4.516666666666667,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 107.2663035901851
+            },
+            {
+              "action_steps": 113,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 68.78434550261014,
+              "peak_speed_kmh": 129.51157064615154,
+              "progress": 0.011515761639547834,
+              "route_distance_reached_m": 62.77241669717529,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 3.7416666666666667,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 71.61622999234493
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.629949699999997
+        },
+        "global_epoch": 12788,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          95.49242924369028
+        ],
+        "validation_weighted_mse": 0.039386630058288574
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012838-de098f918efa.pt",
+        "epoch": 150,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "de098f918efa4c0bf5067871f4733ac3d17e65939d44ad3a11204a5424c88bdd",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.042226019038320746,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 265.6991847766991,
+          "mean_speed_kmh": 124.21065951722576,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 293.00768026295856,
+          "runs": [
+            {
+              "action_steps": 288,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 181.65463578774794,
+              "peak_speed_kmh": 293.00768026295856,
+              "progress": 0.08709838924561174,
+              "route_distance_reached_m": 474.7733197778299,
+              "seconds_above_255_kmh": 3.333333333333333,
+              "seconds_within_245_to_255_kmh": 0.40000000000000036,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.6,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 484.7578786802639
+            },
+            {
+              "action_steps": 134,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 81.04940403339695,
+              "peak_speed_kmh": 152.86387748903434,
+              "progress": 0.016923918696794098,
+              "route_distance_reached_m": 92.25228081622468,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 4.466666666666667,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 100.67298329181993
+            },
+            {
+              "action_steps": 131,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 80.36029896437798,
+              "peak_speed_kmh": 153.5504036493785,
+              "progress": 0.016285541512180195,
+              "route_distance_reached_m": 88.7724867828943,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 4.35,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 97.22164245469345
+            },
+            {
+              "action_steps": 130,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 80.02600405114468,
+              "peak_speed_kmh": 153.16334384578363,
+              "progress": 0.01611009175234473,
+              "route_distance_reached_m": 87.81611014203119,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 4.325,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 96.26275634323677
+            },
+            {
+              "action_steps": 306,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 183.2710165076984,
+              "peak_speed_kmh": 290.0148918650023,
+              "progress": 0.0931559208510475,
+              "route_distance_reached_m": 507.7929245590603,
+              "seconds_above_255_kmh": 3.4333333333333327,
+              "seconds_within_245_to_255_kmh": 0.8833333333333346,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.183333333333334,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 518.7274434297439
+            },
+            {
+              "action_steps": 130,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 80.13603859806253,
+              "peak_speed_kmh": 153.80269334612476,
+              "progress": 0.016098811969742676,
+              "route_distance_reached_m": 87.75462404706738,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 4.316666666666666,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 96.21121513221328
+            },
+            {
+              "action_steps": 321,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 186.55814233962028,
+              "peak_speed_kmh": 290.83173696320495,
+              "progress": 0.0997672796880298,
+              "route_distance_reached_m": 543.8314415794508,
+              "seconds_above_255_kmh": 3.4333333333333345,
+              "seconds_within_245_to_255_kmh": 0.7999999999999989,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.7,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 554.7643153920062
+            },
+            {
+              "action_steps": 319,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 186.20443411964362,
+              "peak_speed_kmh": 288.43268352485427,
+              "progress": 0.0988947613331425,
+              "route_distance_reached_m": 539.0753440269601,
+              "seconds_above_255_kmh": 3.6999999999999993,
+              "seconds_within_245_to_255_kmh": 0.8000000000000007,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.633333333333333,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 550.3241262346597
+            },
+            {
+              "action_steps": 125,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 74.09192203150577,
+              "peak_speed_kmh": 165.15016809487656,
+              "progress": 0.013961212725391138,
+              "route_distance_reached_m": 76.10257056610715,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 4.158333333333333,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 85.77632707768267
+            },
+            {
+              "action_steps": 167,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 108.75469873905931,
+              "peak_speed_kmh": 209.47567204035502,
+              "progress": 0.029136075118210456,
+              "route_distance_reached_m": 158.8207454693653,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 5.55,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 167.8260991968111
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.677137499998935
+        },
+        "global_epoch": 12838,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          265.6991847766991
+        ],
+        "validation_weighted_mse": 0.029774071648716927
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012888-1c58aea49774.pt",
+        "epoch": 200,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "1c58aea497749ff3b8a19388db933bb26d9a8596c9356223f396c117ca2a763c",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.053063961773828466,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 493.10342883524646,
+          "mean_speed_kmh": 175.82588164493183,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 303.12867778161706,
+          "runs": [
+            {
+              "action_steps": 324,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 190.88655346602056,
+              "peak_speed_kmh": 301.75228247536654,
+              "progress": 0.10291750204507485,
+              "route_distance_reached_m": 561.0033036477034,
+              "seconds_above_255_kmh": 4.158333333333333,
+              "seconds_within_245_to_255_kmh": 0.7666666666666666,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.791666666666666,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 572.580905620836
+            },
+            {
+              "action_steps": 303,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 183.63502021773533,
+              "peak_speed_kmh": 292.685832203642,
+              "progress": 0.09247289634798893,
+              "route_distance_reached_m": 504.06975799288796,
+              "seconds_above_255_kmh": 3.4749999999999996,
+              "seconds_within_245_to_255_kmh": 0.36666666666666625,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.075,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 514.2553754093827
+            },
+            {
+              "action_steps": 327,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 190.2953143710548,
+              "peak_speed_kmh": 294.5547349762039,
+              "progress": 0.10394670167377848,
+              "route_distance_reached_m": 566.6134708237669,
+              "seconds_above_255_kmh": 4.300000000000001,
+              "seconds_within_245_to_255_kmh": 0.36666666666666625,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.9,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 576.481675366297
+            },
+            {
+              "action_steps": 300,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 183.18657461561395,
+              "peak_speed_kmh": 293.3916149366216,
+              "progress": 0.09128528144909227,
+              "route_distance_reached_m": 497.5960691790023,
+              "seconds_above_255_kmh": 3.341666666666666,
+              "seconds_within_245_to_255_kmh": 0.40000000000000036,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.975,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 507.9269409544393
+            },
+            {
+              "action_steps": 325,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 190.77469917088578,
+              "peak_speed_kmh": 300.32309663885377,
+              "progress": 0.10301414040391667,
+              "route_distance_reached_m": 561.5300793417501,
+              "seconds_above_255_kmh": 4.1416666666666675,
+              "seconds_within_245_to_255_kmh": 0.7999999999999998,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.808333333333334,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 573.127181136981
+            },
+            {
+              "action_steps": 313,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 187.73803199591242,
+              "peak_speed_kmh": 295.9593317605789,
+              "progress": 0.09770320653533497,
+              "route_distance_reached_m": 532.5801788241113,
+              "seconds_above_255_kmh": 3.8166666666666664,
+              "seconds_within_245_to_255_kmh": 0.36666666666666625,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.416666666666666,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 543.5336365107966
+            },
+            {
+              "action_steps": 331,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 191.56580995059738,
+              "peak_speed_kmh": 299.8212632469646,
+              "progress": 0.10530028692594035,
+              "route_distance_reached_m": 573.9918640333012,
+              "seconds_above_255_kmh": 4.300000000000001,
+              "seconds_within_245_to_255_kmh": 0.7749999999999986,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 11.008333333333333,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 586.0841915958127
+            },
+            {
+              "action_steps": 323,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 191.28815115827237,
+              "peak_speed_kmh": 303.12867778161706,
+              "progress": 0.10298352470299456,
+              "route_distance_reached_m": 561.3631931560237,
+              "seconds_above_255_kmh": 4.300000000000001,
+              "seconds_within_245_to_255_kmh": 0.6000000000000005,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.766666666666667,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 572.4562931820396
+            },
+            {
+              "action_steps": 128,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 74.54472741058618,
+              "peak_speed_kmh": 155.40724524373078,
+              "progress": 0.014484099884311265,
+              "route_distance_reached_m": 78.95282846938076,
+              "seconds_above_255_kmh": 0.0,
+              "seconds_within_245_to_255_kmh": 0.0,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 4.258333333333334,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 88.33813774905205
+            },
+            {
+              "action_steps": 313,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 174.3439340926398,
+              "peak_speed_kmh": 274.18001540593815,
+              "progress": 0.09050331001367382,
+              "route_distance_reached_m": 493.3335428845363,
+              "seconds_above_255_kmh": 2.3083333333333327,
+              "seconds_within_245_to_255_kmh": 0.833333333333333,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.408333333333333,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 504.3822845109064
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.904819799998222
+        },
+        "global_epoch": 12888,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          493.10342883524646
+        ],
+        "validation_weighted_mse": 0.024060389026999474
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012938-69e552aad44e.pt",
+        "epoch": 250,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "69e552aad44e3f027a7e47742f1375db7186e15954c5fa6cdf7a527cd544b032",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.07274313126907982,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 463.8925781215292,
+          "mean_speed_kmh": 177.3399309205923,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 303.3583622901731,
+          "runs": [
+            {
+              "action_steps": 321,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 190.7476046518173,
+              "peak_speed_kmh": 302.5767240576916,
+              "progress": 0.10204402688019285,
+              "route_distance_reached_m": 556.2419905239316,
+              "seconds_above_255_kmh": 4.199999999999999,
+              "seconds_within_245_to_255_kmh": 0.6333333333333337,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.7,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 567.3008527813723
+            },
+            {
+              "action_steps": 250,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 163.45267954654463,
+              "peak_speed_kmh": 281.28475886326385,
+              "progress": 0.06755381391158397,
+              "route_distance_reached_m": 368.2358396320444,
+              "seconds_above_255_kmh": 1.700000000000001,
+              "seconds_within_245_to_255_kmh": 0.7499999999999991,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.316666666666666,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 377.90208351875185
+            },
+            {
+              "action_steps": 248,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 162.7242956746003,
+              "peak_speed_kmh": 280.3358522803384,
+              "progress": 0.06682923788003704,
+              "route_distance_reached_m": 364.28617568408214,
+              "seconds_above_255_kmh": 1.700000000000001,
+              "seconds_within_245_to_255_kmh": 0.7000000000000002,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.266666666666667,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 373.96473010320375
+            },
+            {
+              "action_steps": 253,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 164.75432426835508,
+              "peak_speed_kmh": 281.4913496801168,
+              "progress": 0.06907897564731239,
+              "route_distance_reached_m": 376.5494962535001,
+              "seconds_above_255_kmh": 1.8000000000000007,
+              "seconds_within_245_to_255_kmh": 0.7333333333333334,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.433333333333334,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 386.2377519084924
+            },
+            {
+              "action_steps": 324,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 190.98450580597842,
+              "peak_speed_kmh": 303.3583622901731,
+              "progress": 0.10283467466249063,
+              "route_distance_reached_m": 560.5518115852368,
+              "seconds_above_255_kmh": 4.208333333333334,
+              "seconds_within_245_to_255_kmh": 0.7000000000000002,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.775,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 571.9913615045823
+            },
+            {
+              "action_steps": 254,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 164.94877982777268,
+              "peak_speed_kmh": 281.69077887693635,
+              "progress": 0.06930296245719887,
+              "route_distance_reached_m": 377.7704483541913,
+              "seconds_above_255_kmh": 1.8000000000000007,
+              "seconds_within_245_to_255_kmh": 0.7333333333333334,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.45,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 387.4538987652763
+            },
+            {
+              "action_steps": 323,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 190.80799226240245,
+              "peak_speed_kmh": 302.2368833442181,
+              "progress": 0.10265485912369719,
+              "route_distance_reached_m": 559.5716370832738,
+              "seconds_above_255_kmh": 4.333333333333334,
+              "seconds_within_245_to_255_kmh": 0.5666666666666673,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.766666666666667,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 571.0200522592622
+            },
+            {
+              "action_steps": 293,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 177.31953504453654,
+              "peak_speed_kmh": 280.4500533096788,
+              "progress": 0.08647141940766657,
+              "route_distance_reached_m": 471.3557071911908,
+              "seconds_above_255_kmh": 2.966666666666667,
+              "seconds_within_245_to_255_kmh": 0.9333333333333345,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.766666666666667,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 481.36953490928846
+            },
+            {
+              "action_steps": 290,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 179.7839374831982,
+              "peak_speed_kmh": 290.4392396153303,
+              "progress": 0.08670024233078928,
+              "route_distance_reached_m": 472.6030209451327,
+              "seconds_above_255_kmh": 3.0666666666666673,
+              "seconds_within_245_to_255_kmh": 0.4333333333333327,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.666666666666666,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 483.00914237362406
+            },
+            {
+              "action_steps": 312,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 187.8756546407176,
+              "peak_speed_kmh": 301.47235140248944,
+              "progress": 0.09755267913460071,
+              "route_distance_reached_m": 531.7596539627089,
+              "seconds_above_255_kmh": 3.7666666666666675,
+              "seconds_within_245_to_255_kmh": 0.7666666666666666,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.4,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 543.0978629437664
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.984454500001448
+        },
+        "global_epoch": 12938,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          463.8925781215292
+        ],
+        "validation_weighted_mse": 0.020953074097633362
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012988-14fb9b59c413.pt",
+        "epoch": 300,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "14fb9b59c413e8d8218ee933f9c6ca2e74aef9c62ef25717215938693cd37d36",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.06422105764649837,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 399.6999987245,
+          "mean_speed_kmh": 166.77408571334703,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 305.1603640769125,
+          "runs": [
+            {
+              "action_steps": 258,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 168.62720960434672,
+              "peak_speed_kmh": 288.14879228131815,
+              "progress": 0.0719612869810336,
+              "route_distance_reached_m": 392.2609753336144,
+              "seconds_above_255_kmh": 2.341666666666666,
+              "seconds_within_245_to_255_kmh": 0.36666666666666714,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.575,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 401.96434142243646
+            },
+            {
+              "action_steps": 224,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 150.779091458662,
+              "peak_speed_kmh": 266.0382419739686,
+              "progress": 0.05561335101027353,
+              "route_distance_reached_m": 303.1483763570012,
+              "seconds_above_255_kmh": 1.0000000000000009,
+              "seconds_within_245_to_255_kmh": 0.5999999999999996,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 7.466666666666667,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 313.0240644720671
+            },
+            {
+              "action_steps": 226,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 151.15082035593127,
+              "peak_speed_kmh": 264.8792988092249,
+              "progress": 0.05609547279820187,
+              "route_distance_reached_m": 305.77642222299863,
+              "seconds_above_255_kmh": 0.9333333333333336,
+              "seconds_within_245_to_255_kmh": 0.7083333333333339,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 7.508333333333334,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 315.53825528873585
+            },
+            {
+              "action_steps": 228,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 152.42322129880347,
+              "peak_speed_kmh": 266.2394614779985,
+              "progress": 0.05708630172935527,
+              "route_distance_reached_m": 311.1774307267158,
+              "seconds_above_255_kmh": 1.1333333333333329,
+              "seconds_within_245_to_255_kmh": 0.5750000000000011,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 7.575,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 321.0202764642529
+            },
+            {
+              "action_steps": 297,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 179.42711424345228,
+              "peak_speed_kmh": 279.6069767518114,
+              "progress": 0.08864551716070065,
+              "route_distance_reached_m": 483.20671404297957,
+              "seconds_above_255_kmh": 3.4333333333333336,
+              "seconds_within_245_to_255_kmh": 0.40000000000000036,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.9,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 493.7538715298852
+            },
+            {
+              "action_steps": 245,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 159.88806822130616,
+              "peak_speed_kmh": 267.137721313357,
+              "progress": 0.06462347975159313,
+              "route_distance_reached_m": 352.2625881259344,
+              "seconds_above_255_kmh": 1.6083333333333343,
+              "seconds_within_245_to_255_kmh": 0.666666666666667,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.141666666666667,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 361.90759076327316
+            },
+            {
+              "action_steps": 264,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 168.17426516038685,
+              "peak_speed_kmh": 279.5584788143377,
+              "progress": 0.07350533299719807,
+              "route_distance_reached_m": 400.6775701677269,
+              "seconds_above_255_kmh": 2.2666666666666657,
+              "seconds_within_245_to_255_kmh": 0.4666666666666668,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.791666666666666,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 410.98219483899476
+            },
+            {
+              "action_steps": 248,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 161.8417471334164,
+              "peak_speed_kmh": 278.8338803271975,
+              "progress": 0.06642078783992982,
+              "route_distance_reached_m": 362.05971451545764,
+              "seconds_above_255_kmh": 1.466666666666666,
+              "seconds_within_245_to_255_kmh": 0.8666666666666671,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.258333333333333,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 371.53836607918043
+            },
+            {
+              "action_steps": 322,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 184.36152821048842,
+              "peak_speed_kmh": 283.2573770365108,
+              "progress": 0.09879951193282485,
+              "route_distance_reached_m": 538.5561395458286,
+              "seconds_above_255_kmh": 4.116666666666667,
+              "seconds_within_245_to_255_kmh": 0.5999999999999996,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.716666666666667,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 549.1283972557377
+            },
+            {
+              "action_steps": 316,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 191.06779144667692,
+              "peak_speed_kmh": 305.1603640769125,
+              "progress": 0.10050890776128096,
+              "route_distance_reached_m": 547.8740562067429,
+              "seconds_above_255_kmh": 4.291666666666667,
+              "seconds_within_245_to_255_kmh": 0.36666666666666714,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.525,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 558.9143951078806
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 10.015182799998001
+        },
+        "global_epoch": 12988,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          399.6999987245
+        ],
+        "validation_weighted_mse": 0.019428765401244164
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00013038-7a4fa3794dec.pt",
+        "epoch": 350,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "7a4fa3794dec1bb347f86a34866edcc5cc92789172cff67101c585bae7da1ccd",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.09545261368465789,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 475.59531606863237,
+          "mean_speed_kmh": 177.52514516561519,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 294.12767001704117,
+          "runs": [
+            {
+              "action_steps": 303,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 183.4746604819319,
+              "peak_speed_kmh": 287.15968442261516,
+              "progress": 0.09238451922606099,
+              "route_distance_reached_m": 503.5880143012588,
+              "seconds_above_255_kmh": 3.7749999999999995,
+              "seconds_within_245_to_255_kmh": 0.43333333333333357,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.075,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 513.8169366337211
+            },
+            {
+              "action_steps": 248,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 162.47286458186258,
+              "peak_speed_kmh": 278.20866582797925,
+              "progress": 0.06674027354255957,
+              "route_distance_reached_m": 363.80123108049247,
+              "seconds_above_255_kmh": 1.7333333333333343,
+              "seconds_within_245_to_255_kmh": 0.666666666666667,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.266666666666667,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 373.3859427108293
+            },
+            {
+              "action_steps": 305,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 181.19198416614051,
+              "peak_speed_kmh": 283.3736897792824,
+              "progress": 0.09194379962555842,
+              "route_distance_reached_m": 501.1856517589193,
+              "seconds_above_255_kmh": 3.066666666666668,
+              "seconds_within_245_to_255_kmh": 1.0999999999999988,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.15,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 511.13044671435165
+            },
+            {
+              "action_steps": 328,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 180.91379887052597,
+              "peak_speed_kmh": 281.55024197739465,
+              "progress": 0.09865728799993129,
+              "route_distance_reached_m": 537.7808768876258,
+              "seconds_above_255_kmh": 1.8666666666666671,
+              "seconds_within_245_to_255_kmh": 1.4750000000000023,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.908333333333333,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 548.4800859571377
+            },
+            {
+              "action_steps": 296,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 182.95505775607074,
+              "peak_speed_kmh": 294.12767001704117,
+              "progress": 0.08998024703994671,
+              "route_distance_reached_m": 490.48232661474987,
+              "seconds_above_255_kmh": 3.333333333333333,
+              "seconds_within_245_to_255_kmh": 0.6583333333333332,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.858333333333333,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 501.30769855551387
+            },
+            {
+              "action_steps": 322,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 184.60986566043374,
+              "peak_speed_kmh": 283.5884687354039,
+              "progress": 0.09912345265651885,
+              "route_distance_reached_m": 540.3219404306847,
+              "seconds_above_255_kmh": 2.9000000000000004,
+              "seconds_within_245_to_255_kmh": 1.7666666666666648,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.733333333333333,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 550.7108249538365
+            },
+            {
+              "action_steps": 259,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 169.84827532757373,
+              "peak_speed_kmh": 291.16080330884677,
+              "progress": 0.07284687133652311,
+              "route_distance_reached_m": 397.08829565538775,
+              "seconds_above_255_kmh": 2.3666666666666663,
+              "seconds_within_245_to_255_kmh": 0.3916666666666675,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.625,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 407.2275277838257
+            },
+            {
+              "action_steps": 319,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 183.26122141718122,
+              "peak_speed_kmh": 280.463043842152,
+              "progress": 0.09732243224654404,
+              "route_distance_reached_m": 530.5045781759119,
+              "seconds_above_255_kmh": 2.8999999999999977,
+              "seconds_within_245_to_255_kmh": 1.4333333333333353,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.633333333333333,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 541.6118774738411
+            },
+            {
+              "action_steps": 315,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 184.1435922134277,
+              "peak_speed_kmh": 286.3429669442282,
+              "progress": 0.0965832963785946,
+              "route_distance_reached_m": 526.4755485597195,
+              "seconds_above_255_kmh": 3.9666666666666677,
+              "seconds_within_245_to_255_kmh": 0.5666666666666655,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.5,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 537.3909927619815
+            },
+            {
+              "action_steps": 249,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 162.38013118100378,
+              "peak_speed_kmh": 280.0878824175724,
+              "progress": 0.06690968578638297,
+              "route_distance_reached_m": 364.7246972215738,
+              "seconds_above_255_kmh": 1.3999999999999995,
+              "seconds_within_245_to_255_kmh": 0.8666666666666671,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.291666666666666,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 374.2736618125555
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.917373599997518
+        },
+        "global_epoch": 13038,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          475.59531606863237
+        ],
+        "validation_weighted_mse": 0.018219828605651855
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00013088-dd26377b31ed.pt",
+        "epoch": 400,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "dd26377b31edcba28bae05b737661f1ed93ebbf2d9d5b452df5f48831a964417",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.06335115504892569,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 364.34230209330383,
+          "mean_speed_kmh": 162.6703883342457,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 292.1194557005576,
+          "runs": [
+            {
+              "action_steps": 262,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 168.73724523816074,
+              "peak_speed_kmh": 282.5552002958167,
+              "progress": 0.07328759776763388,
+              "route_distance_reached_m": 399.49069543137256,
+              "seconds_above_255_kmh": 2.325,
+              "seconds_within_245_to_255_kmh": 0.5333333333333332,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.725,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 409.2630667968889
+            },
+            {
+              "action_steps": 243,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 160.53146129607464,
+              "peak_speed_kmh": 279.73677819860575,
+              "progress": 0.06441527247308786,
+              "route_distance_reached_m": 351.12765025080216,
+              "seconds_above_255_kmh": 1.6166666666666671,
+              "seconds_within_245_to_255_kmh": 0.6000000000000005,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.083333333333334,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 360.7658972035662
+            },
+            {
+              "action_steps": 243,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 160.6970199547515,
+              "peak_speed_kmh": 280.0587271694789,
+              "progress": 0.06454801393934068,
+              "route_distance_reached_m": 351.85122398334624,
+              "seconds_above_255_kmh": 1.6583333333333332,
+              "seconds_within_245_to_255_kmh": 0.5666666666666673,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.091666666666667,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 361.5073796340961
+            },
+            {
+              "action_steps": 244,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 160.94527332942027,
+              "peak_speed_kmh": 280.2706112864256,
+              "progress": 0.06479109202989164,
+              "route_distance_reached_m": 353.1762426549396,
+              "seconds_above_255_kmh": 1.674999999999999,
+              "seconds_within_245_to_255_kmh": 0.5666666666666673,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.108333333333333,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 362.80891202828946
+            },
+            {
+              "action_steps": 257,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 169.3222535406436,
+              "peak_speed_kmh": 292.1194557005576,
+              "progress": 0.07212462617922011,
+              "route_distance_reached_m": 393.15133730292905,
+              "seconds_above_255_kmh": 2.333333333333333,
+              "seconds_within_245_to_255_kmh": 0.36666666666666714,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.566666666666666,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 403.2340509875453
+            },
+            {
+              "action_steps": 243,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 160.85950097447804,
+              "peak_speed_kmh": 280.3220981782801,
+              "progress": 0.06468406801638048,
+              "route_distance_reached_m": 352.59285475729024,
+              "seconds_above_255_kmh": 1.666666666666666,
+              "seconds_within_245_to_255_kmh": 0.5666666666666673,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.1,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 362.2440642058008
+            },
+            {
+              "action_steps": 256,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 165.6865863015647,
+              "peak_speed_kmh": 281.1028675254099,
+              "progress": 0.07004444354419097,
+              "route_distance_reached_m": 381.8122617593852,
+              "seconds_above_255_kmh": 2.1333333333333337,
+              "seconds_within_245_to_255_kmh": 0.43333333333333357,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.508333333333333,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 391.86424088381335
+            },
+            {
+              "action_steps": 249,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 163.18983496114197,
+              "peak_speed_kmh": 279.6476898456268,
+              "progress": 0.06724849661469019,
+              "route_distance_reached_m": 366.5715550466765,
+              "seconds_above_255_kmh": 1.8583333333333334,
+              "seconds_within_245_to_255_kmh": 0.5666666666666664,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.291666666666666,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 376.17086653893546
+            },
+            {
+              "action_steps": 227,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 149.95217244173466,
+              "peak_speed_kmh": 272.8818909542524,
+              "progress": 0.056159376297061726,
+              "route_distance_reached_m": 306.12476019528367,
+              "seconds_above_255_kmh": 0.9666666666666668,
+              "seconds_within_245_to_255_kmh": 0.4333333333333327,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 7.566666666666666,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 315.42214650409596
+            },
+            {
+              "action_steps": 257,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 166.78253530448703,
+              "peak_speed_kmh": 282.3301316976729,
+              "progress": 0.07109235728325317,
+              "route_distance_reached_m": 387.52443955101324,
+              "seconds_above_255_kmh": 2.0999999999999996,
+              "seconds_within_245_to_255_kmh": 0.6000000000000005,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.566666666666666,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 397.18105651255564
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.919263499999943
+        },
+        "global_epoch": 13088,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          364.34230209330383
+        ],
+        "validation_weighted_mse": 0.016922764480113983
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00013138-0989e631a058.pt",
+        "epoch": 450,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "0989e631a058f0a709b8a646d4a00b48f4b9fe68507cb26d6b0069cd7877f74b",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.05718642775447967,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 399.8368776332353,
+          "mean_speed_kmh": 167.73628828249602,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 294.60821816733727,
+          "runs": [
+            {
+              "action_steps": 265,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 170.04095398356193,
+              "peak_speed_kmh": 282.9546155012603,
+              "progress": 0.07457711065524052,
+              "route_distance_reached_m": 406.5198301817163,
+              "seconds_above_255_kmh": 2.5083333333333337,
+              "seconds_within_245_to_255_kmh": 0.43333333333333357,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.808333333333334,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 416.37248467153006
+            },
+            {
+              "action_steps": 241,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 159.5842588557528,
+              "peak_speed_kmh": 278.7818670513735,
+              "progress": 0.06347866779100605,
+              "route_distance_reached_m": 346.0222181287742,
+              "seconds_above_255_kmh": 1.6500000000000004,
+              "seconds_within_245_to_255_kmh": 0.5000000000000009,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.016666666666667,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 355.68962070788484
+            },
+            {
+              "action_steps": 241,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 159.72457860786267,
+              "peak_speed_kmh": 279.09607028855396,
+              "progress": 0.06359943158225868,
+              "route_distance_reached_m": 346.6805015548923,
+              "seconds_above_255_kmh": 1.6583333333333332,
+              "seconds_within_245_to_255_kmh": 0.5000000000000009,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.025,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 356.37081368234095
+            },
+            {
+              "action_steps": 241,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 159.77555320214856,
+              "peak_speed_kmh": 279.19725140592715,
+              "progress": 0.06362334338043377,
+              "route_distance_reached_m": 346.8108447667447,
+              "seconds_above_255_kmh": 1.6583333333333332,
+              "seconds_within_245_to_255_kmh": 0.5000000000000009,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.025,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 356.48632595551743
+            },
+            {
+              "action_steps": 296,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 183.5049743734252,
+              "peak_speed_kmh": 294.60821816733727,
+              "progress": 0.09013179734768512,
+              "route_distance_reached_m": 491.3084273422319,
+              "seconds_above_255_kmh": 3.6083333333333334,
+              "seconds_within_245_to_255_kmh": 0.36666666666666714,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.841666666666667,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 501.9859647473208
+            },
+            {
+              "action_steps": 241,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 159.88060170842448,
+              "peak_speed_kmh": 279.3643697593166,
+              "progress": 0.06373041672689944,
+              "route_distance_reached_m": 347.3945015783291,
+              "seconds_above_255_kmh": 1.666666666666666,
+              "seconds_within_245_to_255_kmh": 0.5000000000000009,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.033333333333333,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 357.0918446920458
+            },
+            {
+              "action_steps": 298,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 179.9852266164436,
+              "peak_speed_kmh": 281.88657354199125,
+              "progress": 0.08911304174184403,
+              "route_distance_reached_m": 485.7551905347922,
+              "seconds_above_255_kmh": 3.3666666666666654,
+              "seconds_within_245_to_255_kmh": 0.5333333333333359,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.916666666666666,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 496.06033726584167
+            },
+            {
+              "action_steps": 246,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 161.69888685820894,
+              "peak_speed_kmh": 278.88289906181933,
+              "progress": 0.06564967337756246,
+              "route_distance_reached_m": 357.8563695810932,
+              "seconds_above_255_kmh": 1.8083333333333345,
+              "seconds_within_245_to_255_kmh": 0.5,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.175,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 367.5069151760022
+            },
+            {
+              "action_steps": 305,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 177.98043964498146,
+              "peak_speed_kmh": 282.4077139976352,
+              "progress": 0.09027116737363028,
+              "route_distance_reached_m": 492.068133353659,
+              "seconds_above_255_kmh": 2.9333333333333345,
+              "seconds_within_245_to_255_kmh": 0.6666666666666652,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 10.15,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 502.0961170615601
+            },
+            {
+              "action_steps": 254,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 165.1874089741507,
+              "peak_speed_kmh": 279.4810840907354,
+              "progress": 0.06933640787197212,
+              "route_distance_reached_m": 377.9527593101203,
+              "seconds_above_255_kmh": 2.0749999999999993,
+              "seconds_within_245_to_255_kmh": 0.5000000000000009,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.441666666666666,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 387.6608297987527
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.870738599998731
+        },
+        "global_epoch": 13138,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          399.8368776332353
+        ],
+        "validation_weighted_mse": 0.016093237325549126
+      },
+      {
+        "checkpoint_path": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00013188-0c0de4cc3ac8.pt",
+        "epoch": 500,
+        "evaluation": {
+          "best_valid_lap_time_seconds": null,
+          "checkpoint_sha256": "0c0de4cc3ac880cf40ba5321e1d603aedcece49e0f35d03fa75492fd01d88b91",
+          "completion_rate": 0.0,
+          "cruise_time_fraction": 0.06562311860325114,
+          "driver": "learned_sensor_only",
+          "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+          "inference_workers": 8,
+          "max_seconds": 600,
+          "mean_route_distance_reached_m": 368.2106008843634,
+          "mean_speed_kmh": 163.47285682764377,
+          "median_valid_lap_time_seconds": null,
+          "observation_schema": "forward-road-rays-17-v2",
+          "peak_speed_kmh": 303.388120250565,
+          "runs": [
+            {
+              "action_steps": 264,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 169.4803110593257,
+              "peak_speed_kmh": 281.79424883861583,
+              "progress": 0.07418310929256193,
+              "route_distance_reached_m": 404.37212875375536,
+              "seconds_above_255_kmh": 2.458333333333333,
+              "seconds_within_245_to_255_kmh": 0.4666666666666668,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.791666666666666,
+              "start": {},
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 414.19953611593553
+            },
+            {
+              "action_steps": 243,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 160.89760504815774,
+              "peak_speed_kmh": 280.5781366976534,
+              "progress": 0.0646351047919392,
+              "route_distance_reached_m": 352.3259562208608,
+              "seconds_above_255_kmh": 1.6916666666666664,
+              "seconds_within_245_to_255_kmh": 0.5333333333333341,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.091666666666667,
+              "start": {
+                "heading_offset": -0.049781650388011994,
+                "lateral_offset": -1.0718798652734505
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 361.96584251712903
+            },
+            {
+              "action_steps": 244,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 161.1468189178173,
+              "peak_speed_kmh": 280.7069571844959,
+              "progress": 0.06487067863384026,
+              "route_distance_reached_m": 353.6100692330635,
+              "seconds_above_255_kmh": 1.7083333333333321,
+              "seconds_within_245_to_255_kmh": 0.5333333333333341,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.108333333333333,
+              "start": {
+                "heading_offset": -0.024004874336334515,
+                "lateral_offset": -1.007109422684075
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 363.2709934453688
+            },
+            {
+              "action_steps": 243,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 161.06547098861915,
+              "peak_speed_kmh": 280.8440345482353,
+              "progress": 0.06477192328998753,
+              "route_distance_reached_m": 353.07175385372227,
+              "seconds_above_255_kmh": 1.7333333333333325,
+              "seconds_within_245_to_255_kmh": 0.5000000000000009,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.1,
+              "start": {
+                "heading_offset": -0.02236321076493645,
+                "lateral_offset": -1.0724447247381632
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 362.715848195681
+            },
+            {
+              "action_steps": 245,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 161.05692449637826,
+              "peak_speed_kmh": 279.7737981464339,
+              "progress": 0.06509361236782613,
+              "route_distance_reached_m": 354.8252810170205,
+              "seconds_above_255_kmh": 1.5333333333333323,
+              "seconds_within_245_to_255_kmh": 0.7500000000000018,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.15,
+              "start": {
+                "heading_offset": -0.00413896768190937,
+                "lateral_offset": 0.7377463120544929
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 364.9094247405995
+            },
+            {
+              "action_steps": 243,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 161.02993917717163,
+              "peak_speed_kmh": 280.672829640569,
+              "progress": 0.06475395928150522,
+              "route_distance_reached_m": 352.9738320434852,
+              "seconds_above_255_kmh": 1.6999999999999993,
+              "seconds_within_245_to_255_kmh": 0.5333333333333341,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.1,
+              "start": {
+                "heading_offset": -0.015028953984139885,
+                "lateral_offset": -1.0298798779863438
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 362.6360553685624
+            },
+            {
+              "action_steps": 249,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 163.2591931823679,
+              "peak_speed_kmh": 280.69865749291273,
+              "progress": 0.06725471860280646,
+              "route_distance_reached_m": 366.60547110389825,
+              "seconds_above_255_kmh": 1.8666666666666671,
+              "seconds_within_245_to_255_kmh": 0.5666666666666673,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.3,
+              "start": {
+                "heading_offset": -0.04347441918842039,
+                "lateral_offset": 0.850299998140462
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 376.70967050650927
+            },
+            {
+              "action_steps": 243,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 160.64818547041793,
+              "peak_speed_kmh": 279.17873796816076,
+              "progress": 0.06452357318938631,
+              "route_distance_reached_m": 351.717997455345,
+              "seconds_above_255_kmh": 1.6916666666666664,
+              "seconds_within_245_to_255_kmh": 0.5333333333333341,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.091666666666667,
+              "start": {
+                "heading_offset": 0.024214002349949415,
+                "lateral_offset": -0.6772085351513457
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 361.40866533318905
+            },
+            {
+              "action_steps": 279,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 176.40399614972443,
+              "peak_speed_kmh": 303.388120250565,
+              "progress": 0.08180635306073505,
+              "route_distance_reached_m": 445.9264305340671,
+              "seconds_above_255_kmh": 2.925,
+              "seconds_within_245_to_255_kmh": 0.36666666666666625,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 9.291666666666666,
+              "start": {
+                "heading_offset": 0.012685709136980708,
+                "lateral_offset": 1.471253722207194
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 455.644206021916
+            },
+            {
+              "action_steps": 241,
+              "lap_complete": false,
+              "lap_time_seconds": null,
+              "mean_speed_kmh": 159.74012378645767,
+              "peak_speed_kmh": 279.71064093979385,
+              "progress": 0.06359880547209969,
+              "route_distance_reached_m": 346.6770886284156,
+              "seconds_above_255_kmh": 1.4916666666666663,
+              "seconds_within_245_to_255_kmh": 0.6666666666666679,
+              "section_passed": false,
+              "section_survived": false,
+              "simulation_seconds": 8.025,
+              "start": {
+                "heading_offset": 0.042920246447743685,
+                "lateral_offset": -0.3289571358340302
+              },
+              "termination_reason": "off_track",
+              "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+              "travel_distance_m": 356.3970800706679
+            }
+          ],
+          "section_pass_rate": null,
+          "section_survival_rate": 0.0,
+          "task": "full_laps",
+          "teacher_config": null,
+          "teacher_plan_sha256": null,
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "valid_lap_times_seconds": [],
+          "wall_seconds": 9.9256798000024
+        },
+        "global_epoch": 13188,
+        "promoted_to_best": false,
+        "score": [
+          0.0,
+          368.2106008843634
+        ],
+        "validation_weighted_mse": 0.015662619844079018
+      }
+    ],
+    "epochs": 500,
+    "evaluation_workers": 8,
+    "global_epoch_offset": 12688,
+    "global_epochs_trained": 13188,
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "history": [
+      {
+        "epoch": 1,
+        "train_weighted_mse": 2.130981705177428,
+        "validation_action_mse": [
+          0.011291982606053352,
+          0.2783507704734802
+        ],
+        "validation_weighted_mse": 0.500518798828125
+      },
+      {
+        "epoch": 10,
+        "train_weighted_mse": 0.1966296872886095,
+        "validation_action_mse": [
+          0.0031282391864806414,
+          0.189073383808136
+        ],
+        "validation_weighted_mse": 0.19464033842086792
+      },
+      {
+        "epoch": 20,
+        "train_weighted_mse": 0.19449535071351978,
+        "validation_action_mse": [
+          0.0019399253651499748,
+          0.132544606924057
+        ],
+        "validation_weighted_mse": 0.1283499151468277
+      },
+      {
+        "epoch": 30,
+        "train_weighted_mse": 0.08700496190655556,
+        "validation_action_mse": [
+          0.0012324422132223845,
+          0.09637252986431122
+        ],
+        "validation_weighted_mse": 0.08762441575527191
+      },
+      {
+        "epoch": 40,
+        "train_weighted_mse": 0.07320103592514172,
+        "validation_action_mse": [
+          0.0010086358524858952,
+          0.07999910414218903
+        ],
+        "validation_weighted_mse": 0.07227589935064316
+      },
+      {
+        "epoch": 50,
+        "train_weighted_mse": 0.06466652784012124,
+        "validation_action_mse": [
+          0.001171508920378983,
+          0.06779952347278595
+        ],
+        "validation_weighted_mse": 0.07138805091381073
+      },
+      {
+        "epoch": 60,
+        "train_weighted_mse": 0.05589000885355016,
+        "validation_action_mse": [
+          0.0007560839876532555,
+          0.059184249490499496
+        ],
+        "validation_weighted_mse": 0.05378681421279907
+      },
+      {
+        "epoch": 70,
+        "train_weighted_mse": 0.06638287767704455,
+        "validation_action_mse": [
+          0.0011573777301236987,
+          0.053300585597753525
+        ],
+        "validation_weighted_mse": 0.06368637830018997
+      },
+      {
+        "epoch": 80,
+        "train_weighted_mse": 0.04707702439713978,
+        "validation_action_mse": [
+          0.000698608928360045,
+          0.048363007605075836
+        ],
+        "validation_weighted_mse": 0.04653698951005936
+      },
+      {
+        "epoch": 90,
+        "train_weighted_mse": 0.04319877236364046,
+        "validation_action_mse": [
+          0.0006549822282977402,
+          0.04122947156429291
+        ],
+        "validation_weighted_mse": 0.04157416522502899
+      },
+      {
+        "epoch": 100,
+        "train_weighted_mse": 0.03952542173530073,
+        "validation_action_mse": [
+          0.0006313628400675952,
+          0.03836604207754135
+        ],
+        "validation_weighted_mse": 0.039386630058288574
+      },
+      {
+        "epoch": 110,
+        "train_weighted_mse": 0.037479640696474734,
+        "validation_action_mse": [
+          0.0007145735435187817,
+          0.03688042610883713
+        ],
+        "validation_weighted_mse": 0.04130656644701958
+      },
+      {
+        "epoch": 120,
+        "train_weighted_mse": 0.050609453102281515,
+        "validation_action_mse": [
+          0.001171367010101676,
+          0.030627915635704994
+        ],
+        "validation_weighted_mse": 0.052797701209783554
+      },
+      {
+        "epoch": 130,
+        "train_weighted_mse": 0.034634906790303746,
+        "validation_action_mse": [
+          0.0005433975020423532,
+          0.02871938794851303
+        ],
+        "validation_weighted_mse": 0.031748414039611816
+      },
+      {
+        "epoch": 140,
+        "train_weighted_mse": 0.04183327320180992,
+        "validation_action_mse": [
+          0.0013168734731152654,
+          0.0256058219820261
+        ],
+        "validation_weighted_mse": 0.05494286119937897
+      },
+      {
+        "epoch": 150,
+        "train_weighted_mse": 0.03042038863935394,
+        "validation_action_mse": [
+          0.0005275302100926638,
+          0.025786209851503372
+        ],
+        "validation_weighted_mse": 0.029774071648716927
+      },
+      {
+        "epoch": 160,
+        "train_weighted_mse": 0.029164580031960978,
+        "validation_action_mse": [
+          0.0005203643813729286,
+          0.023019999265670776
+        ],
+        "validation_weighted_mse": 0.028161659836769104
+      },
+      {
+        "epoch": 170,
+        "train_weighted_mse": 0.02741078101574418,
+        "validation_action_mse": [
+          0.0005036319489590824,
+          0.020806634798645973
+        ],
+        "validation_weighted_mse": 0.026519540697336197
+      },
+      {
+        "epoch": 180,
+        "train_weighted_mse": 0.026624703488553347,
+        "validation_action_mse": [
+          0.00046641912194900215,
+          0.01952742412686348
+        ],
+        "validation_weighted_mse": 0.024689123034477234
+      },
+      {
+        "epoch": 190,
+        "train_weighted_mse": 0.026785066624864805,
+        "validation_action_mse": [
+          0.0004810034006368369,
+          0.020787179470062256
+        ],
+        "validation_weighted_mse": 0.025785699486732483
+      },
+      {
+        "epoch": 200,
+        "train_weighted_mse": 0.02541532911887393,
+        "validation_action_mse": [
+          0.0004776784626301378,
+          0.017549356445670128
+        ],
+        "validation_weighted_mse": 0.024060389026999474
+      },
+      {
+        "epoch": 210,
+        "train_weighted_mse": 0.024374446899182008,
+        "validation_action_mse": [
+          0.0004710225039161742,
+          0.01609579287469387
+        ],
+        "validation_weighted_mse": 0.023120615631341934
+      },
+      {
+        "epoch": 220,
+        "train_weighted_mse": 0.02379425358572652,
+        "validation_action_mse": [
+          0.0004596960498020053,
+          0.016239650547504425
+        ],
+        "validation_weighted_mse": 0.022830098867416382
+      },
+      {
+        "epoch": 230,
+        "train_weighted_mse": 0.022249833695880905,
+        "validation_action_mse": [
+          0.00042940545245073736,
+          0.016072874888777733
+        ],
+        "validation_weighted_mse": 0.021777411922812462
+      },
+      {
+        "epoch": 240,
+        "train_weighted_mse": 0.02236108473086314,
+        "validation_action_mse": [
+          0.00042780660442076623,
+          0.016258439049124718
+        ],
+        "validation_weighted_mse": 0.02181903086602688
+      },
+      {
+        "epoch": 250,
+        "train_weighted_mse": 0.02127735097506692,
+        "validation_action_mse": [
+          0.0004343848559074104,
+          0.01410551555454731
+        ],
+        "validation_weighted_mse": 0.020953074097633362
+      },
+      {
+        "epoch": 260,
+        "train_weighted_mse": 0.020506309353295914,
+        "validation_action_mse": [
+          0.0004311648372095078,
+          0.013066213577985764
+        ],
+        "validation_weighted_mse": 0.020330380648374557
+      },
+      {
+        "epoch": 270,
+        "train_weighted_mse": 0.020332960391772837,
+        "validation_action_mse": [
+          0.00042492730426602066,
+          0.013491755351424217
+        ],
+        "validation_weighted_mse": 0.02034355141222477
+      },
+      {
+        "epoch": 280,
+        "train_weighted_mse": 0.019942792826550263,
+        "validation_action_mse": [
+          0.0004029529227409512,
+          0.012514683417975903
+        ],
+        "validation_weighted_mse": 0.019151834771037102
+      },
+      {
+        "epoch": 290,
+        "train_weighted_mse": 0.020029759316016055,
+        "validation_action_mse": [
+          0.00041089594014920294,
+          0.012441055849194527
+        ],
+        "validation_weighted_mse": 0.019369198009371758
+      },
+      {
+        "epoch": 300,
+        "train_weighted_mse": 0.019112814722239208,
+        "validation_action_mse": [
+          0.000396017509046942,
+          0.01351241022348404
+        ],
+        "validation_weighted_mse": 0.019428765401244164
+      },
+      {
+        "epoch": 310,
+        "train_weighted_mse": 0.0198978443052577,
+        "validation_action_mse": [
+          0.0003963510971516371,
+          0.011923106387257576
+        ],
+        "validation_weighted_mse": 0.0186447873711586
+      },
+      {
+        "epoch": 320,
+        "train_weighted_mse": 0.01858389126011828,
+        "validation_action_mse": [
+          0.0003869427600875497,
+          0.01128555741161108
+        ],
+        "validation_weighted_mse": 0.018024947494268417
+      },
+      {
+        "epoch": 330,
+        "train_weighted_mse": 0.0184454647084113,
+        "validation_action_mse": [
+          0.0003897424612659961,
+          0.011172933503985405
+        ],
+        "validation_weighted_mse": 0.018058225512504578
+      },
+      {
+        "epoch": 340,
+        "train_weighted_mse": 0.018382774432892296,
+        "validation_action_mse": [
+          0.000405779603170231,
+          0.011048468761146069
+        ],
+        "validation_weighted_mse": 0.01850918121635914
+      },
+      {
+        "epoch": 350,
+        "train_weighted_mse": 0.01816948567133652,
+        "validation_action_mse": [
+          0.0003905250923708081,
+          0.011446052230894566
+        ],
+        "validation_weighted_mse": 0.018219828605651855
+      },
+      {
+        "epoch": 360,
+        "train_weighted_mse": 0.018038317393859294,
+        "validation_action_mse": [
+          0.0003936348657589406,
+          0.010888183489441872
+        ],
+        "validation_weighted_mse": 0.018040407449007034
+      },
+      {
+        "epoch": 370,
+        "train_weighted_mse": 0.017410458159464286,
+        "validation_action_mse": [
+          0.00037679739762097597,
+          0.010239079594612122
+        ],
+        "validation_weighted_mse": 0.017177056521177292
+      },
+      {
+        "epoch": 380,
+        "train_weighted_mse": 0.0175904446761949,
+        "validation_action_mse": [
+          0.0003916144196409732,
+          0.011971568688750267
+        ],
+        "validation_weighted_mse": 0.018517445772886276
+      },
+      {
+        "epoch": 390,
+        "train_weighted_mse": 0.017051585225825852,
+        "validation_action_mse": [
+          0.0003670457226689905,
+          0.011128253303468227
+        ],
+        "validation_weighted_mse": 0.017309589311480522
+      },
+      {
+        "epoch": 400,
+        "train_weighted_mse": 0.017049948107042433,
+        "validation_action_mse": [
+          0.00036720436764881015,
+          0.010344450362026691
+        ],
+        "validation_weighted_mse": 0.016922764480113983
+      },
+      {
+        "epoch": 410,
+        "train_weighted_mse": 0.016885663711981736,
+        "validation_action_mse": [
+          0.0003576940798666328,
+          0.010378406383097172
+        ],
+        "validation_weighted_mse": 0.016635414212942123
+      },
+      {
+        "epoch": 420,
+        "train_weighted_mse": 0.016850650561634845,
+        "validation_action_mse": [
+          0.00036435251240618527,
+          0.009881693869829178
+        ],
+        "validation_weighted_mse": 0.016600128263235092
+      },
+      {
+        "epoch": 430,
+        "train_weighted_mse": 0.01635605683894947,
+        "validation_action_mse": [
+          0.00035878547350876033,
+          0.010099140927195549
+        ],
+        "validation_weighted_mse": 0.016530705615878105
+      },
+      {
+        "epoch": 440,
+        "train_weighted_mse": 0.016422335793198014,
+        "validation_action_mse": [
+          0.0003532300179358572,
+          0.009919407777488232
+        ],
+        "validation_weighted_mse": 0.016263063997030258
+      },
+      {
+        "epoch": 450,
+        "train_weighted_mse": 0.01624338198434885,
+        "validation_action_mse": [
+          0.00035136734368279576,
+          0.009698964655399323
+        ],
+        "validation_weighted_mse": 0.016093237325549126
+      },
+      {
+        "epoch": 460,
+        "train_weighted_mse": 0.016137172594969093,
+        "validation_action_mse": [
+          0.00035189263871870935,
+          0.009717095643281937
+        ],
+        "validation_weighted_mse": 0.016119111329317093
+      },
+      {
+        "epoch": 470,
+        "train_weighted_mse": 0.016092312206260072,
+        "validation_action_mse": [
+          0.00035367708187550306,
+          0.009237908758223057
+        ],
+        "validation_weighted_mse": 0.01593662053346634
+      },
+      {
+        "epoch": 480,
+        "train_weighted_mse": 0.015863668184777458,
+        "validation_action_mse": [
+          0.0003478013095445931,
+          0.009410609491169453
+        ],
+        "validation_weighted_mse": 0.015834946185350418
+      },
+      {
+        "epoch": 490,
+        "train_weighted_mse": 0.015748521468403533,
+        "validation_action_mse": [
+          0.00034826432238332927,
+          0.009130340069532394
+        ],
+        "validation_weighted_mse": 0.01570962741971016
+      },
+      {
+        "epoch": 500,
+        "train_weighted_mse": 0.015759738963347477,
+        "validation_action_mse": [
+          0.00034927844535559416,
+          0.008971420116722584
+        ],
+        "validation_weighted_mse": 0.015662619844079018
+      }
+    ],
+    "initial_checkpoint_sha256": null,
+    "initial_track_id": null,
+    "initial_validation_mse": 0.5203773975372314,
+    "initial_validation_weighted_mse": 12.567657470703125,
+    "input_normalization": "training_episode_statistics_folded_into_encoder",
+    "learning_rate": 0.001,
+    "method": "sensor_only_behavior_cloning",
+    "mirror_augmentation": false,
+    "observation_schema": "forward-road-rays-17-v2",
+    "original_train_samples": 30530,
+    "readout_hidden": 128,
+    "scheduler": "cosine_to_one_tenth_learning_rate",
+    "seed": 157,
+    "selected_epoch": 200,
+    "selected_global_epoch": 12888,
+    "selected_validation_weighted_mse": 0.024060389026999474,
+    "selection_method": "development_laps",
+    "teacher_config": {
+      "brake_fraction": 0.95,
+      "grip_fraction": 0.98,
+      "line_blend": 1.0,
+      "lookahead_seconds": 0.33999999999999997,
+      "speed_cap_mps": 0.0,
+      "visibility_distance": 0.0
+    },
+    "teacher_mix": 1.0,
+    "teacher_plan_sha256": "e20e8ce4d1d5df78899f474713e02c1d59505c6a8e512209a6c01554b5fbb31d",
+    "threads": 12,
+    "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+    "train_samples": 30530,
+    "training_loss_space": "actions",
+    "training_target": "teacher_actions",
+    "training_target_clip": null,
+    "validation_episode_ids": [
+      3,
+      4
+    ],
+    "validation_samples": 6106,
+    "wall_seconds": 239.02404540000134
+  },
+  "trial_best": {
+    "checkpoint_sha256": "04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9",
+    "epochs_trained": 13188,
+    "evaluation": {
+      "best_valid_lap_time_seconds": 149.17834979209644,
+      "checkpoint_sha256": "04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9",
+      "completion_rate": 1.0,
+      "cruise_time_fraction": 0.0,
+      "driver": "learned_sensor_only",
+      "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+      "inference_workers": 8,
+      "max_seconds": 600,
+      "mean_route_distance_reached_m": 5451.000000000003,
+      "mean_speed_kmh": 130.7075623206641,
+      "median_valid_lap_time_seconds": 149.17962549170852,
+      "observation_schema": "forward-road-rays-17-v2",
+      "peak_speed_kmh": 224.0625332502756,
+      "runs": [
+        {
+          "action_steps": 4515,
+          "lap_complete": true,
+          "lap_time_seconds": 149.21354871801773,
+          "mean_speed_kmh": 130.68419548425047,
+          "peak_speed_kmh": 224.06251239315847,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.48333333333332,
+          "start": {},
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.043596015885
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17955213177413,
+          "mean_speed_kmh": 130.7133271826292,
+          "peak_speed_kmh": 224.06251952344803,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.049781650388011994,
+            "lateral_offset": -1.0718798652734505
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.051037185283
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17965799012362,
+          "mean_speed_kmh": 130.71324013826353,
+          "peak_speed_kmh": 224.06252468430432,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.024004874336334515,
+            "lateral_offset": -1.007109422684075
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.04738818644
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.1796186382191,
+          "mean_speed_kmh": 130.71325824889811,
+          "peak_speed_kmh": 224.0625182930381,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.02236321076493645,
+            "lateral_offset": -1.0724447247381632
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.0481452489785
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17963234519797,
+          "mean_speed_kmh": 130.7131711493414,
+          "peak_speed_kmh": 224.06251466326003,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.00413896768190937,
+            "lateral_offset": 0.7377463120544929
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.044501806436
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.179574280708,
+          "mean_speed_kmh": 130.7133051586109,
+          "peak_speed_kmh": 224.0625126698184,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.015028953984139885,
+            "lateral_offset": -1.0298798779863438
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.0501092401655
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17864662759274,
+          "mean_speed_kmh": 130.7132506863266,
+          "peak_speed_kmh": 224.06252024545324,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": -0.04347441918842039,
+            "lateral_offset": 0.850299998140462
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.047817915758
+        },
+        {
+          "action_steps": 4515,
+          "lap_complete": true,
+          "lap_time_seconds": 149.21226020618775,
+          "mean_speed_kmh": 130.6842817094179,
+          "peak_speed_kmh": 224.0625171806688,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.48333333333332,
+          "start": {
+            "heading_offset": 0.024214002349949415,
+            "lateral_offset": -0.6772085351513457
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.047190526296
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17834979209644,
+          "mean_speed_kmh": 130.7144827236609,
+          "peak_speed_kmh": 224.06252973318408,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": 0.012685709136980708,
+            "lateral_offset": 1.471253722207194
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.099367551842
+        },
+        {
+          "action_steps": 4514,
+          "lap_complete": true,
+          "lap_time_seconds": 149.17977917521569,
+          "mean_speed_kmh": 130.71311072524185,
+          "peak_speed_kmh": 224.0625332502756,
+          "progress": 1.0,
+          "route_distance_reached_m": 5451.000000000004,
+          "seconds_above_255_kmh": 0.0,
+          "seconds_within_245_to_255_kmh": 0.0,
+          "section_passed": true,
+          "section_survived": true,
+          "simulation_seconds": 150.45,
+          "start": {
+            "heading_offset": 0.042920246447743685,
+            "lateral_offset": -0.3289571358340302
+          },
+          "termination_reason": "lap_complete",
+          "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+          "travel_distance_m": 5463.041996790778
+        }
+      ],
+      "section_pass_rate": null,
+      "section_survival_rate": 1.0,
+      "task": "full_laps",
+      "teacher_config": null,
+      "teacher_plan_sha256": null,
+      "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+      "valid_lap_times_seconds": [
+        149.21354871801773,
+        149.17955213177413,
+        149.17965799012362,
+        149.1796186382191,
+        149.17963234519797,
+        149.179574280708,
+        149.17864662759274,
+        149.21226020618775,
+        149.17834979209644,
+        149.17977917521569
+      ],
+      "wall_seconds": 21.939904700000625
+    },
+    "evaluation_protocol": {
+      "max_seconds": 600,
+      "runs": 10,
+      "start_seed": 20261022,
+      "version": 1
+    },
+    "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+    "selected_global_epoch": 9360,
+    "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+    "version": 1
+  },
+  "validation": null,
+  "validation_only_restart": false,
+  "wall_seconds": 240.8745295000008
+}

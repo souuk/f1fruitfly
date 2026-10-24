@@ -1,6 +1,6 @@
 {
   "checkpoint_sha256": "04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9",
-  "epochs_trained": 9488,
+  "epochs_trained": 14690,
   "evaluation": {
     "best_valid_lap_time_seconds": 149.17834979209644,
     "checkpoint_sha256": "04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9",

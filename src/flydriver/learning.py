@@ -523,6 +523,7 @@ def train_imitation(
     teacher_mix: float = 1.0,
     evaluation_archive: Path | None = None,
     evaluation_workers: int = 1,
+    loss_space: str = "actions",
 ) -> dict:
     if epochs < 1 or batch_size < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Training epochs, batch size, and learning rate must be positive")
@@ -532,6 +533,8 @@ def train_imitation(
         raise ValueError("Teacher mix must be finite and in [0, 1]")
     if teacher_mix < 1 and initial_checkpoint is None:
         raise ValueError("Gentle teacher mixing requires saved initial checkpoint weights")
+    if loss_space not in ("actions", "logits"):
+        raise ValueError("Training loss space must be actions or logits")
     if type(evaluation_interval) is not int or evaluation_interval < 1:
         raise ValueError("Driving evaluation interval must be a positive integer")
     from flydriver.resources import training_thread_count
@@ -649,6 +652,8 @@ def train_imitation(
         "evaluation_workers": evaluation_workers,
         "teacher_mix": teacher_mix,
         "training_target": "teacher_actions" if teacher_mix == 1 else "frozen_initial_policy_blend",
+        "training_loss_space": loss_space,
+        "training_target_clip": 0.999 if loss_space == "logits" else None,
     }
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
@@ -696,9 +701,15 @@ def train_imitation(
         total = 0.0
         for begin in range(0, len(permutation), batch_size):
             indices = permutation[begin : begin + batch_size]
-            prediction = model(x[indices])
+            if loss_space == "logits":
+                activity, _ = model._propagate(x[indices])
+                prediction = model.readout(activity)
+                expected = training_targets[indices].clamp(-0.999, 0.999).atanh()
+            else:
+                prediction = model(x[indices])
+                expected = training_targets[indices]
             # Steering gets equal influence despite its smaller typical magnitude.
-            loss = ((prediction - training_targets[indices]).square() * action_weights).mean()
+            loss = ((prediction - expected).square() * action_weights).mean()
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
@@ -815,6 +826,8 @@ def train_imitation(
         "evaluation_workers": evaluation_workers,
         "teacher_mix": teacher_mix,
         "training_target": "teacher_actions" if teacher_mix == 1 else "frozen_initial_policy_blend",
+        "training_loss_space": loss_space,
+        "training_target_clip": 0.999 if loss_space == "logits" else None,
         "initial_checkpoint_sha256": model.training_metadata["initial_checkpoint_sha256"],
         "initial_track_id": initial_track_id,
         "teacher_config": metadata.get("teacher_config"),

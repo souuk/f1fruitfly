@@ -1,0 +1,10 @@
+Collected attempt 1/4: 3803 samples
+Collected attempt 2/4: 7606 samples
+Collected attempt 3/4: 11414 samples
+Collected attempt 4/4: 15217 samples
+{'config': {'mix': 0.001, 'anchor_weight': 1.0, 'ridge': 0.01}, 'score': (0.0, 3152.8196223447976)}
+{'config': {'mix': 0.001, 'anchor_weight': 10.0, 'ridge': 0.01}, 'score': (0.0, 4811.195655540168)}
+{'config': {'mix': 0.01, 'anchor_weight': 1.0, 'ridge': 0.01}, 'score': (0.0, 3150.7539187936436)}
+{'config': {'mix': 0.01, 'anchor_weight': 10.0, 'ridge': 0.01}, 'score': (0.0, 4811.123748043404)}
+{'config': {'mix': 0.1, 'anchor_weight': 1.0, 'ridge': 0.01}, 'score': (0.0, 1586.470708953846)}
+{'config': {'mix': 0.1, 'anchor_weight': 10.0, 'ridge': 0.01}, 'score': (0.0, 4810.454759945931)}

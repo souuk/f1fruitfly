@@ -1,0 +1,147 @@
+{
+  "data_version": 1,
+  "episodes": [
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46312004335633,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.0476862102929874,
+        "lateral_offset": 1.1942516207267126
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47317481821752,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.01817384103243093,
+        "lateral_offset": -0.10296031425475283
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47321867516752,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.011617909104450097,
+        "lateral_offset": -0.009833988554313944
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47446080234363,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.006495332062041767,
+        "lateral_offset": -0.3941170874880744
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.4653885907743,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.00667396545650787,
+        "lateral_offset": 1.0488091991218242
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46252840454385,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.02057269891742028,
+        "lateral_offset": 1.4283869215770162
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46618971600441,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.016233564882268722,
+        "lateral_offset": 0.9491710176828332
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46943493374131,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.004498562068664627,
+        "lateral_offset": 0.16989854565682627
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.4722089352923,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.04866542554947289,
+        "lateral_offset": -0.07545866810961366
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47246526188333,
+      "reason": "",
+      "start": {
+        "heading_offset": -0.030128000041052885,
+        "lateral_offset": 0.06298956763695651
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.46681012941826,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.004551839691278779,
+        "lateral_offset": 0.7934530384063718
+      },
+      "valid": true
+    },
+    {
+      "complete_lap": true,
+      "lap_time_seconds": 100.47788800578435,
+      "reason": "",
+      "start": {
+        "heading_offset": 0.01640297181559354,
+        "lateral_offset": -0.9980398030190677
+      },
+      "valid": true
+    }
+  ],
+  "graph_id": "09b0be15db188dd128ffb9a7bc755e9a9321b4660c7d7ecef83bebb43778f9df",
+  "laps": 12,
+  "observation_schema": "forward-road-rays-17-v2",
+  "policy_lap_seconds": 200,
+  "policy_laps": 0,
+  "policy_probability_on_sections": 0.0,
+  "rollout_checkpoint_sha256": null,
+  "samples": 36636,
+  "sections": 0,
+  "seed": 20261126,
+  "standing_starts": false,
+  "teacher_config": {
+    "brake_fraction": 0.95,
+    "grip_fraction": 0.98,
+    "line_blend": 1.0,
+    "lookahead_seconds": 0.33999999999999997,
+    "speed_cap_mps": 0.0,
+    "visibility_distance": 0.0
+  },
+  "teacher_plan_sha256": "e20e8ce4d1d5df78899f474713e02c1d59505c6a8e512209a6c01554b5fbb31d",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb",
+  "wall_seconds": 40.074520199999824
+}

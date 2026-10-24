@@ -1,0 +1,63 @@
+{
+  "base_sha256": "3306b462b24167f098adf4ec50208b3ebf50cbeeea73e791c6226856e96a8442",
+  "commands": [
+    [
+      "scripts/collect_failure_recoveries.py",
+      "--checkpoint",
+      "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012888-1c58aea49774.pt",
+      "--output",
+      "artifacts\\fresh-racing-recoveries\\round-1\\corrections.npz",
+      "--attempts",
+      "4",
+      "--teacher-plan",
+      "src\\flydriver\\assets\\racing-teacher.npz",
+      "--seed",
+      "20261129"
+    ],
+    [
+      "scripts/collect_teacher_corrections.py",
+      "--base",
+      "artifacts\\fresh-racing-lap-comparison\\teacher-laps.npz",
+      "--corrections",
+      "artifacts\\fresh-racing-recoveries\\round-1\\corrections.npz",
+      "--output",
+      "artifacts\\fresh-racing-recoveries\\round-1\\demonstrations.npz"
+    ],
+    [
+      "scripts/train_curriculum_trial.py",
+      "--dataset",
+      "artifacts\\fresh-racing-recoveries\\round-1\\demonstrations.npz",
+      "--output",
+      "artifacts\\fresh-racing-recoveries\\round-1\\training",
+      "--epochs",
+      "200",
+      "--evaluation-interval",
+      "25",
+      "--initialize-from",
+      "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012888-1c58aea49774.pt",
+      "--learning-rate",
+      "0.0001",
+      "--seed",
+      "163",
+      "--validation-seed",
+      "20261130",
+      "--evaluation-workers",
+      "8"
+    ]
+  ],
+  "max_speed_mps": null,
+  "source_actor": "artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012888-1c58aea49774.pt",
+  "source_actor_sha256": "1c58aea497749ff3b8a19388db933bb26d9a8596c9356223f396c117ca2a763c",
+  "source_report": "artifacts\\fresh-racing-lap-comparison\\actions\\report.json",
+  "source_report_sha256": "6381ec9ac7a8ce10a7984d2292b4639a6f773bad32c040da0229954595f9ae39",
+  "teacher_config": {
+    "brake_fraction": 0.95,
+    "grip_fraction": 0.98,
+    "line_blend": 1.0,
+    "lookahead_seconds": 0.33999999999999997,
+    "speed_cap_mps": 0.0,
+    "visibility_distance": 0.0
+  },
+  "teacher_plan_sha256": "e20e8ce4d1d5df78899f474713e02c1d59505c6a8e512209a6c01554b5fbb31d",
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

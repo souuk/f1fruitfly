@@ -59,6 +59,10 @@ The [unassisted full-lap PPO continuation](docs/checkpoints/coordinated-pace-lea
 reaches **149.180 seconds** at selected epoch **9,360**, passing all 30 selection
 laps and 20 fresh-audit laps. A 300-epoch racing-line recovery is rejected;
 the cumulative completed ledger reaches **9,488**.
+The [teacher-speed distillation trials](docs/checkpoints/teacher-speed-distillation.md)
+retain that validated actor. Faster experimental fly candidates reach **305 km/h**
+but fail full laps; all-corner teacher-state practice advances the strongest to
+about **716 m**. No pace promotion is warranted, and the ledger reaches **14,690**.
 Racing-teacher pace and sub-90-second neural laps remain outstanding; broader
 reliability and pace work continues in Checkpoint 5.
 

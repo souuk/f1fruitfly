@@ -1,0 +1,80 @@
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from flydriver.learning import driving_score, write_report
+from flydriver.track import SHANGHAI_TRACK_ID
+
+
+def best_row(result):
+    return max(result["training"]["driving_selection_history"], key=lambda row: driving_score(row["evaluation"]))
+
+
+def main():
+    root = Path("artifacts/all-corner-racing-practice")
+    if root.exists():
+        raise ValueError("Keep earlier trials")
+    root.mkdir()
+    (root / "runner.txt").write_bytes(Path(__file__).read_bytes())
+    prior = json.loads(Path("artifacts/fresh-racing-lap-comparison/actions/report.json").read_text())
+    strongest = best_row(prior)
+    source = Path(strongest["checkpoint_path"])
+    base = Path("artifacts/fresh-racing-lap-comparison/teacher-laps.npz")
+    plan = Path("src/flydriver/assets/racing-teacher.npz")
+    report = {"track_id": SHANGHAI_TRACK_ID, "rounds": [], "status": "running"}
+    started = time.perf_counter()
+    try:
+        for index in range(3):
+            stage = root / f"round-{index + 1}"
+            stage.mkdir()
+            commands = [
+                ["scripts/collect_racing_state_practice.py", "--checkpoint", str(source),
+                 "--teacher-plan", str(plan), "--output", str(stage / "practice.npz"),
+                 "--seed", str(20261214 + index)],
+                ["scripts/collect_teacher_corrections.py", "--base", str(base),
+                 "--corrections", str(stage / "practice.npz"), "--output", str(stage / "merged.npz")],
+                ["scripts/train_curriculum_trial.py", "--dataset", str(stage / "merged.npz"),
+                 "--output", str(stage / "training"), "--initialize-from", str(source),
+                 "--epochs", "200", "--evaluation-interval", "25", "--learning-rate", "0.0003",
+                 "--evaluation-workers", "8", "--seed", str(173 + index),
+                 "--validation-seed", str(20261220 + index)],
+            ]
+            write_report(stage / "source.json", {"track_id": SHANGHAI_TRACK_ID,
+                "source_checkpoint": str(source), "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                "source_evaluation": strongest["evaluation"], "commands": commands})
+            for step, command in enumerate(commands):
+                with (stage / f"step-{step+1}.log").open("w", encoding="utf-8") as log:
+                    subprocess.run([sys.executable, *command], stdout=log, stderr=subprocess.STDOUT, check=True)
+            result = json.loads((stage / "training/report.json").read_text())
+            next_row = best_row(result)
+            report["rounds"].append({"report": str(stage / "training/report.json"),
+                "strongest_candidate": next_row["evaluation"], "promoted": result["promoted"],
+                "global_best": result["global_best"]})
+            report["wall_seconds"] = time.perf_counter() - started
+            write_report(root / "report.json", report)
+            print({"round": index+1, "score": driving_score(next_row["evaluation"]), "promoted": result["promoted"]}, flush=True)
+            if result["promoted"]:
+                report["stop_reason"] = "Passed both promotion gates"
+                break
+            if driving_score(next_row["evaluation"]) <= driving_score(strongest["evaluation"]):
+                report["stop_reason"] = "Independent driving did not advance"
+                break
+            strongest = next_row
+            source = Path(strongest["checkpoint_path"])
+            base = stage / "merged.npz"
+        else:
+            report["stop_reason"] = "Completed the bounded budget"
+        report["status"] = "complete"
+    except Exception as error:
+        report.update(status="failed", error=str(error))
+        raise
+    finally:
+        report["wall_seconds"] = time.perf_counter() - started
+        write_report(root / "report.json", report)
+
+
+if __name__ == "__main__":
+    main()

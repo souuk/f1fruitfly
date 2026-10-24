@@ -18,3 +18,4 @@ data/checkpoints/final-pace-ppo/*.txt text eol=lf
 # Experiment inventories identify exact captured bytes, including text newlines.
 data/checkpoints/racing-profile-refinement-2026-10-23/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 data/checkpoints/coordinated-pace-learning-2026-10-23/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/checkpoints/teacher-speed-distillation-2026-10-23/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

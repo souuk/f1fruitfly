@@ -1,0 +1,619 @@
+{
+  "drivers": {
+    "faster": {
+      "checkpoint": "artifacts\\trusted-racing-readout\\candidate-01.pt",
+      "distance_m": 4821.452307525263,
+      "lap_complete": false,
+      "lap_time_seconds": null,
+      "minimum_clearance_m": 0.05486289493153371,
+      "section_min_clearance": [
+        {
+          "from_m": 0,
+          "minimum_clearance_m": 5.1505500830858555
+        },
+        {
+          "from_m": 250,
+          "minimum_clearance_m": 5.131472271522208
+        },
+        {
+          "from_m": 500,
+          "minimum_clearance_m": 4.725343669442974
+        },
+        {
+          "from_m": 750,
+          "minimum_clearance_m": 4.081495091088228
+        },
+        {
+          "from_m": 1000,
+          "minimum_clearance_m": 4.774854581122881
+        },
+        {
+          "from_m": 1250,
+          "minimum_clearance_m": 4.4492667161691175
+        },
+        {
+          "from_m": 1500,
+          "minimum_clearance_m": 4.048731064749609
+        },
+        {
+          "from_m": 1750,
+          "minimum_clearance_m": 4.6170659254592605
+        },
+        {
+          "from_m": 2000,
+          "minimum_clearance_m": 4.049526353109962
+        },
+        {
+          "from_m": 2250,
+          "minimum_clearance_m": 4.464443232871647
+        },
+        {
+          "from_m": 2500,
+          "minimum_clearance_m": 4.369998598859901
+        },
+        {
+          "from_m": 2750,
+          "minimum_clearance_m": 4.452712467756255
+        },
+        {
+          "from_m": 3000,
+          "minimum_clearance_m": 2.6501726287910032
+        },
+        {
+          "from_m": 3250,
+          "minimum_clearance_m": 4.339267293925782
+        },
+        {
+          "from_m": 3500,
+          "minimum_clearance_m": 5.514357069626319
+        },
+        {
+          "from_m": 3750,
+          "minimum_clearance_m": 5.699073235030115
+        },
+        {
+          "from_m": 4000,
+          "minimum_clearance_m": 5.607250268012414
+        },
+        {
+          "from_m": 4250,
+          "minimum_clearance_m": 5.502568142592864
+        },
+        {
+          "from_m": 4500,
+          "minimum_clearance_m": 5.608784697831294
+        },
+        {
+          "from_m": 4750,
+          "minimum_clearance_m": 0.05486289493153371
+        }
+      ],
+      "states": {
+        "2900": {
+          "car": {
+            "acceleration": -0.21167270301816643,
+            "heading": 2.1129500333362,
+            "lateral_speed": -0.023232355626512272,
+            "speed": 57.40005635477282,
+            "steering": 0.0009963251110610156,
+            "x": 69.22497681405122,
+            "y": 283.55852225907256,
+            "yaw_rate": 0.014611865619855821
+          },
+          "ticks": 10420,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.5322703576880821,
+            "lap_time": null,
+            "last_position": [
+              69.22497681405122,
+              283.55852225907256
+            ],
+            "next_gate": 18,
+            "passed": 17,
+            "progress": 0.5322703576880821,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "3000": {
+          "car": {
+            "acceleration": -2.7985897463713627,
+            "heading": 2.0914285373006134,
+            "lateral_speed": 0.04730710840880601,
+            "speed": 57.45600312168335,
+            "steering": -0.0018355651141739855,
+            "x": 17.732008516430827,
+            "y": 369.65289441997896,
+            "yaw_rate": -0.03162692066912811
+          },
+          "ticks": 10628,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.5506735912196706,
+            "lap_time": null,
+            "last_position": [
+              17.732008516430827,
+              369.65289441997896
+            ],
+            "next_gate": 18,
+            "passed": 17,
+            "progress": 0.5506735912196706,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "3050": {
+          "car": {
+            "acceleration": -6.8156991790803545,
+            "heading": 2.0924793392115593,
+            "lateral_speed": -0.033814563395797165,
+            "speed": 51.86573717028034,
+            "steering": 0.0019683075868451804,
+            "x": -6.6662499999868094,
+            "y": 412.68838435899,
+            "yaw_rate": 0.02873928425068677
+          },
+          "ticks": 10736,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.5597487216738638,
+            "lap_time": null,
+            "last_position": [
+              -6.6662499999868094,
+              412.68838435899
+            ],
+            "next_gate": 18,
+            "passed": 17,
+            "progress": 0.5597487216738638,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "3100": {
+          "car": {
+            "acceleration": -18.98359412869212,
+            "heading": 2.101248147673565,
+            "lateral_speed": 0.022488700103991358,
+            "speed": 38.35081398885514,
+            "steering": -0.004325170547728887,
+            "x": -31.73239281334521,
+            "y": 455.3837940101084,
+            "yaw_rate": -0.03832097322622268
+          },
+          "ticks": 10864,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.5688322154210705,
+            "lap_time": null,
+            "last_position": [
+              -31.73239281334521,
+              455.3837940101084
+            ],
+            "next_gate": 19,
+            "passed": 18,
+            "progress": 0.5688322154210705,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "4750": {
+          "car": {
+            "acceleration": -13.601468832441697,
+            "heading": -1.0014923986984874,
+            "lateral_speed": 0.01643153134494454,
+            "speed": 34.907858627436596,
+            "steering": -0.0025601431554580795,
+            "x": 641.8059207168664,
+            "y": -424.7523246389704,
+            "yaw_rate": -0.022686107536881862
+          },
+          "ticks": 15484,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.8715231129874742,
+            "lap_time": null,
+            "last_position": [
+              641.8059207168664,
+              -424.7523246389704
+            ],
+            "next_gate": 28,
+            "passed": 27,
+            "progress": 0.8715231129874742,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        }
+      },
+      "termination_reason": "off_track",
+      "worst_position_m": 4821.30544203709
+    },
+    "protected": {
+      "checkpoint": "artifacts\\best-fly\\04579d771418c493b7181f4c7897ebfe69750f96fa824f9b15c00c39091e6ff9.pt",
+      "distance_m": 5451.000000000004,
+      "lap_complete": true,
+      "lap_time_seconds": 149.21354871801773,
+      "minimum_clearance_m": 1.0627645210858065,
+      "section_min_clearance": [
+        {
+          "from_m": 0,
+          "minimum_clearance_m": 5.1505500830858555
+        },
+        {
+          "from_m": 250,
+          "minimum_clearance_m": 5.146332521280515
+        },
+        {
+          "from_m": 500,
+          "minimum_clearance_m": 4.708661522506419
+        },
+        {
+          "from_m": 750,
+          "minimum_clearance_m": 4.087934323120768
+        },
+        {
+          "from_m": 1000,
+          "minimum_clearance_m": 4.783375065558601
+        },
+        {
+          "from_m": 1250,
+          "minimum_clearance_m": 4.500225728739926
+        },
+        {
+          "from_m": 1500,
+          "minimum_clearance_m": 4.08689817259343
+        },
+        {
+          "from_m": 1750,
+          "minimum_clearance_m": 4.660676660412157
+        },
+        {
+          "from_m": 2000,
+          "minimum_clearance_m": 4.092984262990436
+        },
+        {
+          "from_m": 2250,
+          "minimum_clearance_m": 4.438776687669254
+        },
+        {
+          "from_m": 2500,
+          "minimum_clearance_m": 4.374517894383555
+        },
+        {
+          "from_m": 2750,
+          "minimum_clearance_m": 4.453480343300986
+        },
+        {
+          "from_m": 3000,
+          "minimum_clearance_m": 2.966961594537566
+        },
+        {
+          "from_m": 3250,
+          "minimum_clearance_m": 4.357031896246873
+        },
+        {
+          "from_m": 3500,
+          "minimum_clearance_m": 5.511733858670103
+        },
+        {
+          "from_m": 3750,
+          "minimum_clearance_m": 5.701073768841725
+        },
+        {
+          "from_m": 4000,
+          "minimum_clearance_m": 5.607628119041327
+        },
+        {
+          "from_m": 4250,
+          "minimum_clearance_m": 5.501284664573465
+        },
+        {
+          "from_m": 4500,
+          "minimum_clearance_m": 5.622629899693186
+        },
+        {
+          "from_m": 4750,
+          "minimum_clearance_m": 3.976874896295339
+        },
+        {
+          "from_m": 5000,
+          "minimum_clearance_m": 1.0627645210858065
+        },
+        {
+          "from_m": 5250,
+          "minimum_clearance_m": 4.715108331349446
+        }
+      ],
+      "states": {
+        "2900": {
+          "car": {
+            "acceleration": -0.5145931107168167,
+            "heading": 2.1127960786164053,
+            "lateral_speed": -0.023090882544593492,
+            "speed": 57.12429029351947,
+            "steering": 0.0009034060834422663,
+            "x": 69.57163697844008,
+            "y": 282.98150354913395,
+            "yaw_rate": 0.01408824031977372
+          },
+          "ticks": 10504,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.5321468675910723,
+            "lap_time": null,
+            "last_position": [
+              69.57163697844008,
+              282.98150354913395
+            ],
+            "next_gate": 18,
+            "passed": 17,
+            "progress": 0.5321468675910723,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "3000": {
+          "car": {
+            "acceleration": -2.9284093726411697,
+            "heading": 2.0919977830621086,
+            "lateral_speed": 0.04708069898345199,
+            "speed": 57.14496595754921,
+            "steering": -0.0018902229910105883,
+            "x": 18.337080341985008,
+            "y": 368.6082879869334,
+            "yaw_rate": -0.032145220908166704
+          },
+          "ticks": 10712,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.5504521891467589,
+            "lap_time": null,
+            "last_position": [
+              18.337080341985008,
+              368.6082879869334
+            ],
+            "next_gate": 18,
+            "passed": 17,
+            "progress": 0.5504521891467589,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "3050": {
+          "car": {
+            "acceleration": -7.366752919035946,
+            "heading": 2.092680243304928,
+            "lateral_speed": -0.03312422539981886,
+            "speed": 50.83828030411404,
+            "steering": 0.001961422370419301,
+            "x": -6.673754401926352,
+            "y": 412.7089866255341,
+            "yaw_rate": 0.02826383702829362
+          },
+          "ticks": 10824,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.559752685796313,
+            "lap_time": null,
+            "last_position": [
+              -6.673754401926352,
+              412.7089866255341
+            ],
+            "next_gate": 18,
+            "passed": 17,
+            "progress": 0.559752685796313,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "3100": {
+          "car": {
+            "acceleration": -19.114857455811887,
+            "heading": 2.0987053406137477,
+            "lateral_speed": 0.02460577533721725,
+            "speed": 36.21185484631052,
+            "steering": -0.004318213687358568,
+            "x": -31.615141972705004,
+            "y": 455.2462247349155,
+            "yaw_rate": -0.0387042525368175
+          },
+          "ticks": 10956,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.5687993630761571,
+            "lap_time": null,
+            "last_position": [
+              -31.615141972705004,
+              455.2462247349155
+            ],
+            "next_gate": 19,
+            "passed": 18,
+            "progress": 0.5687993630761571,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "4750": {
+          "car": {
+            "acceleration": -12.497084496076525,
+            "heading": -1.0021614568663768,
+            "lateral_speed": 0.01342043939678918,
+            "speed": 33.03452529295551,
+            "steering": -0.001973860449734959,
+            "x": 641.8443244462445,
+            "y": -424.85971789723794,
+            "yaw_rate": -0.017582059834085673
+          },
+          "ticks": 15592,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.8715434864744486,
+            "lap_time": null,
+            "last_position": [
+              641.8443244462445,
+              -424.85971789723794
+            ],
+            "next_gate": 28,
+            "passed": 27,
+            "progress": 0.8715434864744486,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "4900": {
+          "car": {
+            "acceleration": 6.29497286265746,
+            "heading": 2.3959686677984102,
+            "lateral_speed": 0.3492227860512802,
+            "speed": 36.00392977602462,
+            "steering": -0.0412813851929989,
+            "x": 586.1080402707212,
+            "y": -431.57943893960754,
+            "yaw_rate": -0.41691169944186274
+          },
+          "ticks": 16472,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.8990839743308568,
+            "lap_time": null,
+            "last_position": [
+              586.1080402707212,
+              -431.57943893960754
+            ],
+            "next_gate": 29,
+            "passed": 28,
+            "progress": 0.8990839743308568,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "5000": {
+          "car": {
+            "acceleration": 2.2531204027723106,
+            "heading": 2.183075696425897,
+            "lateral_speed": -0.017792766306154627,
+            "speed": 54.671495349669485,
+            "steering": 0.000329179106507311,
+            "x": 527.6906053718257,
+            "y": -350.90190668928943,
+            "yaw_rate": 0.007753685915490415
+          },
+          "ticks": 16728,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.9173749448984673,
+            "lap_time": null,
+            "last_position": [
+              527.6906053718257,
+              -350.90190668928943
+            ],
+            "next_gate": 30,
+            "passed": 29,
+            "progress": 0.9173749448984673,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "5100": {
+          "car": {
+            "acceleration": -6.213116875300386,
+            "heading": 2.180424485885492,
+            "lateral_speed": -0.0020774850390669086,
+            "speed": 44.7333420428897,
+            "steering": 9.642669354362909e-05,
+            "x": 470.432023705585,
+            "y": -269.0736701314635,
+            "yaw_rate": 0.001534301505625877
+          },
+          "ticks": 16960,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.9356966932498764,
+            "lap_time": null,
+            "last_position": [
+              470.432023705585,
+              -269.0736701314635
+            ],
+            "next_gate": 30,
+            "passed": 29,
+            "progress": 0.9356966932498764,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        },
+        "5150": {
+          "car": {
+            "acceleration": -20.64441588462614,
+            "heading": 2.169011699501075,
+            "lateral_speed": 0.029359595554119326,
+            "speed": 33.19888814763879,
+            "steering": -0.006323710101341581,
+            "x": 441.64542901307897,
+            "y": -227.70819011860593,
+            "yaw_rate": -0.050435035365351835
+          },
+          "ticks": 17108,
+          "tracker": {
+            "complete": false,
+            "high_water": 0.9449419593833007,
+            "lap_time": null,
+            "last_position": [
+              441.64542901307897,
+              -227.70819011860593
+            ],
+            "next_gate": 31,
+            "passed": 30,
+            "progress": 0.9449419593833007,
+            "reason": "",
+            "start_gate": 0,
+            "start_time": 1.2621223500697982,
+            "started": true,
+            "valid": true
+          }
+        }
+      },
+      "termination_reason": "",
+      "worst_position_m": 5200.555035366408
+    }
+  },
+  "track_id": "c8deb1ebe56970eeb7db6e9c8a3e53c71d93cf979c81c8f1a2f9a9a54b98bacb"
+}

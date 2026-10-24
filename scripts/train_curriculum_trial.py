@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--cpu-percent", type=float, default=75)
     parser.add_argument("--initialize-from", type=Path)
     parser.add_argument("--mirror", action="store_true")
+    parser.add_argument("--loss-space", choices=["actions", "logits"], default="actions")
     parser.add_argument(
         "--validate-only", action="store_true", help="Finish a fitted trial without training again"
     )
@@ -100,6 +101,7 @@ def main():
                             evaluation_archive=args.output / "candidates",
                             evaluation_workers=args.evaluation_workers,
                             teacher_mix=args.teacher_mix,
+                            loss_space=args.loss_space,
                         )
             finally:
                 # Preserve completed epochs even if fitting or a later evaluation is interrupted.

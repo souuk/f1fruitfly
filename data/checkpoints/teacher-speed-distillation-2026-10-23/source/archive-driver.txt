@@ -1,0 +1,119 @@
+import hashlib
+import json
+import platform
+import shutil
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from flydriver.best_policy import BestPolicyStore
+from flydriver.graph import load_graph
+from flydriver.learning import driving_score, load_driving_controller, write_report
+from flydriver.resources import available_cpu_count, training_thread_count
+from flydriver.track import SHANGHAI_TRACK_ID, Track
+
+
+def main():
+    root = Path("data/checkpoints/teacher-speed-distillation-2026-10-23")
+    if root.exists():
+        raise ValueError("Keep archived evidence immutable")
+    root.mkdir(parents=True)
+    names = [
+        "cached-racing-distillation", "cached-racing-lap-distillation",
+        "fresh-racing-lap-comparison", "fresh-racing-recoveries", "trusted-racing-readout",
+        "local-faster-corner-repair", "conventional-racing-reference",
+        "all-corner-racing-practice", "all-corner-racing-practice-v2",
+    ]
+    for name in names:
+        source = Path("artifacts") / name
+        shutil.copytree(source, root / name)
+        log = source.with_suffix(".log")
+        if log.exists():
+            shutil.copyfile(log, root / log.name)
+    for filename in [
+        "pace-clearance.json", "pace-clearance-protected.npz", "pace-clearance-faster.npz",
+        "teacher-pace-full-tests.log", "test-cached-distillation.log",
+        "test-racing-logit-full-model.log", "test-trusted-racing-fit.log",
+        "test-racing-practice-collector-v2.log",
+    ]:
+        shutil.copyfile(Path("artifacts") / filename, root / filename)
+    source_dir = root / "source"
+    source_dir.mkdir()
+    sources = [
+        "scripts/distill_racing_readout.py", "scripts/train_racing_laps.py",
+        "scripts/train_curriculum_trial.py", "scripts/advance_racing_recoveries.py",
+        "scripts/refine_trusted_racing_readout.py", "scripts/refine_corner_recovery.py",
+        "scripts/benchmark_teacher_reference.py", "scripts/collect_racing_state_practice.py",
+        "src/flydriver/learning.py", "src/flydriver/readout_refinement.py",
+        "artifacts/run_racing_state_practice.py", "artifacts/inspect_pace_clearance.py",
+    ]
+    for source in sources:
+        shutil.copyfile(source, source_dir / (Path(source).stem + ".txt"))
+    shutil.copyfile(__file__, source_dir / "archive-driver.txt")
+    graph = load_graph()
+    store = BestPolicyStore(graph)
+    (root / "protected.pt").write_bytes(store.checkpoint.read_bytes())
+    write_report(root / "best-fly.json", store.state)
+    prior = json.loads(Path("data/checkpoints/coordinated-pace-learning-2026-10-23/best-fly.json").read_text())
+    assert store.state["checkpoint_sha256"] == prior["checkpoint_sha256"]
+    assert store.state["selected_global_epoch"] == prior["selected_global_epoch"]
+    summary = {"track_id": SHANGHAI_TRACK_ID, "protected_best": store.state, "fly_trials": []}
+
+    def add_trial(name, result, candidates):
+        summary["fly_trials"].append({
+            "name": name, "promoted": result.get("promoted", False),
+            "wall_seconds": result.get("wall_seconds"),
+            "global_epochs_trained": result.get("global_best", {}).get("epochs_trained"),
+            "candidates": candidates,
+        })
+
+    for name in ("cached-racing-distillation", "cached-racing-lap-distillation", "trusted-racing-readout", "local-faster-corner-repair"):
+        result = json.loads((root / name / "report.json").read_text())
+        add_trial(name, result, [row["canonical"] for row in result["candidates"]])
+    for space in ("actions", "logits"):
+        result = json.loads((root / "fresh-racing-lap-comparison" / space / "report.json").read_text())
+        add_trial(f"fresh-{space}", result, [row["evaluation"] for row in result["training"]["driving_selection_history"]])
+    for family, count in [("fresh-racing-recoveries", 2), ("all-corner-racing-practice-v2", 3)]:
+        for index in range(1, count + 1):
+            result = json.loads((root / family / f"round-{index}/training/report.json").read_text())
+            add_trial(f"{family}/round-{index}", result, [row["evaluation"] for row in result["training"]["driving_selection_history"]])
+    last = json.loads((root / "all-corner-racing-practice-v2/round-3/training/report.json").read_text())
+    strongest = max(last["training"]["driving_selection_history"], key=lambda row: driving_score(row["evaluation"]))
+    source = Path(strongest["checkpoint_path"])
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == strongest["evaluation"]["checkpoint_sha256"]
+    (root / "experimental-fast-source.pt").write_bytes(source.read_bytes())
+    summary.update(
+        experimental_fast_source=strongest,
+        conventional_reference=json.loads((root / "conventional-racing-reference/report.json").read_text()),
+        clearance_diagnostic=json.loads((root / "pace-clearance.json").read_text()),
+        teacher_collection=json.loads((root / "fresh-racing-lap-comparison/collection.json").read_text()),
+        environment={
+            "platform": platform.platform(), "python": platform.python_version(),
+            "torch": torch.__version__, "numpy": np.__version__,
+            "available_logical_cpus": available_cpu_count(), "training_threads": training_thread_count(),
+            "inference_workers": 8,
+        },
+        tests={"passed": 481, "integration_deselected": 1, "wall_seconds": 43.67},
+    )
+    candidates = [r for trial in summary["fly_trials"] for r in trial["candidates"]]
+    summary["checked_fly_candidates"] = len(candidates)
+    summary["checked_neural_attempts"] = sum(len(r["runs"]) for r in candidates)
+    summary["completed_neural_attempts"] = sum(run["lap_complete"] for r in candidates for run in r["runs"])
+    summary["protected_trainable_parameter_count"] = sum(p.numel() for p in load_driving_controller(store.checkpoint, graph, Track.shanghai()).parameters())
+    write_report(Path("docs/checkpoints/teacher-speed-distillation.json"), summary)
+    write_report(root / "archive-inventory.json", {
+        "track_id": SHANGHAI_TRACK_ID,
+        "sha256": {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in sorted(root.rglob("*")) if p.is_file()},
+    })
+    print({"archive_mb": sum(p.stat().st_size for p in root.rglob("*") if p.is_file())/1e6,
+           "fly_candidates": len(candidates), "attempts": summary["checked_neural_attempts"],
+           "completed": summary["completed_neural_attempts"], "protected_ledger": store.state["epochs_trained"],
+           "fast_peak_kmh": strongest["evaluation"]["peak_speed_kmh"],
+           "fly_parameters": summary["protected_trainable_parameter_count"],
+           "reference_parameters": summary["conventional_reference"]["parameter_count"]})
+
+
+if __name__ == "__main__":
+    main()

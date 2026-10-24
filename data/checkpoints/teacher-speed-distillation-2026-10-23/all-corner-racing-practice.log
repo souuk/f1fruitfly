@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\souwu\OneDrive\Desktop\projects\resume_larp\f1fruitfly\artifacts\run_racing_state_practice.py", line 80, in <module>
+    main()
+  File "C:\Users\souwu\OneDrive\Desktop\projects\resume_larp\f1fruitfly\artifacts\run_racing_state_practice.py", line 50, in main
+    subprocess.run([sys.executable, *command], stdout=log, stderr=subprocess.STDOUT, check=True)
+  File "C:\Users\souwu\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\souwu\\OneDrive\\Desktop\\projects\\resume_larp\\f1fruitfly\\.venv\\Scripts\\python.exe', 'scripts/collect_racing_state_practice.py', '--checkpoint', 'artifacts\\fresh-racing-lap-comparison\\actions\\candidates\\epoch-00012888-1c58aea49774.pt', '--teacher-plan', 'src\\flydriver\\assets\\racing-teacher.npz', '--output', 'artifacts\\all-corner-racing-practice\\round-1\\practice.npz', '--seed', '20261214']' returned non-zero exit status 1.
